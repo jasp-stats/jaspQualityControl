@@ -54,6 +54,8 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
 
   # Some error handling and messages
   if (ready) {
+    if (wideFormat || options[["subgroupSizeType"]] == "manual")
+      dataset <- .qcRemoveTrailingEmptyRows(dataset, measurements, labelColumns = if (wideFormat) factorVariables else stages)
     plotNotes <- ""
     if (!identical(stages, "")) {
       if ((!wideFormat && options[["subgroupSizeType"]] == "manual" &&
@@ -75,7 +77,7 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     }
     if (!wideFormat && options[["subgroupSizeType"]] == "groupingVariable" && (anyNA(dataset[[subgroupVariable]]) ||
                                                                                any(dataset[[subgroupVariable]] == ""))) {
-      nDroppedSubgroupRows <- sum(c(is.na(dataset[[subgroupVariable]]), dataset[[subgroupVariable]] == ""))
+      nDroppedSubgroupRows <- sum(is.na(dataset[[subgroupVariable]]) | dataset[[subgroupVariable]] == "")
       dataset <- dataset[!is.na(dataset[[subgroupVariable]]),]
       dataset <- dataset[dataset[[subgroupVariable]] != "",]
       plotNotes <- paste0(plotNotes, gettextf("Removed %i observation(s) that were not assigned to any subgroups.<br>", nDroppedSubgroupRows))
@@ -216,7 +218,7 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     if (options[["reportProcessCapabilityPlot"]]) {
       distribution <- if (options[["capabilityStudyType"]] == "normalCapabilityAnalysis") "normal" else options[["nonNormalDistribution"]]
       # a failed fit becomes an error panel, so the other report elements remain
-      processCapabilityPlots <- try(.qcProcessCapabilityPlotObject(options, dataset, measurements, stages, distribution = distribution),
+      processCapabilityPlots <- try(.qcProcessCapabilityPlots(options, dataset, measurements, stages, distribution = distribution),
                                     silent = TRUE)
       if (jaspBase::isTryError(processCapabilityPlots))
         processCapabilityPlots <- list(.qcReportErrorPanel(gettext("Capability of the process"),
@@ -273,8 +275,8 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
           }
         }
 
-      } else if (!is.null(fitError <- .qcNonNormalFitError(options, dataset, measurements, stages))) {
-        # the tables need the fitted distribution: the error takes their place, so the other report elements remain
+      } else if ((identical(stages, "") || .qcNumberOfStages(dataset[[stages]]) == 1) &&
+                 !is.null(fitError <- .qcNonNormalFitError(options, dataset, measurements, stages))) {
         plots[[plotIndexCounter]] <- .qcReportErrorPanel(gettext("Process capability tables"), fitError)
       } else {
         processSummaryDF <- .qcProcessCapabilityTableNonNormal(options, dataset, ready, container, measurements, stages, returnSummaryDF = TRUE)
@@ -285,14 +287,22 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
           tables[[1]] <- list(overallCapDF, performanceDF, processSummaryDF)
           tableTitles <- list(list("Process performance (total)", "Non-conformance statistics", "Process summary"))
         } else {
-          tables[[1]] <- list(overallCapDF, processSummaryDF)
-          tables[[2]] <- performanceDF
-          tableTitles <- list(list("Process performance (total)", "Process summary"), "Non-conformance statistics")
+          tables[[1]] <- overallCapDF
+          tables[[2]] <- processSummaryDF
+          tables[[3]] <- performanceDF
+          tableTitles <- list("Process performance (total)", "Process summary", "Non-conformance statistics")
+          fitError <- .qcNonNormalFitError(options, dataset, measurements, stages)
+          if (!is.null(fitError)) {
+            plots[[plotIndexCounter]] <- .qcReportErrorPanel(gettext("Some process capability estimates are unavailable"), fitError)
+            plotIndexCounter <- plotIndexCounter + 1
+          }
         }
       }
     }
     reportPlotObject <- .qcReport(text = text, plots = plots, tables = tables, textMaxRows = 8, tableTitles = tableTitles,
                                   reportTitle = title, tableSize = tableSize)
+    reportElements <- length(plots) + length(tables) + !is.null(text) + sum(!vapply(plots, ggplot2::is.ggplot, logical(1)))
+    reportPlot$height <- max(plotHeight, ceiling(reportElements / 2) * 500)
     reportPlot$plotObject <- reportPlotObject
   } else {
     # X-bar and R Chart OR ImR OR X-bar and mR Chart
@@ -418,20 +428,26 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
   })
 }
 
-# Message of the first stage whose non-normal distribution cannot be fitted, or NULL if all stages can be fitted
+# Messages for stages whose non-normal distribution cannot be fitted, or NULL if all stages can be fitted
 .qcNonNormalFitError <- function(options, dataset, measurements, stages) {
   if (identical(stages, "")) {
     dataset[["stage"]] <- 1
     stages <- "stage"
   }
   fixArg <- .buildFixArg(options[["nonNormalDistribution"]], options)
+  messages <- character()
   for (i in seq_len(.qcNumberOfStages(dataset[[stages]]))) {
     stageData <- as.vector(na.omit(unlist(dataset[.qcStageRows(dataset[[stages]], i), measurements])))
     fit <- try(.distributionParameters(data = stageData, distribution = options[["nonNormalDistribution"]], fix.arg = fixArg),
                silent = TRUE)
-    if (jaspBase::isTryError(fit))
-      return(conditionMessage(attr(fit, "condition")))
+    if (jaspBase::isTryError(fit)) {
+      message <- conditionMessage(attr(fit, "condition"))
+      if (.qcNumberOfStages(dataset[[stages]]) > 1)
+        message <- gettextf("Stage %1$s: %2$s", .qcStageValue(dataset[[stages]], i), message)
+      messages <- c(messages, message)
+    }
   }
+  if (length(messages)) return(paste(messages, collapse = " "))
   return(NULL)
 }
 
@@ -643,7 +659,8 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
 
   output <- list(dataset=dataset, transformedSpecs=transformedSpecs)
 
-  jaspResults[["dataTransformationState"]] <- createJaspState(object = output, dependencies = .qcDataOptionNames())
+  # the axis labels decide which trailing rows without measurements are kept (.qcRemoveTrailingEmptyRows)
+  jaspResults[["dataTransformationState"]] <- createJaspState(object = output, dependencies = c(.qcDataOptionNames(), "axisLabels"))
 
   return(output)
 }
@@ -820,13 +837,31 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     plot$setError(gettext("At least one of the stages contains no valid measurements."))
     return()
   }
-  plotList <- try(.qcProcessCapabilityPlotObject(options, dataset, measurements, stages, distribution))
+  plotList <- try(.qcProcessCapabilityPlots(options, dataset, measurements, stages, distribution))
   if (jaspBase::isTryError(plotList)) {
     plot$setError(plotList[1])
     return()
   }
   plotMat <- matrix(plotList, ncol = nCol, nrow = nRow, byrow = TRUE)
   plot$plotObject <- jaspGraphs::ggMatrixPlot(plotMat)
+}
+
+.qcProcessCapabilityPlots <- function(options, dataset, measurements, stages, distribution) {
+  plots <- try(.qcProcessCapabilityPlotObject(options, dataset, measurements, stages, distribution), silent = TRUE)
+  if (!jaspBase::isTryError(plots))
+    return(plots)
+  if (identical(stages, "") || .qcNumberOfStages(dataset[[stages]]) <= 1)
+    stop(conditionMessage(attr(plots, "condition")), call. = FALSE)
+
+  lapply(seq_len(.qcNumberOfStages(dataset[[stages]])), function(i) {
+    stage <- .qcStageValue(dataset[[stages]], i)
+    stageData <- dataset[.qcStageRows(dataset[[stages]], i), , drop = FALSE]
+    stagePlot <- try(.qcProcessCapabilityPlotObject(options, stageData, measurements, stages, distribution), silent = TRUE)
+    if (jaspBase::isTryError(stagePlot))
+      .qcReportErrorPanel(as.character(stage), conditionMessage(attr(stagePlot, "condition")))
+    else
+      stagePlot[[1]] + ggplot2::ggtitle(as.character(stage))
+  })
 }
 
 
@@ -2387,13 +2422,6 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     footnotes <- paste0(footnotes, gettext("Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL). "))
   }
 
-  if (((options[["nullDistribution"]] == "lognormal") || options[["nullDistribution"]] == "weibull"
-       || options[["nullDistribution"]] == "3ParameterLognormal"|| options[["nullDistribution"]] == "3ParameterWeibull") &&
-      any(na.omit(unlist(dataset[measurements])) < 0)) {
-    table$setError(gettext("Dataset contains negative numbers. Not compatible with the selected distribution."))
-    container[["summaryTableNonNormal"]] <- table
-    return()
-  }
   if(!options[["upperSpecificationLimit"]] && !options[["lowerSpecificationLimit"]]){
     table$addFootnote(gettext("Set at least one specification limit (upper or lower) to start the analysis."))
     container[["summaryTableNonNormal"]] <- table
@@ -2447,6 +2475,7 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
 
   ## estimate parameters
   distParameters <- list()
+  fitErrors <- character()
   for (i in seq_len(nStages)) {
     stage <- .qcStageValue(dataset[[stages]], i)
     dataCurrentStage <- dataset[.qcStageRows(dataset[[stages]], i), ][!names(dataset) %in% stages]
@@ -2459,9 +2488,14 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
                                                        distribution = options[["nonNormalDistribution"]],
                                                        fix.arg = fix.arg))
     if (jaspBase::isTryError(distParameters[[i]])) {
-      table$setError(.extractErrorMessage(distParameters[[i]]))
-      container[["summaryTableNonNormal"]] <- table
-      return()
+      if (nStages == 1) {
+        table$setError(.extractErrorMessage(distParameters[[i]]))
+        container[["summaryTableNonNormal"]] <- table
+        return()
+      }
+      fitErrors <- c(fitErrors, gettextf("Distribution fit unavailable for stage %1$s: %2$s", stage,
+                                        .extractErrorMessage(distParameters[[i]])))
+      distParameters[[i]] <- list(beta = NA_real_, theta = NA_real_, threshold = NA_real_, failed = TRUE)
     }
   }
 
@@ -2538,6 +2572,8 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
   }
 
   table2 <- createJaspTable(title = gettextf("Process performance (total)"))
+  if (length(fitErrors))
+    table2$addFootnote(paste(fitErrors, collapse = " "))
   table2$showSpecifiedColumnsOnly <- TRUE
   sourceVector2 <- c()
   if (nStages > 1) {
@@ -2580,6 +2616,9 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     if (options[["nonNormalDistribution"]] == "3ParameterLognormal" | options[["nonNormalDistribution"]] == "3ParameterWeibull")
       threshold <- distParameters[[i]]$threshold
 
+    if (isTRUE(distParameters[[i]]$failed)) {
+      tableDfCurrentStage2 <- data.frame(ppl = NA_real_, ppu = NA_real_, pp = NA_real_, ppk = NA_real_)
+    } else {
     if (options[['nonNormalMethod' ]] == "percentile") {
       lPercentile <- 0.00135 # lower percentile
       uPercentile <- 0.99865 # upper percentile
@@ -2854,6 +2893,7 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     tableDfCurrentStage2[["pp"]] <- pp
     ppk <- if (all(is.na(c(ppl, ppu)))) NA else min(c(ppl, ppu), na.rm = T)
     tableDfCurrentStage2[["ppk"]] <- ppk
+    }
 
     if (i == 1 && nStages > 1)
       baseLineDf2 <- tableDfCurrentStage2
@@ -2899,6 +2939,8 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
   }
 
   table3 <- createJaspTable(title = gettextf("Non-conformance statistics"))
+  if (length(fitErrors))
+    table3$addFootnote(paste(fitErrors, collapse = " "))
   table3$addColumnInfo(name = "rowNames", type = "string", title = "")
   if (nStages > 1) {
     table3$transpose <- TRUE
@@ -2908,6 +2950,16 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
   rowNames <- c(paste0("ppm < ", lslTitle), paste0("ppm > ", uslTitle), "Total ppm")
   tableNCols <- if (nStages > 1) 4 else 3
   tableDf3 <- data.frame(matrix(nrow = 0, ncol = tableNCols))
+  # set once, so a stage whose fit failed (also the last one) does not leave the footnote without a display name
+  distname <- switch(options[["nonNormalDistribution"]],
+                     "lognormal"           = "log-normal",
+                     "weibull"             = "Weibull",
+                     "3ParameterLognormal" = "3-parameter-lognormal",
+                     "3ParameterWeibull"   = "3-parameter-Weibull",
+                     "gamma"               = "gamma",
+                     "exponential"         = "exponential",
+                     "logistic"            = "logistic",
+                     "loglogistic"         = "log-logistic")
   for (i in seq_len(nStages)) {
     stage <- .qcStageValue(dataset[[stages]], i)
     stageTitle <- if (i == 1) gettextf("%s (BL)", stage) else as.character(stage)
@@ -2951,12 +3003,14 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     observed <- c(oLSL, oUSL, oTOT)
 
     # expected total
+    if (isTRUE(distParameters[[i]]$failed)) {
+      expOverall <- c(NA_real_, NA_real_, NA_real_)
+    } else {
 
     #####################
     ####  lognormal #####
     #####################
     if (options[["nonNormalDistribution"]] == "lognormal") {
-      distname <- "log-normal"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * plnorm(q = lsl, meanlog = beta, sdlog = theta, lower.tail = TRUE)
       } else {
@@ -2971,7 +3025,6 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     ####  weibull   #####
     #####################
     } else if (options[["nonNormalDistribution"]] == "weibull") {
-      distname <- "Weibull"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * pweibull(q = lsl, shape = beta, scale = theta, lower.tail = TRUE)
       } else {
@@ -2986,7 +3039,6 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     ####  3 parameter lognormal   #####
     ###################################
     } else if (options[["nonNormalDistribution"]] == "3ParameterLognormal") {
-      distname <- "3-parameter-lognormal"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * FAdist::plnorm3(q = lsl, shape = theta, scale = beta, thres = threshold, lower.tail = TRUE) # in this function, shape is theta and scale is beta, which is reverse to convention
       } else {
@@ -3001,7 +3053,6 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     ####  3 parameter weibull   #####
     ###################################
     } else if (options[["nonNormalDistribution"]] == "3ParameterWeibull") {
-      distname <- "3-parameter-Weibull"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * FAdist::pweibull3(q = lsl, shape = beta, scale = theta, thres = threshold, lower.tail = TRUE)
       } else {
@@ -3016,7 +3067,6 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     ####  gamma     #####
     #####################
     } else if (options[["nonNormalDistribution"]] == "gamma") {
-      distname <- "gamma"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
 
         eoLSL <- 1e6 * pgamma(q = lsl, shape = beta, scale = theta, lower.tail = TRUE)
@@ -3032,7 +3082,6 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     ####  exponential     #####
     ###########################
     } else if (options[["nonNormalDistribution"]] == "exponential") {
-      distname <- "exponential"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
 
         eoLSL <- 1e6 * pexp(q = lsl, rate = 1/theta, lower.tail = TRUE)
@@ -3048,7 +3097,6 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     ####  logistic     #####
     ########################
     } else if (options[["nonNormalDistribution"]] == "logistic") {
-      distname <- "logistic"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * plogis(q = lsl, location = beta, scale = theta, lower.tail = TRUE)
       } else {
@@ -3063,7 +3111,6 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     ####  Log-logistic     #####
     #############################
     } else if (options[["nonNormalDistribution"]] == "loglogistic") {
-      distname <- "log-logistic"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * flexsurv::pllogis(q = lsl, shape = 1/theta, scale = exp(beta), lower.tail = TRUE)
       } else {
@@ -3078,6 +3125,7 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
 
     eoTOT <- if (!(options[["lowerSpecificationLimitBoundary"]] && options[["upperSpecificationLimitBoundary"]])) sum(c(eoLSL, eoUSL), na.rm = TRUE) else NA
     expOverall <- c(eoLSL, eoUSL, eoTOT)
+    }
 
     if (i == 1 && nStages > 1) {
       observedBaseline <- observed
@@ -3129,6 +3177,8 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
   }
 
   # Add remaining footnotes
+  if (length(fitErrors))
+    footnotes <- paste0(footnotes, paste(fitErrors, collapse = " "), " ")
   footnotes <- paste0(footnotes, gettextf("Calculations based on %s distribution. ", distname))
   if (options[["nonNormalDistribution"]] == "loglogistic")
     footnotes <- paste0(footnotes, gettextf("Location parameter is log-transformed. "))
@@ -3649,7 +3699,7 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
                            linetype = "dashed", na.rm = TRUE)
     }
     p <- p +
-      ggplot2::scale_x_continuous(gettext("Measurement"), breaks = xAxis$breaks, limits = range(xAxis$breaks),
+      ggplot2::scale_x_continuous(gettext("Measurement"), breaks = xAxis$breaks, limits = xAxis$limits,
                                   labels = xAxis$labels) +
       ggplot2::scale_y_continuous(gettext("Percent"), breaks = yBreaks, limits = yLimits, labels = yLabels) +
       jaspGraphs::geom_rangeframe() +
@@ -3724,13 +3774,63 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
 }
 
 .qcProbabilityPlotXAxis <- function(x, logarithmic, decimals) {
+  if (logarithmic) {
+    # x is on the log scale: choose round ticks on the measurement scale (pretty breaks of log(x) gave e.g. 2.718, 3.32)
+    breaks <- .qcLogAxisBreaks(exp(x))
+    # the ticks that bracket the data can lie far beyond it on the log scale, so keep the ticks within (or close to) the
+    # data; the limits always include the data, so no value is dropped by a rounding error of exp/log
+    dataRange <- range(x, na.rm = TRUE)
+    margin <- 0.15 * diff(dataRange) + 1e-9 # a bracketing tick this close to the data is kept, so the axis line reaches it
+    inside <- log(breaks) >= dataRange[1] - margin & log(breaks) <= dataRange[2] + margin
+    if (sum(inside) >= 2L)
+      breaks <- breaks[inside]
+    labels <- .qcProbabilityTickLabels(breaks, decimals)
+    limits <- range(log(breaks), dataRange)
+    # equally spaced ticks bunch up at the top of a log axis: leave out a tick whose label would touch the previous one
+    # (the axis is taken to hold about 40 characters, as in the smaller report panels)
+    charWidth <- diff(limits) / 40
+    keep <- 1L
+    for (i in seq_along(breaks)[-1L]) {
+      last <- keep[length(keep)]
+      if (log(breaks[i]) - log(breaks[last]) >= charWidth * ((nchar(labels[i]) + nchar(labels[last])) / 2 + 1))
+        keep <- c(keep, i)
+    }
+    return(list(breaks = log(breaks[keep]), labels = labels[keep], limits = limits))
+  }
   breaks <- jaspGraphs::getPrettyAxisBreaks(x)
-  labels <- .qcProbabilityTickLabels(if (logarithmic) exp(breaks) else breaks, decimals)
+  labels <- .qcProbabilityTickLabels(breaks, decimals)
   if (length(labels) > 4L && any(nchar(labels) > 9L)) {
     breaks <- jaspGraphs::getPrettyAxisBreaks(x, n = 3)
-    labels <- .qcProbabilityTickLabels(if (logarithmic) exp(breaks) else breaks, decimals)
+    labels <- .qcProbabilityTickLabels(breaks, decimals)
   }
-  return(list(breaks = breaks, labels = labels))
+  return(list(breaks = breaks, labels = labels, limits = range(breaks)))
+}
+
+# Round positive ticks that cover the (positive) values, for an axis drawn on the log scale: pretty, equally spaced
+# values when the data lie within a factor 10, otherwise 1, 2, 5 per decade (only the powers of 10 for many decades).
+.qcLogAxisBreaks <- function(values) {
+  # shrink the range by a rounding error, so that data on a round value (e.g. 10 after exp(log(10))) end on that tick
+  dataRange <- range(values[is.finite(values) & values > 0]) * c(1 + 1e-9, 1 - 1e-9)
+  oneTwoFive <- function(decades) sort(as.vector(outer(c(1, 2, 5), 10^decades)))
+  candidates <- oneTwoFive(seq(floor(log10(dataRange[1])) - 1, ceiling(log10(dataRange[2]))))
+  if (dataRange[2] / dataRange[1] <= 10) {
+    breaks <- pretty(dataRange)
+    breaks <- breaks[breaks > 0]
+    if (min(breaks) > dataRange[1]) # pretty() started at 0: begin at the round value below the data instead
+      breaks <- c(max(candidates[candidates <= dataRange[1]]), breaks)
+    return(breaks)
+  }
+  breaks <- candidates[candidates >= max(candidates[candidates <= dataRange[1]]) &
+                       candidates <= min(candidates[candidates >= dataRange[2]])]
+  if (length(breaks) > 8L) {
+    decades <- seq(floor(log10(dataRange[1])), ceiling(log10(dataRange[2])))
+    breaks <- 10^decades
+    if (length(breaks) > 8L)
+      breaks <- 10^decades[seq(1, length(decades), by = 2)]
+    if (max(breaks) < dataRange[2])
+      breaks <- c(breaks, max(breaks) * 100)
+  }
+  return(breaks)
 }
 
 # Functions for distribution plot section ####

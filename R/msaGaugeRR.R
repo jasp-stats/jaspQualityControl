@@ -559,9 +559,9 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
         RRtable2$addFootnote(gettextf("Number of distinct categories = %i", nCategories))
       }
       if (as.integer(studyVarMultiplier) == round(studyVarMultiplier, 2)){
-        RRtable2$addFootnote(gettextf("Study Variation is calculated as std. dev. <spam>&#215;</spam> %i", as.integer(studyVarMultiplier)))
+        RRtable2$addFootnote(gettextf("Study Variation is calculated as std. dev. <span>&#215;</span> %i", as.integer(studyVarMultiplier)))
       }else{
-        RRtable2$addFootnote(gettextf("Study Variation is calculated as std. dev. <spam>&#215;</spam> %.2f", studyVarMultiplier))
+        RRtable2$addFootnote(gettextf("Study Variation is calculated as std. dev. <span>&#215;</span> %.2f", studyVarMultiplier))
       }
 
       if(options[["processVariationReference"]] == "historicalSd"){
@@ -652,9 +652,9 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
       nCategories <- .gaugeNumberDistinctCategories(sqrt(varCompPart), sqrt(varCompTotalGauge))
       RRtable2$addFootnote(gettextf("Number of distinct categories = %i", nCategories))
       if (as.integer(studyVarMultiplier) == round(studyVarMultiplier, 2)){
-        RRtable2$addFootnote(gettextf("Study variation is calculated as std. dev. <spam>&#215;</spam> %i", as.integer(studyVarMultiplier)))
+        RRtable2$addFootnote(gettextf("Study variation is calculated as std. dev. <span>&#215;</span> %i", as.integer(studyVarMultiplier)))
       }else{
-        RRtable2$addFootnote(gettextf("Study variation is calculated as std. dev. <spam>&#215;</spam> %.2f", studyVarMultiplier))
+        RRtable2$addFootnote(gettextf("Study variation is calculated as std. dev. <span>&#215;</span> %.2f", studyVarMultiplier))
       }
 
       if(options[["processVariationReference"]] == "historicalSd"){
@@ -870,7 +870,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
       for (row in 1:len) {
         for (col in 1:len) {
           if (row >= col) {
-            plotMat[[row, col]] <- ggplot2::ggplot() + ggplot2::theme_void()
+            plotMat[[row, col]] <- .qcEmptyPanel()
           }else{
             plotMat[[row, col]] <- .singleScatterPlot(operator1 = operatorVector[row], operator2 = operatorVector[col],
                                                       data = operatorSplit, options = options, measurements = measurements, axisLabels = FALSE)
@@ -895,7 +895,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
     xlab <- paste("Operator", operator2)
     ylab <- paste("Operator", operator1)
   }else{
-    xlab <- ylab <- ggplot2::element_blank()
+    xlab <- ylab <- NULL
   }
   yBreaks <- jaspGraphs::getPrettyAxisBreaks(df$Operator1)
   xBreaks <- jaspGraphs::getPrettyAxisBreaks(df$Operator2)
