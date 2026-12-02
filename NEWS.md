@@ -34,6 +34,8 @@
 * DOE Analysis: the contour plot is now drawn with ggplot2 instead of base graphics, so it renders correctly in interactive (plotly) mode, and always shows its legend. The "Show legend next to graph" option was removed; surface plots no longer show a color legend.
 
 ## Fixed
+* Rare Event Charts: unchecking the G chart or T chart, or switching to the report, removed the chart but left its "Test results" table behind, which could show results of an earlier variable. The table is now removed with its chart.
+* Probability of Detection: with data shown as rugs, the rug at the top showed all observations instead of only the hits, because the misses were drawn at the bottom and at the top. Misses are now shown only at the bottom.
 * Attributes Control Charts with a timestamp and more than 60 samples stopped with "`breaks` and `labels` must have the same length". The thinned axis now shows the timestamps of the samples at its breaks.
 * Attributes Control Charts keep the original sample numbers when rows are omitted. Gaps interrupt the tests for runs and trends. X-mR and Laney charts estimate moving ranges from consecutive complete samples, and the X-mR plot and test table identify each moving range by the later sample. Interactive hover uses the same sample identifiers, and reports include the omission note.
 * Process Capability Study: the note on observations without a subgroup read "Removed NA observation(s)" when the subgroup column had empty cells; it now gives the number.

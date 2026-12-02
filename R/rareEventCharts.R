@@ -197,13 +197,17 @@ rareEventChartsInternal <- function(jaspResults, dataset, options) {
     ### If not report mode
     ###
   } else {
+    # the containers are rebuilt on every run that shows them; their dependencies remove them (with table)
+    # once the report is shown or the chart is unchecked
     if (options[["gChart"]]) {
       jaspResults[["gChart"]] <- createJaspContainer(position = 1)
+      jaspResults[["gChart"]]$dependOn(c("report", "gChart"))
       jaspResults[["gChart"]][["plot"]] <- gChart[["plot"]]
       jaspResults[["gChart"]][["table"]] <- gChart[["table"]]
     }
     if (options[["tChart"]]) {
       jaspResults[["tChart"]] <- createJaspContainer(position = 2)
+      jaspResults[["tChart"]]$dependOn(c("report", "tChart"))
       jaspResults[["tChart"]][["plot"]] <- tChart[["plot"]]
       jaspResults[["tChart"]][["table"]] <- tChart[["table"]]
     }
