@@ -175,6 +175,9 @@
 * Process Capability: the histogram density line for the log-logistic distribution now uses the log-logistic fit (it used the logistic fit, which drew an essentially flat line); a failed fit is shown on the histogram instead of stopping the analysis.
 * Process Capability, non-normal: Pp, PpL, PpU, Ppk and the observed and expected ppm use the specification limits as entered; they used the limits rounded to the displayed decimals (e.g. 0.0144 as 0.014), which changed the results for limits with more decimals, such as measurements in small units.
 * Process Capability: with the Kaplan-Meier rank method, the probability plot (also in the report) no longer places the largest observation at p = 1, which drew it on the upper edge of the panel; it is now placed at 90% of the distance between the previous plotting position and 1, i.e. (n - 0.1) / n without ties (a tied maximum already lies below 1 and is unchanged). The y-axis of the probability plot now extends past the 0.1% and 99.9% ticks when points fall outside them (large samples), instead of leaving those points out.
+* DOE Analysis: errors from fitting the model (e.g. manual factor coding with levels that are not in the data) no longer start with a space when no stepwise method is selected.
+* DOE Analysis, optimization plot with custom settings: the error for a value that is not a level of a discrete predictor no longer contains a line break and extra spaces, and its wording was corrected ("Value X is not a level of the discrete predictor Y"; it read "is not a possible for").
+* DOE Analysis, response optimizer: the column titles of the Response Optimizer Settings and Best Solution Found tables can now be translated.
 
 ---
 
