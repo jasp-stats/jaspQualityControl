@@ -38,14 +38,14 @@ test_that("Manual coding accepts the levels of the data", {
   expect_null(manualCodingError("Formula1", "Formula2"))
 })
 
+# Exact matches, because errors of the model fit used to start with a space when no stepwise method was selected.
 test_that("Manual coding with the same low and high level gives an error", {
-  expect_match(manualCodingError("Formula1", "Formula1"), "The specified low/high levels for Material are not distinct.",
-               fixed = TRUE)
+  expect_identical(manualCodingError("Formula1", "Formula1"), "The specified low/high levels for Material are not distinct.")
 })
 
 test_that("Manual coding with a level that is not in the data gives an error", {
-  expect_match(manualCodingError("Formula9", "Formula2"),
-               "The specified low/high level(s) Formula9 for Material do not match the levels in the dataset.", fixed = TRUE)
+  expect_identical(manualCodingError("Formula9", "Formula2"),
+                   "The specified low/high level(s) Formula9 for Material do not match the levels in the dataset.")
 })
 
 customOptimizationPlot <- function(injectionPressure, injectionTemperature, material) {
@@ -74,8 +74,10 @@ test_that("Custom settings of the optimization plot that are left empty ask for 
 test_that("A custom setting of a discrete factor that is not one of its levels gives an error", {
   plot <- customOptimizationPlot("100", "90", "Formula9")[["plotRo_plot"]]
   expect_identical(plot[["status"]], "error")
-  for (fragment in c("Enter plausible values for all discrete predictors.", "Formula9", "Allowed values: Formula1, Formula2."))
-    expect_match(plot[["error"]][["errorMessage"]], fragment, fixed = TRUE)
+  expect_identical(plot[["error"]][["errorMessage"]],
+                   paste("Enter plausible values for all discrete predictors.",
+                         "Value Formula9 is not a level of the discrete predictor Material.",
+                         "Allowed values: Formula1, Formula2."))
 })
 
 test_that("A custom setting of a continuous factor that is not a number gives an error", {
