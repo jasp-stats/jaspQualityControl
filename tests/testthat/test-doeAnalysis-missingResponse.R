@@ -11,12 +11,8 @@ filtration$Rate2 <- filtration$Rate / 2 + c(1, -1, 2, 0, -2, 1, 0, 3, -1, 2, 1, 
 filtration$Rate2[c(3, 12)] <- NA
 
 filtrationOptions <- function(dependent) {
-  options <- analysisOptions("doeAnalysis")
+  options <- doeOptions("factorial", response = dependent, discrete = list(), continuous = c("A", "B", "C", "D"))
   options$contourSurfacePlotResponseDivision <- 5
-  options$designType <- "factorialDesign"
-  options$dependentFactorial <- dependent
-  options$continuousFactorsFactorial <- c("A", "B", "C", "D")
-  options$fixedFactorsFactorial <- list()
   options$codeFactors <- TRUE
   options$codeFactorsMethod <- "automatic"
   options$highestOrder <- FALSE
@@ -35,9 +31,9 @@ summaryTable <- function(results, dep) results[["results"]][[dep]][["collection"
 footnoteTexts <- function(table) vapply(table[["footnotes"]], function(f) f[["text"]], character(1))
 
 set.seed(1)
-resultsAlone <- runAnalysis("doeAnalysis", filtration[c("A", "B", "C", "D", "Rate")], filtrationOptions("Rate"))
+resultsAlone <- doeRun(filtration[c("A", "B", "C", "D", "Rate")], filtrationOptions("Rate"))
 set.seed(1)
-resultsBoth  <- runAnalysis("doeAnalysis", filtration, filtrationOptions(c("Rate", "Rate2")))
+resultsBoth  <- doeRun(filtration, filtrationOptions(c("Rate", "Rate2")))
 
 test_that("Response without missing values is analysed on all runs when another response has missing values", {
   errorRow <- anovaRow(resultsBoth, "Rate", "Error")
@@ -76,7 +72,7 @@ test_that("Runs with a missing predictor are left out of all responses, with a f
   data <- filtration
   data$A[5] <- NA
   set.seed(1)
-  results <- runAnalysis("doeAnalysis", data, filtrationOptions(c("Rate", "Rate2")))
+  results <- doeRun(data, filtrationOptions(c("Rate", "Rate2")))
   expect_equal(anovaRow(results, "Rate", "Total")[["df"]], 14)
   expect_equal(anovaRow(results, "Rate2", "Total")[["df"]], 12)
   predictorNote <- "1 run with a missing value of a predictor, block or covariate was left out of the analysis of all responses."
@@ -102,7 +98,7 @@ test_that("Response optimizer uses the observed range of a response without its 
   )
   options$optimizationSolutionTable <- TRUE
   set.seed(1)
-  results  <- runAnalysis("doeAnalysis", filtration, options)
+  results  <- doeRun(filtration, options)
   settings <- results[["results"]][["tableRoSettings"]][["data"]][[1]]
   expect_equal(settings[["lb"]], min(filtration$Rate2, na.rm = TRUE))
   expect_equal(settings[["target"]], max(filtration$Rate2, na.rm = TRUE))
@@ -116,8 +112,7 @@ filtrationFactor$RateNoHighA <- ifelse(filtrationFactor$A == 1, NA, filtrationFa
 
 factorOptions <- function(dependent) {
   options <- filtrationOptions(dependent)
-  options$continuousFactorsFactorial <- c("B", "C", "D")
-  options$fixedFactorsFactorial <- list("A")
+  options <- doeSet(options, continuous = c("B", "C", "D"), discrete = list("A"))
   options$modelTerms <- list(list(components = "A"), list(components = "C"), list(components = "D"))
   options
 }
@@ -127,11 +122,11 @@ roSetting <- function(variable)
        responseOptimizerTarget = 0.5, responseOptimizerUpperBound = 1, responseOptimizerWeight = 1, variable = variable)
 
 set.seed(1)
-resultsFactorAlone <- runAnalysis("doeAnalysis", filtrationFactor[c("A", "B", "C", "D", "Rate")], factorOptions("Rate"), view = FALSE)
+resultsFactorAlone <- doeRun(filtrationFactor[c("A", "B", "C", "D", "Rate")], factorOptions("Rate"), view = FALSE)
 set.seed(1)
-resultsFactorBoth  <- runAnalysis("doeAnalysis", filtrationFactor, factorOptions(c("Rate", "RateNoHighA")), view = FALSE)
+resultsFactorBoth  <- doeRun(filtrationFactor, factorOptions(c("Rate", "RateNoHighA")), view = FALSE)
 set.seed(1)
-resultsFactorFirst <- runAnalysis("doeAnalysis", filtrationFactor, factorOptions(c("RateNoHighA", "Rate")), view = FALSE)
+resultsFactorFirst <- doeRun(filtrationFactor, factorOptions(c("RateNoHighA", "Rate")), view = FALSE)
 
 test_that("Response that loses all runs of a factor level shows its own error", {
   expect_identical(resultsFactorBoth[["status"]], "complete")
@@ -159,7 +154,7 @@ test_that("Response optimizer names the response that could not be analysed", {
   options$responsesResponseOptimizer <- list(roSetting("Rate"), roSetting("RateNoHighA"))
   options$optimizationSolutionTable <- TRUE
   set.seed(1)
-  results <- runAnalysis("doeAnalysis", filtrationFactor, options, view = FALSE)
+  results <- doeRun(filtrationFactor, options, view = FALSE)
   expect_identical(results[["status"]], "complete")
   expect_match(errorOf(results[["results"]][["tableRoSettings"]]),
                "The response optimizer cannot be used because the response RateNoHighA could not be analysed", fixed = TRUE)
@@ -168,7 +163,7 @@ test_that("Response optimizer names the response that could not be analysed", {
 
   options$responsesResponseOptimizer <- list(roSetting("Rate")) # the response that could be analysed still has its optimizer
   set.seed(1)
-  results <- runAnalysis("doeAnalysis", filtrationFactor, options, view = FALSE)
+  results <- doeRun(filtrationFactor, options, view = FALSE)
   expect_identical(results[["status"]], "complete")
   expect_false(is.null(results[["results"]][["tableRoSolution"]]))
 })
@@ -189,12 +184,12 @@ contourValues <- function(results, dep) {
 
 test_that("Contour plot of a response does not depend on the other responses or their order", {
   set.seed(1)
-  rateAlone  <- runAnalysis("doeAnalysis", filtration[c("A", "B", "C", "D", "Rate")], contourOptions("Rate"), view = FALSE)
+  rateAlone  <- doeRun(filtration[c("A", "B", "C", "D", "Rate")], contourOptions("Rate"), view = FALSE)
   set.seed(1)
-  rate2Alone <- runAnalysis("doeAnalysis", filtration[c("A", "B", "C", "D", "Rate2")], contourOptions("Rate2"), view = FALSE)
+  rate2Alone <- doeRun(filtration[c("A", "B", "C", "D", "Rate2")], contourOptions("Rate2"), view = FALSE)
   for (responses in list(c("Rate", "Rate2"), c("Rate2", "Rate"))) {
     set.seed(1)
-    results <- runAnalysis("doeAnalysis", filtration, contourOptions(responses), view = FALSE)
+    results <- doeRun(filtration, contourOptions(responses), view = FALSE)
     expect_equal(contourValues(results, "Rate"),  contourValues(rateAlone, "Rate"))
     expect_equal(contourValues(results, "Rate2"), contourValues(rate2Alone, "Rate2"))
   }
@@ -209,13 +204,12 @@ threeLevels$Y2 <- ifelse(threeLevels$F == "c", NA, 5 + as.integer(threeLevels$F)
 
 test_that("Response optimizer skips the settings that a response cannot predict because a factor level has no runs", {
   options <- filtrationOptions(c("Y1", "Y2"))
-  options$continuousFactorsFactorial <- c("B", "C")
-  options$fixedFactorsFactorial      <- list("F")
+  options <- doeSet(options, continuous = c("B", "C"), discrete = list("F"))
   options$modelTerms                 <- list(list(components = "F"), list(components = "B"), list(components = "C"))
   options$responsesResponseOptimizer <- list(roSetting("Y1"), roSetting("Y2"))
   options$optimizationSolutionTable  <- TRUE
   set.seed(1)
-  results <- runAnalysis("doeAnalysis", threeLevels, options, view = FALSE)
+  results <- doeRun(threeLevels, options, view = FALSE)
   expect_identical(results[["status"]], "complete")
   expect_length(results[["results"]][["Y2"]][["collection"]][["Y2_tableSummary"]][["data"]], 1)
   solution <- results[["results"]][["tableRoSolution"]][["data"]]

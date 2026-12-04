@@ -18,10 +18,10 @@ test_that("Factor term lookup handles single-level factors and spaces in names",
 })
 
 test_that("Uncoded discrete effects identify their contrast levels", {
-  options <- analysisOptions("doeAnalysis")
+  options <- doeOptions("factorial",
+                        response = "Yield",
+                        discrete = c("Exposure_time", "Develop_time", "Mask_dimension"))
   options$contourSurfacePlotResponseDivision <- 5
-  options$dependentFactorial <- "Yield"
-  options$fixedFactorsFactorial <- c("Exposure_time", "Develop_time", "Mask_dimension")
   options$highestOrder <- FALSE
   options$modelTerms <- lapply(list("Exposure_time", "Develop_time", "Mask_dimension",
                                     c("Exposure_time", "Develop_time"), c("Exposure_time", "Mask_dimension"),
@@ -30,7 +30,7 @@ test_that("Uncoded discrete effects identify their contrast levels", {
                                function(term) list(components = term))
   options$codeFactors <- FALSE
   options$tableAlias <- FALSE
-  results <- runAnalysis("doeAnalysis", factorialExample, options, view = FALSE)
+  results <- doeRun(factorialExample, options, view = FALSE)
   collection <- results[["results"]][["Yield"]][["collection"]]
   levels <- collection[["Yield_tableCoefficientsLegend"]][["data"]]
   expect_equal(vapply(levels, `[[`, character(1), "factorLevel"), c("above", "30", "large"))
@@ -42,7 +42,7 @@ test_that("Uncoded discrete effects identify their contrast levels", {
                "contrast +1", fixed = TRUE)
 
   options$codeFactors <- TRUE
-  coded <- runAnalysis("doeAnalysis", factorialExample, options, view = FALSE)[["results"]][["Yield"]][["collection"]]
+  coded <- doeRun(factorialExample, options, view = FALSE)[["results"]][["Yield"]][["collection"]]
   exposureCoded <- Filter(function(row) row[["terms"]] == "Exposure_time", coded[["Yield_tableCoefficients"]][["data"]])[[1]]
   expect_equal(exposureCoded[["coef"]], -16.9375, tolerance = 1e-8)
   expect_equal(exposureCoded[["effects"]], -33.875, tolerance = 1e-8)

@@ -6,9 +6,7 @@ context("[Quality Control] DoE Analysis")
 
 ### Two factors full factorial (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("A", "B")
+options <- doeOptions("factorial", response = "Result", discrete = c("A", "B"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -21,7 +19,7 @@ options$modelTerms <- list(
   list(components = c("A", "B"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/2level2facFull.csv", options)
+results <- doeRun("datasets/doeAnalysis/2level2facFull.csv", options)
 
 test_that("1.1 Two factors full factorial ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -60,9 +58,7 @@ test_that("1.4 Two factors full factorial Model Summary table results match", {
 
 ### Five factors full factorial (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("A", "B", "C", "D", "E")
+options <- doeOptions("factorial", response = "Result", discrete = c("A", "B", "C", "D", "E"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -87,7 +83,7 @@ options$modelTerms <- list(
   list(components = c("D", "E"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/2level5facFull.csv", options)
+results <- doeRun("datasets/doeAnalysis/2level5facFull.csv", options)
 
 
 test_that("2.1 Five factors full factorial ANOVA table results match", {
@@ -172,10 +168,7 @@ test_that("2.4 Five factors full factorial Model Summary table results match", {
 
 ### Five factors full factorial with covariates (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("A", "B", "C", "D", "E")
-options$covariates <- "Covariate"
+options <- doeOptions("factorial", response = "Result", discrete = c("A", "B", "C", "D", "E"), covariates = "Covariate")
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -201,7 +194,7 @@ options$modelTerms <- list(
 )
 options$sumOfSquaresType <- "type3"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/2level5facFullCovariate.csv", options)
+results <- doeRun("datasets/doeAnalysis/2level5facFullCovariate.csv", options)
 
 test_that("3.1 Five factors full factorial with covariates ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -293,9 +286,7 @@ test_that("3.4 Five factors full factorial with covariates Model Summary table r
 
 ### Five factors fractional factorial (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("A", "B", "C", "D", "E")
+options <- doeOptions("factorial", response = "Result", discrete = c("A", "B", "C", "D", "E"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -320,7 +311,7 @@ options$modelTerms <- list(
   list(components = c("D", "E"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/2level5facPart.csv", options)
+results <- doeRun("datasets/doeAnalysis/2level5facPart.csv", options)
 
 test_that("4.1 Five factors fractional factorial ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -368,9 +359,7 @@ test_that("4.4 Five factors fractional factorial Model Summary table results mat
 
 ### Nine factors highest factorial ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("A", "B", "C", "D", "E", "F", "G", "H", "J")
+options <- doeOptions("factorial", response = "Result", discrete = c("A", "B", "C", "D", "E", "F", "G", "H", "J"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -425,7 +414,7 @@ options$modelTerms <- list(
   list(components = c("H", "J"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/2level9facFull.csv", options)
+results <- doeRun("datasets/doeAnalysis/2level9facFull.csv", options)
 
 test_that("5.1 Nine factors highest factorial ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -609,9 +598,7 @@ test_that("5.4 Nine factors highest factorial Model Summary table results match"
 
 ### Nine factors smallest fractional factorial ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("A", "B", "C", "D", "E", "F", "G", "H", "J")
+options <- doeOptions("factorial", response = "Result", discrete = c("A", "B", "C", "D", "E", "F", "G", "H", "J"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -666,7 +653,7 @@ options$modelTerms <- list(
   list(components = c("H", "J"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/2level9facPart.csv", options)
+results <- doeRun("datasets/doeAnalysis/2level9facPart.csv", options)
 
 test_that("6.1 Nine factors smallest fractional ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -730,9 +717,7 @@ test_that("6.4 Nine factors smallest fractional Model Summary table results matc
 
 ### One center point (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$continuousFactorsFactorial <- c("A", "B", "C")
+options <- doeOptions("factorial", response = "Result", continuous = c("A", "B", "C"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -749,7 +734,7 @@ options$modelTerms <- list(
   list(components = c("A", "B", "C"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/oneCenterPointFactorial.csv", options)
+results <- doeRun("datasets/doeAnalysis/oneCenterPointFactorial.csv", options)
 
 test_that("7.1 One center point ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -807,9 +792,7 @@ test_that("7.4 One center point Model Summary table results match", {
 
 ### Two center points (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$continuousFactorsFactorial <- c("A", "B", "C")
+options <- doeOptions("factorial", response = "Result", continuous = c("A", "B", "C"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -826,7 +809,7 @@ options$modelTerms <- list(
   list(components = c("A", "B", "C"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/twoCenterPointFactorial.csv", options)
+results <- doeRun("datasets/doeAnalysis/twoCenterPointFactorial.csv", options)
 
 test_that("8.1 Two center points ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -886,9 +869,7 @@ test_that("8.4 Two center points Model Summary table results match", {
 
 ### Four center points (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$continuousFactorsFactorial <- c("A", "B", "C")
+options <- doeOptions("factorial", response = "Result", continuous = c("A", "B", "C"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -905,7 +886,7 @@ options$modelTerms <- list(
   list(components = c("A", "B", "C"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/fourCenterPointFactorial.csv", options)
+results <- doeRun("datasets/doeAnalysis/fourCenterPointFactorial.csv", options)
 
 test_that("9.1 Four center points ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -966,10 +947,7 @@ test_that("9.4 Four center points Model Summary table results match", {
 
 ### Two blocks (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$continuousFactorsFactorial <- c("A", "B", "C")
-options$blocksFactorial <- "Blocks"
+options <- doeOptions("factorial", response = "Result", continuous = c("A", "B", "C"), blocks = "Blocks")
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -986,7 +964,7 @@ options$modelTerms <- list(
   list(components = c("A", "B", "C"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/twoBlocksFactorial.csv", options)
+results <- doeRun("datasets/doeAnalysis/twoBlocksFactorial.csv", options)
 
 test_that("10.1 Two blocks ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -1054,7 +1032,7 @@ test_that("10.4 Two blocks Model Summary table results match", {
 #   list(components = c("A", "B", "C"))
 # )
 # set.seed(123)
-# results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/fourBlocksFactorial.csv", options, makeTests = T)
+# results <- doeRun("datasets/doeAnalysis/fourBlocksFactorial.csv", options, makeTests = T)
 
 ### Eight blocks (verified with Minitab) ####
 #
@@ -1081,14 +1059,12 @@ test_that("10.4 Two blocks Model Summary table results match", {
 #   list(components = c("D", "C"))
 # )
 # set.seed(123)
-# results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/eightBlocksFactorial.csv", options)
+# results <- doeRun("datasets/doeAnalysis/eightBlocksFactorial.csv", options)
 
 
 ### Two factor one HTC (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("AHTC", "B")
+options <- doeOptions("factorial", response = "Result", discrete = c("AHTC", "B"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -1101,7 +1077,7 @@ options$modelTerms <- list(
   list(components = c("AHTC", "B"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/2fac1htc.csv", options)
+results <- doeRun("datasets/doeAnalysis/2fac1htc.csv", options)
 
 test_that("13.1 Two factor one HTC ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -1140,9 +1116,7 @@ test_that("13.4 Two factor one HTC Model Summary table results match", {
 
 ### Five factor two HTC (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("AHTC", "BHTC", "C", "D", "E")
+options <- doeOptions("factorial", response = "Result", discrete = c("AHTC", "BHTC", "C", "D", "E"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -1167,7 +1141,7 @@ options$modelTerms <- list(
   list(components = c("D", "E"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/5fac2htc.csv", options)
+results <- doeRun("datasets/doeAnalysis/5fac2htc.csv", options)
 
 
 test_that("14.1 Five factor two HTC ANOVA table results match", {
@@ -1252,9 +1226,7 @@ test_that("14.4 Five factor two HTC Model Summary table results match", {
 
 ### Seven factor three HTC (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("AHTC", "BHTC", "CHTC", "D", "E", "F", "G")
+options <- doeOptions("factorial", response = "Result", discrete = c("AHTC", "BHTC", "CHTC", "D", "E", "F", "G"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -1292,7 +1264,7 @@ options$modelTerms <- list(
   list(components = c("G", "F"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/7fac3htc.csv", options)
+results <- doeRun("datasets/doeAnalysis/7fac3htc.csv", options)
 
 test_that("15.1 Seven factor three HTC ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -1418,9 +1390,7 @@ test_that("15.4 Seven factor three HTC Model Summary table results match", {
 
 ### Three factors three levels (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("A", "B", "C")
+options <- doeOptions("factorial", response = "Result", discrete = c("A", "B", "C"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -1437,7 +1407,7 @@ options$modelTerms <- list(
   list(components = c("A", "B", "C"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/3level3facFull.csv", options)
+results <- doeRun("datasets/doeAnalysis/3level3facFull.csv", options)
 
 test_that("16.1 Three factors three levels ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -1516,9 +1486,7 @@ test_that("16.5 Three factors three levelsModel Summary table results match", {
 
 ### Three factors 2*three and 1*four levels (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("A", "B", "C")
+options <- doeOptions("factorial", response = "Result", discrete = c("A", "B", "C"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -1535,7 +1503,7 @@ options$modelTerms <- list(
   list(components = c("A", "B", "C"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/4level3facFull.csv", options)
+results <- doeRun("datasets/doeAnalysis/4level3facFull.csv", options)
 
 test_that("17.1 Three factors 2*three and 1*four levels ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -1626,9 +1594,7 @@ test_that("17.5 Three factors 2*three and 1*four levels Model Summary table resu
 
 ### Four factors 1x three, 1*two, 1*five and 1*six levels  (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("A", "B", "C", "D")
+options <- doeOptions("factorial", response = "Result", discrete = c("A", "B", "C", "D"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -1648,7 +1614,7 @@ options$modelTerms <- list(
   list(components = c("D", "C"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/6level4facFull.csv", options)
+results <- doeRun("datasets/doeAnalysis/6level4facFull.csv", options)
 
 test_that("18.1 Four factors 1x three, 1*two, 1*five and 1*six levels ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -1844,10 +1810,7 @@ test_that("18.5 Four factors 1x three, 1*two, 1*five and 1*six levels Model Summ
 
 ### Three continuous predictors CCD (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C")
+options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -1862,7 +1825,7 @@ options$rsmPredefinedTerms <- "fullQuadratic"
 options$modelTerms <- NULL
 options$sumOfSquaresType <- "type3"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM3contCCD.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM3contCCD.csv", options)
 
 test_that("19.1 Three continuous predictors CCD ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -1931,10 +1894,7 @@ test_that("19.4 Three continuous predictors CCD Model Summary table results matc
 
 ### Five continuous predictors CCD (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C", "D", "E")
+options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C", "D", "E"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -1951,7 +1911,7 @@ options$rsmPredefinedTerms <- "fullQuadratic"
 options$modelTerms <- NULL
 set.seed(123)
 options$sumOfSquaresType <- "type3"
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM5contCCD.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM5contCCD.csv", options)
 
 test_that("20.1 Five continuous predictors CCD ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -2055,11 +2015,7 @@ test_that("20.4 Five continuous predictors CCD Model Summary table results match
 
 ### Three continuous and two categorical predictors CCD (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C")
-options$fixedFactorsResponseSurface <- c("D", "E")
+options <- doeOptions("responseSurface", response = "Result", discrete = c("D", "E"), continuous = c("A", "B", "C"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -2076,7 +2032,7 @@ options$rsmPredefinedTerms <- "fullQuadratic"
 options$modelTerms <- NULL
 options$sumOfSquaresType <- "type3"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM3cont2discCCD.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM3cont2discCCD.csv", options)
 
 test_that("21.1 Three continuous and two categorical predictors CCD ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -2174,11 +2130,7 @@ test_that("21.4 Three continuous and two categorical predictors CCD Model Summar
 
 ### Four continuous and one categorical predictor CCD (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C", "D")
-options$fixedFactorsResponseSurface <- c("E")
+options <- doeOptions("responseSurface", response = "Result", discrete = c("E"), continuous = c("A", "B", "C", "D"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -2195,7 +2147,7 @@ options$rsmPredefinedTerms <- "fullQuadratic"
 options$modelTerms <- NULL
 options$sumOfSquaresType <- "type3"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM4cont1discCCD.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM4cont1discCCD.csv", options)
 
 test_that("22.1 Four continuous and one categorical predictor CCD ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -2293,10 +2245,7 @@ test_that("22.4 Four continuous and one categorical predictor CCD Model Summary 
 
 ### Three continuous predictors BBD (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C")
+options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -2311,7 +2260,7 @@ options$rsmPredefinedTerms <- "fullQuadratic"
 options$modelTerms <- NULL
 options$sumOfSquaresType <- "type3"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM3contBBD.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM3contBBD.csv", options)
 
 test_that("23.1 Three continuous predictors BBD ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -2378,10 +2327,7 @@ test_that("23.4 Three continuous predictors BBD Model Summary table results matc
 
 ### Four continuous predictors BBD (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C", "D")
+options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C", "D"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -2397,7 +2343,7 @@ options$rsmPredefinedTerms <- "fullQuadratic"
 options$modelTerms <- NULL
 options$sumOfSquaresType <- "type3"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM4contBBD.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM4contBBD.csv", options)
 
 test_that("24.1 Four continuous predictors BBD ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -2479,10 +2425,7 @@ test_that("24.4 Four continuous predictors BBD Model Summary table results match
 
 ### Five continuous predictors BBD (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C", "D", "E")
+options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C", "D", "E"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -2499,7 +2442,7 @@ options$rsmPredefinedTerms <- "fullQuadratic"
 options$modelTerms <- NULL
 options$sumOfSquaresType <- "type3"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM5contBBD.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM5contBBD.csv", options)
 
 test_that("25.1 Five continuous predictors BBD ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -2600,11 +2543,10 @@ test_that("25.4 Five continuous predictors BBD Model Summary table results match
 
 ### Six continuous predictors one discrete predictor BBD (verified with Minitab) ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C", "D", "E", "F")
-options$fixedFactorsResponseSurface <- c("G")
+options <- doeOptions("responseSurface",
+                      response = "Result",
+                      discrete = c("G"),
+                      continuous = c("A", "B", "C", "D", "E", "F"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -2623,7 +2565,7 @@ options$rsmPredefinedTerms <- "fullQuadratic"
 options$modelTerms <- NULL
 options$sumOfSquaresType <- "type3"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM6cont1discreteBBD.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM6cont1discreteBBD.csv", options)
 
 test_that("26.1 Six continuous predictors one discrete predictor BBD ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -2772,9 +2714,7 @@ test_that("26.4 Six continuous predictors one discrete predictor BBD Model Summa
 
 ## Plots ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("A", "B", "C", "D", "E")
+options <- doeOptions("factorial", response = "Result", discrete = c("A", "B", "C", "D", "E"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -2805,7 +2745,7 @@ options$modelTerms <- list(
   list(components = c("D", "E"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/2level5facFull.csv", options)
+results <- doeRun("datasets/doeAnalysis/2level5facFull.csv", options)
 
 test_that("27.1 Factorial design plots Matrix residual plot matches", {
   plotName <- results[["results"]][["Result"]][["collection"]][["Result_fourInOneResidualPlot"]][["data"]]
@@ -2927,10 +2867,7 @@ test_that("27.10 Factorial design plotsModel Summary table results match", {
 
 ### Type 1 ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C", "D", "E")
+options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C", "D", "E"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -2947,7 +2884,7 @@ options$rsmPredefinedModel <- TRUE
 options$rsmPredefinedTerms <- "linearAndSquared"
 options$modelTerms <- NULL
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM5contCCD.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM5contCCD.csv", options)
 
 test_that("28.1 Type 1 SS ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -3016,10 +2953,7 @@ test_that("28.4 Type 1 SS Model Summary table results match", {
 
 ### Type 2 ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C", "D", "E")
+options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C", "D", "E"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -3036,7 +2970,7 @@ options$rsmPredefinedModel <- TRUE
 options$rsmPredefinedTerms <- "linearAndSquared"
 options$modelTerms <- NULL
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM5contCCD.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM5contCCD.csv", options)
 
 test_that("29.1 Type 2 SS ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -3107,10 +3041,7 @@ test_that("29.4 Type 2 SS Model Summary table results match", {
 
 ### Coded squared terms ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C", "D")
+options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C", "D"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -3126,7 +3057,7 @@ options$rsmPredefinedTerms <- "linearAndSquared"
 options$modelTerms <- NULL
 options$sumOfSquaresType <- "type3"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM4contCCD_uncoded.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM4contCCD_uncoded.csv", options)
 
 test_that("30.1 Coded Squared Terms ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -3189,10 +3120,7 @@ test_that("30.4 Coded Squared Terms Model Summary table results match", {
 
 ### Uncoded squared terms ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C", "D")
+options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C", "D"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -3208,7 +3136,7 @@ options$rsmPredefinedTerms <- "linearAndSquared"
 options$modelTerms <- NULL
 options$sumOfSquaresType <- "type3"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM4contCCD_uncoded.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM4contCCD_uncoded.csv", options)
 
 test_that("31.1 Uncoded display uses coded ANOVA term tests", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -3259,9 +3187,7 @@ test_that("31.4 Uncoded Squared Terms Model Summary table results match", {
 
 ## Factorial analysis with nominal levels ####
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("A", "B", "C")
+options <- doeOptions("factorial", response = "Result", discrete = c("A", "B", "C"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -3277,7 +3203,7 @@ options$modelTerms <- list(
   list(components = c("B", "C"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/2level3facFullText.csv", options)
+results <- doeRun("datasets/doeAnalysis/2level3facFullText.csv", options)
 
 test_that("32.1 Factorial analysis with nominal levels ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -3336,11 +3262,7 @@ test_that("32.5 Factorial analysis with nominal levels Model Summary table resul
 
 ## RSM analysis with nominal levels ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B")
-options$fixedFactorsResponseSurface <- c("C", "D")
+options <- doeOptions("responseSurface", response = "Result", discrete = c("C", "D"), continuous = c("A", "B"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -3356,7 +3278,7 @@ options$rsmPredefinedTerms <- "fullQuadratic"
 options$modelTerms <- NULL
 options$sumOfSquaresType <- "type3"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM2cont2discreteCCDText.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM2cont2discreteCCDText.csv", options)
 
 test_that("33.1 RSM analysis with nominal levels ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -3443,10 +3365,10 @@ test_that("33.5 RSM analysis with nominal levels Model Summary table results mat
 ### Data example 1 ####
 
 #### Coded, factorial design ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- c("Strength")
-options$fixedFactorsFactorial <- c("Material")
-options$continuousFactorsFactorial <- c("InjPress", "InjTemp")
+options <- doeOptions("factorial",
+                      response = c("Strength"),
+                      discrete = c("Material"),
+                      continuous = c("InjPress", "InjTemp"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -3461,7 +3383,7 @@ options$modelTerms <- list(
   list(components = c("InjPress", "InjTemp"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample1.csv", options)
 
 
 test_that("34.1 Data example 1 (factorial, coded) - ANOVA table results match", {
@@ -3521,10 +3443,10 @@ test_that("34.4 Data example 1 (factorial, coded) - Model Summary table results 
 })
 
 #### Uncoded, factorial design ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- c("Strength")
-options$fixedFactorsFactorial <- c("Material")
-options$continuousFactorsFactorial <- c("InjPress", "InjTemp")
+options <- doeOptions("factorial",
+                      response = c("Strength"),
+                      discrete = c("Material"),
+                      continuous = c("InjPress", "InjTemp"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -3539,7 +3461,7 @@ options$modelTerms <- list(
   list(components = c("InjPress", "InjTemp"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample1.csv", options)
 
 test_that("35.1 Data example 1 (factorial, uncoded) - ANOVA table results match", {
   table <- results[["results"]][["Strength"]][["collection"]][["Strength_tableAnova"]][["data"]]
@@ -3607,10 +3529,7 @@ test_that("35.5 Data example 1 (factorial, uncoded) - Model Summary table result
 ### Data example 2 ####
 
 #### Coded, factorial design ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- c("Distance")
-options$fixedFactorsFactorial <- c("Ball")
-options$continuousFactorsFactorial <- c("Angle", "Vertical")
+options <- doeOptions("factorial", response = c("Distance"), discrete = c("Ball"), continuous = c("Angle", "Vertical"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -3625,7 +3544,7 @@ options$modelTerms <- list(
   list(components = c("Ball", "Vertical"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample2.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample2.csv", options)
 
 test_that("36.1 Data example 2 (factorial, coded) - ANOVA table results match", {
   table <- results[["results"]][["Distance"]][["collection"]][["Distance_tableAnova"]][["data"]]
@@ -3680,10 +3599,7 @@ test_that("36.4 Data example 2 (factorial, coded) - Model Summary table results 
 })
 
 #### Uncoded, factorial design ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- c("Distance")
-options$fixedFactorsFactorial <- c("Ball")
-options$continuousFactorsFactorial <- c("Angle", "Vertical")
+options <- doeOptions("factorial", response = c("Distance"), discrete = c("Ball"), continuous = c("Angle", "Vertical"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -3698,7 +3614,7 @@ options$modelTerms <- list(
   list(components = c("Ball", "Vertical"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample2.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample2.csv", options)
 
 test_that("37.1 Data example 2 (factorial, uncoded) - ANOVA table results match", {
   table <- results[["results"]][["Distance"]][["collection"]][["Distance_tableAnova"]][["data"]]
@@ -3762,9 +3678,7 @@ test_that("37.5 Data example 2 (factorial, uncoded) - Model Summary table result
 ### Data example 3 ####
 
 #### Coded, factorial design ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- c("Syruploss")
-options$continuousFactorsFactorial <- c("Nozzle", "Speed", "Pressure")
+options <- doeOptions("factorial", response = c("Syruploss"), continuous = c("Nozzle", "Speed", "Pressure"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -3779,7 +3693,7 @@ options$modelTerms <- list(
   list(components = c("Speed", "Pressure"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample3.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample3.csv", options)
 
 test_that("38.1 Data example 3 (factorial, coded) - ANOVA table results match", {
   table <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_tableAnova"]][["data"]]
@@ -3836,11 +3750,10 @@ test_that("38.4 Data example 3 (factorial, coded) - Model Summary table results 
 })
 
 #### Coded, Response Surface design ####
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- c("Syruploss")
-options$fixedFactorsResponseSurface <- c("Nozzle")
-options$continuousFactorsResponseSurface <- c("Speed", "Pressure")
+options <- doeOptions("responseSurface",
+                      response = c("Syruploss"),
+                      discrete = c("Nozzle"),
+                      continuous = c("Speed", "Pressure"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -3848,7 +3761,7 @@ options$tableAlias <- TRUE
 options$rsmPredefinedModel <- TRUE
 options$rsmPredefinedTerms <- "linearAndSquared"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample3.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample3.csv", options)
 
 test_that("39.1 Data example 3 (response surface, coded) - Coded Coefficients table results match", {
   table <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_tableCoefficients"]][["data"]]
@@ -3909,11 +3822,10 @@ test_that("39.5 Data example 3 (response surface, coded) - Discrete Predictor Le
 
 
 #### Uncoded, Response Surface design ####
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- c("Syruploss")
-options$fixedFactorsResponseSurface <- c("Nozzle")
-options$continuousFactorsResponseSurface <- c("Speed", "Pressure")
+options <- doeOptions("responseSurface",
+                      response = c("Syruploss"),
+                      discrete = c("Nozzle"),
+                      continuous = c("Speed", "Pressure"))
 options$codeFactors <- FALSE
 options$squaredTermsCoded <- TRUE
 options$codeFactorsMethod <- "automatic"
@@ -3922,7 +3834,7 @@ options$tableAlias <- TRUE
 options$rsmPredefinedModel <- TRUE
 options$rsmPredefinedTerms <- "linearAndSquared"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample3.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample3.csv", options)
 
 test_that("40.1 Data example 3 (response surface, uncoded) - Uncoded Coefficients table results match", {
   table <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_tableCoefficients"]][["data"]]
@@ -3966,9 +3878,7 @@ test_that("40.4 Data example 3 (response surface, uncoded) - Model Summary table
 # The ANOVA used to treat the continuous predictors as factors in uncoded units, so the center point made it saturated.
 # It now uses the predictors in coded units, like the coded analysis.
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$continuousFactorsFactorial <- c("A", "B", "C")
+options <- doeOptions("factorial", response = "Result", continuous = c("A", "B", "C"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -3985,7 +3895,7 @@ options$modelTerms <- list(
   list(components = c("A", "B", "C"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/oneCenterPointFactorial.csv", options)
+results <- doeRun("datasets/doeAnalysis/oneCenterPointFactorial.csv", options)
 
 test_that("41.1 Saturated design handling - ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -4042,9 +3952,7 @@ test_that("41.4 Saturated design handling - Model Summary table results match", 
 # With the continuous predictors as factors, the ANOVA used to drop all terms but A here (jasp-stats/INTERNAL-jasp#3377).
 # It now uses the predictors in coded units, so its p-values for these 1-df terms equal those of the coefficients.
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$continuousFactorsFactorial <- c("A", "B", "C")
+options <- doeOptions("factorial", response = "Result", continuous = c("A", "B", "C"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -4061,7 +3969,7 @@ options$modelTerms <- list(
   list(components = c("A", "B", "C"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/twoCenterPointFactorial.csv", options)
+results <- doeRun("datasets/doeAnalysis/twoCenterPointFactorial.csv", options)
 
 test_that("42.1 Aliased terms handling - ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -4120,10 +4028,10 @@ test_that("42.4 Aliased terms handling - Model Summary table results match", {
 # Response Optimizer ####
 
 ## Factorial design, basic example ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- c("Strength")
-options$fixedFactorsFactorial <- c("Material")
-options$continuousFactorsFactorial <- c("InjPress", "InjTemp")
+options <- doeOptions("factorial",
+                      response = c("Strength"),
+                      discrete = c("Material"),
+                      continuous = c("InjPress", "InjTemp"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -4149,7 +4057,7 @@ options$responsesResponseOptimizer <- list(
   )
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample1.csv", options)
 
 test_that("43.1 Response Optimizer Factorial Basic Test - ANOVA table results match", {
   table <- results[["results"]][["Strength"]][["collection"]][["Strength_tableAnova"]][["data"]]
@@ -4238,10 +4146,7 @@ test_that("43.9 Response Optimizer Factorial Basic Test - Response Optimizer Sol
 })
 
 ## Factorial design, multiple discrete levels example ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- c("Result")
-options$fixedFactorsFactorial <- c("A", "B")
-options$continuousFactorsFactorial <- c("C")
+options <- doeOptions("factorial", response = c("Result"), discrete = c("A", "B"), continuous = c("C"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$highestOrder <- FALSE
@@ -4265,7 +4170,7 @@ options$responsesResponseOptimizer <- list(
   )
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/3level3facFullMixed.csv", options)
+results <- doeRun("datasets/doeAnalysis/3level3facFullMixed.csv", options)
 
 test_that("44.1 Response Optimizer Factorial Multiple Discrete Levels - ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -4360,10 +4265,10 @@ test_that("44.9 Response Optimizer Factorial Multiple Discrete Levels Response O
 })
 
 ## Factorial design, multivariate outcome ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- c("Strength", "Density")
-options$fixedFactorsFactorial <- c("Material")
-options$continuousFactorsFactorial <- c("InjPress", "InjTemp")
+options <- doeOptions("factorial",
+                      response = c("Strength", "Density"),
+                      discrete = c("Material"),
+                      continuous = c("InjPress", "InjTemp"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -4398,7 +4303,7 @@ options$responsesResponseOptimizer <- list(
   )
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample1.csv", options)
 
 test_that("45.1 Response Optimizer Factorial Multivariate Outcome - ANOVA table results match", {
   table <- results[["results"]][["Density"]][["collection"]][["Density_tableAnova"]][["data"]]
@@ -4553,10 +4458,10 @@ test_that("45.14 Response Optimizer Factorial Multivariate Outcome - Response Op
 
 
 ## Factorial design, Manual Input Parameters ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- c("Strength")
-options$fixedFactorsFactorial <- c("Material")
-options$continuousFactorsFactorial <- c("InjPress", "InjTemp")
+options <- doeOptions("factorial",
+                      response = c("Strength"),
+                      discrete = c("Material"),
+                      continuous = c("InjPress", "InjTemp"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -4588,7 +4493,7 @@ options$optimizationPlotCustomParameterValues <- list(
     list(value = "Formula1", variable = c("Material"))
   )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample1.csv", options)
 
 test_that("46.1 Response Optimizer Factorial Manual Input - ANOVA table results match", {
   table <- results[["results"]][["Strength"]][["collection"]][["Strength_tableAnova"]][["data"]]
@@ -4677,10 +4582,10 @@ test_that("46.9 Response Optimizer Factorial Manual Input - Response Optimizer S
 })
 
 ## Factorial design, changing all options ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- c("Strength", "Density")
-options$fixedFactorsFactorial <- c("Material")
-options$continuousFactorsFactorial <- c("InjPress", "InjTemp")
+options <- doeOptions("factorial",
+                      response = c("Strength", "Density"),
+                      discrete = c("Material"),
+                      continuous = c("InjPress", "InjTemp"))
 options$codeFactors <- FALSE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -4717,7 +4622,7 @@ options$responsesResponseOptimizer <- list(
   )
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample1.csv", options)
 
 test_that("47.1 Response Optimizer Factorial Changing All Options - ANOVA table results match", {
   table <- results[["results"]][["Density"]][["collection"]][["Density_tableAnova"]][["data"]]
@@ -4872,11 +4777,10 @@ test_that("47.14 Response Optimizer Factorial Changing All Options - Response Op
 
 ## Response Surface design, basic example, no squared terms ####
 options("jaspRoundToPrecision" = function(x) signif(round(x, digits = 6), digits = 6))
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- c("Syruploss")
-options$fixedFactorsResponseSurface <- c("Nozzle")
-options$continuousFactorsResponseSurface <- c("Speed", "Pressure")
+options <- doeOptions("responseSurface",
+                      response = c("Syruploss"),
+                      discrete = c("Nozzle"),
+                      continuous = c("Speed", "Pressure"))
 options$codeFactors <- FALSE
 options$squaredTermsCoded <- TRUE
 options$codeFactorsMethod <- "automatic"
@@ -4896,7 +4800,7 @@ options$responsesResponseOptimizer <- list(
   )
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample3.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample3.csv", options)
 
 test_that("48.1 Response Optimizer Response Surface No Squares - ANOVA table results match", {
   table <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_tableAnova"]][["data"]]
@@ -4992,11 +4896,10 @@ options("jaspRoundToPrecision" = NULL) # reset default
 
 
 ## Response Surface design, basic example, squared terms ####
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- c("Syruploss")
-options$fixedFactorsResponseSurface <- c("Nozzle")
-options$continuousFactorsResponseSurface <- c("Speed", "Pressure")
+options <- doeOptions("responseSurface",
+                      response = c("Syruploss"),
+                      discrete = c("Nozzle"),
+                      continuous = c("Speed", "Pressure"))
 options$codeFactors <- FALSE
 options$squaredTermsCoded <- TRUE
 options$codeFactorsMethod <- "automatic"
@@ -5016,7 +4919,7 @@ options$responsesResponseOptimizer <- list(
   )
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample3.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample3.csv", options)
 
 test_that("49.1 Response Optimizer Response Surface With Squares - Summary Plot matches", {
   plotName <- results[["results"]][["plotRo"]][["collection"]][["plotRo_plot"]][["data"]]
@@ -5044,11 +4947,10 @@ test_that("49.4 Response Optimizer Response Surface With Squares - Response Opti
 
 
 ## Response Surface design, multivariate example, no squared terms ####
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- c("Syruploss", "Cost")
-options$fixedFactorsResponseSurface <- c("Nozzle")
-options$continuousFactorsResponseSurface <- c("Speed", "Pressure")
+options <- doeOptions("responseSurface",
+                      response = c("Syruploss", "Cost"),
+                      discrete = c("Nozzle"),
+                      continuous = c("Speed", "Pressure"))
 options$codeFactors <- FALSE
 options$squaredTermsCoded <- TRUE
 options$codeFactorsMethod <- "automatic"
@@ -5077,7 +4979,7 @@ options$responsesResponseOptimizer <- list(
   )
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample3.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample3.csv", options)
 
 test_that("50.1 Response Optimizer Response Surface Multivariate No Squares - Summary Plot matches", {
   plotName <- results[["results"]][["plotRo"]][["collection"]][["plotRo_plot"]][["data"]]
@@ -5107,11 +5009,10 @@ test_that("50.4 Response Optimizer Response Surface Multivariate No Squares - Re
 
 
 ## Response Surface design, multivariate example, with squared terms ####
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- c("Syruploss", "Cost")
-options$fixedFactorsResponseSurface <- c("Nozzle")
-options$continuousFactorsResponseSurface <- c("Speed", "Pressure")
+options <- doeOptions("responseSurface",
+                      response = c("Syruploss", "Cost"),
+                      discrete = c("Nozzle"),
+                      continuous = c("Speed", "Pressure"))
 options$codeFactors <- FALSE
 options$squaredTermsCoded <- TRUE
 options$codeFactorsMethod <- "automatic"
@@ -5140,7 +5041,7 @@ options$responsesResponseOptimizer <- list(
   )
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample3.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample3.csv", options)
 
 test_that("51.1 Response Optimizer Response Surface Multivariate With Squares - Summary Plot matches", {
   plotName <- results[["results"]][["plotRo"]][["collection"]][["plotRo_plot"]][["data"]]
@@ -5169,11 +5070,10 @@ test_that("51.4 Response Optimizer Response Surface Multivariate With Squares - 
 
 
 ## Response Surface design, manual input parameters ####
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- c("Syruploss", "Cost")
-options$fixedFactorsResponseSurface <- c("Nozzle")
-options$continuousFactorsResponseSurface <- c("Speed", "Pressure")
+options <- doeOptions("responseSurface",
+                      response = c("Syruploss", "Cost"),
+                      discrete = c("Nozzle"),
+                      continuous = c("Speed", "Pressure"))
 options$codeFactors <- FALSE
 options$squaredTermsCoded <- TRUE
 options$codeFactorsMethod <- "automatic"
@@ -5208,7 +5108,7 @@ options$optimizationPlotCustomParameterValues <- list(
   list(value = "2", variable = c("Nozzle"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample3.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample3.csv", options)
 
 test_that("52.1 Response Optimizer Response Surface Manual Input Parameters - Summary Plot matches", {
   plotName <- results[["results"]][["plotRo"]][["collection"]][["plotRo_plot"]][["data"]]
@@ -5237,11 +5137,10 @@ test_that("52.4 Response Optimizer Response Surface Manual Input Parameters - Re
 
 ## Response Surface design, changing all options ####
 options("jaspRoundToPrecision" = function(x) signif(round(x, digits = 6), digits = 6))
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- c("Syruploss", "Cost")
-options$fixedFactorsResponseSurface <- c("Nozzle")
-options$continuousFactorsResponseSurface <- c("Speed", "Pressure")
+options <- doeOptions("responseSurface",
+                      response = c("Syruploss", "Cost"),
+                      discrete = c("Nozzle"),
+                      continuous = c("Speed", "Pressure"))
 options$codeFactors <- FALSE
 options$squaredTermsCoded <- TRUE
 options$codeFactorsMethod <- "automatic"
@@ -5272,7 +5171,7 @@ options$responsesResponseOptimizer <- list(
   )
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample3.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExample3.csv", options)
 
 if (jaspTools:::getOS() == "windows") { # randomly fails on linux and mac
   test_that("53.1 Response Optimizer Response Surface Change All Options - Summary Plot matches", {
@@ -5527,10 +5426,10 @@ test_that("Optimizer settings without a defined desirability give errors, a targ
 })
 
 test_that("Response optimizer shows an error for a lower bound above the target", {
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial <- c("Strength")
-  options$fixedFactorsFactorial <- c("Material")
-  options$continuousFactorsFactorial <- c("InjPress", "InjTemp")
+  options <- doeOptions("factorial",
+                        response = c("Strength"),
+                        discrete = c("Material"),
+                        continuous = c("InjPress", "InjTemp"))
   options$codeFactors <- FALSE
   options$codeFactorsMethod <- "automatic"
   options$highestOrder <- FALSE
@@ -5555,7 +5454,7 @@ test_that("Response optimizer shows an error for a lower bound above the target"
   options$optimizationSolutionTable <- TRUE
   options$optimizationPlot <- TRUE
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+  results <- doeRun("datasets/doeAnalysis/doe_realDataExample1.csv", options)
 
   expect_identical(results[["status"]], "complete")
   settings <- results[["results"]][["tableRoSettings"]]
@@ -5566,10 +5465,10 @@ test_that("Response optimizer shows an error for a lower bound above the target"
 })
 
 .doeTestOptimizerSolution <- function(lowerBound, target) {
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial <- c("Strength")
-  options$fixedFactorsFactorial <- c("Material")
-  options$continuousFactorsFactorial <- c("InjPress", "InjTemp")
+  options <- doeOptions("factorial",
+                        response = c("Strength"),
+                        discrete = c("Material"),
+                        continuous = c("InjPress", "InjTemp"))
   options$codeFactors <- FALSE
   options$codeFactorsMethod <- "automatic"
   options$highestOrder <- FALSE
@@ -5594,7 +5493,7 @@ test_that("Response optimizer shows an error for a lower bound above the target"
   options$optimizationSolutionTable <- TRUE
   options$optimizationPlot <- FALSE
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+  results <- doeRun("datasets/doeAnalysis/doe_realDataExample1.csv", options)
   results[["results"]][["tableRoSolution"]]
 }
 
@@ -5614,10 +5513,9 @@ test_that("Response optimizer flags a solution with desirability 0", {
 })
 
 .doeTestOptimizerOneDesign <- function(continuous, discrete, goal, target = 0.5, custom = NULL) {
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial <- "Strength"
-  if (length(continuous)) options$continuousFactorsFactorial <- continuous
-  if (length(discrete)) options$fixedFactorsFactorial <- discrete
+  options <- doeOptions("factorial", response = "Strength")
+  if (length(continuous)) options <- doeSet(options, continuous = continuous)
+  if (length(discrete)) options <- doeSet(options, discrete = discrete)
   options$codeFactors <- FALSE
   options$codeFactorsMethod <- "automatic"
   options$highestOrder <- FALSE
@@ -5641,7 +5539,7 @@ test_that("Response optimizer flags a solution with desirability 0", {
     options$optimizationPlotCustomParameterValues <- custom
   }
   set.seed(123)
-  runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+  doeRun("datasets/doeAnalysis/doe_realDataExample1.csv", options)
 }
 
 test_that("Response optimizer works with a single continuous predictor", {
@@ -5670,10 +5568,10 @@ test_that("Response optimizer settings footnote does not call an entered target 
 })
 
 test_that("Response optimizer error names data-derived values only when some are", {
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial <- "Strength"
-  options$fixedFactorsFactorial <- "Material"
-  options$continuousFactorsFactorial <- c("InjPress", "InjTemp")
+  options <- doeOptions("factorial",
+                        response = "Strength",
+                        discrete = "Material",
+                        continuous = c("InjPress", "InjTemp"))
   options$codeFactors <- FALSE
   options$codeFactorsMethod <- "automatic"
   options$highestOrder <- FALSE
@@ -5693,7 +5591,7 @@ test_that("Response optimizer error names data-derived values only when some are
   )
   # goal target with manual bounds: every value is entered
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+  results <- doeRun("datasets/doeAnalysis/doe_realDataExample1.csv", options)
   expect_identical(results[["results"]][["tableRoSettings"]][["error"]][["errorMessage"]],
                    "Strength: the target (7) is outside the bounds (0 to 5).")
 
@@ -5701,16 +5599,13 @@ test_that("Response optimizer error names data-derived values only when some are
   options$responsesResponseOptimizer[[1]]$responseOptimizerGoal       <- "maximize"
   options$responsesResponseOptimizer[[1]]$responseOptimizerLowerBound <- 100
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+  results <- doeRun("datasets/doeAnalysis/doe_realDataExample1.csv", options)
   expect_match(results[["results"]][["tableRoSettings"]][["error"]][["errorMessage"]], "not set manually are the observed", fixed = TRUE)
 })
 
 test_that("Response optimizer optimum on the design boundary is not flagged as extrapolation", {
   # L-BFGS-B returned A = 1 + 2e-16 here, which the plot summary reported as outside the design space
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial <- "Result"
-  options$continuousFactorsFactorial <- "A"
-  options$covariates <- "Covariate"
+  options <- doeOptions("factorial", response = "Result", continuous = "A", covariates = "Covariate")
   options$codeFactors <- FALSE
   options$codeFactorsMethod <- "automatic"
   options$highestOrder <- FALSE
@@ -5729,7 +5624,7 @@ test_that("Response optimizer optimum on the design boundary is not flagged as e
   options$optimizationSolutionTable <- TRUE
   options$optimizationPlot <- TRUE
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/2level5facFullCovariate.csv", options)
+  results <- doeRun("datasets/doeAnalysis/2level5facFullCovariate.csv", options)
   table <- results[["results"]][["plotRo"]][["collection"]][["plotRo_table"]]
   jaspTools::expect_equal_tables(table[["data"]], list(1, 104.04, 0.598558434916087))
   expect_length(table[["footnotes"]], 0)
@@ -5737,10 +5632,7 @@ test_that("Response optimizer optimum on the design boundary is not flagged as e
 
 ## Contour plot ####
 
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- c("A", "B", "C")
+options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -5757,7 +5649,7 @@ options$contourSurfacePlotType <- "contourPlot"
 options$contourSurfacePlotVariables <- c("A", "B")
 options$contourSurfacePlotResponseDivision <- 5
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/RSM3contCCD.csv", options)
+results <- doeRun("datasets/doeAnalysis/RSM3contCCD.csv", options)
 
 test_that("54.1 Contour plot matches", {
   plotName <- results[["results"]][["Result"]][["collection"]][["Result_contourSurfacePlot"]][["collection"]][["Result_contourSurfacePlot_Contour plot of Result vs A and B"]][["data"]]
@@ -5798,10 +5690,7 @@ etchDataDistinct <- data.frame(
 etchDataShared <- data.frame(lapply(etchFactorial[etchTerms], function(x) ifelse(x == 1, "hi", "lo")), EtchRate = etchFactorial$EtchRate)
 
 etchOptions <- function(continuous = character(0), discrete = character(0), coded) {
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial         <- "EtchRate"
-  options$continuousFactorsFactorial <- continuous
-  options$fixedFactorsFactorial      <- discrete
+  options <- doeOptions("factorial", response = "EtchRate", discrete = discrete, continuous = continuous)
   options$codeFactors                <- coded
   options$codeFactorsMethod          <- "automatic"
   options$highestOrder               <- FALSE
@@ -5815,10 +5704,10 @@ etchTableColumn <- function(results, column) {
 }
 
 set.seed(123)
-resultsEtchCoded    <- runAnalysis("doeAnalysis", etchData, etchOptions(continuous = etchTerms, coded = TRUE))
-resultsEtchUncoded  <- runAnalysis("doeAnalysis", etchDataUncoded, etchOptions(continuous = etchTerms, coded = FALSE))
-resultsEtchDistinct <- runAnalysis("doeAnalysis", etchDataDistinct, etchOptions(discrete = etchTerms, coded = FALSE))
-resultsEtchShared   <- runAnalysis("doeAnalysis", etchDataShared, etchOptions(discrete = etchTerms, coded = FALSE))
+resultsEtchCoded    <- doeRun(etchData, etchOptions(continuous = etchTerms, coded = TRUE))
+resultsEtchUncoded  <- doeRun(etchDataUncoded, etchOptions(continuous = etchTerms, coded = FALSE))
+resultsEtchDistinct <- doeRun(etchDataDistinct, etchOptions(discrete = etchTerms, coded = FALSE))
+resultsEtchShared   <- doeRun(etchDataShared, etchOptions(discrete = etchTerms, coded = FALSE))
 
 test_that("Effects match Minitab for continuous predictors in coded units", {
   expect_equal(etchTableColumn(resultsEtchCoded, "effects"), etchMinitabEffects)
@@ -5883,8 +5772,8 @@ etchFitCoded   <- stats::lm(EtchRate ~ (Gap + Pressure + Flow + Power)^2, data =
 etchFitUncoded <- stats::lm(EtchRate ~ (Gap + Pressure + Flow + Power)^2, data = etchDataUncoded)
 
 set.seed(123)
-resultsEtchCiCoded   <- runAnalysis("doeAnalysis", etchData, etchCiOptions(continuous = etchTerms, coded = TRUE))
-resultsEtchCiUncoded <- runAnalysis("doeAnalysis", etchDataUncoded, etchCiOptions(continuous = etchTerms, coded = FALSE))
+resultsEtchCiCoded   <- doeRun(etchData, etchCiOptions(continuous = etchTerms, coded = TRUE))
+resultsEtchCiUncoded <- doeRun(etchDataUncoded, etchCiOptions(continuous = etchTerms, coded = FALSE))
 
 test_that("Coefficient and effect confidence intervals match confint() in coded units", {
   table <- resultsEtchCiCoded[["results"]][["EtchRate"]][["collection"]][["EtchRate_tableCoefficients"]]
@@ -5935,7 +5824,7 @@ test_that("Center point indicator: effect interval and lack of fit after the cur
   options <- etchCiOptions(continuous = etchTerms, discrete = "Center", coded = TRUE)
   options$modelTerms <- c(options$modelTerms, list(list(components = "Center")))
   set.seed(123)
-  results    <- runAnalysis("doeAnalysis", etchDataCenter, options)
+  results    <- doeRun(etchDataCenter, options)
   coefTable  <- results[["results"]][["EtchRate"]][["collection"]][["EtchRate_tableCoefficients"]]
   anovaTable <- results[["results"]][["EtchRate"]][["collection"]][["EtchRate_tableAnova"]]
 
@@ -5986,9 +5875,7 @@ test_that("Lack of fit in factorial designs does not depend on the coding", {
   lofData <- rbind(grid, grid[c(1, 3, 5, 9), ])
   lofData$y <- round(10 + 0.02 * lofData$A + 3 * lofData$B - 2 * (lofData$B - 2)^2 + rnorm(nrow(lofData)), 2)
   lofOptions <- function(coded) {
-    options <- analysisOptions("doeAnalysis")
-    options$dependentFactorial         <- "y"
-    options$continuousFactorsFactorial <- c("A", "B")
+    options <- doeOptions("factorial", response = "y", continuous = c("A", "B"))
     options$codeFactors                <- coded
     options$codeFactorsMethod          <- "automatic"
     options$highestOrder               <- FALSE
@@ -5999,7 +5886,7 @@ test_that("Lack of fit in factorial designs does not depend on the coding", {
   ref <- stats::anova(stats::lm(y ~ A + B, data = lofData), cellMeans)
   for (coding in c("uncoded", "coded")) {
     set.seed(123)
-    results <- runAnalysis("doeAnalysis", lofData, lofOptions(coded = coding == "coded"))
+    results <- doeRun(lofData, lofOptions(coded = coding == "coded"))
     table   <- results[["results"]][["y"]][["collection"]][["y_tableAnova"]]
     lof     <- doeAnovaRow(table, "  Lack of fit")
     pure    <- doeAnovaRow(table, "  Pure error")
@@ -6018,10 +5905,7 @@ test_that("Squared terms without their linear terms are rejected", {
                        B = c(10, 12, 11, 12, 10, 11, 10, 10, 11, 12),
                        C = c(-1, -1, -1, 1, 1, 1, 0, 0, 1, -1))
   sqData$y <- round(5 + sqData$C + 0.3 * sqData$A^2 + 0.01 * sqData$B^2 + rnorm(10, sd = 0.2), 2)
-  options <- analysisOptions("doeAnalysis")
-  options$designType                       <- "responseSurfaceDesign"
-  options$dependentResponseSurface         <- "y"
-  options$continuousFactorsResponseSurface <- c("A", "B", "C")
+  options <- doeOptions("responseSurface", response = "y", continuous = c("A", "B", "C"))
   options$rsmPredefinedModel               <- FALSE
   options$modelTerms                       <- list(list(components = "C"))
   options$squaredTerms                     <- c("A", "B")
@@ -6030,7 +5914,7 @@ test_that("Squared terms without their linear terms are rejected", {
   options$tableCoefficientsCi              <- TRUE
   options$tableCoefficientsCiLevel         <- 0.95
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", sqData, options)
+  results <- doeRun(sqData, options)
   summary <- results[["results"]][["y"]][["collection"]][["y_tableSummary"]]
   expect_match(summary[["error"]][["errorMessage"]], "omits lower-order terms")
   expect_length(summary[["data"]], 0)
@@ -6067,7 +5951,7 @@ doePredictionRow <- function(table) {
 test_that("Prediction table at the optimal solution matches predict()", {
   # discrete predictors only, so the optimal settings are exact factor levels
   set.seed(123)
-  results  <- runAnalysis("doeAnalysis", etchDataShared, etchOptimizerOptions(discrete = etchTerms, coded = FALSE))
+  results  <- doeRun(etchDataShared, etchOptimizerOptions(discrete = etchTerms, coded = FALSE))
   solution <- results[["results"]][["tableRoSolution"]][["data"]][[1]]
   newdata  <- as.data.frame(lapply(stats::setNames(etchTerms, etchTerms), function(term) factor(solution[[term]], levels = c("hi", "lo"))))
 
@@ -6094,7 +5978,7 @@ test_that("Prediction table at manually set factor levels matches predict()", {
     list(value = 310, variable = "Power")
   )
   set.seed(123)
-  results    <- runAnalysis("doeAnalysis", etchDataUncoded, options)
+  results    <- doeRun(etchDataUncoded, options)
   prediction <- results[["results"]][["plotRo"]][["collection"]][["plotRo_predictionTable"]]
   newdata    <- data.frame(Gap = 1.1, Pressure = 420, Flow = 150, Power = 310)
   expect_equal(doePredictionRow(prediction), doePredictionReference(etchFitUncoded, newdata, 0.9))
@@ -6122,11 +6006,11 @@ test_that("Response optimizer averages over blocks and holds covariates at their
   set.seed(1)
   blockData$Cov <- round(rnorm(nrow(blockData), mean = 10), 2)
 
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial         <- "Result"
-  options$continuousFactorsFactorial <- c("A", "B")
-  options$blocksFactorial            <- "Blocks"
-  options$covariates                 <- "Cov"
+  options <- doeOptions("factorial",
+                        response = "Result",
+                        continuous = c("A", "B"),
+                        covariates = "Cov",
+                        blocks = "Blocks")
   options$codeFactors                <- TRUE
   options$codeFactorsMethod          <- "automatic"
   options$highestOrder               <- FALSE
@@ -6144,7 +6028,7 @@ test_that("Response optimizer averages over blocks and holds covariates at their
   options$optimizationIntervals      <- TRUE
   options$optimizationIntervalsLevel <- 0.95
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", blockData, options)
+  results <- doeRun(blockData, options)
 
   refData <- blockData
   refData$Block <- factor(refData$Blocks)
@@ -6172,9 +6056,7 @@ test_that("Response optimizer predicts every level of several discrete factors (
     round(rnorm(nrow(levelData), sd = 3), 2)
   levelData$Rep <- NULL
 
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial    <- "Yield"
-  options$fixedFactorsFactorial <- c("Strain", "Conc")
+  options <- doeOptions("factorial", response = "Yield", discrete = c("Strain", "Conc"))
   options$codeFactors           <- FALSE
   options$highestOrder          <- FALSE
   options$modelTerms            <- list(list(components = "Strain"), list(components = "Conc"))
@@ -6204,7 +6086,7 @@ test_that("Response optimizer predicts every level of several discrete factors (
   }
 
   set.seed(123)
-  results  <- runAnalysis("doeAnalysis", levelData, options)
+  results  <- doeRun(levelData, options)
   solution <- results[["results"]][["tableRoSolution"]][["data"]][[1]]
   expect_equal(c(solution[["Strain"]], solution[["Conc"]]), c("D", "1"))
   expect_equal(as.numeric(solution[["Yield_fit"]]), refPredict("D", "1"), tolerance = 1e-3)
@@ -6218,7 +6100,7 @@ test_that("Response optimizer predicts every level of several discrete factors (
   options$optimizationPlotCustomParameters      <- TRUE
   options$optimizationPlotCustomParameterValues <- list(list(value = "D", variable = "Strain"), list(value = "2", variable = "Conc"))
   set.seed(123)
-  results     <- runAnalysis("doeAnalysis", levelData, options)
+  results     <- doeRun(levelData, options)
   plotSummary <- results[["results"]][["plotRo"]][["collection"]][["plotRo_table"]][["data"]][[1]]
   expect_equal(as.numeric(plotSummary[["Yield fit"]]), refPredict("D", "2"), tolerance = 1e-3)
   responses <- plotResponses(results)
@@ -6232,10 +6114,7 @@ test_that("Blocks without runs are dropped, so predictions still average over th
   blockData <- read.csv("datasets/doeAnalysis/fourBlocksFactorial.csv")
   blockData$Result[blockData$Blocks == max(blockData$Blocks)] <- NA
 
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial         <- "Result"
-  options$continuousFactorsFactorial <- c("A", "B")
-  options$blocksFactorial            <- "Blocks"
+  options <- doeOptions("factorial", response = "Result", continuous = c("A", "B"), blocks = "Blocks")
   options$codeFactors                <- TRUE
   options$codeFactorsMethod          <- "automatic"
   options$highestOrder               <- FALSE
@@ -6252,7 +6131,7 @@ test_that("Blocks without runs are dropped, so predictions still average over th
   options$optimizationIntervals      <- TRUE
   options$optimizationIntervalsLevel <- 0.95
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", blockData, options)
+  results <- doeRun(blockData, options)
 
   refData <- stats::na.omit(blockData)
   refData$Block <- factor(refData$Blocks)
@@ -6277,11 +6156,11 @@ test_that("Contour plot averages over the blocks and holds covariates at their m
   set.seed(1)
   blockData$Cov <- round(rnorm(nrow(blockData), mean = 10), 2)
 
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial          <- "Result"
-  options$continuousFactorsFactorial  <- c("A", "B")
-  options$blocksFactorial             <- "Blocks"
-  options$covariates                  <- "Cov"
+  options <- doeOptions("factorial",
+                        response = "Result",
+                        continuous = c("A", "B"),
+                        covariates = "Cov",
+                        blocks = "Blocks")
   options$codeFactors                 <- TRUE
   options$codeFactorsMethod           <- "automatic"
   options$highestOrder                <- FALSE
@@ -6290,7 +6169,7 @@ test_that("Contour plot averages over the blocks and holds covariates at their m
   options$contourSurfacePlotType      <- "contourPlot"
   options$contourSurfacePlotVariables <- c("A", "B")
   set.seed(123)
-  results  <- runAnalysis("doeAnalysis", blockData, options)
+  results  <- doeRun(blockData, options)
   plots    <- results[["results"]][["Result"]][["collection"]][["Result_contourSurfacePlot"]][["collection"]]
   plotData <- results[["state"]][["figures"]][[plots[[1]][["data"]]]][["obj"]][["data"]] # x = A, y = B
 
@@ -6316,15 +6195,13 @@ test_that("Contour and surface plots state the slice they show", {
   sliceNote <- function(options, file) {
     options$contourSurfacePlot <- TRUE
     set.seed(123)
-    results <- runAnalysis("doeAnalysis", file, options)
-    note <- results[["results"]][[options$dependentResponseSurface]][["collection"]][[paste0(options$dependentResponseSurface, "_contourSurfacePlot")]][["collection"]][[paste0(options$dependentResponseSurface, "_contourSurfacePlot_sliceNote")]][["text"]]
+    results <- doeRun(file, options)
+    dep  <- doeGet(options, "response")
+    note <- results[["results"]][[dep]][["collection"]][[paste0(dep, "_contourSurfacePlot")]][["collection"]][[paste0(dep, "_contourSurfacePlot_sliceNote")]][["text"]]
     trimws(gsub("</?p>", "", note))
   }
   held <- "Continuous predictors that are not on the axes of a plot are held at their mean (see \"Slice at\" in the plot)."
-  options <- analysisOptions("doeAnalysis")
-  options$designType <- "responseSurfaceDesign"
-  options$dependentResponseSurface <- "Result"
-  options$continuousFactorsResponseSurface <- c("A", "B", "C")
+  options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C"))
   options$codeFactors <- FALSE
   options$rsmPredefinedModel <- TRUE
   options$rsmPredefinedTerms <- "linearAndSquared"
@@ -6337,9 +6214,7 @@ test_that("Contour and surface plots state the slice they show", {
   }
 
   # nothing is held when the plot shows both continuous factors, but the discrete factor is averaged
-  options$dependentResponseSurface <- "Syruploss"
-  options$continuousFactorsResponseSurface <- c("Speed", "Pressure")
-  options$fixedFactorsResponseSurface <- "Nozzle"
+  options <- doeSet(options, response = "Syruploss", continuous = c("Speed", "Pressure"), discrete = "Nozzle")
   options$contourSurfacePlotType <- "contourPlot"
   options$contourSurfacePlotVariables <- c("Speed", "Pressure")
   expect_equal(sliceNote(options, "datasets/doeAnalysis/doe_realDataExample3.csv"),
@@ -6366,7 +6241,7 @@ test_that("Prediction table at manual values outside the design space notes the 
     list(value = 350, variable = "Power") # design space: 275 to 325
   )
   set.seed(123)
-  results    <- runAnalysis("doeAnalysis", etchDataUncoded, options)
+  results    <- doeRun(etchDataUncoded, options)
   prediction <- results[["results"]][["plotRo"]][["collection"]][["plotRo_predictionTable"]]
   newdata    <- data.frame(Gap = 1.1, Pressure = 420, Flow = 150, Power = 350)
   expect_equal(doePredictionRow(prediction), doePredictionReference(etchFitUncoded, newdata, 0.9))
@@ -6379,10 +6254,10 @@ test_that("Prediction table at manual values outside the design space notes the 
 # not become a numeric -1/0/1 column (1 df)
 
 #### Factorial design, aliases ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$continuousFactorsFactorial <- "Concentration"
-options$fixedFactorsFactorial <- c("Membrane", "Filtration")
+options <- doeOptions("factorial",
+                      response = "Result",
+                      discrete = c("Membrane", "Filtration"),
+                      continuous = "Concentration")
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -6394,7 +6269,7 @@ options$modelTerms <- list(
   list(components = "Filtration")
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/1cont2disc3levelText.csv", options)
+results <- doeRun("datasets/doeAnalysis/1cont2disc3levelText.csv", options)
 
 test_that("55.1 Discrete factor with 3 levels (factorial, coded) - ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -6446,11 +6321,10 @@ test_that("55.5 Discrete factor with 3 levels (factorial, coded) - Model Summary
 })
 
 #### Response surface design, no aliases ####
-options <- analysisOptions("doeAnalysis")
-options$designType <- "responseSurfaceDesign"
-options$dependentResponseSurface <- "Result"
-options$continuousFactorsResponseSurface <- "Concentration"
-options$fixedFactorsResponseSurface <- c("Membrane", "Filtration")
+options <- doeOptions("responseSurface",
+                      response = "Result",
+                      discrete = c("Membrane", "Filtration"),
+                      continuous = "Concentration")
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -6458,7 +6332,7 @@ options$tableAlias <- FALSE
 options$rsmPredefinedModel <- TRUE
 options$rsmPredefinedTerms <- "linear"
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/1cont2disc3levelText.csv", options)
+results <- doeRun("datasets/doeAnalysis/1cont2disc3levelText.csv", options)
 
 test_that("56.1 Discrete factor with 3 levels (response surface, coded) - ANOVA table results match", {
   table <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -6505,7 +6379,7 @@ test_that("56.4 Discrete factor with 3 levels (response surface, coded) - Model 
 
 options$codeFactors <- FALSE
 set.seed(123)
-resultsUncoded <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/1cont2disc3levelText.csv", options)
+resultsUncoded <- doeRun("datasets/doeAnalysis/1cont2disc3levelText.csv", options)
 
 test_that("56.5 Discrete factor with 3 levels - coded and uncoded ANOVA and Model Summary tables are identical", {
   for (tableName in c("Result_tableAnova", "Result_tableSummary")) {
@@ -6516,9 +6390,9 @@ test_that("56.5 Discrete factor with 3 levels - coded and uncoded ANOVA and Mode
 
 #### Response surface design, forward stepwise ####
 options$codeFactors <- TRUE
-options$stepwiseMethodResponseSurface <- "forward"
+options <- doeSet(options, stepwiseMethod = "forward")
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/1cont2disc3levelText.csv", options)
+results <- doeRun("datasets/doeAnalysis/1cont2disc3levelText.csv", options)
 
 test_that("56.6 Discrete factor with 3 levels (response surface, coded, forward stepwise) keeps 2 df for the factor", {
   anovaTable <- results[["results"]][["Result"]][["collection"]][["Result_tableAnova"]][["data"]]
@@ -6531,10 +6405,10 @@ test_that("56.6 Discrete factor with 3 levels (response surface, coded, forward 
 ### Discrete factors with more than 2 levels, manual low/high ####
 # The form hides the low/high fields of these factors, so their (default) -1/1 entries must be ignored. Levels are
 # counted including levels without runs, as in the form: a factor with 3 levels of which 1 has no runs stays a factor.
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$continuousFactorsFactorial <- "Concentration"
-options$fixedFactorsFactorial <- c("Membrane", "Filtration")
+options <- doeOptions("factorial",
+                      response = "Result",
+                      discrete = c("Membrane", "Filtration"),
+                      continuous = "Concentration")
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "manual"
 options$codeFactorsManualTable <- list(
@@ -6557,7 +6431,7 @@ membraneDf <- function(results) {
 }
 
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/1cont2disc3levelText.csv", options)
+results <- doeRun("datasets/doeAnalysis/1cont2disc3levelText.csv", options)
 
 test_that("57.1 Discrete factor with 3 levels (manual low/high) ignores its low/high and keeps 2 df", {
   expect_identical(results[["status"]], "complete")
@@ -6567,7 +6441,7 @@ test_that("57.1 Discrete factor with 3 levels (manual low/high) ignores its low/
 dataNoRunsPVDF <- read.csv("datasets/doeAnalysis/1cont2disc3levelText.csv")
 dataNoRunsPVDF$Result[dataNoRunsPVDF$Membrane == "PVDF"] <- NA
 set.seed(123)
-results <- runAnalysis("doeAnalysis", dataNoRunsPVDF, options)
+results <- doeRun(dataNoRunsPVDF, options)
 
 test_that("57.2 Discrete factor with 3 levels, one without runs (manual low/high) stays a factor with 1 df", {
   expect_identical(results[["status"]], "complete")
@@ -6593,9 +6467,7 @@ legendData$Result <- c(aluminium = 0, brass = 1, steel = 2)[legendData$Material]
   c(lathe = 0, mill = 10, press = 20)[legendData$Machine] + rep(c(-0.1, 0.05, 0.1, -0.05), length.out = nrow(legendData))
 legendData$replicate <- NULL
 
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Result"
-options$fixedFactorsFactorial <- c("Material", "Machine")
+options <- doeOptions("factorial", response = "Result", discrete = c("Material", "Machine"))
 options$highestOrder <- FALSE
 options$tableAlias <- FALSE
 options$modelTerms <- list(
@@ -6606,7 +6478,7 @@ options$modelTerms <- list(
 for (codeFactors in c(TRUE, FALSE)) {
   options$codeFactors <- codeFactors
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", legendData, options)
+  results <- doeRun(legendData, options)
 
   test_that(paste0("57.4 Discrete Predictor Levels legend follows the coefficients (codeFactors = ", codeFactors, ")"), {
     legend <- results[["results"]][["Result"]][["collection"]][["Result_tableCoefficientsLegend"]][["data"]]
@@ -6649,9 +6521,9 @@ etchSsOptions    <- function(ssType, ...) {
 }
 
 set.seed(123)
-resultsEtchDiscrete      <- runAnalysis("doeAnalysis", etchDataDiscrete, etchSsOptions("type2", discrete = etchTerms, coded = FALSE))
-resultsEtchDiscreteCoded <- runAnalysis("doeAnalysis", etchDataDiscrete, etchSsOptions("type2", discrete = etchTerms, coded = TRUE))
-resultsEtchDiscreteIII   <- runAnalysis("doeAnalysis", etchDataDiscrete, etchSsOptions("type3", discrete = etchTerms, coded = FALSE))
+resultsEtchDiscrete      <- doeRun(etchDataDiscrete, etchSsOptions("type2", discrete = etchTerms, coded = FALSE))
+resultsEtchDiscreteCoded <- doeRun(etchDataDiscrete, etchSsOptions("type2", discrete = etchTerms, coded = TRUE))
+resultsEtchDiscreteIII   <- doeRun(etchDataDiscrete, etchSsOptions("type3", discrete = etchTerms, coded = FALSE))
 
 test_that("58.1 Discrete factors with a shared center level keep their estimable contrasts", {
   anova     <- doeAnovaSources(resultsEtchDiscrete, "EtchRate")
@@ -6703,17 +6575,14 @@ afData <- data.frame(
 )
 
 test_that("58.5 Partially aliased interaction keeps its estimable contrast", {
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial         <- "y"
-  options$continuousFactorsFactorial <- "A"
-  options$fixedFactorsFactorial      <- "F"
+  options <- doeOptions("factorial", response = "y", discrete = "F", continuous = "A")
   options$codeFactors                <- FALSE
   options$codeFactorsMethod          <- "automatic"
   options$highestOrder               <- FALSE
   options$sumOfSquaresType           <- "type2"
   options$modelTerms <- list(list(components = "A"), list(components = "F"), list(components = c("A", "F")))
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", afData, options)
+  results <- doeRun(afData, options)
   # type II references from nested models: SS and df are the differences in residual SS and residual df
   fitRef <- function(formula) stats::lm(formula, data = afData)
   nested <- function(smaller, larger) c(df = smaller$df.residual - larger$df.residual, ss = stats::deviance(smaller) - stats::deviance(larger))
@@ -6734,17 +6603,14 @@ test_that("58.5 Partially aliased interaction keeps its estimable contrast", {
 # The factorial ANOVA uses the continuous predictors in coded units, whatever units the results are shown in.
 
 test_that("59.1 Uncoded ANOVA with a continuous predictor with many values equals the coded one (jasp-stats/INTERNAL-jasp#3178)", {
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial         <- "contNormal"
-  options$continuousFactorsFactorial <- "contcor1"
-  options$fixedFactorsFactorial      <- "facExperim"
+  options <- doeOptions("factorial", response = "contNormal", discrete = "facExperim", continuous = "contcor1")
   options$codeFactorsMethod          <- "automatic"
   options$highestOrder               <- TRUE
   options$order                      <- 2
   anova <- lapply(c(uncoded = FALSE, coded = TRUE), function(coded) {
     options$codeFactors <- coded
     set.seed(123)
-    doeAnovaSources(runAnalysis("doeAnalysis", "debug.csv", options), "contNormal")
+    doeAnovaSources(doeRun("debug.csv", options), "contNormal")
   })
   expect_equal(anova[["uncoded"]], anova[["coded"]])
   expect_equal(anova[["uncoded"]][["df"]][anova[["uncoded"]][["source"]] %in% c("Model", "Error")], c(3, 96))
@@ -6761,10 +6627,7 @@ test_that("59.2 Uncoded ANOVA of continuous predictors with center points equals
 doeTable    <- function(results, dep, name) results[["results"]][[dep]][["collection"]][[paste0(dep, "_", name)]]
 doeFootnotes <- function(table) vapply(table[["footnotes"]], function(footnote) footnote[["text"]], character(1))
 doeTestOptions <- function(dependent, continuous, discrete, terms, coded = FALSE, ssType = "type2") {
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial         <- dependent
-  options$continuousFactorsFactorial <- continuous
-  options$fixedFactorsFactorial      <- discrete
+  options <- doeOptions("factorial", response = dependent, discrete = discrete, continuous = continuous)
   options$codeFactors                <- coded
   options$codeFactorsMethod          <- "automatic"
   options$highestOrder               <- FALSE
@@ -6779,7 +6642,7 @@ test_that("60.1 Coefficients that depend on the order of the factor levels are n
   for (levelOrder in list(c("a", "b", "c"), c("b", "a", "c"))) {
     data <- transform(afData, F = factor(F, levels = levelOrder))
     set.seed(123)
-    results   <- runAnalysis("doeAnalysis", data, doeTestOptions("y", "A", "F", afTerms))
+    results   <- doeRun(data, doeTestOptions("y", "A", "F", afTerms))
     coefTable <- doeTable(results, "y", "tableCoefficients")
     expect_true(all(is.na(doeTableColumn(coefTable, "coef"))), label = paste(levelOrder, collapse = ""))
     expect_true(all(is.na(doeTableColumn(coefTable, "effects"))))
@@ -6791,13 +6654,13 @@ test_that("60.1 Coefficients that depend on the order of the factor levels are n
   # Interaction-only specifications are now rejected, even if individual coefficients were previously estimable.
   data <- data.frame(A = c(0, 2, 2, 0, 0, 2, 2, 0), F = c("a", "a", "b", "c", "a", "a", "b", "c"), y = c(10, 12, 15, 17, 10.3, 11.8, 15.1, 16.6))
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", data, doeTestOptions("y", "A", "F", list(c("A", "F"))))
+  results <- doeRun(data, doeTestOptions("y", "A", "F", list(c("A", "F"))))
   expect_match(doeTable(results, "y", "tableSummary")[["error"]][["errorMessage"]], "omits lower-order terms")
 })
 
 test_that("60.2 Partial aliasing with Type I sums of squares", {
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", etchDataDiscrete, etchSsOptions("type1", discrete = etchTerms, coded = FALSE))
+  results <- doeRun(etchDataDiscrete, etchSsOptions("type1", discrete = etchTerms, coded = FALSE))
   anova   <- doeAnovaSources(results, "EtchRate")
   ref     <- stats::anova(stats::lm(EtchRate ~ (Gap + Pressure + Flow + Power)^2, data = etchDataDiscrete))
   terms   <- anova[match(etchTwoWayTerms, anova[["source"]]), ]
@@ -6809,14 +6672,14 @@ test_that("60.2 Partial aliasing with Type I sums of squares", {
 test_that("60.3 Interaction-only models are rejected in both display units", {
   data <- data.frame(A = c(0, 2, 2, 0), F = c("a", "a", "b", "c"), y = c(10, 12, 15, 17))
   for (coded in c(FALSE, TRUE)) {
-    results <- runAnalysis("doeAnalysis", data, doeTestOptions("y", "A", "F", list(c("A", "F")), coded = coded, ssType = "type1"))
+    results <- doeRun(data, doeTestOptions("y", "A", "F", list(c("A", "F")), coded = coded, ssType = "type1"))
     expect_match(doeTable(results, "y", "tableSummary")[["error"]][["errorMessage"]], "omits lower-order terms")
     expect_length(doeTable(results, "y", "tableAnova")[["data"]], 0)
   }
 })
 
 test_that("60.4 An interaction missing one main effect gives an explanatory error", {
-  results <- runAnalysis("doeAnalysis", etchDataUncoded, doeTestOptions("EtchRate", c("Gap", "Power"), character(0), list("Gap", c("Gap", "Power")), ssType = "type3"))
+  results <- doeRun(etchDataUncoded, doeTestOptions("EtchRate", c("Gap", "Power"), character(0), list("Gap", c("Gap", "Power")), ssType = "type3"))
   expect_match(doeTable(results, "EtchRate", "tableSummary")[["error"]][["errorMessage"]], "omits lower-order terms: Power", fixed = TRUE)
   expect_length(doeTable(results, "EtchRate", "tableAnova")[["data"]], 0)
 })
@@ -6824,7 +6687,7 @@ test_that("60.4 An interaction missing one main effect gives an explanatory erro
 test_that("60.5 Changing units cannot expose a different aliased interaction-only fit", {
   data <- data.frame(A = c(0, 2, 2, 0, 0, 2, 2, 0), F = c("a", "a", "b", "c", "a", "a", "b", "c"), y = c(10, 12, 15, 17, 10.3, 11.8, 15.1, 16.6))
   for (coded in c(FALSE, TRUE)) {
-    results <- runAnalysis("doeAnalysis", data, doeTestOptions("y", "A", "F", list(c("A", "F")), coded = coded))
+    results <- doeRun(data, doeTestOptions("y", "A", "F", list(c("A", "F")), coded = coded))
     expect_match(doeTable(results, "y", "tableSummary")[["error"]][["errorMessage"]], "omits lower-order terms")
     expect_length(doeTable(results, "y", "tableCoefficients")[["data"]], 0)
   }
@@ -6834,9 +6697,9 @@ test_that("60.28 Type III sums of squares fall back to Type II for a partially a
   # only one contrast of A x F is aliased (see 58.5); the result is the Type II table, with the footnote
   for (coded in c(FALSE, TRUE)) {
     set.seed(123)
-    type3 <- runAnalysis("doeAnalysis", afData, doeTestOptions("y", "A", "F", afTerms, coded = coded, ssType = "type3"))
+    type3 <- doeRun(afData, doeTestOptions("y", "A", "F", afTerms, coded = coded, ssType = "type3"))
     set.seed(123)
-    type2 <- runAnalysis("doeAnalysis", afData, doeTestOptions("y", "A", "F", afTerms, coded = coded, ssType = "type2"))
+    type2 <- doeRun(afData, doeTestOptions("y", "A", "F", afTerms, coded = coded, ssType = "type2"))
     expect_null(doeTable(type3, "y", "tableAnova")[["error"]])
     expect_equal(doeAnovaSources(type3, "y"), doeAnovaSources(type2, "y"))
     expect_true(any(startsWith(doeFootnotes(doeTable(type3, "y", "tableAnova")), "Type II sums of squares instead of the selected Type III")))
@@ -6847,10 +6710,10 @@ test_that("60.28 Type III sums of squares fall back to Type II for a partially a
 test_that("60.6 Saturated model: sequential sums of squares are labelled Type I, also with aliasing and Type III", {
   etchFour  <- c(as.list(etchTerms), combn(etchTerms, 2, simplify = FALSE), combn(etchTerms, 3, simplify = FALSE), list(etchTerms))
   set.seed(123)
-  saturated <- runAnalysis("doeAnalysis", etchData[1:16, ], doeTestOptions("EtchRate", etchTerms, character(0), etchFour, ssType = "type3"))
+  saturated <- doeRun(etchData[1:16, ], doeTestOptions("EtchRate", etchTerms, character(0), etchFour, ssType = "type3"))
   expect_true(any(startsWith(doeFootnotes(doeTable(saturated, "EtchRate", "tableAnova")), "Type I (sequential) sums of squares, whatever type is selected")))
   set.seed(123)
-  aliased <- runAnalysis("doeAnalysis", afData[c(1, 2, 5, 6, 9), ], doeTestOptions("y", "A", "F", afTerms, ssType = "type3"))
+  aliased <- doeRun(afData[c(1, 2, 5, 6, 9), ], doeTestOptions("y", "A", "F", afTerms, ssType = "type3"))
   expect_null(doeTable(aliased, "y", "tableAnova")[["error"]]) # no Type III error: no type but Type I is shown anyway
   expect_true(any(startsWith(doeFootnotes(doeTable(aliased, "y", "tableAnova")), "Type I (sequential) sums of squares, whatever type is selected")))
 })
@@ -6860,7 +6723,7 @@ test_that("60.7 Fully aliased terms are removed with a footnote", {
   data   <- data.frame(A = rep(c(-1, 1, -1, 1), 2), B = rep(c(-1, -1, 1, 1), 2), y = c(5, 7, 6, 9, 5.5, 7.4, 6.2, 8.7))
   data$C <- data$A * data$B
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", data, doeTestOptions("y", c("A", "B", "C"), character(0), list("A", "B", "C", c("A", "B"))))
+  results <- doeRun(data, doeTestOptions("y", c("A", "B", "C"), character(0), list("A", "B", "C", c("A", "B"))))
   expect_true(any(grepl("^The following aliased terms were removed; their effects are assumed to be zero: A[^,]+B \\(aliased with C\\)[.]$",
                         doeSummaryFootnotes(results, "y"))))
   expect_false("A:B" %in% doeAnovaSources(results, "y")[["source"]])
@@ -6868,7 +6731,7 @@ test_that("60.7 Fully aliased terms are removed with a footnote", {
   # factors in real units: the partner is still only C (the uncoded columns are also combinations of the intercept and main effects)
   real <- transform(data, A = 15 + 5 * A, B = 150 + 50 * B, C = 6 + C)
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", real, doeTestOptions("y", c("A", "B", "C"), character(0), list("A", "B", "C", c("A", "B"))))
+  results <- doeRun(real, doeTestOptions("y", c("A", "B", "C"), character(0), list("A", "B", "C", c("A", "B"))))
   expect_true(any(grepl("zero: A[^,]+B \\(aliased with C\\)[.]$", doeSummaryFootnotes(results, "y"))))
 
   # a squared term of a two-level factor is aliased with the intercept
@@ -6881,7 +6744,7 @@ test_that("60.7 Fully aliased terms are removed with a footnote", {
   fraction$y <- c(8.9, 12.1, 9.7, 14.2, 7.4, 10.6, 9.1, 15.0)
   twoFactor  <- combn(c("A", "B", "C", "D"), 2, simplify = FALSE)
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", fraction, doeTestOptions("y", c("A", "B", "C", "D"), character(0), c(as.list(c("A", "B", "C", "D")), twoFactor)))
+  results <- doeRun(fraction, doeTestOptions("y", c("A", "B", "C", "D"), character(0), c(as.list(c("A", "B", "C", "D")), twoFactor)))
   expect_true(any(grepl("their effects are assumed to be zero: B[^,]+C \\(aliased with A[^,]+D\\), B[^,]+D \\(aliased with A[^,]+C\\), C[^,]+D \\(aliased with A[^,]+B\\)[.]$",
                         doeSummaryFootnotes(results, "y"))))
 })
@@ -6909,7 +6772,7 @@ test_that("60.8 Response optimizer only considers settings with a unique predict
   # change with the order of the model terms
   solutions <- lapply(list(etchTerms, rev(etchTerms)), function(terms) {
     set.seed(123)
-    results  <- runAnalysis("doeAnalysis", etchDataDiscrete, etchAliasedOptimizerOptions(terms))
+    results  <- doeRun(etchDataDiscrete, etchAliasedOptimizerOptions(terms))
     solution <- results[["results"]][["tableRoSolution"]]
     expect_true(any(grepl("These settings are left out", doeFootnotes(solution), fixed = TRUE)))
     row <- solution[["data"]][[1]]
@@ -6922,7 +6785,7 @@ test_that("60.8 Response optimizer only considers settings with a unique predict
 test_that("60.9 Prediction table leaves out the response at a setting without a unique prediction", {
   manual <- list(Gap = "1", Pressure = "0", Flow = "1", Power = "0") # never run
   set.seed(123)
-  results    <- runAnalysis("doeAnalysis", etchDataDiscrete, etchAliasedOptimizerOptions(manual = manual))
+  results    <- doeRun(etchDataDiscrete, etchAliasedOptimizerOptions(manual = manual))
   prediction <- results[["results"]][["plotRo"]][["collection"]][["plotRo_predictionTable"]]
   expect_true(is.na(doeTableColumn(prediction, "fit")))
   expect_true(any(grepl("the data cannot estimate the response at these settings", doeFootnotes(prediction), fixed = TRUE)))
@@ -6936,14 +6799,14 @@ test_that("60.10 Contour plot with aliased contrasts in its slice gives an error
   options$contourSurfacePlot          <- TRUE
   options$contourSurfacePlotVariables <- c("A", "B")
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", data, options)
+  results <- doeRun(data, options)
   plots   <- results[["results"]][["y"]][["collection"]][["y_contourSurfacePlot"]][["collection"]]
   expect_match(plots[[1]][["error"]][["errorMessage"]], "some contrasts of the model are aliased")
 })
 
 test_that("60.11 ANOVA identifies coded tests in both coefficient displays", {
   for (coded in c(FALSE, TRUE)) {
-    results <- runAnalysis("doeAnalysis", etchDataUncoded, etchOptions(continuous = etchTerms, coded = coded))
+    results <- doeRun(etchDataUncoded, etchOptions(continuous = etchTerms, coded = coded))
     expect_true(any(grepl("ANOVA tests use coded units.", doeFootnotes(doeTable(results, "EtchRate", "tableAnova")), fixed = TRUE)))
   }
 })
@@ -6996,13 +6859,13 @@ test_that("60.15 Response optimizer shows an error when no setting has a unique 
   data <- data.frame(Block = factor(rep(1:4, each = 4)), A = rep(c(-1, 1), each = 8), B = rep(c(-1, 1), 8))
   data$y <- c(10.2, 12.1, 9.8, 12.4, 10.9, 12.6, 10.4, 13.1, 14.8, 18.9, 15.3, 19.2, 14.1, 18.4, 15.0, 19.6)
   options <- doeTestOptions("y", c("A", "B"), character(0), list("A", "B", c("A", "B")))
-  options$blocksFactorial <- "Block"
+  options <- doeSet(options, blocks = "Block")
   options$responsesResponseOptimizer <- list(list(responseOptimizerGoal = "maximize", responseOptimizerImportance = 1, responseOptimizerLowerBound = 0,
                                                   responseOptimizerTarget = 0.5, responseOptimizerUpperBound = 1, responseOptimizerWeight = 1,
                                                   variable = "y"))
   options$optimizationIntervals <- TRUE
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", data, options)
+  results <- doeRun(data, options)
   expect_identical(results[["status"]], "complete")
   notEstimable <- "The response optimizer cannot be used with this model"
   expect_match(results[["results"]][["tableRoSolution"]][["error"]][["errorMessage"]], notEstimable)
@@ -7016,7 +6879,7 @@ test_that("60.16 Effect plots without any unique effect show an error", {
   options$plotPareto        <- TRUE
   options$normalEffectsPlot <- TRUE
   set.seed(123)
-  results    <- runAnalysis("doeAnalysis", etchDataDiscrete, options)
+  results    <- doeRun(etchDataDiscrete, options)
   collection <- results[["results"]][["EtchRate"]][["collection"]]
   expect_match(collection[["EtchRate_plotPareto"]][["error"]][["errorMessage"]], "No effects to plot")
   expect_match(collection[["EtchRate_normalEffectsPlot"]][["error"]][["errorMessage"]], "No effects to plot")
@@ -7028,11 +6891,11 @@ test_that("60.17 Effect plots show an error when only a covariate has a unique e
   set.seed(7)
   data$Cov <- round(stats::rnorm(nrow(data)), 2)
   options <- etchSsOptions("type2", discrete = etchTerms, coded = FALSE)
-  options$covariates        <- "Cov"
+  options <- doeSet(options, covariates = "Cov")
   options$plotPareto        <- TRUE
   options$normalEffectsPlot <- TRUE
   set.seed(123)
-  results    <- runAnalysis("doeAnalysis", data, options)
+  results    <- doeRun(data, options)
   collection <- results[["results"]][["EtchRate"]][["collection"]]
   expect_match(collection[["EtchRate_plotPareto"]][["error"]][["errorMessage"]], "No effects to plot")
   expect_match(collection[["EtchRate_normalEffectsPlot"]][["error"]][["errorMessage"]], "No effects to plot")
@@ -7043,7 +6906,7 @@ blockedAData   <- data.frame(Block = factor(rep(1:4, each = 4)), A = rep(c(-1, 1
 blockedAData$y <- c(10.2, 12.1, 9.8, 12.4, 10.9, 12.6, 10.4, 13.1, 14.8, 18.9, 15.3, 19.2, 14.1, 18.4, 15.0, 19.6)
 blockedAOptions <- function() {
   options <- doeTestOptions("y", c("A", "B"), character(0), list("A", "B", c("A", "B")))
-  options$blocksFactorial <- "Block"
+  options <- doeSet(options, blocks = "Block")
   options$responsesResponseOptimizer <- list(list(responseOptimizerGoal = "maximize", responseOptimizerImportance = 1, responseOptimizerLowerBound = 0,
                                                   responseOptimizerTarget = 0.5, responseOptimizerUpperBound = 1, responseOptimizerWeight = 1,
                                                   variable = "y"))
@@ -7054,13 +6917,13 @@ test_that("60.18 Response optimizer without a solution keeps the settings table 
   options <- blockedAOptions()
   options$optimizationSolutionTable <- FALSE
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", blockedAData, options)
+  results <- doeRun(blockedAData, options)
   expect_null(results[["results"]][["tableRoSolution"]])
   expect_null(results[["results"]][["tableRoSettings"]])
 
   options$optimizationSolutionTable <- TRUE
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", blockedAData, options)
+  results <- doeRun(blockedAData, options)
   expect_length(results[["results"]][["tableRoSettings"]][["data"]], 1)
   expect_match(results[["results"]][["tableRoSolution"]][["error"]][["errorMessage"]], "The response optimizer cannot be used with this model")
 })
@@ -7073,7 +6936,7 @@ test_that("60.19 Optimization plot with manual settings that have a unique predi
   options$optimizationPlotCustomParameterValues <- list(list(variable = "A", value = "0"), list(variable = "B", value = "1"))
   options$optimizationIntervals                 <- TRUE
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", blockedAData, options)
+  results <- doeRun(blockedAData, options)
   expect_match(results[["results"]][["tableRoPrediction"]][["error"]][["errorMessage"]], "The response optimizer cannot be used with this model")
   collection <- results[["results"]][["plotRo"]][["collection"]]
   expect_identical(collection[["plotRo_plot"]][["status"]], "complete")
@@ -7090,7 +6953,7 @@ test_that("60.20 Saturated model with aliased coefficients: Type III shows the s
   data      <- afData[c(1, 2, 5, 6, 9), ]
   resultsOf <- function(ssType) {
     set.seed(123)
-    runAnalysis("doeAnalysis", data, doeTestOptions("y", "A", "F", afTerms, ssType = ssType))
+    doeRun(data, doeTestOptions("y", "A", "F", afTerms, ssType = ssType))
   }
   results3 <- resultsOf("type3")
   expect_equal(doeTable(results3, "y", "tableAnova")[["data"]], doeTable(resultsOf("type1"), "y", "tableAnova")[["data"]])
@@ -7106,9 +6969,7 @@ test_that("60.20 Saturated model with aliased coefficients: Type III shows the s
 ## Saturated designs: effect plots with Lenth's pseudo standard error ####
 
 ### Saturated 2^2 design ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Response"
-options$continuousFactorsFactorial <- c("Fac1", "Fac2")
+options <- doeOptions("factorial", response = "Response", continuous = c("Fac1", "Fac2"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableEquation <- TRUE
@@ -7122,7 +6983,7 @@ options$modelTerms <- list(
   list(components = c("Fac1", "Fac2"))
 )
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExampleSaturated.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_realDataExampleSaturated.csv", options)
 
 test_that("61.1 Saturated design - Pareto Chart of Effects matches", {
   plot <- results[["results"]][["Response"]][["collection"]][["Response_plotPareto"]]
@@ -7167,9 +7028,7 @@ test_that("61.5 Saturated design - Coded Coefficients table results match", {
 })
 
 ### Unreplicated 2^4 design (Montgomery, 2017, Example 6.2, filtration rate) ####
-options <- analysisOptions("doeAnalysis")
-options$dependentFactorial <- "Rate"
-options$continuousFactorsFactorial <- c("A", "B", "C", "D")
+options <- doeOptions("factorial", response = "Rate", continuous = c("A", "B", "C", "D"))
 options$codeFactors <- TRUE
 options$codeFactorsMethod <- "automatic"
 options$tableAlias <- TRUE
@@ -7180,7 +7039,7 @@ options$plotPareto <- TRUE
 options$modelTerms <- lapply(unlist(lapply(1:4, function(k) combn(c("A", "B", "C", "D"), k, simplify = FALSE)), recursive = FALSE),
                              function(x) list(components = x))
 set.seed(123)
-results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_filtrationRate.csv", options)
+results <- doeRun("datasets/doeAnalysis/doe_filtrationRate.csv", options)
 
 test_that("62.1 Unreplicated 2^4 design - Lenth's margin of error and significant effects match Montgomery", {
   # Montgomery (2017), Section 6.5: PSE = 2.625, ME = t(0.975, 15 / 3) * PSE = 6.75; A, C, D, AC and AD are significant
@@ -7207,7 +7066,7 @@ test_that("62.3 Unreplicated 2^4 design - same effects and margin of error in un
   filtrationData <- read.csv("datasets/doeAnalysis/doe_filtrationRate.csv")
   filtrationData <- transform(filtrationData, A = 10 + 5 * A, B = 200 + 50 * B) # uncoded units: A in 5/15, B in 150/250
   options$codeFactors <- FALSE
-  results <- runAnalysis("doeAnalysis", filtrationData, options)
+  results <- doeRun(filtrationData, options)
   plotName <- results[["results"]][["Rate"]][["collection"]][["Rate_plotPareto"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   expect_equal(ggplot2::layer_data(testPlot, 2)[["yintercept"]], qt(0.975, 5) * 2.625)
@@ -7234,19 +7093,18 @@ saturatedPlotErrors <- function(data, options, dependent) {
   options$plotPareto <- TRUE
   options$normalEffectsPlot <- TRUE
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", data, options)
+  results <- doeRun(data, options)
   collection <- results[["results"]][[dependent]][["collection"]]
   vapply(paste0(dependent, c("_plotPareto", "_normalEffectsPlot")),
          function(plot) collection[[plot]][["error"]][["errorMessage"]], character(1), USE.NAMES = FALSE)
 }
 
 saturatedFactorialOptions <- function(dependent, continuous = NULL, fixed = NULL, terms, codeFactors = TRUE) {
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial <- dependent
+  options <- doeOptions("factorial", response = dependent)
   if (!is.null(continuous))
-    options$continuousFactorsFactorial <- continuous
+    options <- doeSet(options, continuous = continuous)
   if (!is.null(fixed))
-    options$fixedFactorsFactorial <- fixed
+    options <- doeSet(options, discrete = fixed)
   options$codeFactors <- codeFactors
   options$codeFactorsMethod <- "automatic"
   options$highestOrder <- FALSE
@@ -7263,10 +7121,7 @@ test_that("62.5 Saturated model with a discrete factor of more than two levels g
 
 test_that("62.6 Saturated full quadratic response surface model gives a plot error (no Lenth's method)", {
   # Minitab draws no effect plots for saturated response surface models
-  options <- analysisOptions("doeAnalysis")
-  options$designType <- "responseSurfaceDesign"
-  options$dependentResponseSurface <- "y"
-  options$continuousFactorsResponseSurface <- c("A", "B")
+  options <- doeOptions("responseSurface", response = "y", continuous = c("A", "B"))
   options$codeFactors <- TRUE
   options$codeFactorsMethod <- "automatic"
   options$rsmPredefinedModel <- TRUE
@@ -7286,7 +7141,7 @@ test_that("62.8 Saturated interaction-only models are rejected before effect plo
   options <- saturatedFactorialOptions("y", c("A", "B"), terms = list(c("A", "B")), codeFactors = FALSE)
   options$plotPareto <- TRUE
   options$normalEffectsPlot <- TRUE
-  results <- runAnalysis("doeAnalysis", data.frame(A = c(1, 2), B = c(3, 5), y = c(1, 4)), options)
+  results <- doeRun(data.frame(A = c(1, 2), B = c(3, 5), y = c(1, 4)), options)
   expect_match(doeTable(results, "y", "tableSummary")[["error"]][["errorMessage"]], "omits lower-order terms")
   expect_identical(doeTable(results, "y", "plotPareto")[["status"]], "error")
   expect_identical(doeTable(results, "y", "normalEffectsPlot")[["status"]], "error")
@@ -7317,7 +7172,7 @@ test_that("62.11 Lenth's method with one very large effect", {
   options <- saturatedFactorialOptions("y", c("A", "B", "C"), terms = terms)
   options$plotPareto <- TRUE
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", data, options)
+  results <- doeRun(data, options)
   plotName <- results[["results"]][["y"]][["collection"]][["y_plotPareto"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   expect_equal(ggplot2::layer_data(testPlot, 2)[["yintercept"]], qt(0.975, 7 / 3) * 5.25, tolerance = 1e-6)
@@ -7331,7 +7186,7 @@ test_that("62.12 Lenth's margin of error label keeps significant digits for smal
   options <- saturatedFactorialOptions("y", c("A", "B", "C"), terms = terms)
   options$plotPareto <- TRUE
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", data, options)
+  results <- doeRun(data, options)
   plotName <- results[["results"]][["y"]][["collection"]][["y_plotPareto"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   expect_equal(ggplot2::layer_data(testPlot, 2)[["yintercept"]], qt(0.975, 7 / 3) * 6e-4, tolerance = 1e-6)
@@ -7348,11 +7203,11 @@ test_that("62.13 Lenth's method leaves out blocks and covariates", {
   terms <- unlist(lapply(1:3, function(k) combn(c("A", "B", "C", "D"), k, simplify = FALSE)), recursive = FALSE)
   for (nuisance in c("block", "covariate")) {
     options <- saturatedFactorialOptions("Rate", c("A", "B", "C", "D"), terms = terms)
-    if (nuisance == "block") options$blocksFactorial <- "Block" else options$covariates <- "Cov"
+    options <- if (nuisance == "block") doeSet(options, blocks = "Block") else doeSet(options, covariates = "Cov")
     options$plotPareto        <- TRUE
     options$normalEffectsPlot <- TRUE
     set.seed(123)
-    results    <- runAnalysis("doeAnalysis", filtrationData, options)
+    results    <- doeRun(filtrationData, options)
     collection <- results[["results"]][["Rate"]][["collection"]]
     pareto     <- results[["state"]][["figures"]][[collection[["Rate_plotPareto"]][["data"]]]][["obj"]]
     normal     <- results[["state"]][["figures"]][[collection[["Rate_normalEffectsPlot"]][["data"]]]][["obj"]]
@@ -7366,7 +7221,7 @@ test_that("62.14 Effect plots of a model without effect terms give an error", {
   # forward selection enters no term, so only the intercept is left (and nothing is aliased)
   data    <- data.frame(A = rep(c(-1, 1), 4), B = rep(c(-1, -1, 1, 1), 2), y = c(10.1, 9.9, 10.0, 10.2, 9.8, 10.1, 10.0, 9.9))
   options <- saturatedFactorialOptions("y", c("A", "B"), terms = list("A", "B"))
-  options$stepwiseMethodFactorial <- "forward"
+  options <- doeSet(options, stepwiseMethod = "forward")
   expect_identical(saturatedPlotErrors(data, options, "y"), rep("There are no effects to plot.", 2))
 })
 
@@ -7379,7 +7234,7 @@ test_that("62.15 Saturated model without unique effects: the effect plots are ti
     options$plotPareto        <- TRUE
     options$normalEffectsPlot <- TRUE
     set.seed(123)
-    results    <- runAnalysis("doeAnalysis", data, options)
+    results    <- doeRun(data, options)
     collection <- results[["results"]][["y"]][["collection"]]
     expect_identical(collection[["y_plotPareto"]][["title"]], "Pareto Chart of Effects (Lenth screening, \u03b1 = .05)")
     expect_identical(collection[["y_normalEffectsPlot"]][["title"]], "Normal Plot of Effects (Lenth screening, \u03b1 = .05)")
@@ -7395,7 +7250,7 @@ test_that("62.16 Effect plots label the terms with decoded names when alias name
   options$plotPareto        <- TRUE
   options$normalEffectsPlot <- TRUE
   set.seed(123)
-  results    <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_filtrationRate.csv", options)
+  results    <- doeRun("datasets/doeAnalysis/doe_filtrationRate.csv", options)
   collection <- results[["results"]][["Rate"]][["collection"]]
   for (plotName in c("Rate_plotPareto", "Rate_normalEffectsPlot")) {
     labels <- results[["state"]][["figures"]][[collection[[plotName]][["data"]]]][["obj"]][["data"]][["fac"]]
@@ -7412,7 +7267,7 @@ test_that("62.17 Normal plot of effects draws its reference line only within the
     options <- saturatedFactorialOptions("Rate", c("A", "B", "C", "D"), terms = filtrationTerms[lengths(filtrationTerms) <= order])
     options$normalEffectsPlot <- TRUE
     set.seed(123)
-    results  <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_filtrationRate.csv", options)
+    results  <- doeRun("datasets/doeAnalysis/doe_filtrationRate.csv", options)
     plotName <- results[["results"]][["Rate"]][["collection"]][["Rate_normalEffectsPlot"]][["data"]]
     line     <- ggplot2::layer_data(results[["state"]][["figures"]][[plotName]][["obj"]], 1)
     expect_equal(line[["y"]], stats::qnorm(c(0.0001, 0.9999))) # probit scale: the line ends at the percent limits
@@ -7432,7 +7287,7 @@ optimizerRun <- function(file, options, responses) {
   options$responseOptimizerManualTarget <- TRUE
   options$responsesResponseOptimizer <- responses
   set.seed(123)
-  results  <- runAnalysis("doeAnalysis", file, options)
+  results  <- doeRun(file, options)
   solution <- results[["results"]][["tableRoSolution"]]
   list(solution = solution[["data"]][[1]], footnotes = vapply(solution[["footnotes"]], function(f) f[["text"]], ""))
 }
@@ -7444,11 +7299,10 @@ strengthOptimizerOptions <- function() {
 }
 
 responseSurfaceOptimizerOptions <- function() {
-  options <- analysisOptions("doeAnalysis")
-  options$designType <- "responseSurfaceDesign"
-  options$dependentResponseSurface <- c("Syruploss", "Cost")
-  options$fixedFactorsResponseSurface <- "Nozzle"
-  options$continuousFactorsResponseSurface <- c("Speed", "Pressure")
+  options <- doeOptions("responseSurface",
+                        response = c("Syruploss", "Cost"),
+                        discrete = "Nozzle",
+                        continuous = c("Speed", "Pressure"))
   options$codeFactors <- FALSE
   options$squaredTermsCoded <- TRUE
   options$codeFactorsMethod <- "automatic"
@@ -7605,7 +7459,7 @@ etchPartiallyAliased <- function(labels) {
   options$modelTerms <- list(list(components = "Gap"), list(components = "Pressure"), list(components = "Flow"),
                              list(components = "Power"), list(components = c("Gap", "Pressure")))
   set.seed(123)
-  results <- runAnalysis("doeAnalysis", data, options)
+  results <- doeRun(data, options)
   table   <- results[["results"]][["EtchRate"]][["collection"]][["EtchRate_tableCoefficients"]]
   data[["Gap"]] <- factor(data[["Gap"]])
   contrasts(data[["Gap"]]) <- "contr.sum"
@@ -7638,7 +7492,7 @@ test_that("63.3 VIF is shown for unique coefficients only when some coefficients
 etchDataAliased <- etchData
 etchDataAliased[etchTerms] <- lapply(etchDataAliased[etchTerms], function(x) as.character(x))
 set.seed(123)
-resultsEtchAliased <- runAnalysis("doeAnalysis", etchDataAliased, etchOptions(discrete = etchTerms, coded = FALSE))
+resultsEtchAliased <- doeRun(etchDataAliased, etchOptions(discrete = etchTerms, coded = FALSE))
 tableEtchAliased   <- resultsEtchAliased[["results"]][["EtchRate"]][["collection"]][["EtchRate_tableCoefficients"]]
 
 test_that("63.4 VIF column is empty when no coefficient has a unique estimate", {

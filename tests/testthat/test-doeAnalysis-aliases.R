@@ -13,10 +13,7 @@ context("[Quality Control] DoE Analysis - alias names")
 }
 
 .aliasTestRun <- function(dataset, discrete, continuous, terms, highestOrder = FALSE, aliases = TRUE) {
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial         <- "Rate"
-  options$fixedFactorsFactorial      <- discrete
-  options$continuousFactorsFactorial <- continuous
+  options <- doeOptions("factorial", response = "Rate", discrete = discrete, continuous = continuous)
   options$codeFactors                <- TRUE
   options$codeFactorsMethod          <- "automatic"
   options$tableEquation              <- TRUE
@@ -28,7 +25,7 @@ context("[Quality Control] DoE Analysis - alias names")
   options$histogramBinWidthType      <- "doane"
   options$modelTerms                 <- lapply(terms, function(x) list(components = x))
   set.seed(1)
-  runAnalysis("doeAnalysis", dataset, options, makeTests = FALSE)
+  doeRun(dataset, options, makeTests = FALSE)
 }
 
 .aliasTestOutput <- function(results) {
