@@ -1,12 +1,12 @@
 context("Example: Type1InstrumentCapability")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in the module's examples/ folder.
+# The JASP file is stored in the module's inst/examples/ folder.
 
 test_that("msaType1Gauge results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "examples", "Type1InstrumentCapability.jasp")
+  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Type1InstrumentCapability.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
