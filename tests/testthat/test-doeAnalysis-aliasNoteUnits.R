@@ -5,11 +5,11 @@ context("[Quality Control] DoE Analysis - aliased terms note and covariate units
 aliasNoteData <- data.frame(A = rep(c(-1, 1, -1, 1), 2), B = rep(c(-1, -1, 1, 1), 2), y = c(5, 7, 6, 9, 5.5, 7.4, 6.2, 8.7))
 
 aliasNoteOptions <- function() {
-  options <- analysisOptions("doeAnalysis")
-  options$dependentFactorial         <- "y"
-  options$continuousFactorsFactorial <- c("A", "B")
-  options$fixedFactorsFactorial      <- character(0)
-  options$covariates                 <- "X"
+  options <- doeOptions("factorial",
+                        response = "y",
+                        discrete = character(0),
+                        continuous = c("A", "B"),
+                        covariates = "X")
   options$codeFactors                <- FALSE
   options$codeFactorsMethod          <- "automatic"
   options$highestOrder               <- FALSE
@@ -28,7 +28,7 @@ test_that("The note names the covariate an aliased term is aliased with, whateve
   for (scale in c(1e7, 1, 1e-7)) {
     data <- transform(aliasNoteData, X = scale * (5 + A * B))
     set.seed(1)
-    results <- runAnalysis("doeAnalysis", data, aliasNoteOptions(), makeTests = FALSE)
+    results <- doeRun(data, aliasNoteOptions(), makeTests = FALSE)
     note    <- aliasNoteRemoved(results)
     expect_length(note, 1)
     expect_match(note, "zero: A[^,]+B \\(aliased with X, the intercept\\)[.]$", label = paste("note for X scale", scale))
