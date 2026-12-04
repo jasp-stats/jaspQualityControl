@@ -21,13 +21,21 @@ Form
 {
 	columns:									1
 
+	info:										qsTr("Attribute Agreement Analysis assesses the agreement between the operators' ratings and a known standard's ratings. One of the aims is thus to determine the accuracy of the investigated operators.")
+
+	infoBottom: 								"## " + qsTr("References") + "\n"
+		+ "- Duncan, A. J. (1986). Quality control and industrial statistics. Richard D. Irwin, Inc.; Automotive Industry Action Group (2005). Statistical process control (SPC) – Reference manual. AIAG.\n"
+		+ "\n---\n## " + qsTr("R Packages") + "\n"
+		+ "- jaspGraphs\n- ggplot2\n- tidyr\n- psych\n- irr\n"
+
 	DropDown
 	{
 		name: 									"dataFormat"
 		label: 									qsTr("Data format")
 		id: 									dataFormat
 		indexDefaultValue: 						0
-		values: 
+		info:									qsTr("Layout of the data: all observations in one column (\"Single column\") or spread across rows with a subgroup index (\"Across rows\").")
+		values:
 		[
 			{ label: qsTr("Single column"), value: "longFormat"},
 			{ label: qsTr("Across rows"), value: "wideFormat"},
@@ -51,6 +59,7 @@ Form
 			id:									measurementLongFormat
 			singleVariable:						true
 			allowedColumns:						["ordinal", "nominal"]
+			info:								qsTr("The ratings made by the operators (nominal or ordinal columns).")
 		}
 
 		AssignedVariablesList
@@ -59,6 +68,7 @@ Form
 			title:								qsTr("Operator")
 			singleVariable:						true
 			allowedColumns:						["nominal"]
+			info:								qsTr("The operators in the measurement system.")
 		}
 
 		AssignedVariablesList
@@ -67,6 +77,7 @@ Form
 			title:								qsTr("Part")
 			singleVariable:						true
 			allowedColumns:						["nominal"]
+			info:								qsTr("The parts of the measurement system.")
 		}
 
 		AssignedVariablesList
@@ -75,6 +86,7 @@ Form
 			title:								qsTr("Standard")
 			singleVariable:						true
 			allowedColumns:						["ordinal", "nominal"]
+			info:								qsTr("The ratings by the known standard (optional; nominal or ordinal column).")
 		}
 	}
 
@@ -94,6 +106,7 @@ Form
 			title:								qsTr("Results")
 			id:									measurementsWideFormat
 			allowedColumns:						["ordinal", "nominal"]
+			info:								qsTr("The ratings made by the operators, one column per repeated rating (nominal or ordinal columns).")
 		}
 
 		AssignedVariablesList
@@ -102,6 +115,7 @@ Form
 			title:								qsTr("Operator")
 			singleVariable:						true
 			allowedColumns:						["nominal"]
+			info:								qsTr("The operators in the measurement system.")
 		}
 
 		AssignedVariablesList
@@ -110,6 +124,7 @@ Form
 			title:								qsTr("Part")
 			singleVariable:						true
 			allowedColumns:						["nominal"]
+			info:								qsTr("The parts of the measurement system.")
 		}
 
 		AssignedVariablesList
@@ -118,6 +133,7 @@ Form
 			title:								qsTr("Standard")
 			singleVariable:						true
 			allowedColumns:						["ordinal", "nominal"]
+			info:								qsTr("The ratings by the known standard (optional; nominal or ordinal column).")
 		}
 
 	}
@@ -125,6 +141,7 @@ Form
 	Section
 	{
 		title:									qsTr("Kappa study")
+		info:									qsTr("Kappa studies for binary data, quantifying rater agreement.")
 
 		Group
 		{
@@ -144,7 +161,7 @@ Form
 				name:							"positiveReferenceCategory"
 				title:							qsTr("Positive reference is the")
 				enabled:						!kendallsTau.checked && positiveReference.value != ""
-				info:							qsTr("Whether the positive reference is the accept (good) or the reject (defect) category. The miss rate (bad part accepted) and false alarm rate (good part rejected) of the study effectiveness summary are computed relative to the accept category.")
+				info:							qsTr("Whether the positive reference is the accept (good) or the reject (defect) category. The miss rate (bad part accepted) and false alarm rate (good part rejected) of the study effectiveness summary are computed relative to the accept category.") + " " + qsTr("The kappas and the effectiveness do not depend on this choice.")
 
 				RadioButton
 				{
@@ -167,6 +184,7 @@ Form
 				id:								cohenskappa
 				enabled:						positiveReference.value != ""
 				checked:						!positiveReference.value == ""
+				info:							qsTr("Compute Cohen's kappa (interrater kappa) per operator.")
 			}
 
 			CheckBox
@@ -176,6 +194,7 @@ Form
 				id:								fleisskappa
 				checked:						!positiveReference.value == ""
 				enabled:						!kendallsTau.checked
+				info:							qsTr("Compute Fleiss' kappa (multirater kappa) per operator.")
 
 			}
 		}
@@ -184,12 +203,14 @@ Form
 	Section
 	{
 		title: 									qsTr("Tau study")
+		info:									qsTr("Tau study for ordinal data.")
 
 		CheckBox
 		{
 			name: 								"kendallsTau"
 			label: 								qsTr("Kendall's tau")
 			id:									kendallsTau
+			info:								qsTr("Compute Kendall's tau-b between the operators and, if a standard is given, between each operator and the standard. Requires numeric or ordinal ratings with more than two distinct values. Ordinal ratings in text (e.g. poor < fair < good) are ranked by the order of their labels in the data, shown below the table; in the \"Across rows\" format the trial columns must have their labels in the same order. A standard in text must be ordinal, with its labels in the same order as text ratings.")
 		}
 	}
 }
