@@ -204,13 +204,13 @@ Form
 				{
 					name: 						"anovaModelType"
 					label: 						qsTr("Type of model for F-statistic")
-					info:						qsTr("Whether the operator and part effects are treated as fixed or random effects when computing the F-statistic.")
+					info:						qsTr("In the ANOVA table with interaction, Random effects (default, as in AIAG and Minitab) tests Part and Operator against the Part × Operator interaction mean square; Fixed effects tests Part and Operator against the repeatability mean square. The interaction is always tested against repeatability. Not available for Type 3 studies (single operator), where Part is tested against repeatability.")
 					values:
 					[
 						{ label: qsTr("Fixed effects"), value: "fixedEffect"},
 						{ label: qsTr("Random effects"), value: "randomEffect"}
 					]
-					indexDefaultValue: (type3.checked) ? 1 : 2
+					indexDefaultValue: 1
 					enabled:      !type3.checked
 				}
 

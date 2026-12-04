@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.16\n"
-"POT-Creation-Date: 2026-09-05 03:43\n"
+"POT-Creation-Date: 2026-11-28 03:40\n"
 "PO-Revision-Date: 2024-05-23 20:41+0000\n"
 "Last-Translator: Koen Derks <koen-derks@hotmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/jasp/"
@@ -64,11 +64,41 @@ msgstr "Cumulatieve somfiguur"
 msgid "Exponentially weighted moving average chart"
 msgstr "Exponentieel gewogen voortschrijdend gemiddelde figuur"
 
-msgid "The number of Defectives/Defects is larger than the sample  size."
-msgstr "Het aantal defecten is groter dan de steekproefomvang."
-
 msgid "Attributes Control Charts"
 msgstr "Attribute Controlefiguren"
+
+#, fuzzy
+msgid "Removed %i observation(s) with missing values."
+msgstr ""
+"%i observatie(s) verwijderd die aan geen enkele subgroep waren toegewezen."
+"<br>"
+
+msgid "Note."
+msgstr ""
+
+#, fuzzy
+msgid "No observations remain after removing rows with missing values."
+msgstr ""
+"%i observatie(s) verwijderd die aan geen enkele subgroep waren toegewezen."
+"<br>"
+
+msgid ""
+"At least two consecutive samples with complete data are required to estimate "
+"moving ranges."
+msgstr ""
+
+msgid "Defective item and defect counts must be nonnegative integers."
+msgstr ""
+
+msgid "Sample sizes or exposures must be positive."
+msgstr ""
+
+msgid "Sample sizes for defective items must be positive integers."
+msgstr ""
+
+#, fuzzy
+msgid "The number of defective items cannot exceed the sample size."
+msgstr "Het aantal defecten is groter dan de steekproefomvang."
 
 msgid "p Chart"
 msgstr "p Figuur"
@@ -130,6 +160,9 @@ msgstr "Aantal defecten"
 msgid "D"
 msgstr "D"
 
+msgid "Defects per unit"
+msgstr ""
+
 msgid "Moving Range"
 msgstr "Voortschrijdend Bereik"
 
@@ -145,17 +178,45 @@ msgstr "Toets 2: Verschuiving"
 msgid "Test 3: Trend"
 msgstr "Toets 3: Trend"
 
-msgid "Test 4: Increasing variation"
-msgstr "Toets 4: Toenemende variatie"
+#, fuzzy
+msgid "Test 5: Beyond 2 sigma, same side"
+msgstr "Toets 1: Voorbij limiet"
 
-msgid "Test 5: Reducing variation"
+#, fuzzy
+msgid "Test 7: Reducing variation"
 msgstr "Toets 5: Gereduceerde variatie"
 
-msgid "Test 6: Bimodal distribution"
+#, fuzzy
+msgid "Test 8: Bimodal distribution"
 msgstr "Toets 6: Bimodale verdeling"
 
 msgid "Points where a test failed."
 msgstr "Punten waar een toets mislukte."
+
+msgid ""
+"Cannot estimate the standard deviation from moving ranges of length %1$s: "
+"the data have fewer than %1$s consecutive non-missing observations."
+msgstr ""
+
+msgid ""
+"Cannot estimate the standard deviation from moving ranges of length %1$s: "
+"stage '%2$s' has fewer than %1$s consecutive non-missing observations."
+msgstr ""
+
+msgid "%1$s (occurrence %2$d)"
+msgstr ""
+
+#, fuzzy
+msgid "CL = %s"
+msgstr "UCL = %g"
+
+#, fuzzy
+msgid "LCL = %s"
+msgstr "LCL = %g"
+
+#, fuzzy
+msgid "UCL = %s"
+msgstr "UCL = %g"
 
 msgid "Test results for %1$s chart"
 msgstr "Toetsresultaten voor %1$s figuur"
@@ -172,12 +233,12 @@ msgid "- lower"
 msgstr "Onder"
 
 #, fuzzy
-msgid "Test 7: Slightly increasing variation"
-msgstr "Toets 4: Toenemende variatie"
+msgid "Test 4: Oscillation"
+msgstr "Toets 5: Gereduceerde variatie"
 
 #, fuzzy
-msgid "Test 8: Oscillation"
-msgstr "Toets 5: Gereduceerde variatie"
+msgid "Test 6: Beyond 1 sigma, same side"
+msgstr "Toets 1: Voorbij limiet"
 
 #, fuzzy
 msgid "Test 9: Benneyan test"
@@ -221,20 +282,44 @@ msgstr "Cumulatieve som"
 msgid "Exponentially weighted moving average"
 msgstr "Exponentieel gewogen voortschrijdend gemiddelde figuur"
 
-msgid "LSL = %g"
+#, fuzzy
+msgid "LSL = %s"
 msgstr "LSL = %g"
 
-msgid "Tar. = %g"
+#, fuzzy
+msgid "Tar. = %s"
 msgstr "Tar. = %g"
 
-msgid "USL = %g"
+#, fuzzy
+msgid "USL = %s"
 msgstr "USL = %g"
+
+msgid ""
+"The parameters could not be estimated. The %s distribution requires all "
+"measurements to be greater than zero. Consider a transformation that yields "
+"positive measurements."
+msgstr ""
+
+msgid ""
+"For capability estimates, consider the 3-parameter Weibull if a lower "
+"threshold is appropriate for the process."
+msgstr ""
 
 msgid ""
 "The parameters could not be estimated for the selected distribution, most "
 "likely because the observed distribution of the data are very far away from "
 "the selected distribution, please try one that describes your data more "
 "closely."
+msgstr ""
+
+msgid ""
+"The parameters could not be estimated: the historical threshold (%1$s) must "
+"be smaller than the smallest observation (%2$s)."
+msgstr ""
+
+msgid ""
+"It can only equal the smallest observation with a historical shape of 1 "
+"(shifted exponential distribution)."
 msgstr ""
 
 msgid "Design of Experiments - Analysis"
@@ -257,36 +342,63 @@ msgstr ""
 "De opgegeven laag/hoog niveaus %1$s voor %2$s komen niet overeen met de "
 "niveaus in de dataset."
 
-msgid "Terms removed from Regression:"
+msgid "Model omits lower-order terms: %s. Add these terms to continue."
 msgstr ""
 
-msgid "and from ANOVA:"
+msgid ""
+"Removing aliased terms leaves missing lower-order terms: %s. Remove the "
+"higher-order terms that require them or revise the design."
 msgstr ""
 
-msgid "Terms removed from ANOVA:"
+msgid ""
+"This model is not supported in both display units. Check lower-order terms, "
+"aliasing and predictor scales."
 msgstr ""
+
+msgid "ANOVA tests use coded units."
+msgstr ""
+
+#, fuzzy
+msgid "Aliases: %s."
+msgstr "Beoordelaar: %s"
 
 msgid "Response Optimizer Settings"
 msgstr ""
 
-msgid "lower and upper bounds and target are"
+msgid ""
+"Bounds and targets that are not set manually are the observed minimum or "
+"maximum of the response."
+msgstr ""
+
+msgid ""
+"The lower and upper bounds, and the targets of the goals maximize and "
+"minimize, are estimated from data."
 msgstr ""
 
 #, fuzzy
-msgid "lower and upper bounds are"
+msgid "The lower and upper bounds are estimated from data."
 msgstr "Tolerantie: %s"
 
-#, fuzzy
-msgid "target is"
-msgstr "Doel"
-
-msgid "The %s estimated from data."
+msgid "The targets of the goals maximize and minimize are estimated from data."
 msgstr ""
 
-msgid "Response Optimizer Solution"
+msgid "Response Optimizer: Best Solution Found"
 msgstr ""
 
 msgid "%s fit"
+msgstr ""
+
+msgid ""
+"Search bounds use each factor's observed range; combinations may lie outside "
+"the sampled design region."
+msgstr ""
+
+msgid "Some optimization runs failed; the best solution found is shown."
+msgstr ""
+
+msgid ""
+"No acceptable setting was found. Very narrow feasible regions may be missed "
+"by the numerical search."
 msgstr ""
 
 #, fuzzy
@@ -330,11 +442,111 @@ msgid "Composite desirability"
 msgstr "Geschiktheid"
 
 msgid ""
-"One or more input parameters for continuous predictors are outside of the "
-"design space.\n"
-"                           Extrapolation beyond the design space might not "
-"be valid."
+"One or more settings are outside the observed factor ranges. Predictions "
+"involve extrapolation."
 msgstr ""
+
+msgid "Predicted Responses (Manual Predictor Values)"
+msgstr ""
+
+msgid "Predicted Responses (Best Solution Found)"
+msgstr ""
+
+msgid "Response"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Standard error"
+msgstr "Standaardfout"
+
+msgid "Lower"
+msgstr "Onder"
+
+msgid "%s%% CI"
+msgstr ""
+
+msgid "Upper"
+msgstr "Boven"
+
+msgid "%s%% PI"
+msgstr ""
+
+msgid "PI: prediction interval for a single new run."
+msgstr ""
+
+msgid ""
+"Intervals cannot be calculated when the model has no degrees of freedom for "
+"error."
+msgstr ""
+
+msgid ""
+"%1$s: predictions and optimization assume that the removed aliased terms "
+"(%2$s) have zero effects."
+msgstr ""
+
+msgid ""
+"Predictions are averaged over the blocks; the prediction interval excludes "
+"variation between blocks."
+msgstr ""
+
+msgid "Predictions are averaged over the blocks."
+msgstr ""
+
+msgid "Covariates are held at their mean."
+msgstr ""
+
+msgid ""
+"Some contrasts of the model are aliased, so the data cannot estimate the "
+"response at some settings (e.g., combinations of factor levels without "
+"runs). These settings are left out."
+msgstr ""
+
+msgid "Optimization did not converge. Check the response goals and bounds."
+msgstr ""
+
+msgid ""
+"The response optimizer cannot be used with this model: some contrasts are "
+"aliased, and it found no setting at which the data can estimate the response "
+"(e.g., when a factor is held constant within blocks, as the predictions are "
+"averaged over the blocks)."
+msgstr ""
+
+msgid ""
+"Not shown: the data cannot estimate the response at these settings, because "
+"some contrasts of the model are aliased (e.g., a combination of factor "
+"levels without runs)."
+msgstr ""
+
+msgid "%1$s: the lower bound (%2$s) is above the target (%3$s)."
+msgstr ""
+
+msgid "%1$s: the target (%2$s) is above the upper bound (%3$s)."
+msgstr ""
+
+msgid "%1$s: the lower bound (%2$s) is above the upper bound (%3$s)."
+msgstr ""
+
+msgid "%1$s: the target (%2$s) is outside the bounds (%3$s to %4$s)."
+msgstr ""
+
+msgid ""
+"The target of %1$s is outside its observed range (%2$s to %3$s), so "
+"predictions beyond that range have desirability 0. Set the bounds manually "
+"to allow them."
+msgstr ""
+
+#, fuzzy
+msgid "the intercept"
+msgstr "Intercept"
+
+msgid "Lack of fit"
+msgstr ""
+
+#, fuzzy
+msgid "Pure error"
+msgstr "Standaardfout"
 
 msgid "Model Summary"
 msgstr "Model Samenvatting"
@@ -346,8 +558,29 @@ msgstr ""
 msgid "Predictive %s"
 msgstr "Predictoren"
 
-msgid "The following aliased terms were removed: %s."
+msgid "%1$s (aliased with %2$s)"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The following aliased terms were removed; their effects are assumed to be "
+"zero: %s."
 msgstr "De volgende gealiaste termen zijn verwijderd: %s."
+
+#, fuzzy
+msgid "The following terms are aliased and were not estimated: %s."
+msgstr "De volgende gealiaste termen zijn verwijderd: %s."
+
+msgid ""
+"Some contrasts of the following terms are aliased and were not estimated: %s."
+msgstr ""
+
+msgid ""
+"Each of these factors has a level that only occurs in the same runs as a "
+"level of another of these factors (e.g., center points entered as a factor "
+"level): %s. To estimate one effect per factor, enter these factors as "
+"continuous predictors."
+msgstr ""
 
 msgid "Analysis of Variance"
 msgstr ""
@@ -366,6 +599,16 @@ msgstr "vg"
 msgid "Mean square"
 msgstr "Gemiddelde Kwadraat"
 
+msgid ""
+"Type I (sequential) sums of squares, whatever type is selected: the model "
+"has no degrees of freedom for error, so there are no F-tests."
+msgstr ""
+
+msgid ""
+"Type II sums of squares instead of the selected Type III: Type III sums of "
+"squares are not available when some coefficients are aliased."
+msgstr ""
+
 #, fuzzy
 msgid "Type I sums of squares."
 msgstr "Kwadratensom"
@@ -377,6 +620,26 @@ msgstr "Kwadratensom"
 #, fuzzy
 msgid "Type III sums of squares."
 msgstr "Kwadratensom"
+
+msgid "Center-point curvature is not modeled automatically."
+msgstr ""
+
+msgid "Pure error assumes that omitted predictors (%s) have no effect."
+msgstr ""
+
+#, fuzzy
+msgid "Factor Coding"
+msgstr "Factoriaal Ontwerp"
+
+#, fuzzy
+msgid "Factor"
+msgstr "Factoriaal Ontwerp"
+
+msgid "Low (−1)"
+msgstr ""
+
+msgid "High (+1)"
+msgstr ""
 
 msgid "Coded"
 msgstr "Gecodeerd"
@@ -396,11 +659,52 @@ msgstr "Term"
 msgid "Effect"
 msgstr "Effect"
 
+#, fuzzy
+msgid "%s%% CI for effect"
+msgstr "%s BI for Cp"
+
 msgid "Coefficient"
 msgstr "Coëfficiënt"
 
-msgid "Standard error"
-msgstr "Standaardfout"
+#, fuzzy
+msgid "%s%% CI for coefficient"
+msgstr "%s Coëfficiënten"
+
+msgid ""
+"Effect = 2 × coefficient: the change in the response when a term goes from "
+"its −1 to its +1 setting."
+msgstr ""
+
+msgid ""
+"Effect = 2 × coefficient with continuous predictors in coded (−1/+1) units. "
+"For discrete predictors the sign follows the level shown in the Discrete "
+"Predictor Levels table, which has contrast +1; the other level has contrast "
+"−1."
+msgstr ""
+
+msgid ""
+"Not shown for squared terms, discrete predictors with more than two levels, "
+"blocks, and covariates."
+msgstr ""
+
+msgid "SE, t and p refer to the uncoded coefficients."
+msgstr ""
+
+msgid "Levels without runs are left out of the model: %s."
+msgstr ""
+
+msgid ""
+"Confidence intervals cannot be calculated: the model has no degrees of "
+"freedom for error."
+msgstr ""
+
+msgid ""
+"Effects are not shown: coding the continuous predictors changes this model "
+"(e.g., an interaction or squared term without its main effects)."
+msgstr ""
+
+msgid "VIF is calculated without the aliased coefficients."
+msgstr ""
 
 msgid "Discrete Predictor Levels"
 msgstr "Discrete Niveaus voor Predictoren"
@@ -415,6 +719,25 @@ msgstr "Niveau"
 msgid "Regression equation in %s Units"
 msgstr "Regressievergelijking in %s Eenheden"
 
+msgid ""
+"Not shown: some contrasts of the model are aliased, so the coefficients of "
+"the equation are not unique (see the coefficients table)."
+msgstr ""
+
+msgid ""
+"Some contrasts of the model are aliased. Values left empty depend on which "
+"aliased contrasts are left out (e.g., on the order of the factor levels), so "
+"they are not shown."
+msgstr ""
+
+msgid ""
+"No effects to plot: some contrasts of the model are aliased, so no effect "
+"has a unique estimate."
+msgstr ""
+
+msgid "There are no effects to plot."
+msgstr ""
+
 msgid "Stepwise results"
 msgstr ""
 
@@ -424,15 +747,57 @@ msgstr ""
 msgid "Formula"
 msgstr ""
 
-msgid "Pareto Chart of Standardized Effects"
+msgid ""
+"AIC selection in coded units. Tests and intervals do not account for model "
+"selection."
+msgstr ""
+
+msgid ""
+"The model is saturated (no error degrees of freedom) and its effects are not "
+"available in uncoded units, because coding changes the model."
+msgstr ""
+
+msgid ""
+"The model is saturated (no error degrees of freedom). Lenth's method for "
+"assessing its effects applies to two-level factorial terms only, but the "
+"model has squared terms or terms of discrete factors with more than two "
+"levels."
+msgstr ""
+
+msgid ""
+"Lenth's method requires orthogonal two-level effects with equal precision."
+msgstr ""
+
+msgid ""
+"The model is saturated (no error degrees of freedom) and Lenth's pseudo "
+"standard error of its effects is zero, so the effects cannot be assessed."
+msgstr ""
+
+#, fuzzy
+msgid "Pareto Chart of Standardized Effects (α = .05)"
 msgstr "Pareto Figuur van Gestandaardiseerde Effecten"
+
+#, fuzzy
+msgid "Pareto Chart of Effects (Lenth screening, α = .05)"
+msgstr "Pareto Figuur van Gestandaardiseerde Effecten"
+
+#, fuzzy
+msgid "ME = %s"
+msgstr "UCL = %g"
 
 msgid "Standardized Effect"
 msgstr "Gestandaardiseerd Effect"
 
 #, fuzzy
-msgid "Normal Plot of Standardized Effects"
+msgid "Normal Plot of Standardized Effects (α = .05)"
 msgstr "Pareto Figuur van Gestandaardiseerde Effecten"
+
+#, fuzzy
+msgid "Normal Plot of Effects (Lenth screening, α = .05)"
+msgstr "Pareto Figuur van Gestandaardiseerde Effecten"
+
+msgid "Percent"
+msgstr "Percentage"
 
 msgid "Significant"
 msgstr ""
@@ -495,6 +860,22 @@ msgid ""
 "selection."
 msgstr ""
 
+msgid ""
+"Could not plot: some contrasts of the model are aliased, so the data cannot "
+"estimate the predicted response over this plot (averaged over the levels of "
+"the discrete predictors)."
+msgstr ""
+
+msgid ""
+"Continuous predictors that are not on the axes of a plot are held at their "
+"mean (see \"Slice at\" in the plot)."
+msgstr ""
+
+msgid ""
+"The prediction is averaged over the levels of the discrete factors and "
+"blocks (%s)."
+msgstr ""
+
 msgid "The analysis failed with the following error message: %s"
 msgstr "De analyse is mislukt met de volgende foutmelding: %s"
 
@@ -535,6 +916,9 @@ msgstr "Waarde"
 msgid "Please select a row in the design table."
 msgstr "Selecteer een rij in de ontwerptabel."
 
+msgid "This design uses the legacy block assignment."
+msgstr ""
+
 msgid "Cannote create designs with more than 100000 total runs."
 msgstr "Kan geen ontwerpen maken met meer dan 100000 totale series."
 
@@ -546,6 +930,9 @@ msgstr "Het ontwerp wordt pas geëxporteerd als 'Export ontwerp' is aangevinkt."
 
 msgid "The design is exported as '%1$s'."
 msgstr "Het ontwerp wordt geëxporteerd als '%1$s'."
+
+msgid "Blocks = %s"
+msgstr ""
 
 msgid ""
 "The selected design is a full factorial; no generators can be specified."
@@ -575,6 +962,15 @@ msgid ""
 "are: %3$s."
 msgstr ""
 
+msgid "Factor codes in worksheet order: %s."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"No aliasing among main effects and 2-factor interactions, except for the 2-"
+"factor interactions confounded with blocks."
+msgstr "Geen aliasing tussen hoofdeffecten en 2-factor interacties."
+
 msgid "No aliasing among main effects and 2-factor interactions."
 msgstr "Geen aliasing tussen hoofdeffecten en 2-factor interacties."
 
@@ -584,14 +980,28 @@ msgstr "Aliasstructuur"
 msgid "Factorial Design"
 msgstr "Factoriaal Ontwerp"
 
+msgid "%s (design)"
+msgstr ""
+
 msgid "Run Order"
 msgstr "Serie Volgorde"
 
 msgid "Standard Order"
 msgstr "Standaard Volgorde"
 
+#, fuzzy
+msgid "Block"
+msgstr "Basis blokken"
+
+#, fuzzy
+msgid "Replication"
+msgstr "Replicaties"
+
 msgid "Hard-to-change factors: %1$s"
 msgstr "Moeilijk te veranderen factoren: %1$s"
+
+msgid "Run order randomized with seed %1$s."
+msgstr ""
 
 #, fuzzy
 msgid "Continuous factors"
@@ -652,9 +1062,8 @@ msgstr "Cohen's Kappa voor Beoordelaar vs. Standaard"
 msgid "Appraiser"
 msgstr "Taxateur"
 
-#, fuzzy
-msgid "Cohen's kappa correlations summary"
-msgstr "Cohen's Kappa Correlatiesamenvatting"
+msgid "Correlations between appraisers' ratings"
+msgstr ""
 
 #, fuzzy
 msgid ""
@@ -679,6 +1088,11 @@ msgstr "Beoordelaar vs Standaard"
 msgid "Between appraisers"
 msgstr "Tussen Beoordelaars"
 
+msgid ""
+"Averaged over trials; trial k is the k-th row of an appraiser and part in "
+"the data."
+msgstr ""
+
 #, fuzzy
 msgid "Each appraiser vs standard"
 msgstr "Elke Beoordelaar vs Standaard"
@@ -693,21 +1107,8 @@ msgstr "Geinspecteerd"
 msgid "Matched"
 msgstr "Gematched"
 
-msgid "Percent"
-msgstr "Percentage"
-
-msgid "Lower"
-msgstr "Onder"
-
 msgid "Confidence interval of 95%%"
 msgstr "Betrouwbaarheidsinterval van 95%%"
-
-msgid "Upper"
-msgstr "Boven"
-
-#, fuzzy
-msgid "Invalid reference and/or results were inserted."
-msgstr "Er zijn ongeldige Referentie en/of Resultaten ingevoegd."
 
 msgid "Invalid values (NA) found in appraiser %s."
 msgstr "Ongeldige waarden (NA) gevonden in beoordelaar %s."
@@ -727,6 +1128,16 @@ msgstr "Mispercentage"
 
 msgid "False alarm rate"
 msgstr "Vals alarm percentage"
+
+msgid ""
+"The miss rate and false alarm rate need exactly two categories in the "
+"results and the standard."
+msgstr ""
+
+msgid ""
+"The results and the standard must have the same categories to calculate miss "
+"and false alarm rates."
+msgstr ""
 
 #, fuzzy
 msgid ""
@@ -752,13 +1163,39 @@ msgstr ""
 "Onaanvaardbaar: x < 80%% (effectiviteit), x > 5%% (mispercentage), x > 10%% "
 "(vals alarmpercentage)"
 
+msgid ""
+"Accept (good) category: %1$s. Miss rate: percentage of ratings of parts with "
+"standard %2$s that are %1$s. False alarm rate: percentage of ratings of "
+"parts with standard %1$s that are %2$s."
+msgstr ""
+
 #, fuzzy
 msgid "More than one measurement per operator required."
 msgstr "Meer dan 1 Meting per Operator vereist."
 
 #, fuzzy
-msgid "Kendall's tau is only available for numeric measurements."
+msgid ""
+"Each appraiser must rate each part, and each part the same number of times."
+msgstr ""
+"Ontwerp is niet in balans: niet elke operator heeft elk onderdeel gemeten. "
+"Gebruik niet-repliceerbare gauge r&R."
+
+msgid "Each appraiser must have exactly one row per part."
+msgstr ""
+
+msgid "Each part must have a single reference value."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Kendall's tau is only available for numeric or ordinal measurements, with "
+"the same order of the levels in every column."
 msgstr "Kendall's Tau is alleen beschikbaar voor numerieke metingen."
+
+msgid ""
+"Kendall's tau is only available for a numeric standard or an ordinal "
+"standard with the same order of the levels as the ratings."
+msgstr ""
 
 #, fuzzy
 msgid "Kendall's tau is only available for non-binary measurements."
@@ -766,6 +1203,22 @@ msgstr "Kendall's Tau is alleen beschikbaar voor non-binaire metingen."
 
 msgid "Operator"
 msgstr "Operator"
+
+msgid ""
+"Between appraisers: Kendall's tau-b over all combinations of the two "
+"appraisers' ratings of each part."
+msgstr ""
+
+msgid ""
+"Appraiser vs standard: Kendall's tau-b of each trial with the standard, "
+"averaged over trials."
+msgstr ""
+
+msgid "Order of the ordinal levels: %s."
+msgstr ""
+
+msgid "Agreement counts and totals must have compatible lengths."
+msgstr ""
 
 #, fuzzy
 msgid "%g (unacceptable)"
@@ -873,6 +1326,12 @@ msgstr ""
 #, fuzzy
 msgid "t-test not possible. No variance detected in Part(s) %s."
 msgstr "T-Toets niet mogelijk. Geen variantie gedetecteerd in onderdelen %s."
+
+msgid "Linearity requires at least 2 different reference values."
+msgstr ""
+
+msgid "The linearity slope could not be estimated from the reference values."
+msgstr ""
 
 msgid "Bias = %1$.2f %2$s %3$.2f * Reference value"
 msgstr ""
@@ -1039,14 +1498,14 @@ msgid "Number of distinct categories = %i"
 msgstr "Aantal verschillende categorieën = %i"
 
 #, fuzzy
-msgid "Study Variation is calculated as std. dev. <spam>&#215;</spam> %i"
+msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %i"
 msgstr ""
-"Studievariatie wordt berekend als Std. Afwijking <spam>&#215;</spam> %i"
+"Studievariatie wordt berekend als Std. Afwijking <span>&#215;</span> %i"
 
 #, fuzzy
-msgid "Study Variation is calculated as std. dev. <spam>&#215;</spam> %.2f"
+msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %.2f"
 msgstr ""
-"Studievariatie wordt berekend als Std. Afwijking <spam>&#215;</spam> %.2f"
+"Studievariatie wordt berekend als Std. Afwijking <span>&#215;</span> %.2f"
 
 #, fuzzy
 msgid ""
@@ -1069,14 +1528,14 @@ msgid "Two-way Analysis of Variance table without interaction"
 msgstr "Two-way ANOVA Tabel zonder Interactie"
 
 #, fuzzy
-msgid "Study variation is calculated as std. dev. <spam>&#215;</spam> %i"
+msgid "Study variation is calculated as std. dev. <span>&#215;</span> %i"
 msgstr ""
-"Studievariatie wordt berekend als Std. Afwijking <spam>&#215;</spam> %i"
+"Studievariatie wordt berekend als Std. Afwijking <span>&#215;</span> %i"
 
 #, fuzzy
-msgid "Study variation is calculated as std. dev. <spam>&#215;</spam> %.2f"
+msgid "Study variation is calculated as std. dev. <span>&#215;</span> %.2f"
 msgstr ""
-"Studievariatie wordt berekend als Std. Afwijking <spam>&#215;</spam> %.2f"
+"Studievariatie wordt berekend als Std. Afwijking <span>&#215;</span> %.2f"
 
 #, fuzzy
 msgid "Components of variation"
@@ -1119,6 +1578,12 @@ msgstr "Spreidingsdiagram van Operator  %1$s vs Operator %2$s"
 msgid "Matrix plot for operators"
 msgstr "Matrixfiguur voor Operators"
 
+msgid "Repeat"
+msgstr "Herhaal"
+
+msgid "Reprod"
+msgstr "Reprod"
+
 msgid "%% Study Variation"
 msgstr "%% Studievariatie"
 
@@ -1128,13 +1593,23 @@ msgstr ""
 msgid "%.2f"
 msgstr "%.2f"
 
-#, fuzzy
-msgid "Gauge r&R - nested"
-msgstr "Gauge r&R (Genest)"
+msgid ""
+"At least 2 operators are required. The operator variable has only one level."
+msgstr ""
 
 msgid ""
 "Unbalanced design. Some parts have more repeated measurements than others."
 msgstr ""
+
+#, fuzzy
+msgid "Unbalanced design. Some operators measured more parts than others."
+msgstr ""
+"Ontwerp is niet in balans: niet elke operator heeft elk onderdeel gemeten. "
+"Gebruik niet-repliceerbare gauge r&R."
+
+#, fuzzy
+msgid "Gauge r&R - nested"
+msgstr "Gauge r&R (Genest)"
 
 #, fuzzy
 msgid "Gauge r&R (non-replicable) report"
@@ -1183,11 +1658,24 @@ msgid "Operator %s"
 msgstr "Operator %s"
 
 #, fuzzy
-msgid ""
-"Design is not balanced: not all parts were measured the same number of times."
+msgid "At least one complete pair of measurements is required."
+msgstr "Ten minste één van de stadia bevat geen geldige metingen."
+
+msgid "Test-retest requires exactly two measurement columns."
 msgstr ""
-"Ontwerp is niet in balans: niet elke operator heeft elk onderdeel gemeten. "
-"Gebruik niet-repliceerbare gauge r&R."
+
+msgid "Each part must occupy one row with two measurements."
+msgstr ""
+
+msgid ""
+"Test-retest requires exactly two observed measurement sets or operators."
+msgstr ""
+
+msgid "Each part must have only one reading in each measurement set."
+msgstr ""
+
+msgid "Each part must have a reading in both measurement sets."
+msgstr ""
 
 #, fuzzy
 msgid "Scatterplot operators vs parts"
@@ -1199,6 +1687,11 @@ msgstr "Range Methode R Figuur"
 
 msgid "Range chart by part"
 msgstr "Range figuur per onderdeel"
+
+msgid ""
+"Enter a process std. dev. or a tolerance greater than zero to draw the "
+"traffic light chart."
+msgstr ""
 
 msgid "Run chart of parts"
 msgstr "Serie figuur van onderdelen"
@@ -1226,12 +1719,20 @@ msgstr "Proces Std. Dev."
 msgid "%%GRR of process std. dev."
 msgstr "%%GRR van Proces Std. Dev."
 
+msgid ""
+"Enter a process standard deviation greater than zero to calculate its "
+"percentage."
+msgstr ""
+
 msgid "Tolerance"
 msgstr "Tolerantie"
 
 #, fuzzy
 msgid "%%GRR of tolerance"
 msgstr "%%GRR van Tolerantie"
+
+msgid "Enter a tolerance greater than zero to calculate its percentage."
+msgstr ""
 
 msgid "Scatterplot of 1st measurement vs 2nd measurement"
 msgstr "Spreidingsdiagram van 1e meting vs 2e meting"
@@ -1353,6 +1854,10 @@ msgstr "Geen valide metingen in %s."
 msgid "Ref."
 msgstr ""
 
+#, fuzzy
+msgid "Observation"
+msgstr "Aantal defecten"
+
 msgid ""
 "The stage variable must have at least two levels to define training and test "
 "phases."
@@ -1385,14 +1890,6 @@ msgid ""
 "control limits. Points exceeding the UCL are flagged as out of control."
 msgstr ""
 
-#, fuzzy
-msgid "UCL = %s"
-msgstr "UCL = %g"
-
-#, fuzzy
-msgid "LCL = %s"
-msgstr "LCL = %g"
-
 msgid "Hotelling T²"
 msgstr ""
 
@@ -1411,12 +1908,6 @@ msgid ""
 "variables, observations, confidence level, control limits, and the "
 "determinant of the covariance matrix."
 msgstr ""
-
-#, fuzzy
-msgid "Removed %i observation(s) with missing values."
-msgstr ""
-"%i observatie(s) verwijderd die aan geen enkele subgroep waren toegewezen."
-"<br>"
 
 msgid "Phase"
 msgstr ""
@@ -1541,9 +2032,6 @@ msgstr "AIC"
 msgid "Detection Plot"
 msgstr "Detectie Figuur"
 
-msgid "log(%s)"
-msgstr "log(%s)"
-
 msgid ""
 "The detection plot failed with the following error message:\n"
 "%s"
@@ -1563,6 +2051,11 @@ msgstr "Horizontale asymptoten"
 msgid "Vertical asymptotes"
 msgstr "Verticale asymptoten"
 
+msgid ""
+"X-coordinates are on the natural-log scale, including entered values for "
+"vertical asymptotes."
+msgstr ""
+
 msgid "Label"
 msgstr "Label"
 
@@ -1572,17 +2065,13 @@ msgstr "<b><em>Waarschuwing.</em></b>"
 msgid "Probability of detecting %s"
 msgstr "Kans om %s te detecteren"
 
+msgid "log(%s)"
+msgstr "log(%s)"
+
 msgid "Subgroup size is >5, results may be biased. An s-chart is recommended."
 msgstr ""
 "Subgroepgrootte is >5, resultaten kunnen vertekend zijn. Een s-figuur wordt "
 "aanbevolen."
-
-msgid ""
-"All zero values have been replaced with a value equal to one-half of the "
-"smallest data point."
-msgstr ""
-"Alle nulwaarden zijn vervangen door een waarde gelijk aan de helft van het "
-"kleinste gegevenspunt."
 
 msgid "Process Capability Report"
 msgstr "Procesgeschiktheid Rapport"
@@ -1609,6 +2098,20 @@ msgstr "Gerapporteerd door: %s"
 msgid "Conclusion: %s"
 msgstr "Conclusie: %s"
 
+msgid "Capability of the process"
+msgstr "Geschiktheid van het proces"
+
+msgid "Probability plot"
+msgstr "Kansfiguur"
+
+#, fuzzy
+msgid "Process capability tables"
+msgstr "Procesgeschiktheid"
+
+#, fuzzy
+msgid "Some process capability estimates are unavailable"
+msgstr "Procesgeschiktheid"
+
 msgid "X-bar & %s control chart"
 msgstr "X-bar & %s controle figuur"
 
@@ -1628,6 +2131,12 @@ msgstr ""
 
 msgid "X-mR control chart"
 msgstr "X-mR controle figuur"
+
+msgid "Stage %1$s: %2$s"
+msgstr ""
+
+msgid "%1$s chart not shown. %2$s"
+msgstr ""
 
 msgid "Capability study"
 msgstr "Geschiktheidsstudie"
@@ -1725,9 +2234,6 @@ msgstr ""
 msgid "The mean is based on a historical value."
 msgstr ""
 
-msgid "Capability of the process"
-msgstr "Geschiktheid van het proces"
-
 msgid "No valid measurements detected."
 msgstr "Geen valide metingen gedetecteerd."
 
@@ -1791,15 +2297,15 @@ msgid "Log-logistic dist."
 msgstr "Lognormale verd."
 
 #, fuzzy
-msgid "Target = %g"
+msgid "Target = %s"
 msgstr "Tar. = %g"
 
 #, fuzzy
-msgid "LB = %g"
+msgid "LB = %s"
 msgstr "CL = %g"
 
 #, fuzzy
-msgid "UB = %g"
+msgid "UB = %s"
 msgstr "UCL = %g"
 
 #, fuzzy
@@ -1839,6 +2345,11 @@ msgid ""
 msgstr ""
 "Statistieken die als * worden weergegeven, zijn niet berekend omdat de "
 "relevante specificatiegrens niet is ingesteld of als grens is ingesteld."
+
+msgid ""
+"Confidence intervals for Cp and Cpk are not computed when a historical "
+"standard deviation is used."
+msgstr ""
 
 msgid "Process performance (total)"
 msgstr "Procesprestatie (totaal)"
@@ -1905,6 +2416,9 @@ msgstr "Vorm (%1$s)"
 msgid "Threshold"
 msgstr "Drempel"
 
+msgid "Distribution fit unavailable for stage %1$s: %2$s"
+msgstr ""
+
 msgid "Calculations based on %s distribution."
 msgstr "Berekeningen gebaseerd op %s verdeling."
 
@@ -1929,16 +2443,13 @@ msgstr ""
 msgid "The threshold is based on a historical value."
 msgstr ""
 
-msgid "Probability table and plot"
-msgstr "Kanstabel en figuur"
-
-msgid "Probability plot"
-msgstr "Kansfiguur"
-
 msgid ""
 "Probability plot and table for %s distribution are not implemented in "
 "Quality Control module. Please use the Distributions module."
 msgstr ""
+
+msgid "Probability table and plot"
+msgstr "Kanstabel en figuur"
 
 msgid ""
 "Need at least 2 measurements to calculate probability table/plot. %1$i "
@@ -1962,8 +2473,9 @@ msgstr "Std. dev. (%1$s)"
 msgid "AD"
 msgstr "AD"
 
+#, fuzzy
 msgid ""
-"The Anderson-Darling statistic A<i>D</i> is calculated against the %1$s "
+"The Anderson-Darling statistic (AD) is calculated against the %1$s "
 "distribution."
 msgstr ""
 "De Anderson-Darling statistiek A<i>D</i> wordt berekend tegen de %1$s "
@@ -2093,16 +2605,6 @@ msgstr ""
 msgid "Variables Charts for Individuals"
 msgstr "Variabele Figuren voor Individuen"
 
-msgid ""
-"Moving range length is larger than the number of observations\n"
-"                                                           in one of the "
-"stages."
-msgstr ""
-"De lengte van het voortschrijdende bereik is groter dan het aantal "
-"waarnemingen\n"
-"                                                           in een van de "
-"fasen."
-
 msgid "Variables Chart for Individuals Report"
 msgstr "Variabele Figuur voor Individuen Rapport"
 
@@ -2138,6 +2640,48 @@ msgstr "X-bar & %1$s controle figuur"
 msgid "Variables Chart for Subgroups Report"
 msgstr "Variabelen Figuur voor Subgroepen Rapport"
 
+msgid "Stage %s has no observations, so no control limits are shown for it."
+msgid_plural ""
+"Stages %s have no observations, so no control limits are shown for them."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"%1$s cannot be analysed: after leaving out its runs with a missing value, "
+"the factor %2$s has fewer than 2 levels left."
+msgid_plural ""
+"%1$s cannot be analysed: after leaving out its runs with a missing value, "
+"the factors %2$s have fewer than 2 levels left."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"%1$d run with a missing value of a predictor, block or covariate was left "
+"out of the analysis of all responses."
+msgid_plural ""
+"%1$d runs with a missing value of a predictor, block or covariate were left "
+"out of the analysis of all responses."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"%1$d run with a missing value of %2$s was left out of the analysis of this "
+"response."
+msgid_plural ""
+"%1$d runs with a missing value of %2$s were left out of the analysis of this "
+"response."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"The response optimizer cannot be used because the response %1$s could not be "
+"analysed, see its output."
+msgid_plural ""
+"The response optimizer cannot be used because the responses %1$s could not "
+"be analysed, see their output."
+msgstr[0] ""
+msgstr[1] ""
+
 #, fuzzy
 msgid "The following covariate was considered but not included: %1$s."
 msgid_plural "The following covariates were considered but not included: %1$s."
@@ -2153,14 +2697,63 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
+msgid ""
+"The Box-Cox transformation requires measurement + shift > 0, but %1$i "
+"measurement is smaller than or equal to -shift (%2$s). Increase the shift or "
+"use the Yeo-Johnson or Johnson transformation."
+msgid_plural ""
+"The Box-Cox transformation requires measurement + shift > 0, but %1$i "
+"measurements are smaller than or equal to -shift (%2$s). Increase the shift "
+"or use the Yeo-Johnson or Johnson transformation."
+msgstr[0] ""
+msgstr[1] ""
+
+#~ msgid "Test 4: Increasing variation"
+#~ msgstr "Toets 4: Toenemende variatie"
+
+#, fuzzy
+#~ msgid "Test 7: Slightly increasing variation"
+#~ msgstr "Toets 4: Toenemende variatie"
+
+#, fuzzy
+#~ msgid "Invalid reference and/or results were inserted."
+#~ msgstr "Er zijn ongeldige Referentie en/of Resultaten ingevoegd."
+
+#~ msgid ""
+#~ "All zero values have been replaced with a value equal to one-half of the "
+#~ "smallest data point."
+#~ msgstr ""
+#~ "Alle nulwaarden zijn vervangen door een waarde gelijk aan de helft van "
+#~ "het kleinste gegevenspunt."
+
+#, fuzzy
+#~ msgid "target is"
+#~ msgstr "Doel"
+
+#, fuzzy
+#~ msgid "Cohen's kappa correlations summary"
+#~ msgstr "Cohen's Kappa Correlatiesamenvatting"
+
+#, fuzzy
+#~ msgid ""
+#~ "Design is not balanced: not all parts were measured the same number of "
+#~ "times."
+#~ msgstr ""
+#~ "Ontwerp is niet in balans: niet elke operator heeft elk onderdeel "
+#~ "gemeten. Gebruik niet-repliceerbare gauge r&R."
+
+#~ msgid ""
+#~ "Moving range length is larger than the number of observations\n"
+#~ "                                                           in one of the "
+#~ "stages."
+#~ msgstr ""
+#~ "De lengte van het voortschrijdende bereik is groter dan het aantal "
+#~ "waarnemingen\n"
+#~ "                                                           in een van de "
+#~ "fasen."
+
 #~ msgid "ANOVA"
 #~ msgstr "ANOVA"
-
-#~ msgid "Repeat"
-#~ msgstr "Herhaal"
-
-#~ msgid "Reprod"
-#~ msgstr "Reprod"
 
 #~ msgid ""
 #~ "Parameter estimation failed. Values might be too extreme. Try a different "

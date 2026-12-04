@@ -28,7 +28,15 @@ doeResponseSurfaceMethodologyInternal <- function(jaspResults, dataset, options,
     design <- .doeRsmGenerateDesign(options, jaspResults)
     .doeRsmGenerateDesignTable(jaspResults, options, design)
 
-    .doeRsmExportDesign(options, design)
+    # export with the entered factor names: continuous factors follow the run order columns, discrete factors are last
+    nContinuous <- options[["numberOfContinuous"]]
+    nCategorical <- options[["numberOfCategorical"]]
+    # an empty table column arrives as list(), so unlist; without discrete factors their table can be empty
+    continuousNames <- as.character(unlist(options[["continuousVariables"]][[1L]][["values"]]))[seq_len(nContinuous)]
+    categoricalNames <- if (nCategorical > 0) as.character(unlist(options[["categoricalVariables"]][[1L]][["values"]]))[seq_len(nCategorical)] else character(0)
+    factorNames <- c(continuousNames, categoricalNames)
+    factorIndices <- c(2L + seq_len(nContinuous), ncol(design) - nCategorical + seq_len(nCategorical))
+    .doeRsmExportDesign(options, design, factorNames, factorIndices)
   }
 
 }
@@ -101,12 +109,13 @@ doeResponseSurfaceMethodologyInternal <- function(jaspResults, dataset, options,
     } else {
       tb[["centerpoints"]] <- designSpec[["centerpoints"]]
       tb[["baseBlocks"]]  <- designSpec[["blocks"]]
-      tb[["totalBlocks"]] <- designSpec[["blocks"]] * designSpec[["replicates"]]
+      # every replicate has its own blocks, as in the Block column of the design table; unblocked designs have one block
+      tb[["totalBlocks"]] <- if (designSpec[["blocks"]] > 1) designSpec[["blocks"]] * designSpec[["replicates"]] else 1
     }
   }
 
   tb$dependOn(options = c(
-    "numberOfContinuous", "numberOfCategorical", "selectedRow", "replicates", "selectedDesign2",
+    "numberOfContinuous", "continuousVariables", "numberOfCategorical", "selectedRow", "replicates", "selectedDesign2",
     "alphaType", "customAlphaValue", "centerPointType", "customCubeBlock", "customAxialBlock",
     "designType", "displayDesign", "categoricalNoLevels", "categoricalVariables"
   ))
@@ -162,14 +171,11 @@ doeResponseSurfaceMethodologyInternal <- function(jaspResults, dataset, options,
 
   tb$setData(design)
 
-  tb$dependOn(options = c("numberOfContinuous", "numberOfCategorical", "categoricalVariables",
+  tb$dependOn(options = c("numberOfContinuous", "continuousVariables", "numberOfCategorical", "categoricalVariables",
                           "selectedRow", "replicates", "selectedDesign2",
                           "alphaType", "customAlphaValue",
                           "centerPointType", "customCubeBlock", "customAxialBlock", "codedOutput",
                           "runOrder", "setSeed", "seed", "designType"))
-
-  if (!options[["codedOutput"]])
-    tb$dependOn(options = "continuousVariables")
 
   jaspResults[["designTable"]] <- tb
 
@@ -196,23 +202,31 @@ doeResponseSurfaceMethodologyInternal <- function(jaspResults, dataset, options,
     .doeRsmGenerateBoxBehnkenDesign(
       noContinuous         = options[["numberOfContinuous"]],
       centerPoints         = designSpec[["centerpoints"]],
+      replicates           = designSpec[["replicates"]],
       randomize            = FALSE
     )
   }
 
-  # fix run.order and std.order
+  design[["std.order"]] <- seq_len(nrow(design))
+
+  # expand over the discrete factors first, so that the run order is randomised over the whole design
+  if (options[["numberOfCategorical"]] > 0L)
+    design <- .doeRsmReplicateDesignForCategoricalVariables(design, .doeRsmCategorical2df(options[["categoricalVariables"]]))
+
+  # fix run.order
   if (options[["setSeed"]]) {
     jaspBase::.setSeedJASP(options)
   } else {
     set.seed(123)
   }
-  design[["run.order"]] <- sample(seq_len(nrow(design)))
-  design[["std.order"]] <- seq_len(nrow(design))
+  runOrder <- sample(seq_len(nrow(design)))
+  # a block is a batch or time period: randomise within each block, the blocks run one after another
+  # (rank by block, then by the random draw; also over the discrete factor levels, which share the blocks)
+  if (!is.null(design[["Block"]]))
+    runOrder <- order(order(design[["Block"]], runOrder))
+  design[["run.order"]] <- runOrder
 
   design <- .doeResponseSurfaceSetDisplayOrder(options, design)
-
-  if (options[["numberOfCategorical"]] > 0L)
-    design <- .doeRsmReplicateDesignForCategoricalVariables(design, .doeRsmCategorical2df(options[["categoricalVariables"]]))
 
   if (!options[["codedOutput"]])
     design <- .doeRsmDecodeDesign(design, options)
@@ -248,7 +262,7 @@ doeResponseSurfaceMethodologyInternal <- function(jaspResults, dataset, options,
   return(design)
 }
 
-.doeRsmGenerateBoxBehnkenDesign <- function(noContinuous, centerPoints, randomize = FALSE) {
+.doeRsmGenerateBoxBehnkenDesign <- function(noContinuous, centerPoints, replicates = 1, randomize = FALSE) {
 
   block <- if (noContinuous == 4 | noContinuous == 5) TRUE else FALSE
 
@@ -264,6 +278,22 @@ doeResponseSurfaceMethodologyInternal <- function(jaspResults, dataset, options,
   if (block) {
     blockIndex <- which(colnames(design) == "Block")
     design <- cbind(design[,-blockIndex], "Block" = design$Block)
+  }
+
+  if (replicates > 1) {
+    # repeat the whole design (incl. centre points) once per replicate. Replicates are not blocks: unblocked designs get no
+    # Block column, blocked designs get their own blocks in each replicate (as in the factorial design)
+    baseBlock <- if (block) as.integer(as.character(design[["Block"]]))
+    design <- do.call(rbind, lapply(seq_len(replicates), function(i) {
+      replicate <- design
+      if (block)
+        replicate[["Block"]] <- baseBlock + (i - 1L) * max(baseBlock)
+      replicate[["Replication"]] <- i
+      replicate
+    }))
+    if (block)
+      design[["Block"]] <- factor(design[["Block"]])
+    rownames(design) <- NULL
   }
 
   return(design)
@@ -292,7 +322,6 @@ doeResponseSurfaceMethodologyInternal <- function(jaspResults, dataset, options,
 
   for (i in 2L:nrow(categoricalCombinations)) {
     toAdd <- cbind(design, unrowname(categoricalCombinations[rep(i, nrow(design)), , drop = FALSE]))
-    toAdd[["run.order"]] <- toAdd[["run.order"]] + nr * (i - 1L)
     toAdd[["std.order"]] <- toAdd[["std.order"]] + nr * (i - 1L)
 
     designCombined <- rbind(designCombined, toAdd)
@@ -335,8 +364,10 @@ doeResponseSurfaceMethodologyInternal <- function(jaspResults, dataset, options,
                                     "custom"       = options[["customAlphaValue"]]
     )
   } else { # boxBehnkenDesign
-    if (options[["centerPointType"]] == "custom")
+    if (options[["centerPointType"]] == "custom") {
+      designSpec[["runs"]] <- designSpec[["runs"]] + designSpec[["blocks"]] * (options[["customCubeBlock"]] - designSpec[["centerpoints"]])
       designSpec[["centerpoints"]]  <- options[["customCubeBlock"]]
+    }
   }
 
   # This would be better, but it does not work because the QML tableview values do not update properly
@@ -379,7 +410,7 @@ doeResponseSurfaceMethodologyInternal <- function(jaspResults, dataset, options,
 
 }
 
-.doeRsmExportDesign <- function(options, design) {
+.doeRsmExportDesign <- function(options, design, factorNames = NULL, factorIndices = NULL) {
 
   outpath <- options[["exportDesignFile"]]
   if (identical(outpath, "") || !options[["actualExporter"]])
@@ -393,9 +424,16 @@ doeResponseSurfaceMethodologyInternal <- function(jaspResults, dataset, options,
 
   out_design <- as.data.frame(design)
   colnames(out_design)[1:2] <- c("RunOrder", "StandardOrder")
-  out_design[["Response"]] <- ""
+  if (is.null(factorNames)) {
+    out_design[["Response"]] <- ""
+  } else {
+    out_design <- cbind(out_design, Response = rep("", nrow(out_design)))
+    otherIndices <- setdiff(seq_len(ncol(out_design)), factorIndices)
+    priorityNames <- make.unique(c(jaspBase::decodeColNames(factorNames), names(out_design)[otherIndices]))
+    names(out_design)[c(factorIndices, otherIndices)] <- priorityNames
+  }
 
-  utils::write.csv(x = out_design, file = options[["exportDesignFile"]], row.names = FALSE, quote = FALSE)
+  utils::write.csv(x = out_design, file = options[["exportDesignFile"]], row.names = FALSE)
 
 }
 

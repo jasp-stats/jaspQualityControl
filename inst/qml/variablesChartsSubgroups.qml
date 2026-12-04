@@ -69,9 +69,9 @@ Form
 			name:								"stagesLongFormat"
 			id:									stagesLongFormat
 			title:								qsTr("Stages")
+			info:									qsTr("Column that assigns a stage to each subgroup. A new stage starts each time the stage value changes from one row to the next, so a recurring value (e.g., A, B, A) forms separate stages, plotted in row order and each with its own limits and estimates.") + " " + qsTr("Moving ranges do not span a stage change.") + " " + qsTr("Only the first specified stage of each subgroup is considered.")
 			singleVariable:						true
 			allowedColumns:						["nominal"]
-			info:								qsTr("A column that splits the analysis into multiple stages by assigning a stage to each subgroup. Only the first specified stage of each subgroup is considered.")
 		}
 	}
 
@@ -112,9 +112,9 @@ Form
 			name:								"stagesWideFormat"
 			id:									stagesWideFormat
 			title:								qsTr("Stages")
+			info:									qsTr("Column that assigns a stage to each subgroup. A new stage starts each time the stage value changes from one row to the next, so a recurring value (e.g., A, B, A) forms separate stages, plotted in row order and each with its own limits and estimates.") + " " + qsTr("Moving ranges do not span a stage change.") + " " + qsTr("Only one stage per subgroup (row) is possible.")
 			singleVariable:						true
 			allowedColumns:						["nominal"]
-			info:								qsTr("A column that splits the analysis into multiple stages by assigning a stage to each subgroup. Only one stage per subgroup (row) is possible.")
 		}
 	}
 

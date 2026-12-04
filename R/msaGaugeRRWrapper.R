@@ -19,12 +19,14 @@
 
 #' Type 2 and 3 Gauge r&R Study
 #'
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 msaGaugeRR <- function(
           data = NULL,
           version = "1",
           anova = TRUE,
           anovaAlphaForInteractionRemoval = 0.05,
-          anovaModelType = "fixedEffect",
+          anovaModelType = "randomEffect",
           dataFormat = "longFormat",
           historicalSdValue = 3,
           measurementLongFormat = list(types = list(), value = ""),
@@ -74,16 +76,16 @@ msaGaugeRR <- function(
           rule2Value = 7,
           rule3 = TRUE,
           rule3Value = 7,
-          rule4 = TRUE,
-          rule4Value = 2,
+          rule4 = FALSE,
+          rule4Value = 14,
           rule5 = TRUE,
-          rule5Value = 15,
-          rule6 = TRUE,
-          rule6Value = 8,
-          rule7 = FALSE,
-          rule7Value = 4,
-          rule8 = FALSE,
-          rule8Value = 14,
+          rule5Value = 2,
+          rule6 = FALSE,
+          rule6Value = 4,
+          rule7 = TRUE,
+          rule7Value = 15,
+          rule8 = TRUE,
+          rule8Value = 8,
           scatterPlot = FALSE,
           scatterPlotFitLine = FALSE,
           scatterPlotOriginLine = FALSE,
@@ -95,9 +97,15 @@ msaGaugeRR <- function(
           trafficLightChart = FALSE,
           type3 = FALSE,
           varianceComponentsGraph = TRUE,
-          xBarChart = FALSE) {
+          xBarChart = FALSE,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to msaGaugeRR must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("msaGaugeRR has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

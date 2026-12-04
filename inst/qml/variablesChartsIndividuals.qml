@@ -24,10 +24,10 @@ Form
 		+ "- " + qsTr("Test 1: Beyond limit - one point beyond the control limits (sporadic issue).") + "\n"
 		+ "- " + qsTr("Test 2: Shift - seven consecutive points above or below the central line (mean shift).") + "\n"
 		+ "- " + qsTr("Test 3: Trend - a run up or down of seven consecutive points (trend).") + "\n"
-		+ "- " + qsTr("Test 4: Increasing variation - two out of three consecutive points beyond the warning (two sigma) limits (increasing variation).") + "\n"
-		+ "- " + qsTr("Test 5: Reducing variation - hugging the central line: 15 consecutive points within the one sigma limits (reducing variation).") + "\n"
-		+ "- " + qsTr("Test 6: Bimodal distribution - eight consecutive points beyond the one sigma limits, regardless of which side of the central line (bimodal distribution).") + "\n\n"
-		+ qsTr("Only tests 1, 2, 3 and 8 are applied to the moving range chart.") + "\n"
+		+ "- " + qsTr("Test 5: Beyond 2 sigma, same side - two out of three consecutive points beyond the warning (two sigma) limits, on the same side of the central line (shift).") + "\n"
+		+ "- " + qsTr("Test 7: Reducing variation - hugging the central line: 15 consecutive points within the one sigma limits (reducing variation).") + "\n"
+		+ "- " + qsTr("Test 8: Bimodal distribution - eight consecutive points beyond the one sigma limits, regardless of which side of the central line (bimodal distribution).") + "\n\n"
+		+ qsTr("Only tests 1, 2, 3 and 4 are applied to the moving range chart.") + "\n"
 		+ "\n---\n## " + qsTr("References") + "\n"
 		+ "- Duncan, A. J. (1986). Quality control and industrial statistics. Richard D. Irwin, Inc.\n"
 		+ "- Automotive Industry Action Group (2005). Statistical process control (SPC) – Reference manual (2nd ed.). AIAG.\n"
@@ -65,9 +65,9 @@ Form
 		{
 			name:								"stage"
 			title:								qsTr("Stage")
+			info:									qsTr("Column that assigns a stage to each subgroup. A new stage starts each time the stage value changes from one row to the next, so a recurring value (e.g., A, B, A) forms separate stages, plotted in row order and each with its own limits and estimates.") + " " + qsTr("Moving ranges do not span a stage change.")
 			singleVariable:						true
 			allowedColumns:						["nominal"]
-			info:								qsTr("A column that splits the analysis into multiple stages.")
 		}
 	}
 

@@ -19,6 +19,9 @@
 
 #' Rare Event Charts
 #'
+#' @param stage, Column that assigns a stage to each subgroup. A new stage starts each time the stage value changes from one row to the next, so a recurring value (e.g., A, B, A) forms separate stages, plotted in row order and each with its own limits and estimates.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 rareEventCharts <- function(
           data = NULL,
           version = "1",
@@ -58,8 +61,8 @@ rareEventCharts <- function(
           rule2Value = 9,
           rule3 = FALSE,
           rule3Value = 6,
-          rule8 = FALSE,
-          rule8Value = 14,
+          rule4 = FALSE,
+          rule4Value = 14,
           rule9 = FALSE,
           rule9Value = 3,
           stage = list(types = list(), value = ""),
@@ -69,9 +72,15 @@ rareEventCharts <- function(
           tChartHistoricalParametersScale = 2,
           tChartHistoricalParametersWeibullShape = 2,
           testSet = "jaspDefault",
-          variable = list(types = list(), value = "")) {
+          variable = list(types = list(), value = ""),
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to rareEventCharts must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("rareEventCharts has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

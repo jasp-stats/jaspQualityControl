@@ -52,7 +52,7 @@ msaGaugeLinearityInternal <- function(jaspResults, dataset, options, ...) {
   tablesAndGraphs <- createJaspContainer(gettext("Linearity and bias"))
 
   tableGaugeBias <- createJaspTable(title = gettext("Gauge bias"))
-  tableGaugeBias$info <- gettext("Per part: the reference values, the mean per reference value, the bias per reference value, and a t-test of the bias against zero.")
+  tableGaugeBias$info <- gettext("Per part: the reference values, the mean per reference value, the bias per reference value, and a t-test of the bias against zero, using the standard deviation of that part's measurements. The Total row tests the average bias against zero using the pooled within-part standard deviation (repeatability), with degrees of freedom equal to the number of measurements minus the number of parts.")
   tableGaugeBias$addColumnInfo(name = "part",  title = gettext("Part"), type = "string")
   tableGaugeBias$addColumnInfo(name = "referenceValue",  title = gettext("Reference value"), type = "number")
   tableGaugeBias$addColumnInfo(name = "observedMean", title = gettext("Observed mean"), type = "number")
@@ -88,14 +88,55 @@ msaGaugeLinearityInternal <- function(jaspResults, dataset, options, ...) {
   plotProcessVar$info <- gettext("The percentage of linearity and bias relative to the process variation.")
 
 
+  regressionError <- NULL
+  if (ready) {
+    # Error conditions
+    if (length(dataset[[measurements]]) < 2) {
+      tableRegression$setError(gettextf("t-test requires more than 1 measurement. %1$i valid measurement(s) detected in %2$s.", length(dataset[[measurements]]), measurements))
+      return(tableRegression)
+    }
+    nReferences <- length(unique(dataset[[standards]]))
+    if (nReferences != length(unique(dataset[[parts]]))) {
+      tableRegression$setError(gettextf("Every unique part must have one corresponding reference value. %1$i reference values were found for %2$s unique parts.", nReferences, length(unique(dataset[[parts]]))))
+      return(tableRegression)
+    }
+    if (any(table(dataset[[parts]]) < 2)) {
+      singleMeasurementParts <- paste(names(which(table(dataset[[parts]]) < 2)), collapse = ", ")
+      tableRegression$setError(gettextf("t-test requires more than 1 measurement per part. Less than 2 valid measurement(s) detected in Part(s) %s.", singleMeasurementParts))
+      return(tableRegression)
+    }
+    variancePerPart <- tapply(dataset[[measurements]], dataset[[parts]], var)
+    if (any(variancePerPart == 0)) {
+      noVarParts <- paste(names(which(variancePerPart == 0)), collapse = ", ")
+      tableRegression$setError(gettextf("t-test not possible. No variance detected in Part(s) %s.", noVarParts))
+      return(tableRegression)
+    }
+
+    rawBiases <- dataset[[measurements]] - dataset[[standards]]
+    biasPlotDf <- data.frame("Bias" = rawBiases, "Ref" = dataset[[standards]])
+    if (nReferences < 2) {
+      regressionError <- gettext("Linearity requires at least 2 different reference values.")
+    } else {
+      regressionFitRaw <- lm(Bias ~ Ref, biasPlotDf)
+      if (regressionFitRaw$rank < 2)
+        regressionError <- gettext("The linearity slope could not be estimated from the reference values.")
+    }
+  }
+
+  linearityEstimable <- is.null(regressionError)
+  if (!linearityEstimable)
+    tableRegression$setError(regressionError)
+
   if (options[["biasTable"]])
     tablesAndGraphs[["tableGaugeBias"]] <- tableGaugeBias
 
 
   if (options[["linearityTable"]]) {
     tablesAndGraphs[["tableRegression"]] <- tableRegression
-    tablesAndGraphs[["tableEquation"]] <- tableEquation
-    tablesAndGraphs[["tableGaugeLinearity"]] <- tableGaugeLinearity
+    if (linearityEstimable) {
+      tablesAndGraphs[["tableEquation"]] <- tableEquation
+      tablesAndGraphs[["tableGaugeLinearity"]] <- tableGaugeLinearity
+    }
   }
 
   if (options[["linearityAndBiasPlot"]])
@@ -107,32 +148,13 @@ msaGaugeLinearityInternal <- function(jaspResults, dataset, options, ...) {
   if (!ready)
     return(tablesAndGraphs)
 
-  # Error conditions
-  if (length(dataset[[measurements]]) < 2) {
-    tableRegression$setError(gettextf("t-test requires more than 1 measurement. %1$i valid measurement(s) detected in %2$s.", length(dataset[[measurements]]), measurements))
-    return(tableRegression)
-  }
-  if (length(unique(dataset[[standards]])) != length(unique(dataset[[parts]]))) {
-    tableRegression$setError(gettextf("Every unique part must have one corresponding reference value. %1$i reference values were found for %2$s unique parts.", length(unique(dataset[[standards]])), length(unique(dataset[[parts]]))))
-    return(tableRegression)
-  }
-  if (any(table(dataset[[parts]]) < 2)) {
-    singleMeasurementParts <- paste(names(which(table(dataset[[parts]]) < 2)), collapse = ", ")
-    tableRegression$setError(gettextf("t-test requires more than 1 measurement per part. Less than 2 valid measurement(s) detected in Part(s) %s.", singleMeasurementParts))
-    return(tableRegression)
-  }
-  variancePerPart <- tapply(dataset[[measurements]], dataset[[parts]], var)
-  if (any(variancePerPart == 0)) {
-    noVarParts <- paste(names(which(variancePerPart == 0)), collapse = ", ")
-    tableRegression$setError(gettextf("t-test not possible. No variance detected in Part(s) %s.", noVarParts))
-    return(tableRegression)
-  }
-
   partsVec <- c()
   refsVec <- c()
   observedMeansVec <- c()
   biasesVec <- c()
   pValuesVec <- c()
+  nVec <- c()
+  varVec <- c()
   for (part in unique(dataset[[parts]])) {
     currentData <- dataset[dataset[[parts]] == part,]
     currentRef <- unique(currentData[[standards]]) # Check above establishes that length == 1
@@ -145,6 +167,8 @@ msaGaugeLinearityInternal <- function(jaspResults, dataset, options, ...) {
     observedMeansVec <- c(observedMeansVec, currentMean)
     biasesVec <- c(biasesVec, currentBias)
     pValuesVec <- c(pValuesVec, currentPVal)
+    nVec <- c(nVec, nrow(currentData))
+    varVec <- c(varVec, var(currentData[[measurements]]))
   }
 
   biasDf <- data.frame("Part" = partsVec,
@@ -153,56 +177,77 @@ msaGaugeLinearityInternal <- function(jaspResults, dataset, options, ...) {
                        "Bias" = biasesVec,
                        "pvalue" = pValuesVec)
 
-  rawBiases <- dataset[[measurements]] - dataset[[standards]]
   meanBias <- mean(rawBiases)
-
-  biasPlotDf <- data.frame("Bias" = rawBiases, "Ref" = dataset[[standards]])
   biasPlotMeanDf <- data.frame("meanBias" = biasesVec, "Ref" = refsVec)
-  regressionFitRaw <- lm(Bias ~ Ref, biasPlotDf)
-  regressionFit <- summary(regressionFitRaw)
 
-  totalBiasPValueModel <- car::linearHypothesis(regressionFitRaw, c("(Intercept)" = 1, "reference" = mean(biasPlotDf[["Ref"]])))
-  totalBiasPValue <- totalBiasPValueModel[["Pr(>F)"]][2]
-  regressionFitConstant <- regressionFit$coefficients[1]
-  regressionFitSlope <- regressionFit$coefficients[2]
-  coefficients <- c(regressionFitConstant, regressionFitSlope)
-  coefficientsSE <- regressionFit$coefficients[c(3,4)]
-  regressionFitTvalues <- regressionFit$coefficients[c(5,6)]
-  regressionFitPvalues <- regressionFit$coefficients[c(7,8)]
-  regressionFitSigma <- regressionFit$sigma
-  regressionFitRsq <- regressionFit$r.squared
-  plusOrMin <- if (regressionFitSlope > 0) "+" else "-"
-  regressionEquation <- gettextf("Bias = %1$.2f %2$s %3$.2f * Reference value", regressionFitConstant, plusOrMin, abs(regressionFitSlope))
+  # t-test of the average bias against the repeatability (pooled within-reference SD), as in AIAG/Minitab;
+  # the regression residual SD would also contain lack of fit (e.g. curvature) of the bias line
+  pooledDf <- sum(nVec - 1)
+  pooledSd <- sqrt(sum((nVec - 1) * varVec) / pooledDf)
+  totalBiasT <- meanBias / (pooledSd / sqrt(sum(nVec)))
+  totalBiasPValue <- 2 * pt(-abs(totalBiasT), pooledDf)
+
+  fitBand <- NULL
+  if (linearityEstimable) {
+    regressionFit <- summary(regressionFitRaw)
+    # index by name: summary() drops the rows of aliased coefficients
+    coefficientsMatrix <- regressionFit$coefficients[c("(Intercept)", "Ref"), , drop = FALSE]
+    coefficients <- unname(coefficientsMatrix[, "Estimate"])
+    regressionFitConstant <- coefficients[1]
+    regressionFitSlope <- coefficients[2]
+    coefficientsSE <- unname(coefficientsMatrix[, "Std. Error"])
+    regressionFitTvalues <- unname(coefficientsMatrix[, "t value"])
+    regressionFitPvalues <- unname(coefficientsMatrix[, "Pr(>|t|)"])
+    regressionFitSigma <- regressionFit$sigma
+    regressionFitRsq <- regressionFit$r.squared
+    plusOrMin <- if (regressionFitSlope > 0) "+" else "-"
+    regressionEquation <- gettextf("Bias = %1$.2f %2$s %3$.2f * Reference value", regressionFitConstant, plusOrMin, abs(regressionFitSlope))
+    fitBand <- predict(regressionFitRaw, data.frame("Ref" = range(biasPlotDf$Ref)), interval = "confidence")
+  }
+
+  # y limits: min bias to 2 x max bias. These cut off the biases, the zero line or the confidence band of the fitted line
+  # (the ggplot then refits the line to the remaining points) when e.g. all biases are on one side of zero or the max bias is
+  # (close to) zero: in that case use pretty breaks over the biases, zero and the band. The band is widest at the ends of Ref.
+  yNeeded <- c(0, biasPlotDf$Bias, fitBand)
+  yBreaks <- ggplot2::waiver()
+  yLimits <- c(min(biasPlotDf$Bias, na.rm = TRUE), max(biasPlotDf$Bias, na.rm = TRUE) * 2)
+  if (min(yNeeded, na.rm = TRUE) < yLimits[1] || max(yNeeded, na.rm = TRUE) > yLimits[2]) {
+    yBreaks <- jaspGraphs::getPrettyAxisBreaks(yNeeded)
+    yLimits <- range(yBreaks)
+  }
 
   plotBiasPlotObject <- ggplot2::ggplot() +
     ggplot2::geom_hline(yintercept = 0, lty = 2, color = "grey") +
-    ggplot2::geom_smooth(data = biasPlotDf, mapping = ggplot2::aes(x = Ref, y = Bias), method = "lm", color = "red") +
+    (if (linearityEstimable) ggplot2::geom_smooth(data = biasPlotDf, mapping = ggplot2::aes(x = Ref, y = Bias), method = "lm", color = "red")) +
     ggplot2::scale_x_continuous(name = gettext("Reference")) +
     ggplot2::geom_point(data = biasPlotDf, mapping = ggplot2::aes(x = Ref, y = Bias), size = 4, shape = "X") +
     ggplot2::geom_point(data = biasPlotMeanDf, mapping = ggplot2::aes(x = Ref, y = meanBias), fill = "red", shape = 21, col = "black", size = 4) +
-    ggplot2::scale_y_continuous(limits = c(min(biasPlotDf$Bias, na.rm = TRUE), max(biasPlotDf$Bias, na.rm = TRUE) * 2)) +
+    ggplot2::scale_y_continuous(breaks = yBreaks, limits = yLimits) +
     jaspGraphs::geom_rangeframe() +
     jaspGraphs::themeJaspRaw()
 
   plotBias$plotObject <- plotBiasPlotObject
 
-  tableRegression$setData(list(
-    "predictor" = c("Intercept", "Slope"),
-    "coefficient" = coefficients,
-    "Tvalues" = regressionFitTvalues,
-    "SEcoefficient" = coefficientsSE,
-    "pvalue" = regressionFitPvalues))
+  if (linearityEstimable) {
+    tableRegression$setData(list(
+      "predictor" = c("Intercept", "Slope"),
+      "coefficient" = coefficients,
+      "Tvalues" = regressionFitTvalues,
+      "SEcoefficient" = coefficientsSE,
+      "pvalue" = regressionFitPvalues))
 
-  regressionEquationRow <- data.frame(formula = regressionEquation)
-  tableEquation$addRows(regressionEquationRow)
+    regressionEquationRow <- data.frame(formula = regressionEquation)
+    tableEquation$addRows(regressionEquationRow)
+
+    gaugeLinearityDataList <- list("S" = regressionFitSigma,
+                                   "rsq" = regressionFitRsq)
+  }
 
   gaugeBiasDataList <- list("part" = c(biasDf[["Part"]], gettext("Total")),
                             "referenceValue" = biasDf[["Ref"]],
                             "observedMean" = biasDf[["ObservedMean"]],
                             "bias" = c(biasDf[["Bias"]], meanBias),
                             "pvalue" = c(biasDf[["pvalue"]], totalBiasPValue))
-  gaugeLinearityDataList <- list("S" = regressionFitSigma,
-                                 "rsq" = regressionFitRsq)
 
 
   if (options[["manualProcessVariation"]]) {
@@ -210,15 +255,19 @@ msaGaugeLinearityInternal <- function(jaspResults, dataset, options, ...) {
     percentBiasTotal <- abs(meanBias) / options[["manualProcessVariationValue"]] * 100
     gaugeBiasDataList[["percentBias"]] <- c(percentBiasParts, percentBiasTotal)
 
-    linearity <- abs(regressionFitSlope) * options[["manualProcessVariationValue"]]
-    percentLin <- (linearity / options[["manualProcessVariationValue"]]) * 100
+    plotProcessVarDf <- data.frame("Source" = factor(x = "Bias", levels = c("Linearity", "Bias")),
+                                   "Percent" = percentBiasTotal)
+    if (linearityEstimable) {
+      linearity <- abs(regressionFitSlope) * options[["manualProcessVariationValue"]]
+      percentLin <- (linearity / options[["manualProcessVariationValue"]]) * 100
 
-    gaugeLinearityDataList[["linearity"]] <- linearity
-    gaugeLinearityDataList[["percentLin"]] <- percentLin
+      gaugeLinearityDataList[["linearity"]] <- linearity
+      gaugeLinearityDataList[["percentLin"]] <- percentLin
 
-    plotProcessVarDf <- data.frame("Source" = factor(x = c("Linearity", "Bias"), levels = c("Linearity", "Bias")),
-                                   "Percent" = c(percentLin, percentBiasTotal)
-    )
+      plotProcessVarDf <- data.frame("Source" = factor(x = c("Linearity", "Bias"), levels = c("Linearity", "Bias")),
+                                     "Percent" = c(percentLin, percentBiasTotal)
+      )
+    }
     yBreaks <- jaspGraphs::getPrettyAxisBreaks(c(0, plotProcessVarDf[["Percent"]]))
     yLimits <- range(yBreaks)
 
@@ -233,7 +282,8 @@ msaGaugeLinearityInternal <- function(jaspResults, dataset, options, ...) {
   }
 
   tableGaugeBias$setData(gaugeBiasDataList)
-  tableGaugeLinearity$setData(gaugeLinearityDataList)
+  if (linearityEstimable)
+    tableGaugeLinearity$setData(gaugeLinearityDataList)
 
   return(tablesAndGraphs)
 }

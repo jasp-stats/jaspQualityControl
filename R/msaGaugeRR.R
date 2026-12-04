@@ -192,7 +192,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
       plots[[plotIndexCounter]] <- .controlChart(dataset = dataset[c(measurements, operators)], ruleList = ruleList2,
                                                 plotType = "R", stages = operators,
                                                 xAxisLabels = dataset[[parts]],
-                                                stagesSeparateCalculation = FALSE)$plotObject
+                                                stagesSeparateCalculation = FALSE, stagesAsRuns = FALSE)$plotObject
       plotIndexCounter <- plotIndexCounter + 1
     }
     if (options[["reportMeasurementsByOperatorPlot"]]) {
@@ -203,7 +203,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
       plots[[plotIndexCounter]] <- .controlChart(dataset = dataset[c(measurements, operators)], ruleList = ruleList1,
                                                 plotType = "xBar", xBarSdType = "r", stages = operators,
                                                 xAxisLabels = dataset[[parts]],
-                                                stagesSeparateCalculation = FALSE)$plotObject
+                                                stagesSeparateCalculation = FALSE, stagesAsRuns = FALSE)$plotObject
       plotIndexCounter <- plotIndexCounter + 1
     }
     if (options[["reportPartByOperatorPlot"]]) {
@@ -258,16 +258,15 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
     }
 
     # R chart by operator
-    if (options[["rChart"]] && is.null(jaspResults[["rChart"]])) {
+    if (options[["rChart"]] && !options[["type3"]] && is.null(jaspResults[["rChart"]])) {
       jaspResults[["rChart"]] <- createJaspContainer(gettext("Range chart by operator"))
       jaspResults[["rChart"]]$position <- 3
-      jaspResults[["rChart"]]$dependOn(c("rChart", "gaugeRRmethod", "anovaGaugeReport", "measurementLongFormat",
-                                         "measurementsWideFormat", "report", .getDependenciesControlChartRules()))
+      jaspResults[["rChart"]]$dependOn(.msaGaugeRRChartByOperatorDependencies("rChart"))
       jaspResults[["rChart"]][["plot"]] <- createJaspPlot(title = gettext("Range chart by operator"), width = 1200, height = 500)
       if (ready) {
         rChart <- .controlChart(dataset = dataset[c(measurements, operators)], plotType = "R", ruleList = ruleList2,
                                             stages = operators, xAxisLabels = dataset[[parts]],
-                                            stagesSeparateCalculation = FALSE)
+                                            stagesSeparateCalculation = FALSE, stagesAsRuns = FALSE)
 
         jaspResults[["rChart"]][["plot"]]$plotObject <- rChart$plotObject
         jaspResults[["rChart"]][["table"]] <- rChart$table
@@ -275,17 +274,16 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
     }
 
     # Xbar chart by operator
-    if (options[["xBarChart"]] && is.null(jaspResults[["xBarChart"]])) {
+    if (options[["xBarChart"]] && !options[["type3"]] && is.null(jaspResults[["xBarChart"]])) {
       jaspResults[["xBarChart"]] <- createJaspContainer(gettext("Xbar chart by operator"))
       jaspResults[["xBarChart"]]$position <- 4
-      jaspResults[["xBarChart"]]$dependOn(c("xBarChart", "gaugeRRmethod", "anovaGaugeReport", "measurementLongFormat",
-                                            "measurementsWideFormat", "report", .getDependenciesControlChartRules()))
+      jaspResults[["xBarChart"]]$dependOn(.msaGaugeRRChartByOperatorDependencies("xBarChart"))
       jaspResults[["xBarChart"]][["plot"]] <- createJaspPlot(title = gettext("Average chart by operator"), width = 1200, height = 500)
       if (ready) {
         xBarChart <- .controlChart(dataset = dataset[c(measurements, operators)], ruleList = ruleList1,
                                                plotType = "xBar", xBarSdType = "r", stages = operators,
                                                xAxisLabels = dataset[[parts]],
-                                               stagesSeparateCalculation = FALSE)
+                                               stagesSeparateCalculation = FALSE, stagesAsRuns = FALSE)
         jaspResults[["xBarChart"]][["plot"]]$plotObject <- xBarChart$plotObject
         jaspResults[["xBarChart"]][["table"]] <- xBarChart$table
       }
@@ -334,11 +332,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
     if(options[["trafficLightChart"]] & is.null(jaspResults[["trafficPlot"]] )) {
       jaspResults[["trafficPlot"]] <- createJaspContainer(gettext("Traffic light chart"))
       jaspResults[["trafficPlot"]]$position <- 9
-      jaspResults[["trafficPlot"]]$dependOn(c("trafficLightChart", "toleranceValue", "tolerance", "gaugeRRmethod",
-                        "processVariationReference", "historicalSdValue", "studyVarianceMultiplierType",
-                        "studyVarianceMultiplierValue", "measurementLongFormat", "operatorLongFormat",
-                        "partLongFormat", "measurementsWideFormat", "operatorWideFormat",
-                        "partWideFormat", "dataFormat", "type3", "report"))
+      jaspResults[["trafficPlot"]]$dependOn(.gaugeRRTrafficLightDependencies())
       trafficContainer <- jaspResults[["trafficPlot"]]
 
       valuesVec <- .gaugeANOVA(dataset = dataset, measurements = measurements, parts = parts, operators = operators, options =  options, ready = ready, returnTrafficValues = TRUE, Type3 = Type3)
@@ -348,6 +342,15 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
   }
 
   return()
+}
+
+# options that change the traffic light chart's %Study variation / %Tolerance
+.gaugeRRTrafficLightDependencies <- function() {
+  c("trafficLightChart", "toleranceValue", "tolerance", "gaugeRRmethod",
+    "processVariationReference", "historicalSdValue", "studyVarianceMultiplierType",
+    "studyVarianceMultiplierValue", "anovaAlphaForInteractionRemoval", "measurementLongFormat",
+    "operatorLongFormat", "partLongFormat", "measurementsWideFormat", "operatorWideFormat",
+    "partWideFormat", "dataFormat", "type3", "report")
 }
 
 .gaugeANOVA <- function(dataset, measurements, parts, operators, options, ready, returnPlotOnly = FALSE, returnTrafficValues = FALSE,
@@ -429,25 +432,23 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
       msInteraction <- ssInteraction / dfInteraction
     }
 
-    if(singleOperator){
-      fPart <- msPart / msRepWithInteraction
-    }else{
-      fPart <- msPart / msInteraction
-      fOperator <- msOperator / msInteraction
+    # Error term for Part and Operator: repeatability for the one-way (Type 3) and the fixed-effects model,
+    # Part x Operator interaction for the random-effects model. The interaction is always tested against repeatability.
+    if (singleOperator || options[["anovaModelType"]] == "fixedEffect") {
+      msError <- msRepWithInteraction
+      dfError <- dfRepWithInteraction
+    } else {
+      msError <- msInteraction
+      dfError <- dfInteraction
+    }
+
+    fPart <- msPart / msError
+    pPart <- pf(fPart, dfPart, dfError, lower.tail = FALSE)
+    if (!singleOperator) {
+      fOperator    <- msOperator / msError
+      pOperator    <- pf(fOperator, dfOperators, dfError, lower.tail = FALSE)
       fInteraction <- msInteraction / msRepWithInteraction
-    }
-
-    if (options[["anovaModelType"]] == "fixedEffect"){
-      fPart <- msPart / msRepWithInteraction
-      fOperator <- msOperator / msRepWithInteraction
-    }
-
-    if(singleOperator){
-      pPart <- pf(fPart, dfPart, dfRepWithInteraction, lower.tail = F)
-    }else{
-      pPart <- pf(fPart, dfPart, dfInteraction, lower.tail = F)
-      pOperator <- pf(fOperator, dfOperators, dfInteraction, lower.tail = F)
-      pInteraction <- pf(fInteraction, dfInteraction, dfRepWithInteraction, lower.tail = F)
+      pInteraction <- pf(fInteraction, dfInteraction, dfRepWithInteraction, lower.tail = FALSE)
     }
 
     if(singleOperator){
@@ -561,9 +562,9 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
         RRtable2$addFootnote(gettextf("Number of distinct categories = %i", nCategories))
       }
       if (as.integer(studyVarMultiplier) == round(studyVarMultiplier, 2)){
-        RRtable2$addFootnote(gettextf("Study Variation is calculated as std. dev. <spam>&#215;</spam> %i", as.integer(studyVarMultiplier)))
+        RRtable2$addFootnote(gettextf("Study Variation is calculated as std. dev. <span>&#215;</span> %i", as.integer(studyVarMultiplier)))
       }else{
-        RRtable2$addFootnote(gettextf("Study Variation is calculated as std. dev. <spam>&#215;</spam> %.2f", studyVarMultiplier))
+        RRtable2$addFootnote(gettextf("Study Variation is calculated as std. dev. <span>&#215;</span> %.2f", studyVarMultiplier))
       }
 
       if(options[["processVariationReference"]] == "historicalSd"){
@@ -655,9 +656,9 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
       nCategories <- .gaugeNumberDistinctCategories(sqrt(varCompPart), sqrt(varCompTotalGauge))
       RRtable2$addFootnote(gettextf("Number of distinct categories = %i", nCategories))
       if (as.integer(studyVarMultiplier) == round(studyVarMultiplier, 2)){
-        RRtable2$addFootnote(gettextf("Study variation is calculated as std. dev. <spam>&#215;</spam> %i", as.integer(studyVarMultiplier)))
+        RRtable2$addFootnote(gettextf("Study variation is calculated as std. dev. <span>&#215;</span> %i", as.integer(studyVarMultiplier)))
       }else{
-        RRtable2$addFootnote(gettextf("Study variation is calculated as std. dev. <spam>&#215;</spam> %.2f", studyVarMultiplier))
+        RRtable2$addFootnote(gettextf("Study variation is calculated as std. dev. <span>&#215;</span> %.2f", studyVarMultiplier))
       }
 
       if(options[["processVariationReference"]] == "historicalSd"){
@@ -689,7 +690,9 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
       return(list("gaugeEvalDf" = gaugeEvalDf, "nCategories" = nCategories))
     }
 
-    p <- .gaugeVarCompGraph(percentContributionValues, studyVariationValues, percentToleranceValues, Type3)
+    # returnPlotOnly is only used by the report, where the plots are too narrow for the full source names
+    p <- .gaugeVarCompGraph(percentContributionValues, studyVariationValues, percentToleranceValues, Type3,
+                            abbreviateLabels = returnPlotOnly)
 
     if (returnPlotOnly)
       return(p)
@@ -871,7 +874,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
       for (row in 1:len) {
         for (col in 1:len) {
           if (row >= col) {
-            plotMat[[row, col]] <- ggplot2::ggplot() + ggplot2::theme_void()
+            plotMat[[row, col]] <- .qcEmptyPanel()
           }else{
             plotMat[[row, col]] <- .singleScatterPlot(operator1 = operatorVector[row], operator2 = operatorVector[col],
                                                       data = operatorSplit, options = options, measurements = measurements, axisLabels = FALSE)
@@ -896,7 +899,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
     xlab <- paste("Operator", operator2)
     ylab <- paste("Operator", operator1)
   }else{
-    xlab <- ylab <- ggplot2::element_blank()
+    xlab <- ylab <- NULL
   }
   yBreaks <- jaspGraphs::getPrettyAxisBreaks(df$Operator1)
   xBreaks <- jaspGraphs::getPrettyAxisBreaks(df$Operator2)
@@ -913,9 +916,11 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
   return(p)
 }
 
-.gaugeVarCompGraph <- function(percentContributionValues, studyVariationValues, percentToleranceValues, Type3 = FALSE) {
+.gaugeVarCompGraph <- function(percentContributionValues, studyVariationValues, percentToleranceValues, Type3 = FALSE,
+                               abbreviateLabels = FALSE) {
   sourceIds <- c("gaugeRR", "repeatability", "reproducibility", "partToPart")
-  sources   <- gettext(c("Gauge r&R", "Repeatability", "Reproducibility", "Part-to-part"))
+  sources   <- if (abbreviateLabels) gettext(c("Gauge r&R", "Repeat", "Reprod", "Part-to-part"))
+               else gettext(c("Gauge r&R", "Repeatability", "Reproducibility", "Part-to-part"))
   if (!all(is.na(percentToleranceValues))) {
     references <- gettextf(c('%% Contribution', '%% Study variation', '%% Tolerance'))
     values <- c(percentContributionValues, studyVariationValues, percentToleranceValues)
@@ -1095,13 +1100,14 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
     return(if (ggPlot) plotObject else Plot)
   }
 
-  if (StudyVar >= 100) {StudyVar = 100}
-  if (ToleranceVar >= 100) {ToleranceVar = 100}
+  # cap only the marker position at the axis end, label shows the real value
+  studyVarPos <- min(StudyVar, 100)
+  toleranceVarPos <- min(ToleranceVar, 100)
 
   p1 <- ggplot2::ggplot(mat[c(1:3),], ggplot2::aes(x = x, y = Yes, fill = fill)) +
     ggplot2::geom_bar(stat = "identity") +
     ggplot2::scale_fill_manual(values= rev(c('#008450','#EFB700', '#B81D13'))) +
-    ggplot2::geom_vline(xintercept = StudyVar) +
+    ggplot2::geom_vline(xintercept = studyVarPos) +
     jaspGraphs::geom_rangeframe() +
     jaspGraphs::themeJaspRaw(fontsize = jaspGraphs::setGraphOption("fontsize", 15)) +
     ggplot2::scale_y_discrete(name = NULL) +
@@ -1110,7 +1116,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
                    axis.ticks.y = ggplot2::element_blank(),
                    axis.title.y = ggplot2::element_blank()) +
     ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = c("0%","10%","30%","100%"), name = "Percent measurement system variation of the process variation") +
-    ggplot2::annotate("text", x = StudyVar + 5, y = 1.52, size = 5, label = paste0(gettextf("%.2f", StudyVar), "%"))
+    ggplot2::annotate("text", x = studyVarPos + 5, y = 1.52, size = 5, label = paste0(gettextf("%.2f", StudyVar), "%"))
 
   if (Xlab.StudySD != "")
     p1 <- p1 + ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = c("0%","10%","30%","100%"), name = gettext(Xlab.StudySD))
@@ -1120,7 +1126,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
     p2 <- ggplot2::ggplot(mat[c(4:6),], ggplot2::aes(x = x, y = Yes, fill = fill)) +
       ggplot2::geom_bar(stat = "identity") +
       ggplot2::scale_fill_manual(values= rev(c('#008450','#EFB700', '#B81D13')))+
-      ggplot2::geom_vline(xintercept = ToleranceVar) +
+      ggplot2::geom_vline(xintercept = toleranceVarPos) +
       jaspGraphs::geom_rangeframe() +
       jaspGraphs::themeJaspRaw(fontsize = jaspGraphs::setGraphOption("fontsize", 15)) +
       ggplot2::theme(legend.position="none",
@@ -1128,7 +1134,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
                      axis.ticks.y = ggplot2::element_blank(),
                      axis.title.y = ggplot2::element_blank()) +
       ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = c("0%","10%","30%","100%"), name = "Percent measurement system variation of the tolerance") +
-      ggplot2::annotate("text", x = ToleranceVar + 5, y = 1.52, size = 5, label = paste0(gettextf("%.2f", ToleranceVar), "%"))
+      ggplot2::annotate("text", x = toleranceVarPos + 5, y = 1.52, size = 5, label = paste0(gettextf("%.2f", ToleranceVar), "%"))
 
     if (Xlab.Tol != "")
       p2 <- p2 + ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = c("0%","10%","30%","100%"), name = gettext(Xlab.Tol))
@@ -1149,4 +1155,13 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
     else
       return(p1)
   }
+}
+
+# Dependencies of the range/average chart by operator containers: the chart's own checkbox,
+# the data assignment (both formats), Type 3, report mode and the control chart rules.
+.msaGaugeRRChartByOperatorDependencies <- function(chartOption) {
+  c(chartOption, "dataFormat", "type3", "report",
+    "measurementLongFormat", "operatorLongFormat", "partLongFormat",
+    "measurementsWideFormat", "operatorWideFormat", "partWideFormat",
+    .getDependenciesControlChartRules())
 }

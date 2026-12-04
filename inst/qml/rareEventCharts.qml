@@ -18,7 +18,7 @@ Form
 		+ "- " + qsTr("Test 1: Beyond limit - one point beyond the control limits (sporadic issue).") + "\n"
 		+ "- " + qsTr("Test 2: Shift - N consecutive points above or below the central line (mean shift).") + "\n"
 		+ "- " + qsTr("Test 3: Trend - a run up or down of N consecutive points (trend).") + "\n"
-		+ "- " + qsTr("Test 8: Oscillation - N points in a row alternating increase and decrease (oscillation).") + "\n"
+		+ "- " + qsTr("Test 4: Oscillation - N points in a row alternating increase and decrease (oscillation).") + "\n"
 		+ "- " + qsTr("Test 9: Benneyan test - N points in a row equal to 0 (Benneyan test).") + "\n"
 		+ "\n---\n## " + qsTr("References") + "\n"
 		+ "- Montgomery, D. C. (2009). Introduction to statistical quality control. John Wiley & Sons.\n"
@@ -47,10 +47,10 @@ Form
 		{
 			name:								"stage"
 			title:								qsTr("Stage")
+			info:									qsTr("Column that assigns a stage to each subgroup. A new stage starts each time the stage value changes from one row to the next, so a recurring value (e.g., A, B, A) forms separate stages, plotted in row order and each with its own limits and estimates.") + " " + qsTr("Moving ranges do not span a stage change.")
 			id:									stages
 			allowedColumns:						["nominal"]
 			singleVariable:						true
-			info:								qsTr("A column that splits the analysis into multiple stages.")
 		}
 	}
 
@@ -501,17 +501,17 @@ Form
 
 			CheckBox
 			{
-				name: 								"rule8"
+				name: 								"rule4"
 				label: 								""
 				checked:							testSet.currentValue == "custom"
 				visible:							testSet.currentValue == "custom"
 				childrenOnSameRow:					true
-				info:								qsTr("Test 8 (oscillation): flag N points in a row alternating up and down.")
+				info:								qsTr("Test 4 (oscillation): flag N points in a row alternating up and down.")
 
 				IntegerField
 				{
-					name: 								"rule8Value"
-					afterLabel:							qsTr("points in a row, alternating increase and decrease - Test 8: Oscillation")
+					name: 								"rule4Value"
+					afterLabel:							qsTr("points in a row, alternating increase and decrease - Test 4: Oscillation")
 					fieldWidth: 						25
 					defaultValue: 						14
 					min:								2

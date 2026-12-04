@@ -136,6 +136,8 @@ Form
 			{
 				name:						"manualProcessSdValue"
 				defaultValue:				1
+				min:						0
+				decimals:					9
 			}
 		}
 
@@ -150,6 +152,8 @@ Form
 			{
 				name:						"toleranceValue"
 				defaultValue:				1
+				min:						0
+				decimals:					9
 			}
 		}
 
@@ -207,7 +211,7 @@ Form
 		{
 			name: 							"trafficLightChart"
 			label: 							qsTr("Traffic light chart")
-			info:							qsTr("Plot the traffic light graph (GRR as a percentage of the standard deviation and tolerance).")
+			info:							qsTr("Plot the traffic light graph: GRR as a percentage of each selected positive reference (process standard deviation or tolerance), one panel each.")
 		}
 	}
 }

@@ -44,14 +44,34 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
   }
 
 
+  # Ordinal ratings and standard are read as ordered factors, which keeps the order of their levels.
+  ordinal.vars <- c(measurements[unlist(options[[if (wideFormat) "measurementsWideFormat.types" else "measurementLongFormat.types"]]) == "ordinal"],
+                    standards[unlist(options[[if (wideFormat) "standardWideFormat.types" else "standardLongFormat.types"]]) == "ordinal"])
+
   if (is.null(dataset)) {
-    dataset         <- .readDataSetToEnd(c(numeric.vars, factor.vars))
+    dataset         <- .readDataSetToEnd(columns = setdiff(c(numeric.vars, factor.vars), ordinal.vars), columns.as.ordinal = ordinal.vars)
   }
 
-  # The results lists only accept nominal variables, so numeric ratings arrive as factors:
-  # give them their numbers back, which Kendall's tau and the rating correlations need.
+  # Ordinal ratings (and standard) that are not numbers, e.g. "poor" < "fair" < "good", have no numbers for
+  # Kendall's tau: it uses the order of their levels, which is lost once the columns are plain factors.
+  ordinalRatings  <- dataset[numeric.vars]
+  ordinalStandard <- if (standards != "") dataset[standards]
+
+  # Ratings of nominal or ordinal variables arrive as factors: give them their numbers back, which Kendall's
+  # tau and the rating correlations need.
   for (measurement in numeric.vars)
     dataset[[measurement]] <- .msaAttributeAsNumberIfPossible(dataset[[measurement]])
+  # The standard is compared with the ratings, so it needs the same representation (e.g., 1 rather than "1.0").
+  if (standards != "")
+    dataset[[standards]] <- .msaAttributeAsNumberIfPossible(dataset[[standards]])
+
+  # The scales of Kendall's tau for the ratings and standard that are not numbers. A standard in text shares the
+  # scale of ratings in text, so that its levels cannot run in another order than theirs.
+  ratingsText   <- !all(vapply(dataset[numeric.vars], is.numeric, logical(1)))
+  standardText  <- standards != "" && !is.numeric(dataset[[standards]])
+  sharedScale   <- if (ratingsText && standardText) .msaAttributeOrdinalScale(c(ordinalRatings, ordinalStandard))
+  ratingScale   <- if (!is.null(sharedScale)) sharedScale else .msaAttributeOrdinalScale(ordinalRatings)
+  standardScale <- if (!standardText) NULL else if (ratingsText) sharedScale else .msaAttributeOrdinalScale(ordinalStandard)
 
   # Check for missing values and infinity
   .hasErrors(dataset, type = c('infinity', 'missingValues'),
@@ -145,7 +165,8 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
       jaspResults[["KendallTau"]]$position <- 20
     }
 
-    jaspResults[["KendallTau"]] <- .kendallTau(dataset = dataset, measurements = measurements, parts = parts, operators = operators, options =  options, standards = standards, ready = ready)
+    jaspResults[["KendallTau"]] <- .kendallTau(dataset = dataset, measurements = measurements, parts = parts, operators = operators, options =  options, standards = standards, ready = ready,
+                                              ratingScale = ratingScale, standardScale = standardScale)
 
 
   }
@@ -187,41 +208,62 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
 
 .corCohenTable <- function(dataset, ready, measurements, parts, operators, options) {
 
-  table <- createJaspTable(title = gettext("Cohen's kappa correlations summary"))
+  table <- createJaspTable(title = gettext("Correlations between appraisers' ratings"))
   table$dependOn(c("cohensKappa"))
   table$addColumnInfo(name = "appraiserVector",  title = gettext("Appraiser"), type = "string")
 
   appraiserVector <- vector(mode = "character")
-  listCor <- list()
+  listRatings <- list()
   for (i in 1:length(unique(dataset[[operators]]))) {
     appraiser <- as.character(unique(dataset[[operators]])[i])
     appraiserVector[i] <- appraiser
     onlyAppraiser <- subset(dataset, dataset[operators] == appraiser)
 
-    DataPerAppriaser <- unlist(onlyAppraiser[,measurements])
+    DataPerAppriaser <- as.matrix(onlyAppraiser[measurements])
 
     if (!is.numeric(DataPerAppriaser))
-      DataPerAppriaser <- ifelse(DataPerAppriaser == options[["positiveReference"]], 1, 0)
+      DataPerAppriaser <- (DataPerAppriaser == options[["positiveReference"]]) * 1
 
-
-    listCor[[appraiser]] <- c(DataPerAppriaser)
+    listRatings[[appraiser]] <- DataPerAppriaser
     table$addColumnInfo(name = appraiser,  title = gettext(appraiser), type = "integer")
 
   }
-  cors <- cbind(appraiserVector, round(cor(as.data.frame(listCor)), 2))
+
+  corMatrix <- diag(length(appraiserVector))
+  dimnames(corMatrix) <- list(appraiserVector, appraiserVector)
+  for (i in seq_along(appraiserVector))
+    for (j in seq_along(appraiserVector)[-i])
+      corMatrix[i, j] <- .msaAttributeAllTrialPairsCor(listRatings[[i]], listRatings[[j]])
+
+  cors <- round(corMatrix, 2)
+  diag(cors) <- "-"
+  cors <- cbind(appraiserVector, cors)
 
   if (!any(options[["positiveReference"]] == as.character(unique(unlist(dataset[measurements])))) && !identical(options[["positiveReference"]], "") && !options[["kendallsTau"]])
     table$setError(gettext("Please inseret a vaild positive reference as used in the results variables."))
 
 
-  table$setData(ifelse(cors == "1", "-", cors))
+  table$setData(cors)
   return(table)
+}
+
+# Correlation of two appraisers' ratings (parts x trials, rows matched by part), pairing every trial of
+# one appraiser with every trial of the other on the same part. Trial numbers only label repeated ratings
+# of a part, so pairing trial k with trial k would depend on them; with one trial both are the same.
+.msaAttributeAllTrialPairsCor <- function(ratings1, ratings2) {
+  pairs <- expand.grid(trial1 = seq_len(ncol(ratings1)), trial2 = seq_len(ncol(ratings2)))
+  x     <- as.vector(ratings1[, pairs[["trial1"]], drop = FALSE])
+  y     <- as.vector(ratings2[, pairs[["trial2"]], drop = FALSE])
+  return(stats::cor(x, y))
 }
 
 # irr::kappam.fleiss (>= 0.85) drops a single-column data.frame to a vector in its
 # internal NA-omit step, so ncol() is NULL and it errors on `1:nr`. Degenerate
 # single-column input has no within-agreement; return NaN as older irr versions did.
+# The ratings are passed as text: kappam.fleiss calls as.matrix(), which formats the numbers of a data.frame that
+# also has a factor column to a common width (" 1", "-1"), so they would no longer match the factor's labels ("1").
 .fleissKappaValue <- function(ratings) {
+  ratings <- as.data.frame(lapply(ratings, as.character))
   value <- try(irr::kappam.fleiss(ratings)$value, silent = TRUE)
   if (jaspBase::isTryError(value))
     return(NaN)
@@ -254,7 +296,8 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
     # Within
     kappaWithinVector[i] <- .fleissKappaValue(onlyAppraiser[measurements])
 
-    # Versus Standard
+    # Versus Standard: as in Minitab, the kappa of each trial with the standard as another trial, averaged
+    # over trials. It depends on which rating is trial k (long format: the k-th row of that appraiser and part).
     if (standards != "") {
       Kappa0 <- NULL
       count = 0
@@ -278,6 +321,9 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
                              "within"          = kappaWithinVector,
                              "vsStandard"      = kappaStandardVector,
                              "between"         = kappaBetweenVector))
+    if (options[["dataFormat"]] == "longFormat" && length(measurements) > 1)
+      table$addFootnote(gettext("Averaged over trials; trial k is the k-th row of an appraiser and part in the data."),
+                        colNames = "vsStandard")
   }
   else{
     table$setData(list(      "appraiser"       = appraiserVector,
@@ -323,15 +369,13 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
       appraiserVector <- as.character(unique(dataset[[operators]]))
       numberInspected <- length(unique(dataset[[parts]]))
 
-      if ((length(unique(unlist(dataset[measurements]))) != 2 | length(unique(dataset[[standards]])) != 2) && !options[["kendallsTau"]] && !identical(options[["positiveReference"]], "")) {
-        table$setError(gettext("Invalid reference and/or results were inserted."))
-        return(table)
-      }
-
       for (measurement in measurements) {
         dataset[measurement] <- as.character(dataset[[measurement]])
         dataset[standards] <- as.character(dataset[[standards]])
       }
+      # Only the miss and false alarm rates need matching binary categories; agreement does not.
+      twoCategories <- length(unique(unlist(dataset[measurements]))) == 2 && length(unique(dataset[[standards]])) == 2
+      matchingCategories <- setequal(unique(unlist(dataset[measurements])), unique(dataset[[standards]]))
 
       matchesWithin <- vector(mode = "numeric")
 
@@ -373,7 +417,7 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
         tableWithin$setError(gettext("More than 1 measurement per operator required."))
       }else{
         tableDecisions <- createJaspTable(title = gettext("Study effectiveness summary"))
-        tableDecisions$info <- gettext("The effectiveness, miss rate, and false alarm rate per operator, with an acceptance evaluation.")
+        tableDecisions$info <- gettext("The effectiveness, miss rate, and false alarm rate per operator, with an acceptance evaluation. Miss rate: percentage of ratings of bad parts (standard = reject category) rated as the accept category (bad part accepted). False alarm rate: percentage of ratings of good parts (standard = accept category) rated as the reject category (good part rejected). A footnote names the accept category used.")
         tableDecisions$addColumnInfo(name = "Appraiser", title = gettext("Appraiser"), type = "string")
         tableDecisions$addColumnInfo(name = "Effectiveness", title = gettext("Effectiveness"), type = "string")
         tableDecisions$addColumnInfo(name = "Miss", title = gettext("Miss rate"), type = "string")
@@ -381,19 +425,33 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
 
         if (!any(options[["positiveReference"]] == as.character(unique(unlist(dataset[measurements])))) && !identical(options[["positiveReference"]], "") && !options[["kendallsTau"]])
           tableDecisions$setError(gettext("Please inseret a vaild positive reference as used in the results variables."))
+        else if (!twoCategories && !identical(options[["positiveReference"]], "") && !options[["kendallsTau"]])
+          tableDecisions$setError(gettext("The miss rate and false alarm rate need exactly two categories in the results and the standard."))
+        else if (!matchingCategories && !identical(options[["positiveReference"]], "") && !options[["kendallsTau"]])
+          tableDecisions$setError(gettext("The results and the standard must have the same categories to calculate miss and false alarm rates."))
 
-        if (!options[["kendallsTau"]] && !identical(standards, "") && !identical(options[["positiveReference"]], "") && any(options[["positiveReference"]] == dataset[measurements])) {
-          PositiveRef <- options[["positiveReference"]]
+        if (!options[["kendallsTau"]] && !identical(standards, "") && !identical(options[["positiveReference"]], "") && any(options[["positiveReference"]] == dataset[measurements]) && twoCategories && matchingCategories) {
+          # Miss = bad part accepted, false alarm = good part rejected, so both are relative to the accept category.
+          # The ratings have exactly two categories (twoCategories): the positive reference and the other one.
+          positiveRef <- options[["positiveReference"]]
+          otherCategory <- setdiff(unique(as.character(unlist(dataset[measurements]))), positiveRef)
+          if (options[["positiveReferenceCategory"]] == "accept") {
+            goodCategory <- positiveRef
+            badCategory  <- otherCategory
+          } else {
+            goodCategory <- otherCategory
+            badCategory  <- positiveRef
+          }
           Misses <- vector()
           Falses <- vector()
           for (i in 1:length(appraiserVector)) {
             #Miss Rate
-            dat_Neg <- subset(dataset, dataset[operators] == appraiserVector[i] & dataset[standards] != PositiveRef)
-            Misses[i] = sum(as.character(unlist(dat_Neg[measurements])) == PositiveRef) / length(unlist(dat_Neg[measurements])) * 100
+            dat_Neg <- subset(dataset, dataset[operators] == appraiserVector[i] & dataset[standards] != goodCategory)
+            Misses[i] = sum(as.character(unlist(dat_Neg[measurements])) == goodCategory) / length(unlist(dat_Neg[measurements])) * 100
 
             #False Rate
-            dat_Pos <- subset(dataset, dataset[operators] == appraiserVector[i] & dataset[standards] == PositiveRef)
-            Falses[i] = sum(as.character(unlist(dat_Pos[measurements])) != PositiveRef) / length(unlist(dat_Pos[measurements])) * 100
+            dat_Pos <- subset(dataset, dataset[operators] == appraiserVector[i] & dataset[standards] == goodCategory)
+            Falses[i] = sum(as.character(unlist(dat_Pos[measurements])) != goodCategory) / length(unlist(dat_Pos[measurements])) * 100
           }
 
           tableDecisions$setData(list("Appraiser"     = appraiserVector,
@@ -403,6 +461,8 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
           tableDecisions$addFootnote(gettextf("Acceptable: x >= 90%% (effectiveness), x =< 2%% (miss rate), x =< 5%% (false alarm rate)"))
           tableDecisions$addFootnote(gettextf("Marginally acceptable: x >= 80%% (effectiveness), x =< 5%% (miss rate), x =< 10%% (false alarm rate)"))
           tableDecisions$addFootnote(gettextf("Unacceptable: x < 80%% (effectiveness), x > 5%% (miss rate), x > 10%% (false alarm rate)"))
+          tableDecisions$addFootnote(gettextf("Accept (good) category: %1$s. Miss rate: percentage of ratings of parts with standard %2$s that are %1$s. False alarm rate: percentage of ratings of parts with standard %1$s that are %2$s.",
+                                              goodCategory, badCategory))
         }
 
         CIWithin <- .AAACI(matchesWithin, rep(numberInspected, length(appraiserVector)))
@@ -653,7 +713,8 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
 
 
 # A factor (or character vector) whose values are all numbers, e.g. ratings 1 to 5, as those numbers;
-# anything else unchanged. as.numeric() on the factor itself would give the level codes instead.
+# anything else as a plain factor or character vector. as.numeric() on the factor itself would give the level
+# codes instead.
 .msaAttributeAsNumberIfPossible <- function(x) {
   if (is.numeric(x))
     return(x)
@@ -664,14 +725,62 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
   if (all(is.na(numbers) == is.na(values)))
     return(numbers)
 
+  if (is.ordered(x))
+    return(factor(x, ordered = FALSE))
+
   return(x)
 }
 
-.kendallTau <- function(dataset, measurements, parts, operators, standards, options, ready) {
+# The levels of ordinal (ordered factor) columns merged into one scale, the scale of Kendall's tau when the
+# ratings are not numbers. Columns may lack some levels (e.g., a trial without every category), but the order of
+# their levels must be consistent and leave only one possible order of all levels. NULL when a column is not
+# ordinal, or the orders conflict or leave the order of some levels open.
+.msaAttributeOrdinalScale <- function(columns) {
+  if (length(columns) == 0 || !all(vapply(columns, is.ordered, logical(1))))
+    return(NULL)
+
+  levelsPerColumn <- lapply(columns, levels)
+  remaining       <- unique(unlist(levelsPerColumn))
+  # level `from` precedes level `to`: consecutive levels of a column
+  from            <- unlist(lapply(levelsPerColumn, utils::head, -1))
+  to              <- unlist(lapply(levelsPerColumn, utils::tail, -1))
+  scale           <- character(0)
+
+  # topological order: exactly one level without a predecessor at every step
+  while (length(remaining) > 0) {
+    first <- remaining[!remaining %in% to]
+    if (length(first) != 1)
+      return(NULL)
+
+    scale     <- c(scale, first)
+    remaining <- setdiff(remaining, first)
+    to        <- to[from != first]
+    from      <- from[from != first]
+  }
+
+  return(scale)
+}
+
+# The values of the columns as numbers for Kendall's tau: the numbers themselves, or the positions of ordinal
+# values in the order of their levels (scale). NULL when the columns are neither numbers nor ordinal.
+.msaAttributeKendallValues <- function(columns, scale) {
+  isNumber <- vapply(columns, is.numeric, logical(1))
+
+  if (all(isNumber))
+    return(columns)
+
+  if (any(isNumber) || is.null(scale))
+    return(NULL)
+
+  return(as.data.frame(lapply(columns, function(x) match(as.character(x), scale))))
+}
+
+.kendallTau <- function(dataset, measurements, parts, operators, standards, options, ready, ratingScale, standardScale) {
 
   operatorVector <- as.character(unique(dataset[[operators]]))
 
   table <- createJaspTable(title = gettext("Kendall's tau"))
+  table$info <- gettext("Kendall's tau-b between each pair of operators and, if a standard is given, between each operator and the standard. With more than one trial, operator vs standard is the tau-b of each trial with the standard, averaged over trials (in the \"Single column\" format, an operator's k-th rating of a part, in data order, is trial k); between two operators, tau-b is computed over all combinations of the two operators' ratings of the same part, so it does not depend on the order of the trials.")
 
   table$dependOn(c("kendallsTau", "measurementsWideFormat", "measurementLongFormat", "partWideFormat", "partLongFormat",
                    "operatorWideFormat", "operatorLongFormat", "standardLongFormat", "standardWideFormat"))
@@ -679,46 +788,57 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
   if (!ready & options[["kendallsTau"]])
     return(table)
 
-  if (!is.numeric(dataset[[measurements[1]]])) {
-    table$setError(gettext("Kendall's tau is only available for numeric measurements."))
-  }  else if (length(unique(unlist(dataset[measurements]))) <= 2) {
+  # Ratings and standard as numbers, or as the positions of their levels when they are ordinal
+  ratingsRanked  <- !all(vapply(dataset[measurements], is.numeric, logical(1)))
+  standardRanked <- standards != "" && !is.numeric(dataset[[standards]])
+  ratingValues   <- .msaAttributeKendallValues(dataset[measurements], ratingScale)
+  standardValues <- if (standards != "") .msaAttributeKendallValues(dataset[standards], standardScale)
+
+  if (is.null(ratingValues)) {
+    table$setError(gettext("Kendall's tau is only available for numeric or ordinal measurements, with the same order of the levels in every column."))
+  } else if (standards != "" && is.null(standardValues)) {
+    table$setError(gettext("Kendall's tau is only available for a numeric standard or an ordinal standard with the same order of the levels as the ratings."))
+  } else if (length(unique(unlist(ratingValues))) <= 2) {
     table$setError(gettext("Kendall's tau is only available for non-binary measurements."))
   } else{
+    dataset[measurements] <- ratingValues
+    if (standards != "")
+      dataset[[standards]] <- standardValues[[1]]
     table$addColumnInfo(name = "Operator",  title = gettext("Operator"), type = "string")
 
     for (operator in operatorVector) {
       table$addColumnInfo(name = operator, title = gettext(operator), type = "number")
     }
 
-    table$addColumnInfo(name = standards, title = gettext(standards), type = "number")
+    if (standards != "")
+      table$addColumnInfo(name = standards, title = gettext(standards), type = "number")
+
+    # Ratings and reference matched by part ID: row p of every matrix holds part p.
+    partKey   <- .msaAttributeKey(dataset[[parts]])
+    partIds   <- sort(unique(partKey))
+    ratings   <- lapply(operatorVector, function(operator) {
+      rows <- which(dataset[[operators]] == operator)
+      as.matrix(dataset[rows[match(partIds, partKey[rows])], measurements, drop = FALSE])
+    })
+    if (standards != "")
+      reference <- dataset[[standards]][match(partIds, partKey)]
 
     standCorrVector <- vector(mode = "numeric")
     tableColumns <- list()
     for (i in 1:length(operatorVector)) {
       corrVector <- vector(mode = "numeric")
-      operator1 <- subset(dataset, dataset[operators] == operatorVector[i])
       for (j in 1:length(operatorVector)) {
         if (j == i) {
           corrVector <- c(corrVector, 1)
         }else{
-          operator2 <- subset(dataset, dataset[operators] == operatorVector[j])
-
-          if (length(measurements) > 1) {
-            x  <- operator1[measurements]; y  <- operator2[measurements]
-          } else {
-            x  <- operator1[[measurements]]; y  <- operator2[[measurements]]
-          }
-
-          kt <- psych::corr.test(method = "kendall", x = x, y = y)
-          corrVector <- c(corrVector, kt$r)
+          corrVector <- c(corrVector, .kendallTauBetweenAppraisers(ratings[[i]], ratings[[j]]))
         }
       }
       tableColumns[[operatorVector[i]]] <- corrVector
 
       if (standards != ""){
-
-        kt <- psych::corr.test(method = "kendall", x = operator1[[measurements]], y = as.numeric(.msaAttributeAsNumberIfPossible(operator1[[standards]])))
-        standCorrVector <- c(standCorrVector, kt$r)
+        # Minitab: tau-b of each trial with the standard, averaged over trials.
+        standCorrVector <- c(standCorrVector, mean(apply(ratings[[i]], 2, stats::cor, y = reference, method = "kendall")))
       }
     }
 
@@ -726,9 +846,46 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
     if (standards != "")
       tableColumns[[standards]] <- standCorrVector
     table$setData(tableColumns)
+
+    if (length(measurements) > 1) {
+      if (length(operatorVector) > 1)
+        table$addFootnote(gettext("Between appraisers: Kendall's tau-b over all combinations of the two appraisers' ratings of each part."))
+      if (standards != "")
+        table$addFootnote(gettext("Appraiser vs standard: Kendall's tau-b of each trial with the standard, averaged over trials."))
+    }
+    # Text levels are ranked by their order in the data (the order of the labels in JASP), which need not be the
+    # intended one: show it.
+    if (ratingsRanked || standardRanked)
+      table$addFootnote(gettextf("Order of the ordinal levels: %s.", paste(if (ratingsRanked) ratingScale else standardScale, collapse = " < ")))
   }
 
   return(table)
+}
+
+# Kendall's tau-b between two appraisers' ratings (parts x trials, rows matched by part). Every rating of a
+# part by one appraiser is paired with every rating of that part by the other, so the value does not depend
+# on trial labels or order; with one trial each it is the ordinary tau-b. Computed without expanding the
+# pairs: pairs within a part add nothing to C - D, pairs of parts p, q add signSums(x)[p, q] * signSums(y)[p, q].
+.kendallTauBetweenAppraisers <- function(x, y) {
+  signSums <- function(m) {
+    s <- matrix(0, nrow(m), nrow(m))
+    for (i in seq_len(ncol(m))) for (k in seq_len(ncol(m)))
+      s <- s + outer(m[, i], m[, k], ">") - outer(m[, i], m[, k], "<")
+    return(s)
+  }
+  # pairs tied on one appraiser's ratings (exact equality); each rating occurs once per rating of the other appraiser
+  tiedPairs <- function(m, copies) {
+    counts <- as.numeric(tabulate(match(m, m))) * copies
+    return(sum(counts * (counts - 1) / 2))
+  }
+  sx <- signSums(x)
+  sy <- signSums(y)
+  concordance <- sum((sx * sy)[upper.tri(sx)])
+  pairs       <- choose(nrow(x) * ncol(x) * ncol(y), 2)
+  denominator <- sqrt((pairs - tiedPairs(x, ncol(y))) * (pairs - tiedPairs(y, ncol(x))))
+  if (denominator == 0)
+    return(NA_real_)
+  return(concordance / denominator)
 }
 
 .msaCheckErrors <- function(dataset, options) {

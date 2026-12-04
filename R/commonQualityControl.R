@@ -1,12 +1,39 @@
 
 # imports from packages
 #' @importFrom jaspBase createJaspContainer createJaspPlot createJaspState createJaspTable createJaspHtml
-#' .extractErrorMessage .hasErrors isTryError .readDataSetToEnd
+#' createJaspColumn .extractErrorMessage .hasErrors isTryError .readDataSetToEnd .quitAnalysis gsubInteractionSymbol mathExpression
+#' %setOrRetrieve%
 
 
 #############################################################
 ## Common functions for plots ###############################
 #############################################################
+# Long format with manual subgroup size: drop measurements without a stage while keeping the row positions that define the
+# subgroups. Each subgroup gets its first non-missing stage; subgroups without any stage are removed as a whole.
+.removeObservationsWithoutStageManualSubgroups <- function(dataset, measurements, stages, subgroupSize) {
+  subgroupId        <- ceiling(seq_len(nrow(dataset)) / subgroupSize)
+  stageMissing      <- is.na(dataset[[stages]])
+  rowsWithStage     <- which(!stageMissing)
+  firstRowWithStage <- rowsWithStage[!duplicated(subgroupId[rowsWithStage])]
+  dataset[[measurements]][stageMissing] <- NA
+  dataset[[stages]] <- dataset[[stages]][firstRowWithStage[match(subgroupId, subgroupId[firstRowWithStage])]]
+  return(dataset[!is.na(dataset[[stages]]), , drop = FALSE])
+}
+
+# Empty rows after the last measurement (e.g. below a measurement column that is shorter than the other columns)
+# are not data: with a manual subgroup size or in wide format they would become empty subgroups at the end of the chart.
+# Rows that still name a stage or an axis label are kept (an empty stage or a labelled empty subgroup is shown), and
+# missing values inside the data are kept, so the subgroups formed by row position do not shift.
+.qcRemoveTrailingEmptyRows <- function(dataset, measurements, labelColumns = character()) {
+  labelColumns <- labelColumns[labelColumns != "" & labelColumns %in% names(dataset)]
+  hasContent   <- rowSums(!is.na(dataset[, measurements, drop = FALSE])) > 0
+  for (column in labelColumns)
+    hasContent <- hasContent | (!is.na(dataset[[column]]) & as.character(dataset[[column]]) != "")
+  if (!any(hasContent)) # nothing to keep: leave the data to the existing checks
+    return(dataset)
+  return(dataset[seq_len(max(which(hasContent))), , drop = FALSE])
+}
+
 .reshapeSubgroupDataLongToWide <- function(dataset,
                                            measurements,
                                            stages = "",
@@ -85,8 +112,43 @@
               xAxisTitle = xAxisTitle))
 }
 
-# .controlChart() plots the stages one after another, in order of first appearance, so the
-# axis and table labels (one per subgroup, in data order) must follow that order as well.
+# Stages are periods: a new stage starts at each change of the stage value (as Minitab's "with each new value"),
+# so a recurring value (A, B, A) gives three stages in row order, two of them labelled A.
+# Returns the stage number of each row (subgroup). runs = FALSE pools all rows with the same value into one stage,
+# numbered in order of first appearance (used for the operators in Gauge R&R).
+.qcStageIndex <- function(stageValues, runs = TRUE) {
+  stageValues <- as.character(stageValues)
+  if (!runs)
+    return(match(stageValues, unique(stageValues)))
+  n <- length(stageValues)
+  if (n < 2)
+    return(rep(1L, n))
+  changed  <- stageValues[-1] != stageValues[-n]
+  naChange <- is.na(changed) # a missing stage value is a stage of its own
+  changed[naChange] <- xor(is.na(stageValues[-1]), is.na(stageValues[-n]))[naChange]
+  cumsum(c(TRUE, changed))
+}
+
+.qcNumberOfStages <- function(stageValues) {
+  length(unique(.qcStageIndex(stageValues)))
+}
+
+.qcStageRows <- function(stageValues, i) {
+  which(.qcStageIndex(stageValues) == i)
+}
+
+# the stage value (label) of stage i
+.qcStageValue <- function(stageValues, i) {
+  stageValues[.qcStageRows(stageValues, i)[1]]
+}
+
+.qcAnyStageWithoutMeasurements <- function(dataset, stages, measurements) {
+  hasMeasurements <- rowSums(!is.na(dataset[measurements])) > 0
+  !all(seq_len(.qcNumberOfStages(dataset[[stages]])) %in% .qcStageIndex(dataset[[stages]])[hasMeasurements])
+}
+
+# With stages pooled by value (stagesAsRuns = FALSE), .controlChart() plots the stages one after another, in order
+# of first appearance, so the axis and table labels (one per subgroup, in data order) must follow that order as well.
 .qcLabelsInStageOrder <- function(labels, stageValues) {
   if (identical(labels, "")) # no labels
     return(labels)
@@ -136,11 +198,19 @@
   indicesRemainingNA <- .indicesOfNAinList(plotList)
   if (!is.null(indicesRemainingNA)) {
     for (k in indicesRemainingNA)
-      plotList[[k]] <- ggplot2::ggplot() + ggplot2::theme_void()
+      plotList[[k]] <- .qcEmptyPanel()
   }
 
   plot <- jaspGraphs::ggMatrixPlot(plotList = plotList, topLabels = topLabel)
   return(plot)
+}
+
+# An empty panel for matrix plots. It needs a (blank) layer: a ggplot without layers gives an empty plotly
+# subplot that plotly::subplot() drops, so the interactive version of the whole matrix plot fails.
+.qcEmptyPanel <- function() {
+  ggplot2::ggplot(data.frame(x = 0, y = 0), ggplot2::aes(x = x, y = y)) +
+    ggplot2::geom_blank() +
+    ggplot2::theme_void()
 }
 
 .indicesOfNAinList <- function(list) {
@@ -231,37 +301,36 @@ NelsonLaws <- function(data, allsix = FALSE, chart = "i", xLabels = NULL) {
   pars$Rule4$convention = "minitab"
 
   #Evaluate all rules
-  if (chart == "p") {
-    n = length(data$statistics)
-    warnings <- data.frame(x = rep(1,n), Rule1 = rep(1,n), Rule2 = rep(1,n), Rule3 = rep(1,n))
-    for( i in 1:length(data$statistics)) {
-      warningsRaw <- Rspc::EvaluateRules(x = c(data$statistics[i],0), type = "c", lcl = data$limits[i,1], ucl = data$limits[i,2], cl = data$center, parRules = pars,
-                                         whichRules = c(1:3,5,7:8))[1,]
-      warnings[i,] <- warningsRaw
-    }
-  } else {
+  if (allsix) {
+    # the zone tests need the (constant) limits
     lcl <- ifelse(is.nan(data$limits[1,1]) || is.na(data$limits[1,1]), NA, data$limits[1,1])
     ucl <- ifelse(is.nan(data$limits[1,2])  || is.na(data$limits[1,2]), NA, data$limits[1,2])
     warnings <- Rspc::EvaluateRules(x = data$statistics, type = chart, lcl = lcl, ucl = ucl, cl = data$center[1], parRules = pars,
                                     whichRules = c(1:3,5,7:8))
+  } else {
+    # Tests 2 and 3 need only the centre line. Test 1 uses each subgroup's own limits, which vary with unequal
+    # subgroup sizes.
+    warnings <- Rspc::EvaluateRules(x = data$statistics, type = chart, cl = data$center[1], parRules = pars, whichRules = 1:3)
+    warnings[["Rule1"]] <- as.numeric((data$statistics > data$limits[, 2] | data$statistics < data$limits[, 1]) %in% TRUE)
   }
 
+  # the names R1-R8 follow the test numbers (Nelson's numbering, as in Rspc): only tests 1, 2, 3, 5, 7 and 8 are evaluated
   if (allsix) {
     if (length(xLabels) == 0) {
       Rules <- list(R1 = which(warnings[,2] == 1),
                     R2 = which(warnings[,3] == 1),
                     R3 = which(warnings[,4] == 1),
-                    R4 = which(warnings[,5] == 1),
-                    R5 = which(warnings[,6] == 1),
-                    R6 = which(warnings[,7] == 1))
+                    R5 = which(warnings[,5] == 1),
+                    R7 = which(warnings[,6] == 1),
+                    R8 = which(warnings[,7] == 1))
     }
     else {
       Rules <- list(R1 = xLabels[which(warnings[,2] == 1)],
                     R2 = xLabels[which(warnings[,3] == 1)],
                     R3 = xLabels[which(warnings[,4] == 1)],
-                    R4 = xLabels[which(warnings[,5] == 1)],
-                    R5 = xLabels[which(warnings[,6] == 1)],
-                    R6 = xLabels[which(warnings[,7] == 1)])
+                    R5 = xLabels[which(warnings[,5] == 1)],
+                    R7 = xLabels[which(warnings[,6] == 1)],
+                    R8 = xLabels[which(warnings[,7] == 1)])
     }
     red_points = apply(warnings[,-1], 1, sum) > 0
   }
@@ -307,11 +376,6 @@ NelsonLaws <- function(data, allsix = FALSE, chart = "i", xLabels = NULL) {
   }
 
   return(result)
-}
-
-# Function to determine if two numbers alternate in increase/decrease pattern
-.patternAlternates <- function(x, y) {
-  return((x < 0 && y > 0) || (x > 0 && y < 0))
 }
 
 .nelsonLaws <- function(plotStatistics,
@@ -401,8 +465,8 @@ NelsonLaws <- function(data, allsix = FALSE, chart = "i", xLabels = NULL) {
           consecutiveDecreaseCount <- 0
         }
 
-        # Check if the count reaches k and record the offending sequence
-        if (consecutiveIncreaseCount >= k3 | consecutiveDecreaseCount >= k3) {
+        # k points have k - 1 consecutive differences.
+        if (consecutiveIncreaseCount >= k3 - 1 | consecutiveDecreaseCount >= k3 - 1) {
           r3 <- c(r3, i + 1)
         }
       }
@@ -413,87 +477,81 @@ NelsonLaws <- function(data, allsix = FALSE, chart = "i", xLabels = NULL) {
 
 
 
-  # Rule 4: k out of k+1 points > 2 std. dev. from center line (same side)
+  # Rule 4: k points in a row, alternating increase and decrease
   if (!is.null(ruleList[["rule4"]]) && ruleList[["rule4"]][["enabled"]] == TRUE) {
     k4 <- ruleList[["rule4"]][["k"]]
     r4 <- c()
 
-    aboveBolVector <- plotStatistics > twoSigmaUpper
-    belowBolVector <- plotStatistics < twoSigmaLower
-    r4above <- which(sapply(seq_along(aboveBolVector), .checkPreviousK, vec = aboveBolVector, k = k4))
-    r4below <- which(sapply(seq_along(belowBolVector), .checkPreviousK, vec = belowBolVector, k = k4))
-    r4 <- sort(c(r4, r4above, r4below))
+    differences <- diff(plotStatistics)
+    alternatingDifferences <- 0
+    previousSign <- 0
+    for (i in seq_along(differences)) {
+      currentSign <- sign(differences[i])
+      if (is.na(currentSign) || currentSign == 0) {
+        alternatingDifferences <- 0
+        previousSign <- 0
+      } else {
+        alternatingDifferences <- if (currentSign == -previousSign) alternatingDifferences + 1 else 1
+        previousSign <- currentSign
+        if (alternatingDifferences >= k4 - 1)
+          r4 <- c(r4, i + 1)
+      }
+    }
     redPoints <- c(redPoints, r4)
     violationList[["test4"]] <- if (length(r4) > 0) r4 else numeric()
   }
 
-
-
-  # Rule 5: k points in a row within 1 std. dev from center line (either side)
+  # Rule 5: k out of k+1 points > 2 std. dev. from center line (same side)
   if (!is.null(ruleList[["rule5"]]) && ruleList[["rule5"]][["enabled"]] == TRUE) {
     k5 <- ruleList[["rule5"]][["k"]]
     r5 <- c()
 
-    withinBolVector <- plotStatistics < oneSigmaUpper & plotStatistics > oneSigmaLower
-
-    # Use ave to create a cumulative counter for TRUE sequences, resetting at each FALSE
-    withinSeqVector <- ave(withinBolVector, cumsum(!withinBolVector), FUN = function(x) ifelse(x, seq_along(x), 0))
-    r5 <- c(r5, which(withinSeqVector > k5))
+    aboveBolVector <- plotStatistics > twoSigmaUpper
+    belowBolVector <- plotStatistics < twoSigmaLower
+    r5above <- which(sapply(seq_along(aboveBolVector), .checkPreviousK, vec = aboveBolVector, k = k5))
+    r5below <- which(sapply(seq_along(belowBolVector), .checkPreviousK, vec = belowBolVector, k = k5))
+    r5 <- sort(c(r5, r5above, r5below))
     redPoints <- c(redPoints, r5)
     violationList[["test5"]] <- if (length(r5) > 0) r5 else numeric()
   }
 
-  # Rule 6: k points in a row > 1 std. dev. from center line (either side)
+  # Rule 6: k out of k+1 points > 1 std. dev. from center line (same side)
   if (!is.null(ruleList[["rule6"]]) && ruleList[["rule6"]][["enabled"]] == TRUE) {
     k6 <- ruleList[["rule6"]][["k"]]
     r6 <- c()
 
-    outsideBolVector <- plotStatistics > oneSigmaUpper | plotStatistics < oneSigmaLower
-    outsideSeqVector <- .countConsecutiveTrues(outsideBolVector)
+    aboveBolVector <-  plotStatistics > oneSigmaUpper
+    belowBolVector <- plotStatistics < oneSigmaLower
+    r6above <- which(sapply(seq_along(aboveBolVector), .checkPreviousK, vec = aboveBolVector, k = k6))
+    r6below <- which(sapply(seq_along(belowBolVector), .checkPreviousK, vec = belowBolVector, k = k6))
+    r6 <- sort(c(r6, r6above, r6below))
 
-    r6 <- c(r6, which(outsideSeqVector >= k6))
     redPoints <- c(redPoints, r6)
     violationList[["test6"]] <- if (length(r6) > 0) r6 else numeric()
   }
 
-  # Rule 7: k out of k+1 points > 1 std. dev. from center line (same side)
+  # Rule 7: k points in a row within 1 std. dev from center line (either side)
   if (!is.null(ruleList[["rule7"]]) && ruleList[["rule7"]][["enabled"]] == TRUE) {
     k7 <- ruleList[["rule7"]][["k"]]
     r7 <- c()
 
-    aboveBolVector <-  plotStatistics > oneSigmaUpper
-    belowBolVector <- plotStatistics < oneSigmaLower
-    r7above <- which(sapply(seq_along(aboveBolVector), .checkPreviousK, vec = aboveBolVector, k = k7))
-    r7below <- which(sapply(seq_along(belowBolVector), .checkPreviousK, vec = belowBolVector, k = k7))
-    r7 <- sort(c(r7, r7above, r7below))
+    withinBolVector <- plotStatistics < oneSigmaUpper & plotStatistics > oneSigmaLower
 
+    withinSeqVector <- .countConsecutiveTrues(withinBolVector)
+    r7 <- c(r7, which(withinSeqVector >= k7))
     redPoints <- c(redPoints, r7)
     violationList[["test7"]] <- if (length(r7) > 0) r7 else numeric()
   }
 
-  # Rule 8: k points in a row, alternating increase and decrease
+  # Rule 8: k points in a row > 1 std. dev. from center line (either side)
   if (!is.null(ruleList[["rule8"]]) && ruleList[["rule8"]][["enabled"]] == TRUE) {
     k8 <- ruleList[["rule8"]][["k"]]
     r8 <- c()
 
-    # Calculate differences between consecutive points
-    differences <- diff(plotStatistics)
+    outsideBolVector <- plotStatistics > oneSigmaUpper | plotStatistics < oneSigmaLower
+    outsideSeqVector <- .countConsecutiveTrues(outsideBolVector)
 
-
-    if (k8 <= length(differences)) { # only need to calculate if the number of plot statistics is shorter than the minimum seq
-      for (i in 1:(length(differences)-(k8-1))) {
-        currentSequence <- differences[i:(i+k8-1)]
-        sequenceCount <- 1
-        for (j in 1:(k8-1)) {
-          if (!is.na(currentSequence[j]) && !is.na(currentSequence[j + 1]) && .patternAlternates(currentSequence[j], currentSequence[j + 1])) {
-            sequenceCount <- sequenceCount + 1
-          }
-        }
-        if (sequenceCount >= k8) {
-          r8 <- c(r8, k8 + i)
-        }
-      }
-    }
+    r8 <- c(r8, which(outsideSeqVector >= k8))
     redPoints <- c(redPoints, r8)
     violationList[["test8"]] <- if (length(r8) > 0) r8 else numeric()
   }
@@ -505,9 +563,8 @@ NelsonLaws <- function(data, allsix = FALSE, chart = "i", xLabels = NULL) {
 
     zeroBolVector <- plotStatistics == 0
 
-    # Use ave to create a cumulative counter for TRUE sequences, resetting at each FALSE
-    zeroSeqVector <- ave(zeroBolVector, cumsum(!zeroBolVector), FUN = function(x) ifelse(x, seq_along(x), 0))
-    r9 <- c(r9, which(zeroSeqVector > k9))
+    zeroSeqVector <- .countConsecutiveTrues(zeroBolVector)
+    r9 <- c(r9, which(zeroSeqVector >= k9))
     redPoints <- c(redPoints, r9)
     violationList[["test9"]] <- if (length(r9) > 0) r9 else numeric()
   }
@@ -547,7 +604,7 @@ NelsonLaws <- function(data, allsix = FALSE, chart = "i", xLabels = NULL) {
       sdWithin <- mean(rowSd, na.rm = TRUE)
     } else if (unbiasingConstantUsed) {
       n <- apply(df, 1, function(x) return(sum(!is.na(x))))
-      c4s <- sapply(n, function(x) return(KnownControlStats.RS(x, 0)$constants[3]))
+      c4s <- sapply(n, function(x) return(.c4Constants(x)[["c4"]]))
       hs <- c4s^2/(1-c4s^2)
       sdWithin <- sum((hs*rowSd)/c4s)/sum(hs)
     }
@@ -560,7 +617,7 @@ NelsonLaws <- function(data, allsix = FALSE, chart = "i", xLabels = NULL) {
       sdWithin <- 0
     } else {
       Sp <- sqrt(sum((n - 1) * rowSd^2) / nu)
-      sdWithin <- if (unbiasingConstantUsed) Sp / KnownControlStats.RS(nu + 1, 0)$constants[3] else Sp
+      sdWithin <- if (unbiasingConstantUsed) Sp / .c4Constants(nu + 1)[["c4"]] else Sp
     }
   }
   return(sdWithin)
@@ -606,6 +663,49 @@ NelsonLaws <- function(data, allsix = FALSE, chart = "i", xLabels = NULL) {
   stop(errorCondition(message, class = "qcDataError", call = NULL))
 }
 
+.normalRangeConstantsCache <- new.env(parent = emptyenv())
+
+# Mean (d2) and standard deviation (d3) of the range W of N standard normal observations (Tippett, 1925):
+# E[W]   = 2 E[max] = 2 int_0^Inf P(max > y) - P(max < -y) dy
+# E[W^2] = 2 int int_{x < y} P(min <= x, max > y) dx dy
+# Probabilities are evaluated on the log scale without cancellation, so tails stay accurate for large N
+# (checked for N = 51 to 1e9). Results are memoised per N.
+.normalRangeConstants <- function(N) {
+  key <- as.character(N)
+  if (!is.null(.normalRangeConstantsCache[[key]]))
+    return(.normalRangeConstantsCache[[key]])
+
+  pMaxAbove <- function(y) -expm1(N * stats::pnorm(y, log.p = TRUE))  # 1 - Phi(y)^N
+  # P(min <= x, max > y) = P(max > y) - P(min > x, max > y), with P(min > x, max > y) = Q(x)^N (1 - (1 - Q(y) / Q(x))^N)
+  pMinBelowMaxAbove <- function(x, y) {
+    logQx <- stats::pnorm(x, lower.tail = FALSE, log.p = TRUE)
+    ratio <- exp(stats::pnorm(y, lower.tail = FALSE, log.p = TRUE) - logQx)
+    pmax(pMaxAbove(y) - exp(N * logQx) * -expm1(N * log1p(-ratio)), 0)
+  }
+  d2       <- 2 * stats::integrate(function(y) pMaxAbove(y) - exp(N * stats::pnorm(-y, log.p = TRUE)), 0, Inf, rel.tol = 1e-10)$value
+  innerEW2 <- function(y) vapply(y, function(yi) {
+    stats::integrate(function(x) pMinBelowMaxAbove(x, yi), -Inf, yi, rel.tol = 1e-10)$value
+  }, numeric(1))
+  ew2       <- 2 * stats::integrate(innerEW2, -Inf, Inf, rel.tol = 1e-10)$value
+  constants <- c(d2 = d2, d3 = sqrt(ew2 - d2^2))
+
+  .normalRangeConstantsCache[[key]] <- constants
+  return(constants)
+}
+
+# c4 (mean of the sample std. dev. of N standard normal observations) and c5 = sqrt(1 - c4^2); separate from the range
+# constants so that S-bar, pooled and S chart calculations do not depend on them
+.c4Constants <- function(N) {
+  if (N > 1) {
+    c4 <- sqrt(2/(N-1)) * exp(lgamma(N/2) - lgamma((N-1)/2))
+    c5 <- sqrt(1 - c4^2)
+  } else {
+    c4 <- 0
+    c5 <- 0
+  }
+  return(list(c4 = c4, c5 = c5)) # list, as c() would mangle the names when N is named (e.g. from rowSums)
+}
+
 KnownControlStats.RS <- function(N, sigma = 3) {
 
   # d2 and d3 are unbiasing constants as reported in D. J. Wheeler and D. S. Chambers. (1992). Understanding Statistical Process Control, Second Edition, SPC Press, Inc.
@@ -626,20 +726,18 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     d3 <- 0.80818 - 0.0051871 * N + 0.00005098 * N^2 - 0.00000019 * N^3
     d2 <- Data.d2[N == Data.d2$n,2]
   } else if (N > 50) {
-    d3 <- 0.80818 - 0.0051871 * N + 0.00005098 * N^2 - 0.00000019 * N^3
-    d2 <- 2.88606 + 0.051313 * N - 0.00049243 * N^2 + 0.00000188 * N^3
+    # beyond the tables, exact values by numerical integration (polynomial approximations fail for large N)
+    exact <- .normalRangeConstants(N)
+    d2 <- stats::setNames(exact[["d2"]], names(N)) # keep names of N, as the previous polynomials did
+    d3 <- stats::setNames(exact[["d3"]], names(N))
   } else {
     d2 <- Data.d2[N == Data.d2$n,2]
     d3 <- Data.d3[N == Data.d3$n,2]
   }
 
-  if (N > 1) {
-    c4 <- sqrt(2/(N-1)) * exp(lgamma(N/2) - lgamma((N-1)/2))
-    c5 <- sqrt(1 - c4^2)
-  } else {
-    c4 <- 0
-    c5 <- 0
-  }
+  c4c5 <- .c4Constants(N)
+  c4   <- c4c5[["c4"]]
+  c5   <- c4c5[["c5"]]
 
   UCL <- d2 * sigma + 3 * d3 * sigma
   CL <- d2 * sigma
@@ -664,8 +762,8 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       LCL <- max(0, LCL) # LCL in R-chart must be >= 0
     } else  if (type == "s") {
       if (n[i] > 1) {
-        c4 <- KnownControlStats.RS(n[i], 0)$constants[3]
-        c5 <- KnownControlStats.RS(n[i], 0)$constants[4]
+        c4 <- .c4Constants(n[i])[["c4"]]
+        c5 <- .c4Constants(n[i])[["c5"]]
         if (unbiasingConstantUsed) {
           UCL <- c4 * sigma + k * sigma * c5
           LCL <- c4 * sigma - k * sigma * c5
@@ -703,6 +801,7 @@ KnownControlStats.RS <- function(N, sigma = 3) {
                           movingRangeLength         = 2,
                           clLabelSize               = 4.5,
                           stagesSeparateCalculation = TRUE,
+                          stagesAsRuns              = TRUE, # FALSE: pool all subgroups with the same stage value (Gauge R&R operators)
                           unbiasingConstantUsed     = TRUE,
                           cusumShiftSize            = 0.5,
                           cusumTarget               = 0,
@@ -715,8 +814,8 @@ KnownControlStats.RS <- function(N, sigma = 3) {
 ) {
   plotType <- match.arg(plotType)
 
-  # xAxisLabels and tableLabels come in data order (one per subgroup); the plot and table show the subgroups in stage order
-  if (!identical(stages, "") && labelsInDataOrder) {
+  # xAxisLabels and tableLabels come in data order (one per subgroup); with stages pooled by value, the plot and table show the subgroups in stage order
+  if (!identical(stages, "") && labelsInDataOrder && !stagesAsRuns) {
     xAxisLabels <- .qcLabelsInStageOrder(xAxisLabels, dataset[[stages]])
     tableLabels <- .qcLabelsInStageOrder(tableLabels, dataset[[stages]])
   }
@@ -726,7 +825,8 @@ KnownControlStats.RS <- function(N, sigma = 3) {
                                                  nSigmasControlLimits = nSigmasControlLimits, phase2 = phase2,
                                                  phase2Mu = phase2Mu, phase2Sd = phase2Sd, fixedSubgroupSize = fixedSubgroupSize,
                                                  warningLimits = warningLimits, movingRangeLength = movingRangeLength,
-                                                 stagesSeparateCalculation = stagesSeparateCalculation, unbiasingConstantUsed = unbiasingConstantUsed,
+                                                 stagesSeparateCalculation = stagesSeparateCalculation, stagesAsRuns = stagesAsRuns,
+                                                 unbiasingConstantUsed = unbiasingConstantUsed,
                                                  cusumShiftSize = cusumShiftSize, cusumTarget = cusumTarget, ewmaLambda = ewmaLambda,
                                                  tChartDistribution = tChartDistribution, phase2tChartDistributionShape = phase2tChartDistributionShape,
                                                  phase2tChartDistributionScale = phase2tChartDistributionScale,
@@ -761,6 +861,7 @@ KnownControlStats.RS <- function(N, sigma = 3) {
                                        warningLimits                   = FALSE,
                                        movingRangeLength               = 2,
                                        stagesSeparateCalculation       = TRUE,
+                                       stagesAsRuns                    = TRUE,
                                        unbiasingConstantUsed           = TRUE,
                                        cusumShiftSize                  = 0.5,
                                        cusumTarget                     = 0,
@@ -773,12 +874,11 @@ KnownControlStats.RS <- function(N, sigma = 3) {
   plotType <- match.arg(plotType)
   hasStages <- !identical(stages, "")
   if (identical(stages, "")) {
-    nStages <- 1
     dataset[["stage"]] <- 1
     stages <- "stage"
-  } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
   }
+  stageIndex <- .qcStageIndex(dataset[[stages]], runs = stagesAsRuns)
+  nStages <- max(stageIndex)
 
   ### Calculate plot values per stage and combine into single dataframe ###
   plotData <- data.frame(matrix(ncol = 4, nrow = 0))
@@ -795,12 +895,18 @@ KnownControlStats.RS <- function(N, sigma = 3) {
   colnames(dfLimitLabel) <- c("x", "y", "label")
   dfStageLabels <- data.frame(matrix(ncol = 4, nrow = 0))
   colnames(dfStageLabels) <- c("x", "y", "label", "separationLine")
+  # a stage whose rows are all missing has no limits: it gets no limit lines or labels and is listed in emptyStages
+  stageHasObservations <- vapply(seq_len(nStages), function(i) any(!is.na(dataset[stageIndex == i, names(dataset) != stages])), logical(1))
+  lastObservedStage <- if (any(stageHasObservations)) max(which(stageHasObservations)) else 0
+  stageNames <- as.character(dataset[[stages]][match(seq_len(nStages), stageIndex)])
+  emptyStages <- character(0)
   ###
   ### Beginning of loop over all stages to calculate all values
   ###
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
+    stageRows <- which(stageIndex == i)
+    stage <- dataset[[stages]][stageRows[1]]
+    dataCurrentStage <- dataset[stageRows, ][!names(dataset) %in% stages]
     stageLabel <- if (hasStages) as.character(stage) else NULL # names the stage in data errors
     ###
     ### Calculations for I, MR and MMR chart
@@ -854,9 +960,12 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       # the qcc package just returns the values instead of the ranges when there is only one column
       plotStatistic <- if (ncol(dataCurrentStage) == 1) rep(0, nrow(dataCurrentStage)) else qccObject$statistics
       limits <- .controlLimits(mu, sigma, n = n, type = "r", k = nSigmasControlLimits)
-      center <- mu
-      UCL <- limits$UCL
-      LCL <- limits$LCL
+      # a subgroup with one observation has no range: like an empty subgroup, no point and the limits of the previous subgroup
+      plotStatistic[rowSums(!is.na(dataCurrentStage)) == 1] <- NA
+      nWithSpread <- replace(n, n == 1, 0)
+      center <- .carryLimitsOverMissingSubgroups(mu, nWithSpread)
+      UCL <- .carryLimitsOverMissingSubgroups(limits$UCL, nWithSpread)
+      LCL <- .carryLimitsOverMissingSubgroups(limits$LCL, nWithSpread)
       ###
       ### Calculations for X-bar chart
       ###
@@ -879,16 +988,16 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       n <- if (!identical(fixedSubgroupSize, "")) fixedSubgroupSize else rowSums(!is.na(dataCurrentStage)) # returns the number of non NA values per row
       limits <- .controlLimits(mu, sigma, n = n, type = "xbar", k = nSigmasControlLimits)
       center <- mu
-      UCL <- limits$UCL
-      LCL <- limits$LCL
+      UCL <- .carryLimitsOverMissingSubgroups(limits$UCL, n)
+      LCL <- .carryLimitsOverMissingSubgroups(limits$LCL, n)
 
       # upper and lower warning limits at 1 sd and 2 sd
       WL1 <- .controlLimits(mu, sigma, n = n, type = "xbar", k = 1)
       WL2 <- .controlLimits(mu, sigma, n = n, type = "xbar", k = 2)
-      UWL1 <- WL1$UCL
-      LWL1 <- WL1$LCL
-      UWL2 <- WL2$UCL
-      LWL2 <- WL2$LCL
+      UWL1 <- .carryLimitsOverMissingSubgroups(WL1$UCL, n)
+      LWL1 <- .carryLimitsOverMissingSubgroups(WL1$LCL, n)
+      UWL2 <- .carryLimitsOverMissingSubgroups(WL2$UCL, n)
+      LWL2 <- .carryLimitsOverMissingSubgroups(WL2$LCL, n)
       ###
       ### Calculations for S chart
       ###
@@ -906,13 +1015,17 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       n <- if (!identical(fixedSubgroupSize, "")) fixedSubgroupSize else rowSums(!is.na(dataCurrentStage)) # returns the number of non NA values per row
       limits <- .controlLimits(sigma = sigma, n = n, type = "s", unbiasingConstantUsed = unbiasingConstantUsed, k = nSigmasControlLimits)
       if (unbiasingConstantUsed) {
-        c4s <- sapply(n, function(x) return(KnownControlStats.RS(x, 0)$constants[3]))
+        c4s <- sapply(n, function(x) return(.c4Constants(x)[["c4"]]))
         center <- sigma * c4s
       } else {
         center <- sigma
       }
-      UCL <- limits$UCL
-      LCL <- limits$LCL
+      # a subgroup with one observation has no standard deviation: like an empty subgroup, no point and the limits of the previous subgroup
+      plotStatistic[rowSums(!is.na(dataCurrentStage)) == 1] <- NA
+      nWithSpread <- replace(n, n == 1, 0)
+      center <- .carryLimitsOverMissingSubgroups(center, nWithSpread)
+      UCL <- .carryLimitsOverMissingSubgroups(limits$UCL, nWithSpread)
+      LCL <- .carryLimitsOverMissingSubgroups(limits$LCL, nWithSpread)
       ###
       ### Calculations for cusum chart
       ###
@@ -932,7 +1045,6 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       plotStatisticLower <- .cusumPoints(dataCurrentStage, sigma, n, cusumTarget, cusumShiftSize, cuType = "lower")
       plotStatistic <- c(plotStatisticUpper, plotStatisticLower)
       UCL <- .carryLimitsOverMissingSubgroups(nSigmasControlLimits*sigma/sqrt(n), n)
-      UCL[is.infinite(UCL)] <- 0  # looks better in the plot to display CLs at 0 if calculation fails
       LCL <- -UCL
       center <- 0 # not to be confused with the target, even if target != 0, the center line of the plot should be at 0
       ###
@@ -1028,12 +1140,13 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     if (nOutOfLimits > length(plotStatistic)/2)
       dotColor <- "blue"
 
+    # "stage" is the stage number: it groups the lines, and stages can share a label
     stagePlotData <- data.frame("plotStatistic" = plotStatistic,
                                 "subgroup" = subgroups,
-                                "stage" = stage,
+                                "stage" = i,
                                 "dotColor" = dotColor)
     stageClData <- data.frame("subgroup" = subgroups,
-                              "stage" = stage,
+                              "stage" = i,
                               "LCL" = LCL,
                               "UCL" = UCL,
                               "center" = center)
@@ -1046,6 +1159,17 @@ KnownControlStats.RS <- function(N, sigma = 3) {
                                       "LWL2" = LWL2))
     }
 
+    if (!stageHasObservations[i]) {
+      stageClData[!names(stageClData) %in% c("subgroup", "stage")] <- NA_real_
+      if (hasStages) {
+        stageName <- stageNames[i]
+        sameName <- which(stageNames %in% stageName)
+        if (length(sameName) > 1)
+          stageName <- gettextf("%1$s (occurrence %2$d)", stageName, match(i, sameName))
+        emptyStages <- union(emptyStages, stageName)
+      }
+    }
+
     # offset to align geom_step lines with observations
     stageClData <- rbind(stageClData, stageClData[nrow(stageClData),])
     stageClData[["subgroup"]][nrow(stageClData)] <- stageClData[["subgroup"]][nrow(stageClData)] + 1
@@ -1054,7 +1178,6 @@ KnownControlStats.RS <- function(N, sigma = 3) {
 
     plotData <- rbind(plotData, stagePlotData)
     clData <- rbind(clData, stageClData)
-    decimals <- .numDecimals
     # even if there are multiple different centers, LCL and UCL within a stage, only the last one is shown on the label
     lastCenter <- center[length(center)]
     lastLCL <- LCL[length(LCL)]
@@ -1062,18 +1185,18 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     if (i == nStages) { # the last label has more space available and hence can be longer
       labelXPos <- max(subgroups) * 1.06
       labelText <- c(
-        # %s + as.character: %g keeps only 6 significant digits, which drops decimals of values >= 1000 and rounds twice
-        gettextf("CL = %s",  as.character(round(lastCenter, decimals))),
-        gettextf("LCL = %s", as.character(round(lastLCL, decimals))),
-        gettextf("UCL = %s", as.character(round(lastUCL, decimals))))
+        gettextf("CL = %s",  .controlChartLabelValue(lastCenter)),
+        gettextf("LCL = %s", .controlChartLabelValue(lastLCL)),
+        gettextf("UCL = %s", .controlChartLabelValue(lastUCL)))
     } else {
       labelXPos <- max(subgroups) + .5
       labelText <- c(
-        round(lastCenter, decimals),
-        round(lastLCL, decimals),
-        round(lastUCL, decimals))
+        .controlChartLabelValue(lastCenter),
+        .controlChartLabelValue(lastLCL),
+        .controlChartLabelValue(lastUCL))
     }
-    if (stagesSeparateCalculation || (!stagesSeparateCalculation && i == nStages))
+    # with limits calculated from all stages, only the last stage with observations is labelled
+    if (stageHasObservations[i] && (stagesSeparateCalculation || i == lastObservedStage))
       dfLimitLabel <- rbind(dfLimitLabel, data.frame(x = labelXPos,
                                                      y = c(lastCenter, lastLCL, lastUCL),
                                                      label = labelText))
@@ -1109,8 +1232,30 @@ KnownControlStats.RS <- function(N, sigma = 3) {
               "clLabels"       = dfLimitLabel,
               "stageLabels"    = dfStageLabels,
               "violationTable" = tableList,
-              "sd"             = sigma
+              "sd"             = sigma,
+              "emptyStages"    = emptyStages
   ))
+}
+
+# Plot note naming the stages without observations, which have no control limits; character(0) if there are none
+.controlChartEmptyStagesNote <- function(emptyStages) {
+  if (length(emptyStages) == 0)
+    return(character(0))
+  sprintf(ngettext(length(emptyStages),
+                   "Stage %s has no observations, so no control limits are shown for it.",
+                   "Stages %s have no observations, so no control limits are shown for them."),
+          paste(emptyStages, collapse = ", "))
+}
+
+# Text of a limit label value: rounded to the set number of decimals, but with 3 significant digits for small values that
+# the decimals alone would show with fewer than 2 significant digits (0 or e.g. 0.002 instead of 0.000198).
+# Small values are written as %g does (6.18e-05, 0.0005), the others in fixed notation: %g keeps only 6 significant
+# digits (1234.57 for 1234.568) and as.character() writes 1e+05 and 5e-04. "+ 0" writes -0 as 0.
+.controlChartLabelValue <- function(x, decimals = .numDecimals) {
+  small <- !is.na(x) & x != 0 & abs(x) < 10^(1 - decimals)
+  label <- formatC(round(x, decimals) + 0, format = "f", digits = decimals, drop0trailing = TRUE)
+  label[small] <- sprintf("%g", signif(x[small], 3))
+  trimws(label)
 }
 
 .controlChart_table <- function(tableList,
@@ -1186,23 +1331,23 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       tableData[["test3"]] <- tableListCombined[["test3"]]
     }
     if (!is.null(tableListCombined[["test4"]]) && length(tableListCombined[["test4"]][!is.na(tableListCombined[["test4"]])]) > 0) {
-      table$addColumnInfo(name = "test4",              title = gettextf("Test 4: Increasing variation"),   type = "string")
+      table$addColumnInfo(name = "test4",              title = gettextf("Test 4: Oscillation"),            type = "string")
       tableData[["test4"]] <- tableListCombined[["test4"]]
     }
     if (!is.null(tableListCombined[["test5"]]) && length(tableListCombined[["test5"]][!is.na(tableListCombined[["test5"]])]) > 0) {
-      table$addColumnInfo(name = "test5",              title = gettextf("Test 5: Reducing variation"),     type = "string")
+      table$addColumnInfo(name = "test5",              title = gettextf("Test 5: Beyond 2 sigma, same side"), type = "string")
       tableData[["test5"]] <- tableListCombined[["test5"]]
     }
     if (!is.null(tableListCombined[["test6"]]) && length(tableListCombined[["test6"]][!is.na(tableListCombined[["test6"]])]) > 0) {
-      table$addColumnInfo(name = "test6",              title = gettextf("Test 6: Bimodal distribution"),   type = "string")
+      table$addColumnInfo(name = "test6",              title = gettextf("Test 6: Beyond 1 sigma, same side"), type = "string")
       tableData[["test6"]] <- tableListCombined[["test6"]]
     }
     if (!is.null(tableListCombined[["test7"]]) && length(tableListCombined[["test7"]][!is.na(tableListCombined[["test7"]])]) > 0) {
-      table$addColumnInfo(name = "test7",              title = gettextf("Test 7: Slightly increasing variation"),   type = "string")
+      table$addColumnInfo(name = "test7",              title = gettextf("Test 7: Reducing variation"),     type = "string")
       tableData[["test7"]] <- tableListCombined[["test7"]]
     }
     if (!is.null(tableListCombined[["test8"]]) && length(tableListCombined[["test8"]][!is.na(tableListCombined[["test8"]])]) > 0) {
-      table$addColumnInfo(name = "test8",              title = gettextf("Test 8: Oscillation"),   type = "string")
+      table$addColumnInfo(name = "test8",              title = gettextf("Test 8: Bimodal distribution"),   type = "string")
       tableData[["test8"]] <- tableListCombined[["test8"]]
     }
     if (!is.null(tableListCombined[["test9"]]) && length(tableListCombined[["test9"]][!is.na(tableListCombined[["test9"]])]) > 0) {
@@ -1230,8 +1375,9 @@ KnownControlStats.RS <- function(N, sigma = 3) {
                                    gAndtUnit           = c("days", "hours", "minutes", "opportunities")) {
   plotType <- match.arg(plotType)
   yBreakDeterminants <- c(pointData$plotStatistic, clData$LCL, clData$UCL, clData$center)
-  # if all statistics are 0, pretty will select c(-1, 0). But c(0, 1) is better
-  yBreaks <- if (identical(unique(na.omit(yBreakDeterminants)), 0)) c(0, 1) else jaspGraphs::getPrettyAxisBreaks(yBreakDeterminants)
+  # if all statistics are 0, pretty will select c(-1, 0). But c(0, 1) is better, also when there are none (e.g. R chart without a subgroup of 2+ observations)
+  yBreakValues <- unique(na.omit(yBreakDeterminants))
+  yBreaks <- if (length(yBreakValues) == 0 || identical(yBreakValues, 0)) c(0, 1) else jaspGraphs::getPrettyAxisBreaks(yBreakDeterminants)
   yLimits <- range(yBreaks)
   xBreaks <- unique(as.integer(jaspGraphs::getPrettyAxisBreaks(pointData$subgroup))) # we only want integers on the x-axis
   if (xBreaks[1] == 0)  # never start counting at 0 on x axis
@@ -1277,7 +1423,7 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     yLimits <- range(c(yLimits, lslYPos, targetYPos, uslYPos), na.rm = TRUE)
     if (!is.na(lslYPos)) {
       lslLineDf <- data.frame(xPos = xRange, yPos = rep(lslYPos, each = 2))
-      lslLabelDf <- data.frame(xPos = xPosLabel, yPos = lslYPos, label = gettextf("LSL = %g", round(lslYPos, .numDecimals)))
+      lslLabelDf <- data.frame(xPos = xPosLabel, yPos = lslYPos, label = gettextf("LSL = %s", .controlChartLabelValue(lslYPos)))
       plotObject <- plotObject + ggplot2::geom_line(data = lslLineDf, mapping = ggplot2::aes(x = xPos, y = yPos),
                                                     inherit.aes = FALSE, linewidth = 1.5, col = "darkred", na.rm = TRUE) +
         ggplot2::geom_label(data = lslLabelDf, mapping = ggplot2::aes(x = xPos, y = yPos, label = label),
@@ -1285,7 +1431,7 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     }
     if (!is.na(targetYPos)) {
       targetLineDf <- data.frame(xPos = xRange, yPos = rep(targetYPos, each = 2))
-      targetLabelDf <- data.frame(xPos = xPosLabel, yPos = targetYPos, label = gettextf("Tar. = %g", round(targetYPos, .numDecimals)))
+      targetLabelDf <- data.frame(xPos = xPosLabel, yPos = targetYPos, label = gettextf("Tar. = %s", .controlChartLabelValue(targetYPos)))
       plotObject <- plotObject + ggplot2::geom_line(data = targetLineDf, mapping = ggplot2::aes(x = xPos, y = yPos),
                                                     inherit.aes = FALSE, linewidth = 1.5, col = "darkgreen", na.rm = TRUE) +
         ggplot2::geom_label(data = targetLabelDf, mapping = ggplot2::aes(x = xPos, y = yPos, label = label),
@@ -1293,7 +1439,7 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     }
     if (!is.na(uslYPos)) {
       uslLineDf <- data.frame(xPos = xRange, yPos = rep(uslYPos, each = 2))
-      uslLabelDf <- data.frame(xPos = xPosLabel, yPos = uslYPos, label = gettextf("USL = %g", round(uslYPos, .numDecimals)))
+      uslLabelDf <- data.frame(xPos = xPosLabel, yPos = uslYPos, label = gettextf("USL = %s", .controlChartLabelValue(uslYPos)))
       plotObject <- plotObject + ggplot2::geom_line(data = uslLineDf, mapping = ggplot2::aes(x = xPos, y = yPos),
                                                     inherit.aes = FALSE, linewidth = 1.5, col = "darkred", na.rm = TRUE) +
         ggplot2::geom_label(data = uslLabelDf, mapping = ggplot2::aes(x = xPos, y = yPos, label = label),
@@ -1399,8 +1545,11 @@ KnownControlStats.RS <- function(N, sigma = 3) {
   return(ewmaPointSigmas)
 }
 
-# a missing subgroup (n = 0) keeps the control limit of the previous subgroup
+# a missing subgroup (n = 0) keeps the control limit of the previous subgroup, or has none when it comes first
 .carryLimitsOverMissingSubgroups <- function(limits, n) {
+  if (length(limits) != length(n)) # one limit for all subgroups
+    return(limits)
+  limits[n == 0] <- NA_real_
   for (i in seq_along(limits)[-1])
     if (n[i] == 0)
       limits[i] <- limits[i - 1]
@@ -1412,39 +1561,23 @@ KnownControlStats.RS <- function(N, sigma = 3) {
   n <- sum(!is.na(intervals))
   p <- if (identical(phase2Proportion, "")) ((n - 1) / n) / (intervalsMean + 1) else phase2Proportion
 
-  # calculate CL
-  p2a <- pgeom(qgeom(0.5, prob = p) - 1, prob = p, lower.tail = T)      # p2a is the CDF at G2a
-  p2b <- pgeom(qgeom(0.5, prob = p), prob = p, lower.tail = T)  # p2b is the CDF at G2b
-  # Find G2a and G2b
-  G2a <- qgeom(p2a, prob = p) + 1  # Add 1 to get trials count
-  G2b <- G2a + 1                   # Since G2b = G2a + 1
-  # Perform linear interpolation to find G2
-  G2 <- G2a + (0.5 - p2a) / (p2b - p2a)
-  # Calculate CL = G2 - 1
-  CL <- G2 - 1
-
-  # calculate LCL
-  p1a <- pgeom(qgeom(0.99865, prob = p, lower.tail = F) - 1, prob = p, lower.tail = T)
-  p1b <- pgeom(qgeom(0.99865, prob = p, lower.tail = F), prob = p, lower.tail = T)
-  # Find G2a and G2b
-  G1a <- qgeom(p1a, prob = p) + 1
-  G1b <- G1a + 1
-  # Perform linear interpolation to find G1
-  G1 <- G1a + (0.00135  - p1a) / (p1b - p1a)
-  LCL <- G1 - 1
-  LCL <- max(0, LCL)
-
-  # calculate UCL
-  p3a <- pgeom(qgeom(0.00135, prob = p, lower.tail = F) - 1, prob = p, lower.tail = T)      # p2a is the CDF at G2a
-  p3b <- pgeom(qgeom(0.00135, prob = p, lower.tail = F), prob = p, lower.tail = T)  # p2b is the CDF at G2b
-  # Find G2a and G2b
-  G3a <- qgeom(p3a, prob = p) + 1  # Add 1 to get trials count
-  G3b <- G3a + 1                   # Since G2b = G2a + 1
-  # Perform linear interpolation to find G2
-  G3 <- G3a + (0.99865  - p3a) / (p3b - p3a)
-  UCL <- G3 - 1
+  CL  <- .gChartProbabilityLimit(0.5,     p)
+  LCL <- .gChartProbabilityLimit(0.00135, p)
+  UCL <- .gChartProbabilityLimit(0.99865, p)
 
   return(list(p = p, CL = CL, UCL = UCL, LCL = LCL))
+}
+
+# Interpolated quantile of the number of trials until an event, G ~ geometric with CDF F(g) = 1 - (1 - p)^g:
+# Ga, Gb = Ga + 1 with F(Ga) < alpha <= F(Gb), G = Ga + (alpha - F(Ga)) / (F(Gb) - F(Ga)).
+# The chart plots the number between events, so the limit is G - 1 (floored at 0, the smallest possible gap).
+# With the survival function S(g) = 1 - F(g), F(Gb) - F(Ga) = p * S(Ga), so G = Ga + (1 - (1 - alpha) / S(Ga)) / p,
+# evaluated on the log scale to stay accurate for very small p.
+.gChartProbabilityLimit <- function(alpha, p) {
+  Ga    <- qgeom(alpha, prob = p)  # F(g) = pgeom(g - 1), so qgeom() returns Ga directly
+  logSa <- pgeom(Ga - 1, prob = p, lower.tail = FALSE, log.p = TRUE)
+  G     <- Ga - expm1(log1p(-alpha) - logSa) / p
+  return(max(0, G - 1))
 }
 
 .allParametersFixed <- function(distribution, fix.arg) {
@@ -1471,6 +1604,103 @@ KnownControlStats.RS <- function(N, sigma = 3) {
   return(returnBol)
 }
 
+# Standard deviation used to standardize data before finite-difference optimization (fallback 1 for constant data).
+.qcSpread <- function(data) {
+  spread <- stats::sd(data)
+  if (is.finite(spread) && spread > 0) spread else 1
+}
+
+# The Weibull, gamma, log-logistic and 3-parameter Weibull MLEs are scale-equivariant, but optim works on the raw
+# scale, so fits failed or drifted for data in very small or large units. Fit on data / unitScale and scale back.
+.qcUnitScale <- function(data) {
+  for (unitScale in c(stats::median(abs(data)), max(abs(data))))
+    if (is.finite(unitScale) && unitScale > 0)
+      return(unitScale)
+  return(1)
+}
+
+# optim as fitdistrplus calls it by default, but without the Hessian: only the estimates are used, and its fixed
+# finite-difference step (1e-3) makes the whole fit fail ("non-finite finite-difference value") when it crosses a
+# parameter bound, e.g. a 3-parameter Weibull scale or threshold gap of ~1e-3 for data with a large offset (100 +- 0.1).
+.qcOptimWithoutHessian <- function(fn, par, ...) {
+  return(stats::optim(par = par, fn = fn, method = if (length(par) > 1) "Nelder-Mead" else "BFGS", ...))
+}
+
+# start must be on the rescaled data (data / unitScale); fix.arg and the returned estimates are on the data scale.
+.qcFitdistUnitFree <- function(data, distr, fix.arg = NULL, start = NULL, unitScale = .qcUnitScale(data), ...) {
+  unitPower <- c(scale = 1, thres = 1, rate = -1) # how each parameter changes with the unit of the data
+  for (par in intersect(names(fix.arg), names(unitPower)))
+    fix.arg[[par]] <- fix.arg[[par]] / unitScale^unitPower[[par]]
+
+  fit <- fitdistrplus::fitdist(data / unitScale, distr, method = "mle", start = start, fix.arg = fix.arg,
+                               custom.optim = .qcOptimWithoutHessian, ...)
+
+  estimate <- fit$estimate
+  for (par in intersect(names(estimate), names(unitPower)))
+    estimate[[par]] <- estimate[[par]] * unitScale^unitPower[[par]]
+  return(estimate)
+}
+
+# Gamma maximum likelihood estimates (shape, rate) from the likelihood equations, which reduce to one equation in the
+# shape. A general optimiser stops early for data with little variation (e.g. 10 +- 0.02): the shape is then large
+# (~1 / CV^2) and the likelihood is a long narrow ridge along shape / rate = mean, so the shape came out far too small
+# and the tails far too wide. fix.arg can hold a known shape or rate, as for fitdistrplus::fitdist.
+.qcGammaMle <- function(data, fix.arg = NULL) {
+  if (length(data) == 0 || !all(is.finite(data)) || any(data <= 0))
+    stop("The gamma distribution needs positive, finite data.", call. = FALSE)
+
+  dataMean <- mean(data)
+  if (!is.null(fix.arg[["shape"]]))         # rate given the shape
+    return(c(shape = fix.arg[["shape"]], rate = fix.arg[["shape"]] / dataMean))
+
+  if (!is.null(fix.arg[["rate"]])) {        # shape given the rate: digamma(shape) = mean(log(rate * data))
+    target <- mean(log(fix.arg[["rate"]] * data))
+    logShape <- stats::uniroot(function(t) digamma(exp(t)) - target, interval = c(-1, 1), extendInt = "upX",
+                               tol = 1e-12, maxiter = 1000)$root
+    return(c(shape = exp(logShape), rate = fix.arg[["rate"]]))
+  }
+
+  # log(shape) - digamma(shape) = log(mean(data)) - mean(log(data)), computed from the relative deviations so that
+  # it keeps its precision when the data vary little (it is about CV^2 / 2).
+  deviation <- (data - dataMean) / dataMean
+  if (max(abs(deviation)) < 0.001) {
+    # The floating-point mean need not equal the exact sample mean. The Jensen gap is
+    # mean(h(u)) - h(mean(u)), where u is the relative deviation and h(u) = u - log1p(u).
+    # Removing the linear term analytically keeps even a sub-epsilon gap measurable.
+    h <- function(u) u^2 * (1/2 + u * (-1/3 + u * (1/4 - u/5)))
+    logRatio <- mean(h(deviation)) - h(mean(deviation))
+  } else {
+    # A very small positive measurement can round to a relative deviation of exactly -1.
+    logRelative <- numeric(length(data))
+    nearZero <- deviation <= -0.5
+    logRelative[nearZero] <- log(data[nearZero]) - log(dataMean)
+    logRelative[!nearZero] <- log1p(deviation[!nearZero])
+    logRatio <- log1p(mean(deviation)) - mean(logRelative)
+  }
+  if (!(logRatio > 0))
+    stop("The data do not vary, so the gamma shape cannot be estimated.", call. = FALSE)
+
+  # log(shape) - digamma(shape) decreases from Inf to 0; for a large shape its asymptotic series avoids the
+  # cancellation of two nearly equal numbers.
+  logMinusDigamma <- function(shape) {
+    if (shape < 1e3)
+      return(log(shape) - digamma(shape))
+    return(1 / (2 * shape) + 1 / (12 * shape^2) - 1 / (120 * shape^4) + 1 / (252 * shape^6))
+  }
+  # start near Minka's (2002) approximation of the solution
+  start    <- (3 - logRatio + sqrt((logRatio - 3)^2 + 24 * logRatio)) / (12 * logRatio)
+  logShape <- stats::uniroot(function(t) logMinusDigamma(exp(t)) - logRatio, interval = log(start) + c(-1, 1),
+                             extendInt = "downX", tol = 1e-12, maxiter = 1000)$root
+  shape    <- exp(logShape)
+  return(c(shape = shape, rate = shape / dataMean))
+}
+
+.qcFitDomainError <- function(distribution, data) {
+  if (distribution %in% c("weibull", "lognormal", "gamma", "loglogistic") && any(data <= 0, na.rm = TRUE))
+    return(gettextf("The parameters could not be estimated. The %s distribution requires all measurements to be greater than zero. Consider a transformation that yields positive measurements.", distribution))
+  NULL
+}
+
 .distributionParameters <- function(data,
                                     distribution = c("lognormal",
                                                      "weibull",
@@ -1481,7 +1711,14 @@ KnownControlStats.RS <- function(N, sigma = 3) {
                                                      "logistic",
                                                      "loglogistic"),
                                     fix.arg = NULL) {
+  domainError <- .qcFitDomainError(distribution, data)
+  if (!is.null(domainError))
+    stop(paste(domainError, gettext("For capability estimates, consider the 3-parameter Weibull if a lower threshold is appropriate for the process.")), call. = FALSE)
   estimationErrorMessage <- gettext("The parameters could not be estimated for the selected distribution, most likely because the observed distribution of the data are very far away from the selected distribution, please try one that describes your data more closely.")
+  # A fixed (historical) threshold at or above the smallest observation gives a likelihood of zero
+  thresholdErrorMessage <- function(threshold)
+    gettextf("The parameters could not be estimated: the historical threshold (%1$s) must be smaller than the smallest observation (%2$s).",
+             format(threshold), format(min(data)))
   allParametersFixed <- .allParametersFixed(distribution, fix.arg)
     ####################
     #### Lognormal #####
@@ -1499,12 +1736,26 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       theta <- fitLnorm$parameters[[2]] # scale / log std. dev.
     } else {
     # If arguments are fixed, we have to use fitdistrplus
-      fitLnorm <- try(fitdistrplus::fitdist(data, "lnorm", method = "mle", fix.arg = fix.arg))
+      # Fit exp(standardized log data), so that the finite-difference Hessian (step 1e-3) also works for a small sdlog;
+      # meanlog = center + spread * meanlog', sdlog = spread * sdlog'
+      center <- mean(log(data))
+      spread <- .qcSpread(log(data))
+      fixArgStandardized <- fix.arg
+      if (!is.null(fix.arg[["meanlog"]]))
+        fixArgStandardized[["meanlog"]] <- (fix.arg[["meanlog"]] - center) / spread
+      if (!is.null(fix.arg[["sdlog"]]))
+        fixArgStandardized[["sdlog"]] <- fix.arg[["sdlog"]] / spread
+
+      fitLnorm <- try(fitdistrplus::fitdist(exp((log(data) - center) / spread), "lnorm", method = "mle", fix.arg = fixArgStandardized))
 
       if (jaspBase::isTryError(fitLnorm))
         stop(estimationErrorMessage, call. = FALSE)
 
       lnormPars <- fitLnorm$estimate
+      if ("meanlog" %in% names(lnormPars))
+        lnormPars[["meanlog"]] <- center + spread * lnormPars[["meanlog"]]
+      if ("sdlog" %in% names(lnormPars))
+        lnormPars[["sdlog"]] <- spread * lnormPars[["sdlog"]]
       if (!is.null(fix.arg)) { # we already know that, but to keep it consistent with the other chunks
         lnormPars[names(fix.arg)] <- fix.arg
       }
@@ -1519,17 +1770,10 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       beta <- fix.arg[["shape"]] # shape
       theta <- fix.arg[["scale"]] # scale
     } else {
-      fitWeibull <- try(fitdistrplus::fitdist(data, "weibull", method = "mle",
-                                              control = list(maxit = 10000),
-                                              fix.arg = fix.arg))
-
-
-
-
-      if (jaspBase::isTryError(fitWeibull))
+      weibullPars <- try(.qcFitdistUnitFree(data, "weibull", control = list(maxit = 10000), fix.arg = fix.arg))
+      if (jaspBase::isTryError(weibullPars))
         stop(estimationErrorMessage, call. = FALSE)
 
-      weibullPars <- fitWeibull$estimate
       if (!is.null(fix.arg)) {
         weibullPars[names(fix.arg)] <- fix.arg
       }
@@ -1546,6 +1790,8 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       theta <- fix.arg[["sdlog"]] # scale
       threshold <- fix.arg[["threshold"]] # threshold
     } else {
+      if (!is.null(fix.arg[["threshold"]]) && fix.arg[["threshold"]] >= min(data))
+        stop(thresholdErrorMessage(fix.arg[["threshold"]]), call. = FALSE)
       # Set starting values that match other software packages more closely
       lnorm3start <- try(EnvStats::elnorm3(data))
       if (jaspBase::isTryError(lnorm3start))
@@ -1585,6 +1831,9 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       if (!is.null(fix.arg)) {
         lnorm3Pars[names(fix.arg)] <- fix.arg
       }
+      # A threshold (also a fixed one) at or above the smallest observation gives a likelihood of zero.
+      if (lnorm3Pars[["threshold"]] >= min(data))
+        stop(estimationErrorMessage, call. = FALSE)
       beta  <- lnorm3Pars[["meanlog"]] # shape / logmean
       theta <- lnorm3Pars[["sdlog"]] # scale / log std. dev.
       threshold <- lnorm3Pars[["threshold"]] # threshold
@@ -1598,15 +1847,26 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       theta <- fix.arg[["scale"]] # scale
       threshold <- fix.arg[["thres"]] # threshold
     } else {
-      # Set starting values that match other software packages more closely
-      weibull3start <- try(MASS::fitdistr(data, function(x, shape, scale, thres)
-        dweibull(x-thres, shape, scale), list(shape = 0.1, scale = 1, thres = 0)))
+      # At a historical threshold equal to the smallest observation, only a historical shape of one (shifted exponential) is valid
+      if (!is.null(fix.arg[["thres"]]) && (fix.arg[["thres"]] > min(data) || (fix.arg[["thres"]] == min(data) && !isTRUE(fix.arg[["shape"]] == 1)))) {
+        errorMessage <- thresholdErrorMessage(fix.arg[["thres"]])
+        if (fix.arg[["thres"]] == min(data))
+          errorMessage <- paste(errorMessage, gettext("It can only equal the smallest observation with a historical shape of 1 (shifted exponential distribution)."))
+        stop(errorMessage, call. = FALSE)
+      }
+      # Set starting values that match other software packages more closely (on the rescaled data, see .qcFitdistUnitFree)
+      unitScale <- .qcUnitScale(data)
+      # The starting threshold has to lie below all observations: 0 does for positive data, but not when the data contain a zero
+      dataScaled <- data / unitScale
+      weibull3startThresInitial <- if (min(dataScaled) > 0) 0 else min(dataScaled) - 0.1 * diff(range(dataScaled))
+      weibull3start <- try(MASS::fitdistr(dataScaled, function(x, shape, scale, thres)
+        dweibull(x-thres, shape, scale), list(shape = 0.1, scale = 1, thres = weibull3startThresInitial)))
 
       # If estimation of starting values fails, try with fixed starting values
       if (jaspBase::isTryError(weibull3start)) {
         weibull3startShape <- 0.1
         weibull3startScale <- 1
-        weibull3startThres <- 0
+        weibull3startThres <- weibull3startThresInitial
       } else {
       weibull3start <- weibull3start$estimate
       weibull3startShape <- weibull3start[[1]]
@@ -1634,17 +1894,21 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       }
 
       # Estimate parameters using fitdistrplus, because it can keep values fixed
-      weilbull3Fit <- try(fitdistrplus::fitdist(data, "weibull3Temp", method = "mle",
-                                                start = weibull3startList,
-                                                fix.arg = fix.arg))
-      if (jaspBase::isTryError(weilbull3Fit))
+      weibull3Pars <- try(.qcFitdistUnitFree(data, "weibull3Temp", control = list(maxit = 10000), start = weibull3startList,
+                                             fix.arg = fix.arg, unitScale = unitScale))
+      if (jaspBase::isTryError(weibull3Pars))
         stop(estimationErrorMessage, call. = FALSE)
-
-      weibull3Pars <- weilbull3Fit$estimate
 
       if (!is.null(fix.arg)) {
         weibull3Pars[names(fix.arg)] <- fix.arg
       }
+      # With a free threshold and shape <= 1 the likelihood increases (for shape < 1 without bound) as the threshold
+      # approaches the smallest observation, so there is no MLE and the estimate is wherever the optimizer stopped.
+      # At a fixed threshold equal to the smallest observation, a fixed shape of one gives a valid shifted exponential fit.
+      if ((!"thres" %in% names(fix.arg) && weibull3Pars[["shape"]] <= 1) ||
+          weibull3Pars[["thres"]] > min(data) ||
+          (weibull3Pars[["thres"]] == min(data) && !isTRUE(fix.arg[["shape"]] == 1)))
+        stop(estimationErrorMessage, call. = FALSE)
 
       beta  <- weibull3Pars[["shape"]] # shape
       theta <- weibull3Pars[["scale"]] # scale
@@ -1658,13 +1922,9 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       beta <- fix.arg[["shape"]] # shape
       theta <- 1/fix.arg[["rate"]] # scale
     } else {
-      gammaFit <- try(fitdistrplus::fitdist(data, "gamma", method = "mle",
-                                            control = list(maxit = 10000),
-                                            fix.arg = fix.arg))
-      if (jaspBase::isTryError(gammaFit))
+      gammaPars <- try(.qcGammaMle(data, fix.arg = fix.arg))
+      if (jaspBase::isTryError(gammaPars))
         stop(estimationErrorMessage, call. = FALSE)
-
-      gammaPars <- gammaFit$estimate
 
       if (!is.null(fix.arg)) {
         gammaPars[names(fix.arg)] <- fix.arg
@@ -1696,14 +1956,28 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       theta <- fix.arg[["scale"]] # scale
     } else {
 
-      logFit <- try(fitdistrplus::fitdist(data, "logis", method = "mle",
+      # The logistic MLE is location-scale equivariant, but optim's finite-difference Hessian (step 1e-3) fails for a
+      # scale below ~0.002 (e.g. 10.000 +- 0.001). Fit the standardized data and transform the estimates back.
+      center <- mean(data)
+      spread <- .qcSpread(data)
+      fixArgStandardized <- fix.arg
+      if (!is.null(fix.arg[["location"]]))
+        fixArgStandardized[["location"]] <- (fix.arg[["location"]] - center) / spread
+      if (!is.null(fix.arg[["scale"]]))
+        fixArgStandardized[["scale"]] <- fix.arg[["scale"]] / spread
+
+      logFit <- try(fitdistrplus::fitdist((data - center) / spread, "logis", method = "mle",
                                           control = list(maxit = 10000),
-                                          fix.arg = fix.arg))
+                                          fix.arg = fixArgStandardized))
 
       if (jaspBase::isTryError(logFit))
         stop(estimationErrorMessage, call. = FALSE)
 
       logPars <- logFit$estimate
+      if ("location" %in% names(logPars))
+        logPars[["location"]] <- logPars[["location"]] * spread + center
+      if ("scale" %in% names(logPars))
+        logPars[["scale"]] <- logPars[["scale"]] * spread
 
       if (!is.null(fix.arg)) {
         logPars[names(fix.arg)] <- fix.arg
@@ -1740,14 +2014,10 @@ KnownControlStats.RS <- function(N, sigma = 3) {
         loglogStartList <- loglogStartList[!names(loglogStartList) %in% names(fix.arg)]
       }
 
-      loglogFit <- try(fitdistrplus::fitdist(data, "llogisTemp", method = "mle",
-                                             control = list(maxit = 10000),
-                                             start = loglogStartList,
-                                             fix.arg = fix.arg))
-      if (jaspBase::isTryError(loglogFit))
+      loglogPars <- try(.qcFitdistUnitFree(data, "llogisTemp", control = list(maxit = 10000),
+                                           start = loglogStartList, fix.arg = fix.arg))
+      if (jaspBase::isTryError(loglogPars))
         stop(estimationErrorMessage, call. = FALSE)
-
-      loglogPars <- loglogFit$estimate
 
       if (!is.null(fix.arg)) {
         loglogPars[names(fix.arg)] <- fix.arg
@@ -1781,11 +2051,11 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     ruleList <- list("rule1" = list("enabled" = TRUE),
                      "rule2" = list("enabled" = TRUE, "k" = 9),
                      "rule3" = list("enabled" = TRUE, "k" = 6),
-                     "rule4" = list("enabled" = TRUE, "k" = 2),
-                     "rule5" = list("enabled" = TRUE, "k" = 15),
-                     "rule6" = list("enabled" = TRUE, "k" = 8),
-                     "rule7" = list("enabled" = TRUE, "k" = 4),
-                     "rule8" = list("enabled" = TRUE, "k" = 14),
+                     "rule4" = list("enabled" = TRUE, "k" = 14),
+                     "rule5" = list("enabled" = TRUE, "k" = 2),
+                     "rule6" = list("enabled" = TRUE, "k" = 4),
+                     "rule7" = list("enabled" = TRUE, "k" = 15),
+                     "rule8" = list("enabled" = TRUE, "k" = 8),
                      "rule9" = NULL
     )
 
@@ -1793,10 +2063,10 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     ruleList <- list("rule1" = list("enabled" = TRUE),
                      "rule2" = list("enabled" = TRUE, "k" = 8),
                      "rule3" = NULL,
-                     "rule4" = list("enabled" = TRUE, "k" = 2),
-                     "rule5" = NULL,
-                     "rule6" = NULL,
-                     "rule7" = list("enabled" = TRUE, "k" = 4),
+                     "rule4" = NULL,
+                     "rule5" = list("enabled" = TRUE, "k" = 2),
+                     "rule6" = list("enabled" = TRUE, "k" = 4),
+                     "rule7" = NULL,
                      "rule8" = NULL,
                      "rule9" = NULL
     )
@@ -1813,11 +2083,11 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     )
   }
 
-  if (type != "xBar") { # never apply rules other than 1,2,3 or 8 to s or R chart
-    ruleList[["rule4"]] <- NULL
+  if (type != "xBar") { # never apply rules other than 1,2,3 or 4 to s or R chart
     ruleList[["rule5"]] <- NULL
     ruleList[["rule6"]] <- NULL
     ruleList[["rule7"]] <- NULL
+    ruleList[["rule8"]] <- NULL
     ruleList[["rule9"]] <- NULL
   }
   return(ruleList)
@@ -1829,22 +2099,22 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     ruleList <- list("rule1" = list("enabled" = TRUE),
                      "rule2" = list("enabled" = TRUE, "k" = 7),
                      "rule3" = list("enabled" = TRUE, "k" = 7),
-                     "rule4" = list("enabled" = TRUE, "k" = 2),
-                     "rule5" = list("enabled" = TRUE, "k" = 15),
-                     "rule6" = list("enabled" = TRUE, "k" = 8),
-                     "rule7" = NULL,
-                     "rule8" = NULL,
+                     "rule4" = NULL,
+                     "rule5" = list("enabled" = TRUE, "k" = 2),
+                     "rule6" = NULL,
+                     "rule7" = list("enabled" = TRUE, "k" = 15),
+                     "rule8" = list("enabled" = TRUE, "k" = 8),
                      "rule9" = NULL
     )
   } else if (ruleSet == "nelsonLaws") {
     ruleList <- list("rule1" = list("enabled" = TRUE),
                      "rule2" = list("enabled" = TRUE, "k" = 9),
                      "rule3" = list("enabled" = TRUE, "k" = 6),
-                     "rule4" = list("enabled" = TRUE, "k" = 2),
-                     "rule5" = list("enabled" = TRUE, "k" = 15),
-                     "rule6" = list("enabled" = TRUE, "k" = 8),
-                     "rule7" = list("enabled" = TRUE, "k" = 4),
-                     "rule8" = list("enabled" = TRUE, "k" = 14),
+                     "rule4" = list("enabled" = TRUE, "k" = 14),
+                     "rule5" = list("enabled" = TRUE, "k" = 2),
+                     "rule6" = list("enabled" = TRUE, "k" = 4),
+                     "rule7" = list("enabled" = TRUE, "k" = 15),
+                     "rule8" = list("enabled" = TRUE, "k" = 8),
                      "rule9" = NULL
     )
 
@@ -1852,10 +2122,10 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     ruleList <- list("rule1" = list("enabled" = TRUE),
                      "rule2" = list("enabled" = TRUE, "k" = 8),
                      "rule3" = NULL,
-                     "rule4" = list("enabled" = TRUE, "k" = 2),
-                     "rule5" = NULL,
-                     "rule6" = NULL,
-                     "rule7" = list("enabled" = TRUE, "k" = 4),
+                     "rule4" = NULL,
+                     "rule5" = list("enabled" = TRUE, "k" = 2),
+                     "rule6" = list("enabled" = TRUE, "k" = 4),
+                     "rule7" = NULL,
                      "rule8" = NULL,
                      "rule9" = NULL
     )
@@ -1872,11 +2142,11 @@ KnownControlStats.RS <- function(N, sigma = 3) {
     )
   }
 
-  if (type == "MR") { # never apply rules other than 1,2,3 or 8 to MR chart
-    ruleList[["rule4"]] <- NULL
+  if (type == "MR") { # never apply rules other than 1,2,3 or 4 to MR chart
     ruleList[["rule5"]] <- NULL
     ruleList[["rule6"]] <- NULL
     ruleList[["rule7"]] <- NULL
+    ruleList[["rule8"]] <- NULL
     ruleList[["rule9"]] <- NULL
   }
   return(ruleList)

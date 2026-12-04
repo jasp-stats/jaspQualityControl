@@ -66,6 +66,23 @@
   list(model = model, forcedMainEffects = forcedMainEffects)
 }
 
+# Reject models whose interpretation can change under centering. Do not silently add terms.
+.doeMissingLowerTerms <- function(formula) {
+  terms <- attr(stats::terms(formula), "term.labels")
+  required <- character(0)
+  for (term in terms) {
+    components <- strsplit(term, ":", fixed = TRUE)[[1]]
+    # Checking immediate parents enforces hierarchy transitively without enumerating every subset.
+    if (length(components) > 1)
+      required <- c(required, components, utils::combn(components, length(components) - 1, FUN = paste, collapse = ":"))
+    squares <- grep("^I\\(.+\\^2\\)$", components, value = TRUE)
+    required <- c(required, gsub("^I\\((.+)\\^2\\)$", "\\1", squares))
+  }
+  # Interaction order in a formula has no scientific meaning.
+  canonical <- function(x) vapply(strsplit(x, ":", fixed = TRUE), function(z) paste(sort(z), collapse = ":"), character(1))
+  unique(required[!canonical(required) %in% canonical(terms)])
+}
+
 #' @export
 doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
@@ -122,6 +139,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   .doeAnalysisSummaryTable(jaspResults, dependent, options, ready, coded)
   .doeAnalysisAnovaTable(jaspResults, dependent, options, ready, coded)
+  .doeAnalysisCodingTable(jaspResults, dependent, options)
   .doeAnalysisCoefficientsTable(jaspResults, dependent, options, ready, coded)
   .doeAnalysisEquationTable(jaspResults, dependent, options, ready, coded)
   .doeAnalysisStepwiseTable(jaspResults, dependent, options, ready, coded, stepwiseMethod)
@@ -133,9 +151,14 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   .doeAnalysisPlotResidualsVsOrder(jaspResults, dependent, dataset, options, ready)
   .doeAnalysisPlotMatrixResidualPlot(jaspResults, dependent, dataset, options, ready)
   .doeAnalysisPlotContourSurface(jaspResults, dataset, options, dependent, ready)
-  .doeResponseOptimizerTables(jaspResults, options, dataset, continuousPredictors, discretePredictors, blocks, covariates, ready)
-  .doeResponseOptimizerPredictionTable(jaspResults, options, dataset, continuousPredictors, discretePredictors, blocks, covariates, ready)
-  .doeResponseOptimizerPlots(jaspResults, options, dataset, continuousPredictors, discretePredictors, blocks, covariates, ready)
+  responsesWithoutModel <- .doeOptimizerResponsesWithoutModel(jaspResults, options, dependent)
+  if (length(responsesWithoutModel) > 0) {
+    .doeResponseOptimizerWithoutModelTable(jaspResults, responsesWithoutModel)
+  } else {
+    .doeResponseOptimizerTables(jaspResults, options, dataset, continuousPredictors, discretePredictors, blocks, covariates, ready)
+    .doeResponseOptimizerPredictionTable(jaspResults, options, dataset, continuousPredictors, discretePredictors, blocks, covariates, ready)
+    .doeResponseOptimizerPlots(jaspResults, options, dataset, continuousPredictors, discretePredictors, blocks, covariates, ready)
+  }
   }
 
 .doeAnalysisReadData <- function(dataset, options, continuousPredictors, discretePredictors, blocks, covariates, dependent) {
@@ -166,8 +189,13 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   # Number of levels of each factor including levels without runs, i.e., the levels the form counts when it hides the
   # low/high fields of discrete factors with more than two levels (see .doeMultiLevelDiscretePredictors)
   allLevels <- lapply(dataset[intersect(factorVars, names(dataset))], levels)
+  # Runs with a missing predictor, block or covariate are left out for all responses. Runs with a missing response are
+  # only left out of the analysis of that response (.doeResponseRuns), so each response is analysed on all its runs.
   # droplevels: levels without runs (filtered or missing) would make lm() drop the sum-to-zero contrasts
-  dataset <- droplevels(na.omit(dataset))
+  completePredictors <- stats::complete.cases(dataset[setdiff(names(dataset), dependent)])
+  dataset <- droplevels(dataset[completePredictors, , drop = FALSE])
+  attr(dataset, "originalRunOrder") <- which(completePredictors)
+  attr(dataset, "runsMissingPredictors") <- sum(!completePredictors)
   attr(dataset, "allLevelCounts") <- lengths(allLevels)
   levelsWithoutRuns <- Map(function(var, varLevels) setdiff(varLevels, levels(dataset[[var]])), names(allLevels), allLevels)
   attr(dataset, "levelsWithoutRuns") <- Filter(length, levelsWithoutRuns) # reported below the coefficients table
@@ -175,6 +203,52 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   if (length(blocks) > 0 && !identical(blocks, "")) # name of variable should always be "Block"
     names(dataset)[names(dataset) == blocks] <- "Block"
   return(dataset)
+}
+
+# Runs of one response: the rows in `keep` (runs without a missing value of that response). Discrete predictors and blocks
+# drop their levels without runs left, like .doeAnalysisReadData; droplevels() also drops the contrasts, so they are set again.
+.doeResponseRuns <- function(dataset, keep) {
+  dataset <- dataset[keep, , drop = FALSE]
+  for (var in names(Filter(is.factor, dataset))) {
+    if (nlevels(droplevels(dataset[[var]])) < nlevels(dataset[[var]])) {
+      dataset[[var]] <- droplevels(dataset[[var]])
+      if (nlevels(dataset[[var]]) > 1)
+        contrasts(dataset[[var]]) <- "contr.sum"
+    }
+  }
+  return(dataset)
+}
+
+# Error message when the runs of one response leave a discrete predictor or block with fewer than 2 levels (lm() cannot
+# fit its contrasts then, and the full-data check in .doeAnalysisCheckErrors does not see it), NULL otherwise
+.doeResponseRunsError <- function(dataset, discretePredictors, blocks, dep) {
+  factors <- unlist(discretePredictors)
+  if (length(blocks) > 0 && !identical(blocks, ""))
+    factors <- c(factors, blocks)
+  factors <- factors[factors != ""]
+  tooFewLevels <- factors[vapply(factors, function(var) nlevels(dataset[[var]]) < 2, logical(1))]
+  if (length(tooFewLevels) == 0)
+    return(NULL)
+  sprintf(ngettext(length(tooFewLevels),
+                   "%1$s cannot be analysed: after leaving out its runs with a missing value, the factor %2$s has fewer than 2 levels left.",
+                   "%1$s cannot be analysed: after leaving out its runs with a missing value, the factors %2$s have fewer than 2 levels left."),
+          dep, paste(tooFewLevels, collapse = ", "))
+}
+
+# Footnotes with the number of runs left out of the analysis of a response
+.doeAddRunsLeftOutFootnotes <- function(table, runsLeftOut, dep) {
+  nPredictors <- runsLeftOut[["predictors"]]
+  nResponse   <- runsLeftOut[["response"]]
+  if (length(nPredictors) == 1 && nPredictors > 0)
+    table$addFootnote(sprintf(ngettext(nPredictors,
+                                       "%1$d run with a missing value of a predictor, block or covariate was left out of the analysis of all responses.",
+                                       "%1$d runs with a missing value of a predictor, block or covariate were left out of the analysis of all responses."),
+                              nPredictors))
+  if (length(nResponse) == 1 && nResponse > 0)
+    table$addFootnote(sprintf(ngettext(nResponse,
+                                       "%1$d run with a missing value of %2$s was left out of the analysis of this response.",
+                                       "%1$d runs with a missing value of %2$s were left out of the analysis of this response."),
+                              nResponse, dep))
 }
 
 .doeAnalysisBaseDependencies <- function() {
@@ -203,8 +277,10 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     return()
   }
 
+  allRuns <- dataset
   for (dep in dependent) {
     currentDependent <- dep
+    dataset <- allRuns
 
     result <- list()
     result[["regression"]] <- list()
@@ -230,6 +306,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     datasetCoded <- dataset
     if (options[["codeFactorsMethod"]] == "manual")
       manualCodingTable <- do.call(rbind.data.frame, options[["codeFactorsManualTable"]])
+    coding <- list()
     for (i in seq_along(allVars)) {
       var <- allVars[i]
       if (var %in% multiLevelVars)
@@ -272,11 +349,33 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
           codes <- sort(c(codes, outerCodes))
         }
       }
+      coding[[var]] <- data.frame(factor = var, low = as.character(levels[which.min(abs(codes + 1))]),
+                                  high = as.character(levels[which.min(abs(codes - 1))]))
       for (j in seq_along(varData)) {
         codeIndex <- which(varData[j] == levels)
         varData[j] <- codes[codeIndex]
       }
       datasetCoded[[var]] <- as.numeric(varData)
+    }
+
+    result[["regression"]][["coding"]] <- resultCoded[["regression"]][["coding"]] <- do.call(rbind, coding)
+
+    # Fit this response on its own runs (after coding, so that the coding comes from the full design)
+    responseRuns  <- !is.na(dataset[[dep]])
+    dataset       <- .doeResponseRuns(dataset, responseRuns)
+    datasetCoded  <- .doeResponseRuns(datasetCoded, responseRuns)
+    responseError <- .doeResponseRunsError(dataset, discretePredictors, blocks, dep)
+    if (!is.null(responseError)) { # only this response fails, the other responses are still analysed
+      jaspResults[[currentDependent]]$setError(responseError)
+      next
+    }
+    result[["regression"]][["runsLeftOut"]] <- resultCoded[["regression"]][["runsLeftOut"]] <-
+      c(predictors = attr(allRuns, "runsMissingPredictors"), response = sum(!responseRuns))
+    for (var in names(Filter(is.factor, allRuns))) {
+      lostLevels <- setdiff(levels(allRuns[[var]]), levels(dataset[[var]]))
+      if (length(lostLevels) > 0)
+        result[["regression"]][["levelsWithoutRuns"]][[var]] <- resultCoded[["regression"]][["levelsWithoutRuns"]][[var]] <-
+          c(result[["regression"]][["levelsWithoutRuns"]][[var]], lostLevels)
     }
 
     if ((options[["designType"]] == "factorialDesign" && !options[["highestOrder"]]) ||
@@ -332,10 +431,15 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     }
 
     formula <- as.formula(formulaString)
+    missingTerms <- .doeMissingLowerTerms(formula)
+    if (length(missingTerms) > 0) {
+      jaspResults[[currentDependent]]$setError(gettextf("Model omits lower-order terms: %s. Add these terms to continue.", paste(missingTerms, collapse = ", ")))
+      next
+    }
 
     if (stepwiseMethod != "enter") {
 
-      stepwiseData <- if (options[["codeFactors"]]) datasetCoded else dataset
+      stepwiseData <- datasetCoded # selection is part of the analysis, not a display choice
       fullModel <- lm(formula, data = stepwiseData)
 
       if (stepwiseMethod != "backward") {
@@ -371,6 +475,11 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
           paste(gsub("I\\((.*)\\^2\\)", "\\1^2", names(x)[-1]), collapse  = " + "))
       )
 
+      if (length(forcedMainEffects) > 0)
+        stepwiseResult <- rbind(stepwiseResult, data.frame(
+          stepNr = nrow(stepwiseResult) + 1, AIC = stats::extractAIC(stepwiseModel)[2],
+          formula = paste(vapply(attr(stats::terms(stepwiseModel), "term.labels"), .gsubIdentityFunction, character(1)), collapse = " + ")))
+
       result[["stepwiseResult"]] <- list(excludedVars = gsub("I\\((.*)\\^2\\)", "\\1^2", excludedVars),
                                          stepwiseResult = stepwiseResult,
                                          forcedMainEffects = forcedMainEffects)
@@ -378,87 +487,38 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
     regressionFit <- lm(formula, data = dataset)
 
-    # For the factorial design ANOVA, if data are not coded, we want to treat all predictors as factors, unlike for the regression fit
-    anovaDataset <- dataset
-    if (options[["designType"]] == "factorialDesign" && !options[["codeFactors"]] &&
-        length(continuousPredictors) > 0 && !identical(continuousPredictors, "")) {
-      for (contPred in continuousPredictors) {
-        anovaDataset[[contPred]] <- as.factor(anovaDataset[[contPred]])
-        # Set contrasts for the converted factors to match discretePredictors
-        contrasts(anovaDataset[[contPred]]) <- "contr.sum"
-      }
-    }
-    anovaRegressionFit <- lm(formula, data = anovaDataset)
-
-    regressionFitCoded <- lm(formula, data = datasetCoded)
-    regressionSummary <- summary(regressionFit)
-    regressionSummaryCoded <- summary(regressionFitCoded)
-
-    aliasedTerms <- attributes(alias(regressionFit)$Complete)$dimnames[[1]]
-    regressionAliasedTermsForNote <- NULL
-
-    if (!is.null(aliasedTerms)) {
-      allPredictors <- unlist(c(continuousPredictors, discretePredictors, blocks, covariates))
-      allPredictors <- allPredictors[allPredictors != ""]
-      aliasedTerms <- .removeAppendedFactorLevels(predictorNames = allPredictors, terms = aliasedTerms, interactionSymbol = ":")
-
-      # store for footnote (format the terms)
-      aliasedTermsFootnote <- unique(unname(sapply(aliasedTerms, .gsubIdentityFunction)))
-      aliasedTermsFootnote <- gsubInteractionSymbol(aliasedTermsFootnote)
-      regressionAliasedTermsForNote <- aliasedTermsFootnote
-
-      formula <- as.formula(paste(paste(deparse(formula), collapse=""), paste(aliasedTerms, collapse="-"), sep="-")) # remove the aliased term(s) from the model
-      # fit the model again
+    # A term is removed only when all its columns are aliased. A term with only some aliased columns (e.g., a discrete
+    # factor with a level that only occurs in the runs of a level of another factor) keeps its estimable columns:
+    # lm() gives the aliased columns NA coefficients and fits the model without them.
+    removedTerms <- .doeAliasedTerms(regressionFit)[["full"]]
+    # the partners are named in coded units: in real units an aliased column is also a combination of the intercept and lower-order terms
+    removedTermsAliasedWith <- if (length(removedTerms) > 0) .doeAliasedWith(stats::lm(formula, data = datasetCoded), removedTerms) else character(0)
+    if (length(removedTerms) > 0) {
+      formula       <- as.formula(paste(paste(deparse(formula), collapse = ""), paste(removedTerms, collapse = " - "), sep = " - "))
       regressionFit <- lm(formula, data = dataset)
-      regressionFitCoded <- lm(formula, data = datasetCoded)
-      regressionSummary <- summary(regressionFit)
-      regressionSummaryCoded <- summary(regressionFitCoded)
     }
 
-    # Check for aliasing in anovaDataset (which may have converted factors) and remove those terms
-    anovaAliasedTerms <- attributes(alias(anovaRegressionFit)$Complete)$dimnames[[1]]
-    anovaAliasedTermsForNote <- NULL
-
-    if (!is.null(anovaAliasedTerms)) {
-      allPredictors <- unlist(c(continuousPredictors, discretePredictors, blocks, covariates))
-      allPredictors <- allPredictors[allPredictors != ""]
-      anovaAliasedTerms <- .removeAppendedFactorLevels(predictorNames = allPredictors, terms = anovaAliasedTerms, interactionSymbol = ":")
-
-      # store for footnote (format the terms)
-      anovaAliasedTermsFootnote <- unique(unname(sapply(anovaAliasedTerms, .gsubIdentityFunction)))
-      anovaAliasedTermsFootnote <- gsubInteractionSymbol(anovaAliasedTermsFootnote)
-      anovaAliasedTermsForNote <- anovaAliasedTermsFootnote
-
-      anovaFormula <- as.formula(paste(paste(deparse(formula), collapse=""), paste(anovaAliasedTerms, collapse="-"), sep="-"))
-      anovaRegressionFit <- lm(anovaFormula, data = anovaDataset)
+    missingTerms <- .doeMissingLowerTerms(formula)
+    if (length(missingTerms) > 0) {
+      jaspResults[[currentDependent]]$setError(gettextf("Removing aliased terms leaves missing lower-order terms: %s. Remove the higher-order terms that require them or revise the design.", paste(.doeFormatTermLabels(missingTerms), collapse = ", ")))
+      next
     }
-
-    # Set footnotes for aliased terms (combine regression and ANOVA if both exist)
-    if (!is.null(regressionAliasedTermsForNote) || !is.null(anovaAliasedTermsForNote)) {
-      footnoteText <- NULL
-      if (!is.null(regressionAliasedTermsForNote)) {
-        regressionTermsText <- if (is.character(regressionAliasedTermsForNote) && length(regressionAliasedTermsForNote) > 1) {
-          paste(regressionAliasedTermsForNote, collapse=", ")
-        } else {
-          regressionAliasedTermsForNote
-        }
-        footnoteText <- paste(gettext("Terms removed from Regression:"), regressionTermsText)
-      }
-      if (!is.null(anovaAliasedTermsForNote)) {
-        anovaTermsText <- if (is.character(anovaAliasedTermsForNote) && length(anovaAliasedTermsForNote) > 1) {
-          paste(anovaAliasedTermsForNote, collapse=", ")
-        } else {
-          anovaAliasedTermsForNote
-        }
-        if (!is.null(footnoteText)) {
-          footnoteText <- paste(footnoteText, gettext(" and from ANOVA:"), anovaTermsText)
-        } else {
-          footnoteText <- paste(gettext("Terms removed from ANOVA:"), anovaTermsText)
-        }
-      }
-      result[["regression"]][["aliasedTerms"]] <- footnoteText
-      resultCoded[["regression"]][["aliasedTerms"]] <- footnoteText
+    regressionFitCoded     <- stats::lm(formula, data = datasetCoded)
+    if (!.doeSameColumnSpace(stats::model.matrix(regressionFit), stats::model.matrix(regressionFitCoded))) {
+      jaspResults[[currentDependent]]$setError(gettext("This model is not supported in both display units. Check lower-order terms, aliasing and predictor scales."))
+      next
     }
+    regressionSummary      <- summary(regressionFit)
+    regressionSummaryCoded <- summary(regressionFitCoded)
+    regressionFit[["nullSpace"]]      <- list(value = .doeNullSpace(regressionFit)) # see .doeFitNullSpace
+    regressionFitCoded[["nullSpace"]] <- list(value = .doeNullSpace(regressionFitCoded))
+    # rsm::contour.lm and persp.lm get the data from rsm::model.data(), which uses fit$data before it re-runs the call
+    # in the frame of this function, where `dataset` is by then the runs of the last response
+    regressionFit[["data"]]           <- dataset # the plots use the uncoded fit
+
+    # coding can alias other columns than in uncoded units, so each fit gets its own notes
+    result[["regression"]][["aliasNotes"]]      <- .doeAliasNotes(regressionFit, removedTerms, dataset, multiLevelVars, removedTermsAliasedWith)
+    resultCoded[["regression"]][["aliasNotes"]] <- .doeAliasNotes(regressionFitCoded, removedTerms, dataset, multiLevelVars, removedTermsAliasedWith)
 
     names(regressionFit$coefficients) <-  unname(sapply(c(names(regressionFit$coefficients)), .gsubIdentityFunction)) # remove potential identity function around squared terms
     rownames(regressionSummary$coefficients) <- unname(sapply(c(rownames(regressionSummary$coefficients)), .gsubIdentityFunction))
@@ -475,24 +535,33 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     resultCoded[["regression"]][["objectSummary"]] <- regressionSummaryCoded
     resultCoded[["regression"]][["saturated"]] <- regressionSummaryCoded$df[2] == 0
 
-    # ANOVA fit and the data it was fitted on (the lack of fit test groups the runs on these variables)
-    anovaFitCoded   <- (options[["squaredTermsCoded"]] && options[["designType"]] == "responseSurfaceDesign") || options[["codeFactors"]]
-    anovaFitData    <- if (anovaFitCoded) regressionFitCoded else anovaRegressionFit
-    anovaFitDataset <- if (anovaFitCoded) datasetCoded else anovaDataset
+    result[["regression"]][c("s", "rsq", "adjrsq", "predrsq")]      <- .doeModelSummaryValues(regressionFit, regressionSummary)
+    resultCoded[["regression"]][c("s", "rsq", "adjrsq", "predrsq")] <- .doeModelSummaryValues(regressionFitCoded, regressionSummaryCoded)
 
-    if (!result[["regression"]][["saturated"]]) {
-      result[["regression"]][["s"]] <- regressionSummary[["sigma"]]
-      result[["regression"]][["rsq"]] <- regressionSummary[["r.squared"]]
-      result[["regression"]][["adjrsq"]] <- max(0, regressionSummary[["adj.r.squared"]]) # Sometimes returns a negative value, so need this
-      result[["regression"]][["predrsq"]] <- .pred_r_squared(regressionFit)
+    # The accepted fits represent the same model. Test terms in coded units, independently of display units.
+    anovaFitData    <- regressionFitCoded
+    anovaFitDataset <- datasetCoded
+    result[["anova"]][["codingNote"]] <- resultCoded[["anova"]][["codingNote"]] <-
+      gettext("ANOVA tests use coded units.")
+    designVars <- unlist(c(continuousPredictors, discretePredictors, blocks, covariates))
+    designVars <- designVars[designVars != ""]
+    omittedVars <- setdiff(designVars, all.vars(stats::delete.response(stats::terms(anovaFitData))))
+    result[["anova"]][["omittedVars"]] <- resultCoded[["anova"]][["omittedVars"]] <- omittedVars
+    result[["anova"]][["factorialContinuous"]] <- resultCoded[["anova"]][["factorialContinuous"]] <-
+      options[["designType"]] == "factorialDesign" &&
+      any(vapply(dataset[unlist(continuousPredictors)], function(x) length(unique(x)) > 2, logical(1)))
+    anovaSaturated  <- anovaFitData[["df.residual"]] == 0
+    ssType          <- if (anovaSaturated) "type1" else options[["sumOfSquaresType"]] # aov gives sequential SS
+    anovaFit        <- NULL
 
-      resultCoded[["regression"]][["s"]] <- regressionSummaryCoded[["sigma"]]
-      resultCoded[["regression"]][["rsq"]] <- regressionSummaryCoded[["r.squared"]]
-      resultCoded[["regression"]][["adjrsq"]] <- max(0, regressionSummaryCoded[["adj.r.squared"]]) # Sometimes returns a negative value, so need this
-      resultCoded[["regression"]][["predrsq"]] <- .pred_r_squared(regressionFitCoded)
+    # no type III SS with aliased columns: the test of a term then depends on how its remaining columns are parameterized,
+    # so type II sums of squares are shown instead, with a footnote (ssType, not the option: a saturated model shows
+    # sequential SS whatever type is selected)
+    ssTypeFallback <- ssType == "type3" && anyNA(stats::coef(anovaFitData))
+    if (ssTypeFallback)
+      ssType <- "type2"
 
-      ssType <- options[["sumOfSquaresType"]]
-
+    if (!anovaSaturated) {
       if (ssType == "type1") {
         anovaFit <- anova(anovaFitData)
       } else if (ssType == "type2") {
@@ -501,21 +570,10 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
         anovaFit <- car::Anova(anovaFitData, type = 3)
         anovaFit <- anovaFit[-1,] # remove the intercept that is added when using type 3 SS
       }
-
       anovaFit[["Mean Sq"]] <- anovaFit[["Sum Sq"]] / anovaFit[["Df"]]
       anovaFit <- anovaFit[c("Df", "Sum Sq", "Mean Sq", "F value", "Pr(>F)")] # rearrange, so it has the same order as the aov function
       anovaFit <- .addModelHeaderTerms(anovaFit, anovaFitData, ssType, unlist(covariates), anovaFitDataset)
     } else {
-      result[["regression"]][["s"]] <- NA
-      result[["regression"]][["rsq"]] <- 1
-      result[["regression"]][["adjrsq"]] <- NA
-      result[["regression"]][["predrsq"]] <- NA
-
-      resultCoded[["regression"]][["s"]] <- NA
-      resultCoded[["regression"]][["rsq"]] <- 1
-      resultCoded[["regression"]][["adjrsq"]] <- NA
-      resultCoded[["regression"]][["predrsq"]] <- NA
-
       anovaFit <- summary(aov(anovaFitData))[[1]]
       errorRow <- data.frame(Df = 0, SS = 0, MS = 0) # add an error row to keep the format consistent
       colnames(errorRow) <- colnames(anovaFit)
@@ -523,25 +581,29 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       anovaFit <- rbind(anovaFit, errorRow)
       anovaFit$`F value` <- NA # add these empty columns to the saturated design so the anova fit object always has the same format
       anovaFit$`Pr(>F)` <- NA
-      anovaFit <- .addModelHeaderTerms(anovaFit, anovaFitData, "type1", unlist(covariates), anovaFitDataset) # aov gives sequential SS
-
+      anovaFit <- .addModelHeaderTerms(anovaFit, anovaFitData, ssType, unlist(covariates), anovaFitDataset)
     }
 
-    result[["anova"]][["object"]] <- anovaFit
-    result[["anova"]][["terms"]] <- gsubInteractionSymbol(rownames(anovaFit))
-    result[["anova"]][["df"]] <- anovaFit$Df
-    result[["anova"]][["adjss"]] <- anovaFit$`Sum Sq`
-    result[["anova"]][["adjms"]] <- anovaFit$`Mean Sq`
-    result[["anova"]][["F"]] <- anovaFit$`F value`
-    result[["anova"]][["p"]] <- anovaFit$`Pr(>F)`
+    if (!is.null(anovaFit)) {
+      result[["anova"]][["ssType"]]    <- resultCoded[["anova"]][["ssType"]]    <- ssType
+      result[["anova"]][["ssTypeFallback"]] <- resultCoded[["anova"]][["ssTypeFallback"]] <- ssTypeFallback
+      result[["anova"]][["saturated"]] <- resultCoded[["anova"]][["saturated"]] <- anovaSaturated
+      result[["anova"]][["object"]] <- anovaFit
+      result[["anova"]][["terms"]] <- gsubInteractionSymbol(rownames(anovaFit))
+      result[["anova"]][["df"]] <- anovaFit$Df
+      result[["anova"]][["adjss"]] <- anovaFit$`Sum Sq`
+      result[["anova"]][["adjms"]] <- anovaFit$`Mean Sq`
+      result[["anova"]][["F"]] <- anovaFit$`F value`
+      result[["anova"]][["p"]] <- anovaFit$`Pr(>F)`
 
-    resultCoded[["anova"]][["object"]] <- anovaFit
-    resultCoded[["anova"]][["terms"]] <- gsubInteractionSymbol(rownames(anovaFit))
-    resultCoded[["anova"]][["df"]] <- anovaFit$Df
-    resultCoded[["anova"]][["adjss"]] <- anovaFit$`Sum Sq`
-    resultCoded[["anova"]][["adjms"]] <-  anovaFit$`Mean Sq`
-    resultCoded[["anova"]][["F"]] <- anovaFit$`F value`
-    resultCoded[["anova"]][["p"]] <- anovaFit$`Pr(>F)`
+      resultCoded[["anova"]][["object"]] <- anovaFit
+      resultCoded[["anova"]][["terms"]] <- gsubInteractionSymbol(rownames(anovaFit))
+      resultCoded[["anova"]][["df"]] <- anovaFit$Df
+      resultCoded[["anova"]][["adjss"]] <- anovaFit$`Sum Sq`
+      resultCoded[["anova"]][["adjms"]] <-  anovaFit$`Mean Sq`
+      resultCoded[["anova"]][["F"]] <- anovaFit$`F value`
+      resultCoded[["anova"]][["p"]] <- anovaFit$`Pr(>F)`
+    }
 
     ###############################
     ### Regression coefficients ###
@@ -587,7 +649,13 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       termNamesRemovedCoded[term_i] <- gsub("\\s", "", termNamesRemovedCoded[term_i])
     }
 
-    discretePredictorsIndices <- which(termNamesRemoved %in% discretePredictors)
+    factorTerms <- .doeFactorTermMap(unlist(discretePredictors), dataset)
+    discretePredictorsIndices <- which(termNames %in% names(factorTerms))
+    discreteLevels <- .doeCoefficientLevels(termNames[discretePredictorsIndices],
+                                             unname(factorTerms[termNames[discretePredictorsIndices]]), dataset)
+    multiLevelIndicesCoded <- which(termNamesCoded %in% names(factorTerms)[factorTerms %in% multiLevelVars])
+    multiLevelsCoded <- .doeCoefficientLevels(termNamesCoded[multiLevelIndicesCoded],
+                                             unname(factorTerms[termNamesCoded[multiLevelIndicesCoded]]), dataset)
 
     # Only terms of discrete factors with more than 2 levels have appended factor levels in the coded model, so just remove whitespace
     termNames <- gsub("\\s", "", termNames)
@@ -613,30 +681,49 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     coefEffectsCoded <- .doeCoefficientEffects(regressionFitCoded, excludeFromEffects)
     if (length(coefEffects) != length(regressionFit$coefficients)) # should not happen, but never show effects of mismatched terms
       coefEffects <- rep(NA_real_, length(regressionFit$coefficients))
+    # The uncoded effects come from the fit with coded continuous predictors, so they are only shown when that fit is
+    # the same model as the uncoded coefficients (coding changes the model when, e.g., an interaction enters without
+    # its main effects), and only where they are unique (aliased contrasts)
+    effectsSameModel <- .doeSameColumnSpace(stats::model.matrix(regressionFit), stats::model.matrix(effectsFit))
+    coefEffects[!effectsSameModel | !.doeEstimableCoefficients(effectsFit)] <- NA
+    result[["regression"]][["coefficients"]][["effectsOtherModel"]] <- !effectsSameModel
 
-    result[["regression"]][["coefficients"]][["effects"]] <- coefEffects
-    result[["regression"]][["coefficients"]][["effectsSe"]] <- .doeEffectStandardErrors(effectsFit, coefEffects)
+    # The tables have one row per coefficient that lm() estimated (aliased columns have NA coefficients). With aliased
+    # columns, some of these coefficients still depend on which columns lm() left out (e.g., on the order of the factor
+    # levels): their values are not unique and are not shown.
+    isFitted         <- !is.na(coef(regressionFit))
+    isFittedCoded    <- !is.na(coef(regressionFitCoded))
+    uniqueCoefs      <- .doeEstimableCoefficients(regressionFit)[isFitted]
+    uniqueCoefsCoded <- .doeEstimableCoefficients(regressionFitCoded)[isFittedCoded]
+    blankNonUnique   <- function(x, keep) replace(x, !keep, NA)
+
+    result[["regression"]][["coefficients"]][["unique"]] <- uniqueCoefs
+    result[["regression"]][["coefficients"]][["effects"]] <- blankNonUnique(coefEffects[isFitted], uniqueCoefs)
+    result[["regression"]][["coefficients"]][["effectsSe"]] <- blankNonUnique(.doeEffectStandardErrors(effectsFit, coefEffects)[isFitted], uniqueCoefs)
     result[["regression"]][["coefficients"]][["effectsDf"]] <- effectsFit[["df.residual"]] # differs from regressionFit when coding changes the rank
-    result[["regression"]][["coefficients"]][["est"]] <- coef(regressionFit)[!is.na(coef(regressionFit))]
+    result[["regression"]][["coefficients"]][["est"]] <- blankNonUnique(coef(regressionFit)[isFitted], uniqueCoefs)
     result[["regression"]][["coefficients"]][["effects"]][1] <- NA
-    result[["regression"]][["coefficients"]][["vif"]] <- .getVIF(regressionFit)
+    result[["regression"]][["coefficients"]][["vif"]] <- blankNonUnique(.getVIF(regressionFit)[isFitted], uniqueCoefs)
 
-    resultCoded[["regression"]][["coefficients"]][["effects"]] <- coefEffectsCoded
-    resultCoded[["regression"]][["coefficients"]][["effectsSe"]] <- .doeEffectStandardErrors(regressionFitCoded, coefEffectsCoded)
+    resultCoded[["regression"]][["coefficients"]][["unique"]] <- uniqueCoefsCoded
+    resultCoded[["regression"]][["coefficients"]][["effects"]] <- blankNonUnique(coefEffectsCoded[isFittedCoded], uniqueCoefsCoded)
+    resultCoded[["regression"]][["coefficients"]][["effectsSe"]] <- blankNonUnique(.doeEffectStandardErrors(regressionFitCoded, coefEffectsCoded)[isFittedCoded], uniqueCoefsCoded)
     resultCoded[["regression"]][["coefficients"]][["effectsDf"]] <- regressionFitCoded[["df.residual"]]
-    resultCoded[["regression"]][["coefficients"]][["est"]] <- coef(regressionFitCoded)[!is.na(coef(regressionFitCoded))]
+    resultCoded[["regression"]][["coefficients"]][["est"]] <- blankNonUnique(coef(regressionFitCoded)[isFittedCoded], uniqueCoefsCoded)
     resultCoded[["regression"]][["coefficients"]][["effects"]][1] <- NA
-    resultCoded[["regression"]][["coefficients"]][["vif"]] <- .getVIF(regressionFitCoded)
+    resultCoded[["regression"]][["coefficients"]][["vif"]] <- blankNonUnique(.getVIF(regressionFitCoded)[isFittedCoded], uniqueCoefsCoded)
 
     termNamesAliased <- termNames
     termNamesAliasedCoded <- termNamesCoded
-    allPredictorsAliases <- LETTERS[seq_along(allPredictors)]
-    for (pred_i in seq_along(allPredictors)) {
-      termNamesAliased <- gsub(allPredictors[pred_i], allPredictorsAliases[pred_i], termNamesAliased)
-      termNamesAliasedCoded <- gsub(allPredictors[pred_i], allPredictorsAliases[pred_i], termNamesAliasedCoded)
-    }
-    termNamesAliased <- gsub("✻", "", termNamesAliased)
-    termNamesAliasedCoded <- gsub("✻", "", termNamesAliasedCoded)
+    # one alias per design factor, whatever the model terms (see .doeFactorAliases)
+    originalBlocks <- if (options[["designType"]] == "factorialDesign") options[["blocksFactorial"]] else options[["blocksResponseSurface"]]
+    factorAliases  <- .doeFactorAliases(c(unlist(discretePredictors), unlist(continuousPredictors)),
+                                        otherColumns = c(unlist(originalBlocks), unlist(covariates), unlist(dependent)))
+    termNamesAliased      <- vapply(termNamesAliased, .doeAliasTermName, character(1), aliases = factorAliases,
+                                    discreteFactors = unlist(discretePredictors), USE.NAMES = FALSE)
+    termNamesAliasedCoded <- vapply(termNamesAliasedCoded, .doeAliasTermName, character(1), aliases = factorAliases,
+                                    discreteFactors = unlist(discretePredictors), USE.NAMES = FALSE)
+    result[["regression"]][["factorAliases"]] <- resultCoded[["regression"]][["factorAliases"]] <- factorAliases
     if (length(blocks) > 0 && !identical(blocks, "")) {
       blockNameIndices <- which(termNamesRemoved == blocks) # get the indices of the block variables
       blockNameIndicesCoded <- which(termNamesRemovedCoded == blocks) # get the indices of the block variables in the coded terms
@@ -667,65 +754,43 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     result[["regression"]][["factorLevels"]] <- list()
     result[["regression"]][["factorLevels"]][["factorNamesAliased"]] <- termNamesAliased[discretePredictorsIndices]
     result[["regression"]][["factorLevels"]][["factorNames"]] <- termNames[discretePredictorsIndices]
-    result[["regression"]][["factorLevels"]][["levels"]] <- .doeCoefficientLevels(termNames[discretePredictorsIndices],
-                                                                                 termNamesRemoved[discretePredictorsIndices], dataset)
+    result[["regression"]][["factorLevels"]][["levels"]] <- discreteLevels
 
     # In the coded model, only discrete factors with more than 2 levels have level-specific terms
-    multiLevelIndicesCoded <- which(termNamesRemovedCoded %in% multiLevelVars)
     resultCoded[["regression"]][["factorLevels"]] <- list()
     resultCoded[["regression"]][["factorLevels"]][["factorNamesAliased"]] <- termNamesAliasedCoded[multiLevelIndicesCoded]
     resultCoded[["regression"]][["factorLevels"]][["factorNames"]] <- termNamesCoded[multiLevelIndicesCoded]
-    resultCoded[["regression"]][["factorLevels"]][["levels"]] <- .doeCoefficientLevels(termNamesCoded[multiLevelIndicesCoded],
-                                                                                      termNamesRemovedCoded[multiLevelIndicesCoded], dataset)
+    resultCoded[["regression"]][["factorLevels"]][["levels"]] <- multiLevelsCoded
 
 
-    if (!result[["regression"]][["saturated"]]) {
-      result[["regression"]][["coefficients"]][["se"]] <- coefs[["Std. Error"]][valid_coefs]
-      result[["regression"]][["coefficients"]][["t"]] <- coefs[["t value"]][valid_coefs]
-      result[["regression"]][["coefficients"]][["p"]] <- coefs[["Pr(>|t|)"]][valid_coefs]
-      resultCoded[["regression"]][["coefficients"]][["se"]] <- coefsCoded[["Std. Error"]][valid_coefsCoded]
-      resultCoded[["regression"]][["coefficients"]][["t"]] <- coefsCoded[["t value"]][valid_coefsCoded]
-      resultCoded[["regression"]][["coefficients"]][["p"]] <- coefsCoded[["Pr(>|t|)"]][valid_coefsCoded]
-    } else {
-      result[["regression"]][["coefficients"]][["se"]] <- rep(NA, length(valid_coefs))
-      result[["regression"]][["coefficients"]][["t"]] <- rep(NA, length(valid_coefs))
-      result[["regression"]][["coefficients"]][["p"]] <- rep(NA, length(valid_coefs))
-      resultCoded[["regression"]][["coefficients"]][["se"]] <- rep(NA, length(valid_coefsCoded))
-      resultCoded[["regression"]][["coefficients"]][["t"]] <- rep(NA, length(valid_coefsCoded))
-      resultCoded[["regression"]][["coefficients"]][["p"]] <- rep(NA, length(valid_coefsCoded))
+    coefficientTests <- function(coefTable, rows, saturated, keep) {
+      tests <- if (saturated) {
+        list(se = rep(NA, length(rows)), t = rep(NA, length(rows)), p = rep(NA, length(rows)))
+      } else {
+        list(se = coefTable[["Std. Error"]][rows], t = coefTable[["t value"]][rows], p = coefTable[["Pr(>|t|)"]][rows])
+      }
+      lapply(tests, blankNonUnique, keep = keep)
     }
+    result[["regression"]][["coefficients"]][c("se", "t", "p")] <-
+      coefficientTests(coefs, valid_coefs, result[["regression"]][["saturated"]], uniqueCoefs)
+    resultCoded[["regression"]][["coefficients"]][c("se", "t", "p")] <-
+      coefficientTests(coefsCoded, valid_coefsCoded, resultCoded[["regression"]][["saturated"]], uniqueCoefsCoded)
 
-    ## Model formula for predictors, based on coding/aliasing
-    if (options[["tableAlias"]]) {
-      coefNames <- if (options[["codeFactors"]]) termNamesAliasedCoded else termNamesAliased
-    } else {
-      coefNames <- if (options[["codeFactors"]]) termNamesCoded else termNames
+    ## Model formula for predictors, based on coding, with and without aliases (the state does not depend on tableAlias)
+    filledFormulaFor <- function(coefTable, coefNames) {
+      fmtCoef     <- .formatCoefEquation(abs(coefTable[-1, 1]), digits = .numDecimals)
+      coefFormula <- paste(ifelse(sign(coefTable[-1, 1]) == 1, " +", " \u2013"), fmtCoef, coefNames[-1], collapse = "", sep = " ")
+      paste0(dep, " = ", .formatCoefEquation(coefTable[1, 1], digits = .numDecimals), coefFormula)
     }
+    coefNames        <- if (options[["codeFactors"]]) termNamesCoded else termNames
+    coefNamesAliased <- if (options[["codeFactors"]]) termNamesAliasedCoded else termNamesAliased
+    filledFormula             <- filledFormulaFor(coefs, coefNames)
+    filledFormulaAliased      <- filledFormulaFor(coefs, coefNamesAliased)
+    filledFormulaCoded        <- filledFormulaFor(coefsCoded, coefNames)
+    filledFormulaCodedAliased <- filledFormulaFor(coefsCoded, coefNamesAliased)
 
-    # Uncoded Formula
-    fmtCoef <- .formatCoefEquation(abs(coefs[-1, 1]), digits = .numDecimals)
-    coefFormula <- paste(ifelse(sign(coefs[-1,1])==1, " +", " \u2013"),
-                         fmtCoef,
-                         coefNames[-1],
-                         collapse = "", sep = " ")
-
-    # Now add dependent name and intercept
-    filledFormula <- paste0(dep, " = ",
-                            .formatCoefEquation(coefs[1, 1], digits = .numDecimals),
-                            coefFormula)
-
-    # Coded Formula
-    fmtCoefCoded <- .formatCoefEquation(abs(coefsCoded[-1, 1]), digits = .numDecimals)
-    coefFormulaCoded <- paste(ifelse(sign(coefsCoded[-1,1])==1, " +", " \u2013"),
-                              fmtCoefCoded,
-                              coefNames[-1],
-                              collapse = "", sep = " ")
-
-
-    filledFormulaCoded <- paste0(dep, " = ",
-                                 .formatCoefEquation(coefsCoded[1, 1], digits = .numDecimals),
-                                 coefFormulaCoded)
-
+    result[["regression"]][["filledFormulaAliased"]]      <- gsubInteractionSymbol(filledFormulaAliased)
+    resultCoded[["regression"]][["filledFormulaAliased"]] <- gsubInteractionSymbol(filledFormulaCodedAliased)
     result[["regression"]][["filledFormula"]] <- gsubInteractionSymbol(filledFormula)
     jaspResults[[currentDependent]][["doeResult"]] <- createJaspState(result)
     jaspResults[[currentDependent]][["doeResult"]]$dependOn(options = .doeAnalysisBaseDependencies())
@@ -735,6 +800,16 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     jaspResults[[currentDependent]][["doeResultCoded"]] <- createJaspState(resultCoded)
     jaspResults[[currentDependent]][["doeResultCoded"]]$dependOn(options = .doeAnalysisBaseDependencies())
   }
+}
+
+# Factor coefficient names before display whitespace is removed; factors with one level have no contrast columns.
+.doeFactorTermMap <- function(factors, dataset) {
+  unlist(lapply(factors, function(var) {
+    nContrasts <- nlevels(dataset[[var]]) - 1L
+    if (nContrasts < 1L)
+      return(stats::setNames(character(0), character(0)))
+    stats::setNames(rep(var, nContrasts), paste0(var, seq_len(nContrasts)))
+  }))
 }
 
 # Level of each main-effect coefficient of a discrete factor, for the Discrete Predictor Levels legend. lm() names the
@@ -747,18 +822,72 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   }, character(1))
 }
 
-# VIF of each coefficient: car::vif() gives one (generalized) VIF per model term, so each coefficient gets the VIF of
-# the term it belongs to (lm's "assign"; 0 = intercept, no VIF). For terms with more than 1 df this is the GVIF.
+# Alias letters of the design factors, assigned once from all factors in the order of the form (discrete factors, then
+# continuous factors), whatever the model terms. A factor whose (decoded) name is a single capital letter keeps it as its
+# alias (designs made in JASP name their factors A, B, C, ...). The other factors get the remaining letters in order,
+# skipping every letter that is the name of a column of the analysis, so a letter never stands for another column than
+# the one of that name. Factors left without a letter (more than 26) keep their name. Returns a named vector: alias by
+# factor name.
+.doeFactorAliases <- function(factors, otherColumns = character(0)) {
+  factors <- factors[factors != ""]
+  if (length(factors) == 0)
+    return(character(0))
+  decoded      <- jaspBase::decodeColNames(factors)
+  otherDecoded <- jaspBase::decodeColNames(otherColumns[otherColumns != ""])
+  aliases      <- ifelse(decoded %in% LETTERS, decoded, NA_character_)
+  freeLetters  <- setdiff(LETTERS, c(decoded, otherDecoded))
+  toAssign     <- which(is.na(aliases))
+  nAssigned    <- min(length(toAssign), length(freeLetters))
+  aliases[toAssign[seq_len(nAssigned)]] <- freeLetters[seq_len(nAssigned)]
+  aliases[is.na(aliases)] <- factors[is.na(aliases)]
+  return(stats::setNames(aliases, factors))
+}
+
+# Alias of a coefficient name ("<factor>", "<factor>^2" or "<discrete factor><level index>", joined by the interaction
+# symbol): each whole component is mapped to the alias of its factor, keeping "^2" and the level index; the components
+# are joined without the symbol (e.g. "AB"). Components of no factor (blocks, covariates, the intercept) are kept.
+.doeAliasTermName <- function(term, aliases, discreteFactors) {
+  components <- strsplit(term, "✻", fixed = TRUE)[[1]]
+  factorNames <- gsub("\\s", "", names(aliases)) # whitespace is removed from the term names
+  aliasedComponents <- vapply(components, function(component) {
+    for (i in order(nchar(factorNames), decreasing = TRUE)) {
+      name <- factorNames[i]
+      if (component == name || component == paste0(name, "^2"))
+        return(paste0(aliases[[i]], substring(component, nchar(name) + 1)))
+      suffix <- substring(component, nchar(name) + 1)
+      if (names(aliases)[i] %in% discreteFactors && startsWith(component, name) && grepl("^[0-9]+$", suffix))
+        return(paste0(aliases[[i]], suffix))
+    }
+    return(component)
+  }, character(1))
+  return(paste0(aliasedComponents, collapse = ""))
+}
+
+# Legend of the alias letters, e.g. "Aliases: A = Temperature, B = Pressure.", without factors that are their own alias;
+# NULL when there are none. Tables decode the names themselves, plots need decode = TRUE.
+.doeAliasLegend <- function(aliases, decode = FALSE) {
+  factorNames <- if (decode) jaspBase::decodeColNames(names(aliases)) else names(aliases)
+  isAlias     <- aliases != jaspBase::decodeColNames(names(aliases)) & aliases != names(aliases)
+  if (!any(isAlias))
+    return(NULL)
+  gettextf("Aliases: %s.", paste(aliases[isAlias], "=", factorNames[isAlias], collapse = ", "))
+}
+
+# VIF of each estimated coefficient: 1 / (1 - R^2) of its model-matrix column regressed on the other estimated columns
+# (intercept partialled out), i.e. the diagonal of the inverse correlation matrix of those columns. Aliased (NA)
+# coefficients are left out. NA for the intercept, for models without intercept and when there is no other column.
 .getVIF <- function(regressionFit) {
-  nCoefficients <- length(regressionFit$coefficients)
-  if (ncol(regressionFit$model) < 3)
-    return(rep(NA, nCoefficients))
-  VIF <- try(car::vif(regressionFit))
-  if (jaspBase::isTryError(VIF))
-    return(rep(NA, nCoefficients))
-  VIF <- if (is.vector(VIF)) VIF else VIF[, 1]
-  termLabels <- attr(stats::terms(regressionFit), "term.labels")
-  return(unname(c(NA, VIF[termLabels])[regressionFit$assign + 1]))
+  coefficients <- stats::coef(regressionFit)
+  VIF          <- rep(NA_real_, length(coefficients))
+  estimated    <- which(!is.na(coefficients) & names(coefficients) != "(Intercept)")
+  if (length(estimated) < 2 || !"(Intercept)" %in% names(coefficients))
+    return(VIF)
+  correlations <- suppressWarnings(stats::cor(stats::model.matrix(regressionFit)[, estimated, drop = FALSE]))
+  inverse      <- try(solve(correlations), silent = TRUE)
+  if (jaspBase::isTryError(inverse))
+    return(VIF)
+  VIF[estimated] <- diag(inverse)
+  return(VIF)
 }
 
 .doeResponseOptimizerTables <- function(jaspResults, options, dataset, continuousPredictors, discretePredictors, blocks, covariates, readyModelPresent) {
@@ -801,7 +930,8 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   roDependent <- roOptionsDf$variable
   models      <- .doeOptimizerModels(jaspResults, roDependent, dataset, blocks, covariates)
 
-  optimParam <- roOutcome$parameters
+  optimParam  <- roOutcome$parameters
+  hasSolution <- !is.null(optimParam) # NULL when no setting with a unique prediction was found (aliased contrasts)
   desi <- roOutcome$desirability
   desi <- pmax(0, pmin(1, desi)) # after optim. desi can be bounded to 0 and 1
   if (length(continuousPredictors) >= 1 && !identical(continuousPredictors, ""))
@@ -809,8 +939,9 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   if (length(discretePredictors) >= 1 && !identical(discretePredictors, ""))
     discLevels <- .doeDiscreteSettings(optimParam, discretePredictors)
 
-  predValues <- .doePredictResponses(continuousLevels = contLevels, continuousPredictors = continuousPredictors, discretePredictors = discretePredictors,
-                                     currentDiscreteLevels = discLevels, models = models, dependent = roDependent)
+  if (hasSolution)
+    predValues <- .doePredictResponses(continuousLevels = contLevels, continuousPredictors = continuousPredictors, discretePredictors = discretePredictors,
+                                       currentDiscreteLevels = discLevels, models = models, dependent = roDependent)
 
   # Did all the required calculations and saved to state, if tables should not be displayed return now
   if (!options[["optimizationSolutionTable"]])
@@ -845,7 +976,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   for (note in .doeOptimizerTargetOutsideRangeNotes(roOptionsDf, options[["responseOptimizerManualBounds"]]))
     tb1$addFootnote(note)
 
-  tb2 <- createJaspTable(gettext("Response Optimizer Solution"))
+  tb2 <- createJaspTable(gettext("Response Optimizer: Best Solution Found"))
   tb2$addColumnInfo(name = "desi", title = "Composite desirability", type = "number")
   allPredictors <- c(continuousPredictors, unlist(discretePredictors))
   allPredictors <- allPredictors[allPredictors != ""]
@@ -862,6 +993,10 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   tb2$position <- 2
   jaspResults[["tableRoSolution"]] <- tb2
+  if (!hasSolution) {
+    tb2$setError(.doeOptimizerResultError(roOutcome))
+    return()
+  }
 
   rows2 <- data.frame(desi = desi)
   for (pred in allPredictors) {
@@ -875,9 +1010,16 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     rows2[[colName]] <- round(as.numeric(predValues[[dep]]), .numDecimals)
   }
   tb2$addRows(rows2)
+  if (length(continuousPredictors) > 1)
+    tb2$addFootnote(gettext("Search bounds use each factor's observed range; combinations may lie outside the sampled design region."))
+  if (roOutcome[["searchFailed"]])
+    tb2$addFootnote(gettext("Some optimization runs failed; the best solution found is shown."))
   if (desi <= 0)
-    tb2$addFootnote(gettext("No factor setting with a composite desirability above 0 was found. The optimizer starts from the design points and can miss acceptable settings that lie between them."))
+    tb2$addFootnote(gettext("No acceptable setting was found. Very narrow feasible regions may be missed by the numerical search."))
   .doeAddPredictionSettingsFootnotes(tb2, blocks, covariates)
+  .doeAddRemovedTermsPredictionNote(tb2, jaspResults, roDependent)
+  if (.doeOptimizerModelsAliased(models))
+    tb2$addFootnote(.doeAliasedOptimizerNote())
 }
 
 .doeResponseOptimizerPlots <- function(jaspResults, options, dataset, continuousPredictors,
@@ -960,6 +1102,13 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     }
   } else { # if default optimal parameters should be used
     currentSettings <- roOutcome$parameters
+    if (is.null(currentSettings)) { # no setting with a unique prediction was found; manual settings can still have one
+      jaspPlot <- createJaspPlot(title = gettext("Summary Plot"), width = 500, height = 500)
+      jaspPlot$dependOn(options = .doeOptimizationPlotDependencies())
+      jaspResults[["plotRo"]][["plot"]] <- jaspPlot
+      jaspPlot$setError(.doeOptimizerResultError(roOutcome))
+      return()
+    }
     if (length(continuousPredictors) >= 1 && !identical(continuousPredictors, "")) {
       continuousLevels <- currentSettings[continuousPredictors]
     } else {
@@ -1007,8 +1156,8 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
           plottingWindowDf$y <- pmax(0, pmin(1, plottingWindowDf$y))
         currentLevel <- if (is.list(currentDiscreteLevels)) currentDiscreteLevels[[currentPred]] else currentDiscreteLevels
         plottingWindowDf$color <- ifelse(as.character(plottingWindowDf$x) == as.character(currentLevel), "red", "blue")
-          yLimits <- if (outcomeType == "compDesi" | outcomeType == "individualDesirability") c(0, 1) else c(min(plottingWindowDf$y) - 0.1 * abs(min(plottingWindowDf$y)), max(plottingWindowDf$y) + 0.1 * abs(max(plottingWindowDf$y)))
-        yBreaks <- jaspGraphs::getPrettyAxisBreaks(c(plottingWindowDf$y, yLimits))
+        yLimits <- .doeOptimizationPlotLimits(plottingWindowDf$y, outcomeType)
+        yBreaks <- jaspGraphs::getPrettyAxisBreaks(c(plottingWindowDf$y[!is.na(plottingWindowDf$y)], yLimits))
         plot <- ggplot2::ggplot(plottingWindowDf, ggplot2::aes(x = x, y = y, color = color)) +
           ggplot2::scale_y_continuous(name = yAxisLabel, limits = yLimits, breaks = yBreaks) +
           ggplot2::scale_color_identity() +
@@ -1034,8 +1183,6 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
                                                            roOptionsDf = roOptionsDf)
         if (outcomeType == "compDesi"| outcomeType == "individualDesirability")
           plottingWindowDf$y <- pmax(0, pmin(1, plottingWindowDf$y))
-        yLimits <- if (outcomeType == "compDesi"| outcomeType == "individualDesirability") c(0, 1) else c(min(plottingWindowDf$y) - 0.1 * abs(min(plottingWindowDf$y)), max(plottingWindowDf$y) + 0.1 * abs(max(plottingWindowDf$y)))
-        yBreaks <- jaspGraphs::getPrettyAxisBreaks(c(plottingWindowDf$y, yLimits))
         xBreaks <- jaspGraphs::getPrettyAxisBreaks(plottingWindowDf$x)
         # Coordinates for the indication of the current parameter settings
         redPointCoordX <- currentPredValue
@@ -1054,6 +1201,11 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
                                                        roOptionsDf = roOptionsDf)
         if (outcomeType == "compDesi"| outcomeType == "individualDesirability")
           redPointCoordY <- pmax(0, pmin(1, redPointCoordY))
+        # with aliased contrasts, the current setting can be the only one with a unique prediction, between the grid points
+        # of the curve (e.g., the mean of a factor confounded with the blocks); then the axis must still show it
+        yValues <- if (all(is.na(plottingWindowDf$y))) redPointCoordY else plottingWindowDf$y
+        yLimits <- .doeOptimizationPlotLimits(yValues, outcomeType)
+        yBreaks <- jaspGraphs::getPrettyAxisBreaks(c(yValues[!is.na(yValues)], yLimits))
         plot <- ggplot2::ggplot(plottingWindowDf, ggplot2::aes(x = x, y = y)) +
           ggplot2::geom_line(color = "blue", linewidth = 1) +
           ggplot2::annotate("point", x = redPointCoordX, y = redPointCoordY, color = "red", size = 3) +
@@ -1087,9 +1239,12 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   }
 
   tb$dependOn(options = .doeOptimizationPlotDependencies())
-  extrapolationNote <- gettext("One or more input parameters for continuous predictors are outside of the design space. Extrapolation beyond the design space might not be valid.")
+  extrapolationNote <- gettext("One or more settings are outside the observed factor ranges. Predictions involve extrapolation.")
   if (extrapolationNoteBol)
     tb$addFootnote(extrapolationNote)
+  if (!options[["optimizationPlotCustomParameters"]] && !options[["optimizationSolutionTable"]] &&
+      !options[["optimizationIntervals"]] && roOutcome[["searchFailed"]])
+    tb$addFootnote(gettext("Some optimization runs failed; the best solution found is shown."))
   jaspResults[["plotRo"]][["table"]] <- tb
 
   desi <- .predictDesirability(continuousLevels, continuousPredictors, discretePredictors, currentDiscreteLevels, models, roDependent,
@@ -1110,6 +1265,10 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   tb$addRows(rows)
   if (options[["optimizationPlotCustomParameters"]]) # at the optimum, the solution table already carries these notes
     .doeAddPredictionSettingsFootnotes(tb, blocks, covariates)
+  if (anyNA(predValues))
+    tb$addFootnote(.doeNotEstimablePredictionNote())
+  else if (.doeOptimizerModelsAliased(models))
+    tb$addFootnote(.doeAliasedOptimizerNote())
 
   if (options[["optimizationIntervals"]] && options[["optimizationPlotCustomParameters"]]) {
     predictionTable <- createJaspTable(gettext("Predicted Responses (Manual Predictor Values)"))
@@ -1127,16 +1286,22 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   if (!options[["optimizationIntervals"]] || !readyModelPresent || is.null(jaspResults[["roResult"]]) || !is.null(jaspResults[["tableRoPrediction"]]))
     return()
 
-  table <- createJaspTable(gettext("Predicted Responses (Optimal Solution)"))
+  table <- createJaspTable(gettext("Predicted Responses (Best Solution Found)"))
   table$dependOn(options = c(.doeResponseOptimizerDependencies(), "optimizationIntervals", "optimizationIntervalsLevel"))
   table$position <- 3
   jaspResults[["tableRoPrediction"]] <- table
+  if (is.null(jaspResults[["roResult"]]$object[["parameters"]])) { # no setting with a unique prediction was found
+    table$setError(.doeOptimizerResultError(jaspResults[["roResult"]]$object))
+    return()
+  }
 
   predictors <- c(unlist(discretePredictors), unlist(continuousPredictors))
   predictors <- predictors[predictors != ""]
   settings   <- .doeSettingsAsList(jaspResults[["roResult"]]$object[["parameters"]], predictors)
   .doeFillPredictionTable(table, jaspResults, jaspResults[["roOptions"]]$object$variable, settings, dataset, blocks, covariates,
                           options[["optimizationIntervalsLevel"]])
+  if (!options[["optimizationSolutionTable"]] && jaspResults[["roResult"]]$object[["searchFailed"]])
+    table$addFootnote(gettext("Some optimization runs failed; the best solution found is shown."))
 }
 
 # Fitted models of the optimized responses, with the data, blocks and covariates their predictions need
@@ -1146,6 +1311,24 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   fits <- lapply(stats::setNames(responses, responses), function(response)
     jaspResults[[response]][["doeResult"]]$object[["regression"]][["object"]])
   list(fits = fits, dataset = dataset, blocks = blocks, covariates = covariates)
+}
+
+# Responses selected in the response optimizer that have no model because they could not be analysed (.doeResponseRunsError)
+.doeOptimizerResponsesWithoutModel <- function(jaspResults, options, dependent) {
+  roResponses <- vapply(options[["responsesResponseOptimizer"]], function(response) response[["variable"]], character(1))
+  roResponses <- intersect(roResponses, dependent)
+  roResponses[vapply(roResponses, function(response) is.null(jaspResults[[response]][["doeResult"]]), logical(1))]
+}
+
+.doeResponseOptimizerWithoutModelTable <- function(jaspResults, responses) {
+  table <- createJaspTable(gettext("Response Optimizer Settings"))
+  table$dependOn(options = .doeResponseOptimizerDependencies())
+  table$position <- 1
+  jaspResults[["tableRoSettings"]] <- table
+  table$setError(sprintf(ngettext(length(responses),
+                                  "The response optimizer cannot be used because the response %1$s could not be analysed, see its output.",
+                                  "The response optimizer cannot be used because the responses %1$s could not be analysed, see their output."),
+                         paste(responses, collapse = ", ")))
 }
 
 # Discrete predictor settings of the optimizer, as a named list so that each factor keeps its own levels
@@ -1195,12 +1378,23 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     fit <- jaspResults[[response]][["doeResult"]]$object[["regression"]][["object"]]
     cbind(response = response, .doePredictionWithIntervals(fit, settings, dataset, level, blocks, covariates))
   }))
-  table$setData(rows)
+  table$setData(rows[names(rows) != "estimable"])
 
   table$addFootnote(gettext("PI: prediction interval for a single new run."))
-  if (any(is.na(rows[["se"]])))
+  if (any(is.na(rows[["se"]]) & rows[["estimable"]]))
     table$addFootnote(gettext("Intervals cannot be calculated when the model has no degrees of freedom for error."))
+  if (!all(rows[["estimable"]]))
+    table$addFootnote(.doeNotEstimablePredictionNote())
   .doeAddPredictionSettingsFootnotes(table, blocks, covariates, intervals = TRUE)
+  .doeAddRemovedTermsPredictionNote(table, jaspResults, responses)
+}
+
+.doeAddRemovedTermsPredictionNote <- function(table, jaspResults, responses) {
+  for (response in responses) {
+    removed <- jaspResults[[response]][["doeResult"]]$object[["regression"]][["aliasNotes"]][["removedTerms"]]
+    if (length(removed) > 0)
+      table$addFootnote(gettextf("%1$s: predictions and optimization assume that the removed aliased terms (%2$s) have zero effects.", response, paste(removed, collapse = ", ")))
+  }
 }
 
 .doeAddPredictionSettingsFootnotes <- function(table, blocks, covariates, intervals = FALSE) {
@@ -1217,10 +1411,22 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     table$addFootnote(gettext("Covariates are held at their mean."))
 }
 
-# Model matrix row (1 x estimable coefficients) of the fit at the given predictor settings, a named list.
+# Model matrix row (1 x fitted coefficients) of the fit at the given predictor settings, a named list.
 # Blocks are averaged out: the block columns are averaged over the block levels of the fit, which holds for any
-# contrasts. Covariates are held at their mean.
+# contrasts. Covariates are held at their mean. Attribute "estimable": whether the prediction is unique, which fails
+# with aliased columns at settings the data cannot estimate (e.g., a combination of factor levels without runs).
 .doePredictionModelRow <- function(fit, settings, dataset, blocks = NULL, covariates = NULL) {
+  # A level of a discrete predictor without runs in this fit (the response was missing at all its runs) cannot be predicted
+  unseenLevel <- vapply(names(settings), function(predictor) {
+    fitLevels <- fit[["xlevels"]][[predictor]]
+    !is.null(fitLevels) && !all(as.character(unlist(settings[[predictor]])) %in% fitLevels)
+  }, logical(1))
+  if (any(unseenLevel)) {
+    x0 <- matrix(NA_real_, nrow = 1, ncol = sum(!is.na(stats::coef(fit))))
+    attr(x0, "estimable") <- FALSE
+    return(x0)
+  }
+
   blocks      <- unlist(blocks)
   blocks      <- blocks[blocks != ""]
   blockLevels <- if (length(blocks) > 0) fit[["xlevels"]][[blocks]] # NULL when the block term is not in the model
@@ -1247,7 +1453,10 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   x0           <- x[1, , drop = FALSE]
   blockColumns <- attr(x, "assign") %in% which(attr(modelTerms, "term.labels") %in% blocks)
   x0[, blockColumns] <- colMeans(x[, blockColumns, drop = FALSE])
-  return(x0[, !is.na(stats::coef(fit)), drop = FALSE])
+  estimable <- .doeEstimable(fit, x0)
+  x0        <- x0[, !is.na(stats::coef(fit)), drop = FALSE]
+  attr(x0, "estimable") <- estimable
+  return(x0)
 }
 
 # Fitted response at the given predictor settings, with its standard error, the confidence interval for the mean
@@ -1259,8 +1468,10 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   fitValue <- drop(x0 %*% coefs[!is.na(coefs)])
 
   errorDf <- fit[["df.residual"]]
+  if (!attr(x0, "estimable"))
+    return(data.frame(fit = NA_real_, se = NA_real_, ciLower = NA_real_, ciUpper = NA_real_, piLower = NA_real_, piUpper = NA_real_, estimable = FALSE))
   if (errorDf == 0)
-    return(data.frame(fit = fitValue, se = NA_real_, ciLower = NA_real_, ciUpper = NA_real_, piLower = NA_real_, piUpper = NA_real_))
+    return(data.frame(fit = fitValue, se = NA_real_, ciLower = NA_real_, ciUpper = NA_real_, piLower = NA_real_, piUpper = NA_real_, estimable = TRUE))
 
   sigma  <- sqrt(sum(stats::residuals(fit)^2) / errorDf)
   seFit  <- sqrt(drop(x0 %*% stats::vcov(fit, complete = FALSE) %*% t(x0)))
@@ -1271,11 +1482,13 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
              ciLower = fitValue - tCrit * seFit,
              ciUpper = fitValue + tCrit * seFit,
              piLower = fitValue - tCrit * sePred,
-             piUpper = fitValue + tCrit * sePred)
+             piUpper = fitValue + tCrit * sePred,
+             estimable = TRUE)
 }
 
 .calculateOptimalResponse <- function(jaspResults, options, dataset, continuousPredictors, discretePredictors, dependent, roOptionsDf, models) {
 
+  searchFailed <- FALSE
   if (length(continuousPredictors) >= 1 && !identical(continuousPredictors, "")) {
     # starting points (the design points) and limits for cont. variables
     continuousPredictorsData <- dataset[continuousPredictors]
@@ -1283,6 +1496,11 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     continuousPredictorsMin <- sapply(continuousPredictorsData, min)
     continuousPredictorsMax <- sapply(continuousPredictorsData, max)
   }
+  # observed range of each response: the unit in which .doeOptimizeContinuous measures how far a prediction is from its bounds
+  responseScale <- vapply(roOptionsDf$variable, function(response) {
+    responseRange <- diff(range(dataset[[response]], na.rm = TRUE))
+    if (is.finite(responseRange) && responseRange > 0) responseRange else 1
+  }, numeric(1))
 
   if (length(discretePredictors) >= 1 && !identical(discretePredictors, "")) {
     discretePredictorLevelList <- list()
@@ -1306,7 +1524,9 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       if (length(continuousPredictors) >= 1 && !identical(continuousPredictors, "")) {
         currrentOptimResult <- .doeOptimizeContinuous(continuousPredictorsStarts, continuousPredictorsMin, continuousPredictorsMax,
                                                       continuousPredictors, discretePredictors, currentDiscreteLevels,
-                                                      models, dependent, roOptionsDf)
+                                                      models, dependent, roOptionsDf, responseScale)
+        searchFailed <- searchFailed || currrentOptimResult$failed
+        # NA (left out below) when this combination has no setting with a unique prediction (aliased contrasts)
         optimalResultDf[i, "outcomeValue"] <- currrentOptimResult$value * -1  # after optimization the sign can be switched again
         optimalResultDf[i, continuousPredictors] <- currrentOptimResult$par
       } else {
@@ -1317,36 +1537,134 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   } else {
     currrentOptimResult <- .doeOptimizeContinuous(continuousPredictorsStarts, continuousPredictorsMin, continuousPredictorsMax,
                                                   continuousPredictors, discretePredictors, currentDiscreteLevels,
-                                                  models, dependent, roOptionsDf)
+                                                  models, dependent, roOptionsDf, responseScale)
+    searchFailed <- searchFailed || currrentOptimResult$failed
     optimalResultDf <- data.frame("outcomeValue" = currrentOptimResult$value * -1)  # after optimization the sign can be switched again
     optimalResultDf[continuousPredictors] <- currrentOptimResult$par
   }
+  # Settings without a unique prediction (aliased contrasts) have NA and are skipped. Averaged over the blocks, not even
+  # the design points need to have one, e.g. when a factor is held constant within blocks (a block contrast aliased with
+  # it); then only settings between the design points can have one, which the search can miss.
+  if (all(is.na(optimalResultDf$outcomeValue)))
+    return(list(parameters = NULL, desirability = NA_real_, searchFailed = searchFailed))
   # drop = FALSE keeps a named one-row data frame also with a single predictor
   optimalParameters <- optimalResultDf[which.max(optimalResultDf$outcomeValue), names(optimalResultDf) != "outcomeValue", drop = FALSE]
-  maxDesirability <- max(optimalResultDf$outcomeValue)
+  maxDesirability <- max(optimalResultDf$outcomeValue, na.rm = TRUE)
 
-  return(list(parameters = optimalParameters, desirability = maxDesirability))
+  return(list(parameters = optimalParameters, desirability = maxDesirability, searchFailed = searchFailed))
 }
 
 
-# Maximizes the composite desirability over the continuous predictors (L-BFGS-B within the observed ranges).
-# The desirability is flat (0 beyond a bound, 1 beyond a target), so a single start can stall there; instead start from the
-# first design point (the former single start, so the result is never worse) and the nStarts design points with the
-# highest desirability, and keep the best optimum.
+# Maximizes the composite desirability over the continuous predictors within their observed ranges.
+# 1. L-BFGS-B from the first design point (the former single start, so the result is never worse) and from the nStarts design
+#    points with the highest desirability. The desirability is flat (0 beyond a bound, 1 beyond a target), so a single start can
+#    stall there.
+# 2. If the best result has desirability 0, no start reached the acceptable region: first minimize how far the predictions are
+#    from their acceptable intervals (.doeOptimizerDistanceToBounds, from the design points closest to them), then maximize the
+#    desirability from the point reached. The distance keeps a margin from the bounds, so that the point reached has a
+#    desirability above 0. When the acceptable region is so narrow that the margin leaves nothing of it, this is repeated with a
+#    smaller margin (down to none), until a setting with a desirability above 0 is found.
+# 3. Polish the best result with a derivative-free search, because the desirability has kinks (e.g. where a prediction equals
+#    its target) at which L-BFGS-B can stop short of the optimum.
+# A result is only replaced by a better one, so settings where step 1 already succeeded keep their result unless step 3 improves it.
 .doeOptimizeContinuous <- function(startPoints, lower, upper, continuousPredictors, discretePredictors, currentDiscreteLevels,
-                                   models, dependent, roOptionsDf, nStarts = 3) {
-  negDesirability <- function(par) .predictDesirability(par, continuousPredictors, discretePredictors, currentDiscreteLevels,
-                                                         models, dependent, roOptionsDf)
-  startValue <- vapply(seq_len(nrow(startPoints)), function(s) negDesirability(startPoints[s, ]), numeric(1))
-  startRows  <- unique(c(1, order(startValue)[seq_len(min(nStarts, nrow(startPoints)))])) # order() keeps ties in design order
-  best <- NULL
-  for (s in startRows) {
-    result <- optim(par = startPoints[s, ], fn = negDesirability, method = "L-BFGS-B", lower = lower, upper = upper)
-    if (is.null(best) || result$value < best$value)
-      best <- result
+                                   models, dependent, roOptionsDf, responseScale, nStarts = 3) {
+  # NA: no unique prediction at these settings (aliased contrasts). optim() needs a number, so the search treats them as
+  # desirability 0; the result is checked afterwards.
+  rawNegDesirability <- function(par) .predictDesirability(par, continuousPredictors, discretePredictors, currentDiscreteLevels,
+                                                            models, dependent, roOptionsDf)
+  negDesirability <- function(par) {
+    value <- rawNegDesirability(par)
+    if (is.na(value)) 0 else value
   }
-  best$par <- pmin(pmax(best$par, lower), upper) # L-BFGS-B can overshoot a bound by rounding (1 + 2e-16), which looks like extrapolation
+  distanceToBounds <- function(par, margin) {
+    outcome <- .doePredictResponses(par, continuousPredictors, discretePredictors, currentDiscreteLevels, models, dependent)
+    if (anyNA(outcome)) 1e3 else .doeOptimizerDistanceToBounds(outcome, roOptionsDf, responseScale, margin)
+  }
+  rawStartValue <- vapply(seq_len(nrow(startPoints)), function(s) rawNegDesirability(startPoints[s, ]), numeric(1))
+  startValue    <- ifelse(is.na(rawStartValue), 0, rawStartValue)
+  startRows     <- unique(c(1, order(startValue)[seq_len(min(nStarts, nrow(startPoints)))])) # order() keeps ties in design order
+  best <- NULL
+  failed <- FALSE
+  # usableCodes: optim() convergence codes whose point is used (anything else counts as a failed run)
+  runOptim <- function(..., usableCodes = 0) {
+    result <- try(stats::optim(...), silent = TRUE)
+    if (isTryError(result) || !result$convergence %in% usableCodes || !is.finite(result$value) || any(!is.finite(result$par))) {
+      failed <<- TRUE
+      return(NULL)
+    }
+    result
+  }
+  keepBetter <- function(result) if (!is.null(result) && (is.null(best) || result$value < best$value)) result else best
+
+  for (s in startRows)
+    best <- keepBetter(runOptim(par = startPoints[s, ], fn = negDesirability, method = "L-BFGS-B", lower = lower, upper = upper))
+
+  # Step 2: nothing acceptable reached from the design points. All desirabilities are 0 there, so the design points closest to
+  # the acceptable region are the starts. From the point each start reaches, the desirability is maximized (little cost while it
+  # is still 0, and the result can only get better). A smaller margin is only tried while the desirability is still 0.
+  for (margin in c(0.01, 0.001, 0.0001, 0)) {
+    if (!is.null(best) && best$value < 0) break
+    startDistance <- vapply(seq_len(nrow(startPoints)), function(s) distanceToBounds(startPoints[s, ], margin), numeric(1))
+    for (s in order(startDistance)[seq_len(min(nStarts, nrow(startPoints)))]) { # order() keeps ties in design order
+      nearest <- runOptim(par = startPoints[s, ], fn = distanceToBounds, margin = margin, method = "L-BFGS-B", lower = lower, upper = upper)
+      if (!is.null(nearest))
+        best <- keepBetter(runOptim(par = nearest$par, fn = negDesirability, method = "L-BFGS-B", lower = lower, upper = upper))
+    }
+  }
+
+  # Step 3: derivative-free polish, with the predictors kept inside their observed ranges. A polish that stops at maxit
+  # (code 1) still ends at a valid setting and is only kept if it improves the result, so it is not a failed run.
+  clampedNegDesirability <- function(par) negDesirability(pmin(pmax(par, lower), upper))
+  if (!is.null(best) && best$value < 0) {
+    polished <- if (length(best$par) > 1) {
+      runOptim(par = best$par, fn = clampedNegDesirability, method = "Nelder-Mead", control = list(reltol = 1e-10, maxit = 500),
+               usableCodes = c(0, 1))
+    } else if (upper > lower) {
+      width <- 0.1 * (upper - lower) # one predictor: Brent in a window around the result
+      runOptim(par = best$par, fn = clampedNegDesirability, method = "Brent",
+            lower = max(lower, best$par - width), upper = min(upper, best$par + width))
+    }
+    if (!is.null(polished)) {
+      polished$par <- pmin(pmax(polished$par, lower), upper)
+      if (!is.na(rawNegDesirability(polished$par)) && polished$value < best$value)
+        best <- polished
+    }
+  }
+
+  if (is.null(best))
+    return(list(par = startPoints[1, ], value = NA_real_, failed = TRUE))
+  best$failed <- failed
+  best$par   <- pmin(pmax(best$par, lower), upper) # L-BFGS-B can overshoot a bound by rounding (1 + 2e-16), which looks like extrapolation
+  best$value <- rawNegDesirability(best$par)
+  # An optimum without a unique prediction falls back to the best start point that has one; NA when none has
+  if (is.na(best$value) && any(!is.na(rawStartValue))) {
+    s          <- which.min(rawStartValue)
+    best$par   <- startPoints[s, ]
+    best$value <- rawStartValue[s]
+  }
   return(best)
+}
+
+# Squared distance of the predicted responses from their acceptable intervals (lower bound and/or upper bound, depending on the
+# goal), 0 when all are within, in units of the observed range of the response and summed over the responses. Squared, so that
+# the optimizer does not stall at a kink. The interval is shrunk by a margin (a fraction of the observed range of the response),
+# so a distance of 0 means every desirability is above 0 (it is 0 on the bound itself).
+.doeOptimizerDistanceToBounds <- function(outcome, roOptionsDf, responseScale, margin = 0.01) {
+  distance <- 0
+  for (response in names(outcome)) {
+    row    <- roOptionsDf[roOptionsDf$variable == response, ]
+    value  <- unname(outcome[response])
+    shrink <- margin * responseScale[[response]]
+    lower  <- row$responseOptimizerLowerBound
+    upper  <- row$responseOptimizerUpperBound
+    target <- row$responseOptimizerTarget
+    # bounds a goal does not use are NA; the shrinking never reaches beyond the middle between bound and target
+    innerLower <- if (is.na(lower)) -Inf else lower + max(0, min(shrink, (target - lower) / 2))
+    innerUpper <- if (is.na(upper))  Inf else upper - max(0, min(shrink, (upper - target) / 2))
+    distance   <- distance + (max(0, innerLower - value, value - innerUpper) / responseScale[[response]])^2
+  }
+  return(distance)
 }
 
 .individualValueROprediction <- function(value, valueName,
@@ -1379,7 +1697,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
                                             currentDiscreteLevels, models, dependent)
       rawPrediction <- rawPrediction[dependentTarget]
 
-      indDesi <- .calculateDesirability(rawPrediction, roOptionsDf)
+      indDesi <- if (anyNA(rawPrediction)) NA_real_ else .calculateDesirability(rawPrediction, roOptionsDf)
     }
     returnedValue[i] <- switch(outcomeType,
                                "response" = rawPrediction,
@@ -1407,14 +1725,47 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     fit   <- models[["fits"]][[response]]
     coefs <- stats::coef(fit)
     x0    <- .doePredictionModelRow(fit, settings, models[["dataset"]], models[["blocks"]], models[["covariates"]])
-    drop(x0 %*% coefs[!is.na(coefs)])
+    if (attr(x0, "estimable")) drop(x0 %*% coefs[!is.na(coefs)]) else NA_real_
   }, numeric(1))
+}
+
+# y-axis limits of an optimization plot panel; settings without a unique prediction (NA) are left out
+.doeOptimizationPlotLimits <- function(y, outcomeType) {
+  y <- y[!is.na(y)]
+  if (outcomeType != "response" || length(y) == 0)
+    return(c(0, 1))
+  c(min(y) - 0.1 * abs(min(y)), max(y) + 0.1 * abs(max(y)))
+}
+
+.doeAliasedOptimizerNote <- function() {
+  gettext("Some contrasts of the model are aliased, so the data cannot estimate the response at some settings (e.g., combinations of factor levels without runs). These settings are left out.")
+}
+
+.doeOptimizerResultError <- function(outcome) {
+  if (outcome[["searchFailed"]])
+    return(gettext("Optimization did not converge. Check the response goals and bounds."))
+  .doeOptimizerNotEstimableError()
+}
+
+.doeOptimizerNotEstimableError <- function() {
+  gettext("The response optimizer cannot be used with this model: some contrasts are aliased, and it found no setting at which the data can estimate the response (e.g., when a factor is held constant within blocks, as the predictions are averaged over the blocks).")
+}
+
+.doeNotEstimablePredictionNote <- function() {
+  gettext("Not shown: the data cannot estimate the response at these settings, because some contrasts of the model are aliased (e.g., a combination of factor levels without runs).")
+}
+
+# Whether any of the optimizer models has aliased columns, so that some settings have no unique prediction
+.doeOptimizerModelsAliased <- function(models) {
+  any(vapply(models[["fits"]], function(fit) !is.null(.doeFitNullSpace(fit)), logical(1)))
 }
 
 
 .predictDesirability <- function(continuousLevels, continuousPredictors, discretePredictors, currentDiscreteLevels, models, dependent,
                                  roOptionsDf) {
   outcome <- .doePredictResponses(continuousLevels, continuousPredictors, discretePredictors, currentDiscreteLevels, models, dependent)
+  if (anyNA(outcome)) # no unique prediction at these settings
+    return(NA_real_)
   desirabilityOutcome <- .calculateDesirability(outcome, roOptionsDf)
   desirabilityOutcome <- desirabilityOutcome * -1  # because optimization minimizes
   return(desirabilityOutcome)
@@ -1461,6 +1812,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   for (i in seq_len(nrow(roOptionsDf))) {
     response <- dataset[[roOptionsDf$variable[i]]]
     goal     <- roOptionsDf$responseOptimizerGoal[i]
+    response <- response[!is.na(response)] # runs with a missing value of this response
     lower    <- if (manualBounds) roOptionsDf$responseOptimizerLowerBound[i] else min(response)
     upper    <- if (manualBounds) roOptionsDf$responseOptimizerUpperBound[i] else max(response)
     target   <- if (manualTarget || goal == "target") roOptionsDf$responseOptimizerTarget[i]
@@ -1641,18 +1993,161 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   return(groupTest(reducedFit(c(groupTerms, relatives)), reducedFit(relatives)))
 }
 
-.removeAppendedFactorLevels <- function(predictorNames, terms, interactionSymbol = "✻"){
-  if (!identical(predictorNames, "")) {
-    regexExpression <- paste0("(", paste(predictorNames, collapse = "|"), ")((\\^2)?)([^", interactionSymbol, "]+)(", interactionSymbol, "?)")
-    for (term_i in seq_along(terms)) {
-      if (grepl("I\\(", terms[term_i])) # if wrapped in identify function, don't do anything, as it will be a squared term and have no appended factor level
-        next()
-      replacements <- if (grepl("^2", terms[term_i], fixed = TRUE)) "\\1\\4" else "\\1\\5"
-      terms[term_i] <- gsub(regexExpression, replacements, terms[term_i], perl=TRUE)
-      terms[term_i] <- gsub("\\s", "", terms[term_i])
-    }
-  }
-  return(terms)
+# Model terms with aliased columns (NA coefficients): "full" when all columns of the term are aliased, "partial" when
+# only some are (the term keeps its estimable columns, with fewer df).
+.doeAliasedTerms <- function(fit) {
+  termLabels <- attr(stats::terms(fit), "term.labels")
+  aliased    <- is.na(stats::coef(fit))
+  nColumns   <- vapply(seq_along(termLabels), function(j) sum(fit[["assign"]] == j), numeric(1))
+  nAliased   <- vapply(seq_along(termLabels), function(j) sum(aliased[fit[["assign"]] == j]), numeric(1))
+  list(full    = termLabels[nColumns > 0 & nAliased == nColumns],
+       partial = termLabels[nAliased > 0 & nAliased < nColumns])
+}
+
+# For each removed term, the other terms of the model its columns are aliased with (linear combinations of their columns; the
+# intercept counts as "the intercept"), as a text ("" if none is found). Needs the fit of the full model, in coded units, so that
+# the columns of the removed terms are not also combinations of the lower-order terms through the factor locations.
+# The weights are computed on the model matrix with columns scaled to unit length, so that a partner is found whatever
+# its units (covariates are not coded); stats::alias() drops weights below 1e-6 in absolute terms.
+.doeAliasedWith <- function(fit, removedTerms) {
+  if (length(removedTerms) == 0)
+    return(character(0))
+  complete <- tryCatch(.doeCompleteAliasWeights(fit), error = function(e) NULL)
+  if (is.null(complete))
+    return(rep("", length(removedTerms)))
+  termOfCoefficient <- stats::setNames(c(NA, attr(stats::terms(fit), "term.labels"))[fit[["assign"]] + 1], names(stats::coef(fit))) # intercept: NA
+  vapply(removedTerms, function(term) {
+    rows         <- intersect(names(termOfCoefficient)[which(termOfCoefficient == term)], rownames(complete))
+    partners     <- colnames(complete)[colSums(abs(complete[rows, , drop = FALSE]) > 1e-6) > 0] # ignores rounding noise
+    partnerTerms <- unique(termOfCoefficient[partners])
+    paste(c(.doeFormatTermLabels(partnerTerms[!is.na(partnerTerms)]), if (anyNA(partnerTerms)) gettext("the intercept")), collapse = ", ")
+  }, character(1), USE.NAMES = FALSE)
+}
+
+# Weights of the aliased columns (rows) on the estimable columns (columns) of the model matrix, as in stats::alias(fit)$Complete,
+# but with all columns scaled to unit length, so the weights do not depend on the units of the columns.
+.doeCompleteAliasWeights <- function(fit) {
+  modelMatrix <- stats::model.matrix(fit)
+  aliased     <- is.na(stats::coef(fit))
+  if (!any(aliased))
+    return(NULL)
+  # Scale by the largest entry first so squaring cannot overflow or underflow the column norm.
+  columnMaxima <- apply(abs(modelMatrix), 2, max)
+  columnMaxima[columnMaxima == 0] <- 1
+  scaled  <- sweep(modelMatrix, 2, columnMaxima, "/")
+  scaled  <- sweep(scaled, 2, pmax(1, sqrt(colSums(scaled^2))), "/")
+  weights <- qr.coef(qr(scaled[, !aliased, drop = FALSE]), scaled[, aliased, drop = FALSE])
+  weights[is.na(weights)] <- 0
+  t(weights)
+}
+
+.doeFormatTermLabels <- function(termLabels) {
+  if (length(termLabels) == 0)
+    return(character(0))
+  gsubInteractionSymbol(unname(vapply(gsub(" ", "", termLabels, fixed = TRUE), .gsubIdentityFunction, character(1))))
+}
+
+# Discrete factors with a level whose runs are exactly the runs of a level of another of these factors, e.g., center
+# points entered as a level of each factor. The columns of these levels are aliased with each other.
+.doeFactorsWithSharedLevels <- function(dataset, factorVars) {
+  levelRuns <- lapply(stats::setNames(factorVars, factorVars), function(v) {
+    x <- as.character(dataset[[v]])
+    lapply(unique(x), function(level) which(x == level))
+  })
+  shared <- vapply(factorVars, function(v) {
+    otherRuns <- unlist(levelRuns[setdiff(factorVars, v)], recursive = FALSE)
+    any(vapply(levelRuns[[v]], function(runs) any(vapply(otherRuns, identical, logical(1), runs)), logical(1)))
+  }, logical(1))
+  factorVars[shared]
+}
+
+# Alias notes of a fit for the table footnotes: terms removed from the model (all their columns aliased), terms of
+# the fit with all or some columns aliased (possible in coded units only, or after removal), and discrete factors of
+# the model whose levels share runs.
+.doeAliasNotes <- function(fit, removedTerms, dataset, multiLevelVars, removedTermsAliasedWith) {
+  aliased   <- .doeAliasedTerms(fit)
+  modelVars <- all.vars(stats::delete.response(stats::terms(fit)))
+  list(
+    removedTerms            = .doeFormatTermLabels(removedTerms),
+    removedTermsAliasedWith = removedTermsAliasedWith,
+    notEstimatedTerms       = .doeFormatTermLabels(aliased[["full"]]),
+    partiallyAliasedTerms   = .doeFormatTermLabels(aliased[["partial"]]),
+    sharedLevelFactors      = if (length(aliased[["partial"]]) > 0) .doeFactorsWithSharedLevels(dataset, intersect(multiLevelVars, modelVars))
+  )
+}
+
+# S, R², adjusted and predictive R² of a fit. A saturated fit has no error, so only R² (1) is defined.
+.doeModelSummaryValues <- function(fit, fitSummary) {
+  if (fit[["df.residual"]] == 0)
+    return(list(s = NA, rsq = 1, adjrsq = NA, predrsq = NA))
+  list(s       = fitSummary[["sigma"]],
+       rsq     = fitSummary[["r.squared"]],
+       adjrsq  = max(0, fitSummary[["adj.r.squared"]]), # can be negative
+       predrsq = .pred_r_squared(fit))
+}
+
+# Model matrix columns scaled to length 1 (all-zero columns are kept as they are), so that rank and null space
+# decisions do not depend on the units of the predictors
+.doeColumnScales <- function(x) {
+  norms <- sqrt(colSums(x^2))
+  replace(norms, norms == 0, 1)
+}
+
+# Null space of the model matrix of a fit with aliased (NA) coefficients, on columns scaled by .doeColumnScales: an
+# orthonormal basis and the column scales; NULL without aliasing. A linear combination of the coefficients, such as a
+# prediction, has a unique estimate (does not depend on which aliased columns lm() left out) only when it lies in the
+# row space of the model matrix, i.e. when (scaled) it is orthogonal to this null space.
+.doeNullSpace <- function(fit) {
+  modelMatrix <- stats::model.matrix(fit)
+  if (fit[["rank"]] == ncol(modelMatrix))
+    return(NULL)
+  scales <- .doeColumnScales(modelMatrix)
+  basis  <- svd(sweep(modelMatrix, 2, scales, "/"), nu = 0, nv = ncol(modelMatrix))[["v"]][, -seq_len(fit[["rank"]]), drop = FALSE]
+  list(basis = basis, scales = scales)
+}
+
+# Null space of a fit, stored on the fit by .doeAnalysisMakeState so that the optimizer does not recompute it
+.doeFitNullSpace <- function(fit) {
+  if ("nullSpace" %in% names(fit)) fit[["nullSpace"]][["value"]] else .doeNullSpace(fit)
+}
+
+# Whether each row of x (rows of the model matrix of the fit, over all its columns including the aliased ones) has a
+# unique estimate: the part of the scaled row in the null space is negligible relative to the row
+.doeEstimable <- function(fit, x) {
+  nullSpace <- .doeFitNullSpace(fit)
+  if (is.null(nullSpace))
+    return(rep(TRUE, nrow(x)))
+  scaled <- sweep(x, 2, nullSpace[["scales"]], "/")
+  sqrt(rowSums((scaled %*% nullSpace[["basis"]])^2)) <= 1e-7 * sqrt(rowSums(scaled^2))
+}
+
+# Whether two model matrices (same rows) span the same column space, i.e. are the same model whatever the response
+.doeSameColumnSpace <- function(x1, x2) {
+  rank <- function(x) qr(sweep(x, 2, .doeColumnScales(x), "/"), tol = 1e-7)[["rank"]]
+  rank1 <- rank(x1)
+  rank1 == rank(x2) && rank(cbind(x1, x2)) == rank1
+}
+
+# Whether each coefficient of the fit has a unique estimate; FALSE for the aliased (NA) coefficients
+.doeEstimableCoefficients <- function(fit) {
+  .doeEstimable(fit, diag(length(stats::coef(fit))))
+}
+
+# Whether the contour or surface plot of a pair of variables has a unique prediction everywhere. Like rsm::contour.lm,
+# the other numeric variables are held at their mean and the predictions are averaged over the levels of the factors.
+.doeContourEstimable <- function(fit, dataset, variablePair, nPoints = 5) {
+  if (is.null(.doeFitNullSpace(fit)))
+    return(TRUE)
+  modelTerms <- stats::delete.response(stats::terms(fit))
+  slice      <- lapply(stats::setNames(nm = all.vars(modelTerms)), function(v) {
+    x <- dataset[[v]]
+    if (v %in% variablePair) seq(min(x), max(x), length.out = nPoints) else if (is.factor(x)) factor(levels(x), levels = levels(x)) else mean(x)
+  })
+  newdata <- do.call(expand.grid, slice)
+  x       <- stats::model.matrix(modelTerms, stats::model.frame(modelTerms, newdata, xlev = fit[["xlevels"]]),
+                                 contrasts.arg = fit[["contrasts"]])
+  x       <- rowsum(x, interaction(newdata[variablePair], drop = TRUE)) # sum over the factor levels (estimable as the average)
+  all(.doeEstimable(fit, x))
 }
 
 .gsubIdentityFunction <- function(term) {
@@ -1771,17 +2266,33 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     tb$position <- 1
     jaspResults[[dep]][["tableSummary"]] <- tb
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
     result <- if (coded) jaspResults[[dep]][["doeResultCoded"]]$object[["regression"]] else jaspResults[[dep]][["doeResult"]]$object[["regression"]]
     row <- data.frame(
       s = result[["s"]], rsq = result[["rsq"]], adjrsq = result[["adjrsq"]], predrsq = result[["predrsq"]]
     )
     tb$addRows(row)
-    if (!is.null(result[["aliasedTerms"]])) {
-      tb$addFootnote(gettextf("The following aliased terms were removed: %s.", paste(result[["aliasedTerms"]], collapse = ", ")))
-    }
+    .doeAddAliasFootnotes(tb, result[["aliasNotes"]])
+    .doeAddRunsLeftOutFootnotes(tb, result[["runsLeftOut"]], dep)
   }
+}
+
+.doeAddAliasFootnotes <- function(table, aliasNotes) {
+  if (length(aliasNotes[["removedTerms"]]) > 0) {
+    removed <- ifelse(aliasNotes[["removedTermsAliasedWith"]] == "", aliasNotes[["removedTerms"]],
+                      vapply(seq_along(aliasNotes[["removedTerms"]]), function(i)
+                        gettextf("%1$s (aliased with %2$s)", aliasNotes[["removedTerms"]][i], aliasNotes[["removedTermsAliasedWith"]][i]), ""))
+    table$addFootnote(gettextf("The following aliased terms were removed; their effects are assumed to be zero: %s.", paste(removed, collapse = ", ")))
+  }
+  if (length(aliasNotes[["notEstimatedTerms"]]) > 0)
+    table$addFootnote(gettextf("The following terms are aliased and were not estimated: %s.", paste(aliasNotes[["notEstimatedTerms"]], collapse = ", ")))
+  if (length(aliasNotes[["partiallyAliasedTerms"]]) > 0)
+    table$addFootnote(gettextf("Some contrasts of the following terms are aliased and were not estimated: %s.",
+                               paste(aliasNotes[["partiallyAliasedTerms"]], collapse = ", ")))
+  if (length(aliasNotes[["sharedLevelFactors"]]) > 0)
+    table$addFootnote(gettextf("Each of these factors has a level that only occurs in the same runs as a level of another of these factors (e.g., center points entered as a factor level): %s. To estimate one effect per factor, enter these factors as continuous predictors.",
+                               paste(aliasNotes[["sharedLevelFactors"]], collapse = ", ")))
 }
 
 .doeAnalysisAnovaTable <- function(jaspResults, dependent, options, ready, coded) {
@@ -1801,7 +2312,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     tb$position <- 2
     jaspResults[[dep]][["tableAnova"]] <- tb
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
     result <- if (coded) jaspResults[[dep]][["doeResultCoded"]]$object[["anova"]] else jaspResults[[dep]][["doeResult"]]$object[["anova"]]
     rows <- data.frame(
@@ -1810,11 +2321,45 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     )
     tb$addRows(rows)
 
-    ssFootnote <- switch (options[["sumOfSquaresType"]],
-                          "type1" = gettext("Type I sums of squares."),
-                          "type2" = gettext("Type II sums of squares."),
-                          "type3" = gettext("Type III sums of squares."))
-    tb$addFootnote(ssFootnote)
+    ssFootnote <- if (result[["saturated"]]) {
+      gettext("Type I (sequential) sums of squares, whatever type is selected: the model has no degrees of freedom for error, so there are no F-tests.")
+    } else if (result[["ssTypeFallback"]]) {
+      gettext("Type II sums of squares instead of the selected Type III: Type III sums of squares are not available when some coefficients are aliased.")
+    } else {
+      switch (result[["ssType"]],
+              "type1" = gettext("Type I sums of squares."),
+              "type2" = gettext("Type II sums of squares."),
+              "type3" = gettext("Type III sums of squares."))
+    }
+    tb$addFootnote(paste(ssFootnote, result[["codingNote"]]))
+    if (result[["factorialContinuous"]])
+      tb$addFootnote(gettext("Center-point curvature is not modeled automatically."))
+    if (length(result[["omittedVars"]]) > 0 &&
+        gettext("Pure error") %in% trimws(gsub("\u00a0", " ", result[["terms"]], fixed = TRUE)))
+      tb$addFootnote(gettextf("Pure error assumes that omitted predictors (%s) have no effect.", paste(result[["omittedVars"]], collapse = ", ")))
+
+  }
+}
+
+# Display non-identity coding, including the scale used by ANOVA when coefficients are shown in original units.
+.doeAnalysisCodingTable <- function(jaspResults, dependent, options) {
+  for (dep in dependent) {
+    if (is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError())
+      next
+    coding <- jaspResults[[dep]][["doeResult"]]$object[["regression"]][["coding"]]
+    if (is.null(coding))
+      next
+    coding <- coding[coding$low != "-1" | coding$high != "1", , drop = FALSE]
+    if (nrow(coding) == 0)
+      next
+    table <- createJaspTable(gettext("Factor Coding"))
+    table$position <- 2
+    table$dependOn(options = .doeAnalysisBaseDependencies())
+    jaspResults[[dep]][["tableCoding"]] <- table
+    table$addColumnInfo(name = "factor", title = gettext("Factor"), type = "string")
+    table$addColumnInfo(name = "low", title = gettext("Low (−1)"), type = "string")
+    table$addColumnInfo(name = "high", title = gettext("High (+1)"), type = "string")
+    table$setData(coding)
   }
 }
 
@@ -1850,16 +2395,17 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     tb$position <- 3
     jaspResults[[dep]][["tableCoefficients"]] <- tb
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
     resultRegression <- if (coded) jaspResults[[dep]][["doeResultCoded"]]$object[["regression"]] else jaspResults[[dep]][["doeResult"]]$object[["regression"]]
     result <- resultRegression[["coefficients"]]
     effectNote <- if (coded) {
       gettext("Effect = 2 \u00D7 coefficient: the change in the response when a term goes from its \u22121 to its +1 setting.")
     } else {
-      gettext("Effect = 2 \u00D7 coefficient in coded (\u22121/+1) units, not 2 \u00D7 the coefficient shown: the change in the response when a term goes from its \u22121 to its +1 setting. For discrete predictors the sign follows the level shown in the Discrete Predictor Levels table.")
+      gettext("Effect = 2 \u00D7 coefficient with continuous predictors in coded (\u22121/+1) units. For discrete predictors the sign follows the level shown in the Discrete Predictor Levels table, which has contrast +1; the other level has contrast \u22121.")
     }
-    tb$addFootnote(paste(effectNote, gettext("Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates.")))
+    tb$addFootnote(paste(effectNote, gettext("Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates."),
+                         if (!coded) gettext("SE, t and p refer to the uncoded coefficients.")))
     levelsWithoutRuns <- resultRegression[["levelsWithoutRuns"]]
     if (length(levelsWithoutRuns) > 0) {
       levelsText <- paste0(names(levelsWithoutRuns), " (", vapply(levelsWithoutRuns, paste, character(1), collapse = ", "), ")", collapse = "; ")
@@ -1869,8 +2415,11 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       terms = result[["terms"]], effects = result[["effects"]], coef = result[["est"]],
       se = result[["se"]], tval = result[["t"]], pval = result[["p"]], vif = result[["vif"]]
     )
-    if (options[["tableAlias"]])
+    if (options[["tableAlias"]]) {
       rows["alias"] <- result[["termsAliased"]]
+      if (!is.null(.doeAliasLegend(resultRegression[["factorAliases"]])))
+        tb$addFootnote(.doeAliasLegend(resultRegression[["factorAliases"]]))
+    }
     if (showCi) {
       effectLimits <- .doeConfidenceLimits(result[["effects"]], result[["effectsSe"]], result[["effectsDf"]], ciLevel)
       coefLimits   <- .doeConfidenceLimits(result[["est"]], result[["se"]], resultRegression[["object"]][["df.residual"]], ciLevel)
@@ -1882,6 +2431,12 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
         tb$addFootnote(gettext("Confidence intervals cannot be calculated: the model has no degrees of freedom for error."))
     }
     tb$addRows(rows)
+    if (!all(result[["unique"]]))
+      tb$addFootnote(.doeNonUniqueCoefficientsNote())
+    if (isTRUE(result[["effectsOtherModel"]])) # only set for the uncoded table
+      tb$addFootnote(gettext("Effects are not shown: coding the continuous predictors changes this model (e.g., an interaction or squared term without its main effects)."))
+    if (anyNA(stats::coef(resultRegression[["object"]])) && any(!is.na(result[["vif"]])))
+      tb$addFootnote(gettext("VIF is calculated without the aliased coefficients."))
 
     # coded: only discrete factors with more than 2 levels have level-specific terms that need a legend
     result2 <- if (coded) jaspResults[[dep]][["doeResultCoded"]]$object[["regression"]][["factorLevels"]] else jaspResults[[dep]][["doeResult"]]$object[["regression"]][["factorLevels"]]
@@ -1913,16 +2468,40 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     codedString <- ifelse(options[["codeFactors"]], gettext("Coded"), gettext("Uncoded"))
     tb <- createJaspTable(gettextf("Regression equation in %s Units", codedString))
     tb$addColumnInfo(name = "formula", title = "", type = "string")
-    tb$dependOn(options = .doeAnalysisBaseDependencies())
+    tb$dependOn(options = c("tableAlias", .doeAnalysisBaseDependencies()))
     tb$position <- 4
     jaspResults[[dep]][["tableEquation"]] <- tb
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
     result <- if (coded) jaspResults[[dep]][["doeResultCoded"]]$object[["regression"]] else jaspResults[[dep]][["doeResult"]]$object[["regression"]]
-    row <- data.frame(formula = result[["filledFormula"]])
+    # with coefficients that are not unique, any equation would be an arbitrary one of several (same fitted values at the
+    # runs, but different predictions at settings without runs), so none is shown
+    if (!all(result[["coefficients"]][["unique"]])) {
+      tb$addFootnote(gettext("Not shown: some contrasts of the model are aliased, so the coefficients of the equation are not unique (see the coefficients table)."))
+      next
+    }
+    row <- data.frame(formula = if (options[["tableAlias"]]) result[["filledFormulaAliased"]] else result[["filledFormula"]])
     tb$addRows(row)
+    if (options[["tableAlias"]] && !is.null(.doeAliasLegend(result[["factorAliases"]])))
+      tb$addFootnote(.doeAliasLegend(result[["factorAliases"]]))
   }
+}
+
+.doeNonUniqueCoefficientsNote <- function() {
+  gettext("Some contrasts of the model are aliased. Values left empty depend on which aliased contrasts are left out (e.g., on the order of the factor levels), so they are not shown.")
+}
+
+.doeNoUniqueEffectsError <- function() {
+  gettext("No effects to plot: some contrasts of the model are aliased, so no effect has a unique estimate.")
+}
+
+# Error of an effect plot without effects (after leaving out blocks and covariates, which can have unique estimates):
+# because of aliased contrasts, or because the model has no effect terms
+.doeNoEffectsError <- function(result) {
+  if (all(result[["coefficients"]][["unique"]]))
+    return(gettext("There are no effects to plot."))
+  return(.doeNoUniqueEffectsError())
 }
 
 .doeAnalysisStepwiseTable <- function(jaspResults, dependent, options, ready, coded, stepwiseMethod) {
@@ -1944,12 +2523,13 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     jaspResults[[dep]][["stepwiseTable"]] <- tb
 
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
 
     result <- jaspResults[[dep]][["doeResult"]]$object[["stepwiseResult"]]
 
     tb$setData(result[["stepwiseResult"]])
+    tb$addFootnote(gettext("AIC selection in coded units. Tests and intervals do not account for model selection."))
 
     excludedVars <- result[["excludedVars"]]
     if (length(excludedVars) > 0) {
@@ -1973,53 +2553,133 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 }
 
 
+# Terms and values for the Pareto and normal effect plots: t-values, or the effects when the model is saturated
+# (no error df), without the intercept, blocks, covariates and coefficients that are not unique (aliased contrasts)
+.doeEffectPlotData <- function(result, options, blocks, covariates) {
+  coefs     <- result[["coefficients"]]
+  saturated <- result[["saturated"]]
+  plotData  <- data.frame(value  = if (saturated) coefs[["effects"]] else result[["objectSummary"]]$coefficients[, "t value"],
+                          terms  = coefs[["terms"]],
+                          # decoded here: JASP decodes plot text only after the layout is made, which then has room
+                          # for the much longer encoded names and squeezes the plot
+                          fac    = jaspBase::decodeColNames(if (options[["tableAlias"]]) coefs[["termsAliased"]] else coefs[["terms"]]),
+                          pValue = coefs[["p"]])
+  plotData <- plotData[c(FALSE, coefs[["unique"]][-1]), , drop = FALSE]
+  if (length(blocks) > 0 && !identical(blocks, ""))
+    plotData <- plotData[!grepl(blocks, plotData$terms), , drop = FALSE]
+  if (length(covariates) > 0 && !identical(covariates, ""))
+    plotData <- plotData[!plotData$terms %in% unlist(covariates), , drop = FALSE]
+  return(plotData)
+}
+
+# Set the effect plot and reserve extra height for its alias legend, decoded like the term labels (see .doeEffectPlotData).
+.doeSetEffectPlot <- function(plot, p, result, options) {
+  legend <- if (options[["tableAlias"]]) .doeAliasLegend(result[["factorAliases"]], decode = TRUE)
+  if (!is.null(legend)) {
+    # wrap between the entries only: the spaces around "=" are non-breaking while wrapping
+    captionLines <- strwrap(gsub(" = ", "\u00A0=\u00A0", legend), width = 55)
+    caption <- gsub("\u00A0", " ", paste(captionLines, collapse = "\n"))
+    # Allow 24 pixels per 13-point caption line, including spacing, to preserve the plotting area.
+    plot$height <- plot$height + 24 * length(captionLines)
+    p <- p + ggplot2::labs(caption = caption) +
+      ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 13))
+  }
+  plot$plotObject <- p
+}
+
+# Lenth's (1989) pseudo standard error (PSE) and margin of error (ME) of the effects of an unreplicated two-level design,
+# with m / 3 degrees of freedom for m effects. NULL when it cannot be computed: no effects, or PSE = 0 (a PSE up to
+# zeroTolerance, the rounding error of the effects, counts as 0).
+.doeLenthMarginOfError <- function(effects, zeroTolerance = 0, alpha = 0.05) {
+  absEffects <- abs(effects)
+  if (length(absEffects) == 0)
+    return(NULL)
+  s0  <- 1.5 * stats::median(absEffects)
+  pse <- 1.5 * stats::median(absEffects[absEffects < 2.5 * s0])
+  if (!is.finite(pse) || pse <= zeroTolerance)
+    return(NULL)
+  df <- length(absEffects) / 3
+  return(list(pse = pse, df = df, me = stats::qt(1 - alpha / 2, df) * pse))
+}
+
+# Lenth's method for the effect plots of a saturated model. Like Minitab, only for two-level factorial terms (Minitab
+# draws no effect plots for saturated response surface or general full factorial models). Returns the PSE and ME, or an
+# error message.
+.doeLenthEffects <- function(result, plotData) {
+  if (isTRUE(result[["coefficients"]][["effectsOtherModel"]])) # only set for the uncoded fit
+    return(gettext("The model is saturated (no error degrees of freedom) and its effects are not available in uncoded units, because coding changes the model."))
+  if (anyNA(plotData$value))
+    return(gettext("The model is saturated (no error degrees of freedom). Lenth's method for assessing its effects applies to two-level factorial terms only, but the model has squared terms or terms of discrete factors with more than two levels."))
+  fit <- result[["object"]]
+  effectColumns <- which(!is.na(result[["coefficients"]][["effects"]]) & result[["coefficients"]][["unique"]])
+  x <- stats::model.matrix(fit)[, !is.na(stats::coef(fit)), drop = FALSE][, effectColumns, drop = FALSE]
+  covariance <- result[["objectSummary"]][["cov.unscaled"]][effectColumns, effectColumns, drop = FALSE]
+  variances <- diag(covariance)
+  if (any(abs(abs(x) - 1) > 1e-7) ||
+      any(abs(variances - mean(variances)) > 1e-7 * max(variances)) ||
+      any(abs(stats::cov2cor(covariance) - diag(ncol(covariance))) > 1e-7))
+    return(gettext("Lenth's method requires orthogonal two-level effects with equal precision."))
+  # rounding error of the effects is of the order of n * eps * max|y|; a PSE below 100 times that counts as 0
+  response      <- result[["object"]][["model"]][[1]]
+  zeroTolerance <- 100 * length(response) * .Machine$double.eps * max(abs(response))
+  lenth <- .doeLenthMarginOfError(plotData$value, zeroTolerance)
+  if (is.null(lenth))
+    return(gettext("The model is saturated (no error degrees of freedom) and Lenth's pseudo standard error of its effects is zero, so the effects cannot be assessed."))
+  return(lenth)
+}
+
 .doeAnalysisPlotPareto <- function(jaspResults, dependent, options, blocks, covariates, ready) {
   for (dep in dependent) {
     if (!is.null(jaspResults[[dep]][["plotPareto"]]) || !options[["plotPareto"]]) {
       return()
     }
-    plot <- createJaspPlot(title = gettext("Pareto Chart of Standardized Effects"), width = 600, height = 400)
+    plot <- createJaspPlot(title = gettext("Pareto Chart of Standardized Effects (α = .05)"), width = 600, height = 400)
     plot$dependOn(options = c("plotPareto", "tableAlias", .doeAnalysisBaseDependencies()))
     plot$position <- 6
     jaspResults[[dep]][["plotPareto"]] <- plot
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
-    result <- if (options[["codeFactors"]]) jaspResults[[dep]][["doeResultCoded"]]$object[["regression"]] else jaspResults[[dep]][["doeResult"]]$object[["regression"]]
-    fac <- if (options[["tableAlias"]]) result[["coefficients"]][["termsAliased"]][-1] else result[["coefficients"]][["terms"]][-1]
-    coefDf <- data.frame(result[["objectSummary"]]$coefficients)
-    tDf <- data.frame("tValue" = coefDf[["t.value"]],
-                      terms = result[["coefficients"]][["terms"]])
-
-    # Do not include intercept, covariates and blocks in pareto plot
-    tDf <- tDf[-1, ] # remove intercept
-    if (length(blocks) > 0 && !identical(blocks, "")) {
-      tDf <- tDf[!grepl(blocks, tDf$terms),]
-      fac <- if (options[["tableAlias"]]) fac[!grepl("BLK", fac)] else fac[!grepl(blocks, fac)]
-    }
-    if (length(covariates) > 0 && !identical(covariates, "")) {
-      tDf <- tDf[!tDf$terms %in% unlist(covariates), ] # remove the covariate(s)
-      fac <- if (options[["tableAlias"]]) fac[!grepl("COV", fac)] else fac[!fac %in% unlist(covariates)]
+    result <- jaspResults[[dep]][["doeResultCoded"]]$object[["regression"]]
+    if (result[["saturated"]])
+      plot$title <- gettext("Pareto Chart of Effects (Lenth screening, α = .05)")
+    plotData <- .doeEffectPlotData(result, options, blocks, covariates)
+    if (nrow(plotData) == 0) {
+      plot$setError(.doeNoEffectsError(result))
+      next
     }
 
-    t <- abs(tDf[["tValue"]])
-    df <- result[["objectSummary"]]$df[2]
-    crit <- abs(qt(0.025, df))
-    fac_t <- cbind.data.frame(fac, t)
+    if (result[["saturated"]]) {
+      # no error df for t-values: absolute effects against Lenth's margin of error
+      lenth <- .doeLenthEffects(result, plotData)
+      if (is.character(lenth)) {
+        plot$setError(lenth)
+        next
+      }
+      crit       <- lenth[["me"]]
+      critLabel  <- gettextf("ME = %s", trimws(formatC(crit, digits = 4, format = "fg"))) # effects are in response units, so significant digits
+      valueLabel <- gettext("Effect")
+    } else {
+      crit       <- abs(qt(0.025, result[["objectSummary"]]$df[2]))
+      critLabel  <- sprintf("t = %.2f", crit)
+      valueLabel <- gettext("Standardized Effect")
+    }
+
+    t <- abs(plotData[["value"]])
+    fac_t <- cbind.data.frame(fac = plotData[["fac"]], t)
     fac_t <- cbind(fac_t[order(fac_t$t), ], y = seq_len(length(t)))
     xBreaks <- jaspGraphs::getPrettyAxisBreaks(c(0, t, crit))
-    critLabelDf <- data.frame(x = 0, y = crit, label = sprintf("t = %.2f", crit))
+    critLabelDf <- data.frame(x = 0, y = crit, label = critLabel)
     p <- ggplot2::ggplot(data = fac_t, mapping = ggplot2::aes(y = t, x = y)) +
       ggplot2::geom_bar(stat = "identity") +
       ggplot2::geom_hline(yintercept = crit, linetype = "dashed", color = "red") +
       ggplot2::geom_label(data = critLabelDf, mapping = ggplot2::aes(x = x, y = y, label = label), col = "red", size = 5) +
       ggplot2::scale_x_continuous(name = gettext("Term"), breaks = fac_t$y, labels = fac_t$fac) +
-      ggplot2::scale_y_continuous(name =
-                                    gettext("Standardized Effect"), breaks = xBreaks, limits = range(xBreaks)) +
+      ggplot2::scale_y_continuous(name = valueLabel, breaks = xBreaks, limits = range(xBreaks)) +
       ggplot2::coord_flip() +
       jaspGraphs::geom_rangeframe() +
       jaspGraphs::themeJaspRaw()
-    plot$plotObject <- p
+    .doeSetEffectPlot(plot, p, result, options)
   }
 }
 
@@ -2028,61 +2688,69 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     if (!is.null(jaspResults[[dep]][["normalEffectsPlot"]]) || !options[["normalEffectsPlot"]]) {
       return()
     }
-    plot <- createJaspPlot(title = gettext("Normal Plot of Standardized Effects"), width = 600, height = 600)
+    plot <- createJaspPlot(title = gettext("Normal Plot of Standardized Effects (α = .05)"), width = 600, height = 600)
     plot$dependOn(options = c("normalEffectsPlot", "tableAlias", .doeAnalysisBaseDependencies()))
     plot$position <- 11
     jaspResults[[dep]][["normalEffectsPlot"]] <- plot
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
-    result <- if (options[["codeFactors"]]) jaspResults[[dep]][["doeResultCoded"]]$object[["regression"]] else jaspResults[[dep]][["doeResult"]]$object[["regression"]]
-    fac <- if (options[["tableAlias"]]) result[["coefficients"]][["termsAliased"]][-1] else result[["coefficients"]][["terms"]][-1]
-    coefDf <- data.frame(result[["objectSummary"]]$coefficients)
-    tDf <- data.frame("tValue" = coefDf[["t.value"]],
-                      "terms" = result[["coefficients"]][["terms"]],
-                      "pValue" = result[["coefficients"]][["p"]])
-
-    # Do not include intercept, covariates and blocks in normal effects plot
-    tDf <- tDf[-1, ] # remove intercept
-    if (length(blocks) > 0 && !identical(blocks, "")) {
-      tDf <- tDf[!grepl(blocks, tDf$terms),]
-      fac <- if (options[["tableAlias"]]) fac[!grepl("BLK", fac)] else fac[!grepl(blocks, fac)]
-    }
-    if (length(covariates) > 0 && !identical(covariates, "")) {
-      tDf <- tDf[!tDf$terms %in% unlist(covariates), ] # remove the covariate(s)
-      fac <- if (options[["tableAlias"]]) fac[!grepl("COV", fac)] else fac[!fac %in% unlist(covariates)]
+    result <- jaspResults[[dep]][["doeResultCoded"]]$object[["regression"]]
+    if (result[["saturated"]])
+      plot$title <- gettext("Normal Plot of Effects (Lenth screening, α = .05)")
+    tDf <- .doeEffectPlotData(result, options, blocks, covariates)
+    if (nrow(tDf) == 0) {
+      plot$setError(.doeNoEffectsError(result))
+      next
     }
 
-    tDf$fac <- fac
+    if (result[["saturated"]]) {
+      # no error df for t-values (Daniel plot): effects against N(0, PSE), significant when |effect| > Lenth's ME
+      lenth <- .doeLenthEffects(result, tDf)
+      if (is.character(lenth)) {
+        plot$setError(lenth)
+        next
+      }
+      referenceSd <- lenth[["pse"]]
+      tDf$significant <- ifelse(abs(tDf$value) > lenth[["me"]], "S", "N")
+      valueLabel <- gettext("Effect")
+    } else {
+      referenceSd <- 1
+      tDf$significant <- ifelse(tDf$pValue < 0.05, "S", "N")
+      valueLabel <- gettext("Standardized Effect")
+    }
 
     # median rank order function
-    x <- tDf$tValue[order(tDf$tValue)]
-    n <- length(x)
-    i <- rank(x)
-    p <- (i - 0.3) / (n + 0.4)
-    tDf$percentile <- p[order(tDf$tValue)]
+    n <- nrow(tDf)
+    tDf$percentile <- (rank(tDf$value) - 0.3) / (n + 0.4)
 
-    # statistical significance
-    tDf$significant <- ifelse(tDf$pValue < 0.05, "S", "N")
     tDf$labelYPos <- stats::pnorm(stats::qnorm(tDf$percentile) + 0.2) # offset the label by a small amount (0.2) so it is displayed above the point
     yLabels <- c(0.1, 1, 5, seq(10, 90, 10), 95, 99, 99.9)
     yBreaks <- yLabels/100
-    xBreaks <- jaspGraphs::getPrettyAxisBreaks(c(tDf$tValue, -3, 3))
-    xLimits <- range(c(tDf$tValue, xBreaks))
+    yLimits <- c(0.0001, 0.9999)
+    xBreaks <- jaspGraphs::getPrettyAxisBreaks(c(tDf$value, -3 * referenceSd, 3 * referenceSd))
+    xLimits <- range(c(tDf$value, xBreaks))
+
+    # Reference line N(0, referenceSd), drawn only between the percent limits: far in the right tail pnorm() is exactly 1,
+    # which the probit scale would draw along the top of the panel. The line is straight on the probit scale, so its end
+    # points suffice; the y scale keeps them when rounding puts them just outside the limits.
+    lineX  <- pmin(pmax(referenceSd * stats::qnorm(yLimits), xLimits[1]), xLimits[2])
+    lineDf <- data.frame(value = lineX, percentile = stats::pnorm(lineX, sd = referenceSd))
 
     # Create the ggplot with probit transformation
-    p <- ggplot2::ggplot(data = tDf, mapping = ggplot2::aes(x = tValue, y = percentile)) +
-      ggplot2::stat_function(fun = pnorm, linewidth = 1) +  # Reference line using the pnorm function
+    p <- ggplot2::ggplot(data = tDf, mapping = ggplot2::aes(x = value, y = percentile)) +
+      ggplot2::geom_line(data = lineDf, linewidth = 1) +
       jaspGraphs::geom_point(mapping = ggplot2::aes(fill = significant), size = 4) +
-      ggplot2::scale_y_continuous(trans = 'probit', labels = yLabels, breaks = yBreaks, name = "Percent", limits = c(0.0001, 0.9999)) +
-      ggplot2::scale_x_continuous(name = "Standardized Effect", breaks = xBreaks, limits = xLimits) +
+      ggplot2::scale_y_continuous(trans = 'probit', labels = yLabels, breaks = yBreaks, name = gettext("Percent"), limits = yLimits,
+                                  oob = function(x, range) x) +
+      ggplot2::scale_x_continuous(name = valueLabel, breaks = xBreaks, limits = xLimits) +
       ggplot2::scale_fill_manual(values = c("S" = "darkred", "N" = "grey"), name = NULL, labels = c(gettext("Significant"), gettext("Not Significant")), breaks = c("S", "N")) +
       ggplot2::geom_label(mapping = ggplot2::aes(label = fac, y = labelYPos), size = 4) +
       jaspGraphs::themeJaspRaw() +
       jaspGraphs::geom_rangeframe() +
       ggplot2::theme(legend.position = "right")
 
-    plot$plotObject <- p
+    .doeSetEffectPlot(plot, p, result, options)
   }
 }
 
@@ -2096,7 +2764,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     plot$position <- 7
     jaspResults[[dep]][["plotNorm"]] <- plot
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
     result <- jaspResults[[dep]][["doeResult"]]$object[["regression"]]
     plot$plotObject <- jaspGraphs::plotQQnorm(resid(result[["object"]]), abline = TRUE) +
@@ -2115,7 +2783,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     plot$position <- 8
     jaspResults[[dep]][["plotHist"]] <- plot
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
     result <- jaspResults[[dep]][["doeResult"]]$object[["regression"]]
     plot$plotObject <- jaspGraphs::jaspHistogram(resid(result[["object"]]), gettext("Residuals"), binWidthType = options[["histogramBinWidthType"]],
@@ -2133,7 +2801,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     plot$position <- 9
     jaspResults[[dep]][["plotFitted"]] <- plot
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
     result <- jaspResults[[dep]][["doeResult"]]$object[["regression"]]
     plot$plotObject <- .doeAnalysisPlotFittedVsResidualsPlotObject(result, options)
@@ -2164,7 +2832,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     plot$position <- 10
     jaspResults[[dep]][["plotRunOrder"]] <- plot
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
     result <- jaspResults[[dep]][["doeResult"]]$object[["regression"]]
     p <- .doeAnalysisPlotResidualsVsOrderPlotObject(result, dataset, options)
@@ -2173,8 +2841,12 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 }
 
 .doeAnalysisPlotResidualsVsOrderPlotObject <- function(result, dataset, options) {
-  runOrder <- seq_len(nrow(dataset))
-  plotData <- data.frame(x = runOrder, y = resid(result[["object"]]))
+  residuals <- resid(result[["object"]])
+  runOrder  <- attr(dataset, "originalRunOrder")
+  if (is.null(runOrder))
+    runOrder <- seq_len(nrow(dataset))
+  runOrder  <- runOrder[match(names(residuals), rownames(dataset))] # exclude missing responses without renumbering runs
+  plotData  <- data.frame(x = runOrder, y = residuals)
   xBreaks <- jaspGraphs::getPrettyAxisBreaks(plotData$x)
   yBreaks <- jaspGraphs::getPrettyAxisBreaks(plotData$y)
   p <- ggplot2::ggplot(data = plotData, ggplot2::aes(x = x, y = y)) +
@@ -2199,7 +2871,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     plot$position <- 11
     jaspResults[[dep]][["fourInOneResidualPlot"]] <- plot
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
-      return()
+      next
     }
     result <- jaspResults[[dep]][["doeResult"]]$object[["regression"]]
     plotMat <- matrix(list(), 2, 2)
@@ -2254,18 +2926,23 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
         length(options[["contourSurfacePlotVariables"]]) < 2) {
       plot <- createJaspPlot(title = plotTypeString)
       jaspResults[[dep]][["contourSurfacePlot"]][["plot"]] <- plot
-      return()
+      next
     }
 
     variables <- unlist(options[["contourSurfacePlotVariables"]])
     variablePairs <- t(utils::combn(variables, 2))
     nPlots <- nrow(variablePairs)
 
+    sliceNote <- .doeContourSliceNote(jaspResults[[dep]][["doeResult"]]$object[["regression"]][["object"]], variables)
+    if (sliceNote != "")
+      jaspResults[[dep]][["contourSurfacePlot"]][["sliceNote"]] <- createJaspHtml(text = sliceNote, elementType = "p")
+
     for (i in seq_len(nPlots)) {
       variablePair <- variablePairs[i, ]
       variablePairString <- paste(variablePair, collapse = gettext(" and "))
       plotTitle <- gettextf("%1$s of %2$s vs %3$s", plotTypeString, dep, variablePairString)
       plot <- createJaspPlot(title = plotTitle, width = 560, height = 460)
+      plot$position <- i
       result <- jaspResults[[dep]][["doeResult"]]$object[["regression"]]
       modelVars <- all.vars(attr(stats::terms(result[["object"]]), "variables"))
       missingVars <- setdiff(variablePair, modelVars)
@@ -2277,6 +2954,11 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
         jaspResults[[dep]][["contourSurfacePlot"]][[plotTitle]] <- plot
         next
       }
+      if (!.doeContourEstimable(result[["object"]], .doeResponseRuns(dataset, !is.na(dataset[[dep]])), variablePair)) {
+        plot$setError(gettext("Could not plot: some contrasts of the model are aliased, so the data cannot estimate the predicted response over this plot (averaged over the levels of the discrete predictors)."))
+        jaspResults[[dep]][["contourSurfacePlot"]][[plotTitle]] <- plot
+        next
+      }
       if (plotType == "contourPlot") {
         plot$plotObject <- .doeContourPlotObject(result, options, dep, variablePair)
       } else if (plotType == "surfacePlot") {
@@ -2285,6 +2967,28 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       jaspResults[[dep]][["contourSurfacePlot"]][[plotTitle]] <- plot
     }
   }
+}
+
+# States which slice of the model the plots show. rsm::contour.lm and persp.lm hold the continuous predictors that are not on the
+# axes at their mean (the plots label the values, "Slice at ...") and average the prediction over the levels of the discrete
+# factors (and blocks). A selected variable is also off the axes in the plots of the other pairs.
+.doeContourSliceNote <- function(fit, plotVariables) {
+  data          <- fit[["data"]]
+  predictors    <- all.vars(stats::delete.response(stats::terms(fit)))
+  plotVariables <- intersect(plotVariables, predictors) # variables left out of the model have no plot
+  if (length(plotVariables) < 2)
+    return("")
+  isNumeric  <- vapply(predictors, function(variable) is.numeric(data[[variable]]), logical(1))
+  continuous <- predictors[isNumeric]
+  held       <- if (length(plotVariables) > 2) continuous else setdiff(continuous, plotVariables)
+  discrete   <- predictors[!isNumeric]
+  notes <- c(
+    if (length(held) > 0)
+      gettext("Continuous predictors that are not on the axes of a plot are held at their mean (see \"Slice at\" in the plot)."),
+    if (length(discrete) > 0)
+      gettextf("The prediction is averaged over the levels of the discrete factors and blocks (%s).", paste(discrete, collapse = ", "))
+  )
+  return(paste(notes, collapse = " "))
 }
 
 .doeContourPlotObject <- function(result, options, dependent, variablePair) {

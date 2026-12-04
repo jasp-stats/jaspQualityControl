@@ -481,3 +481,267 @@ test_that("WF3 Report - Gauge r&R (non-replicable) report plot matches", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "WF3_gauge-r-r-non-replicable-report")
 })
+
+# Operator variance larger than part(operator) variance ####
+# 3 operators x 3 parts per operator x 2 replicates; reproducibility = (MS_O - MS_P(O)) / (3 * 2)
+nestedData <- data.frame(
+  Operator    = rep(c("A", "B", "C"), each = 6),
+  Part        = rep(1:9, each = 2),
+  PartReused  = rep(rep(1:3, each = 2), 3),
+  Measurement = c(10.1, 10.3, 11.0, 10.8, 10.5, 10.6,
+                  12.2, 12.5, 12.9, 13.0, 12.4, 12.1,
+                  14.8, 15.0, 15.6, 15.3, 14.9, 15.2)
+)
+
+options <- analysisOptions("msaGaugeRRnonrep")
+options$partLongFormat <- "Part"
+options$operatorLongFormat <- "Operator"
+options$measurementLongFormat <- "Measurement"
+options$tolerance <- TRUE
+options$toleranceValue <- 15
+set.seed(1)
+results <- runAnalysis("msaGaugeRRnonrep", nestedData, options)
+
+test_that("LF4.1 Operator effect - Gauge r&R (nested) table results match", {
+  table <- results[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table1"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(2, 137.257211538462, 31.7216666666667, 63.4433333333333, 9.78561585176688e-06,
+                                      "Operator", 6, 8.32000000000006, 0.231111111111111, 1.38666666666666,
+                                      0.00291404920796518, "Part(Operator)", 9, "", 0.0277777777777775,
+                                      0.249999999999998, "", "Repeatability", 17, "", "", 65.08, "",
+                                      "Total"))
+})
+
+test_that("LF4.2 Operator effect - Variance components table results match", {
+  table <- results[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table2"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(5.2762037037037, 98.109536681531, "Total gauge r&amp;R", 0.0277777777777775,
+                                      0.516520032368585, "Repeatability", 5.24842592592592, 97.5930166491624,
+                                      "Reproducibility", 0.101666666666667, 1.89046331846903, "Part-To-part",
+                                      5.37787037037037, 100, "Total variation"))
+  # moment estimators: (MS_O - MS_P(O)) / (b * r) and (MS_P(O) - MS_E) / r
+  expect_equal(table[[3]][["Var"]], (31.7216666666667 - 0.231111111111111) / (3 * 2))
+  expect_equal(table[[4]][["Var"]], (0.231111111111111 - 0.0277777777777775) / 2)
+})
+
+test_that("LF4.3 Operator effect - Gauge evaluation table results match", {
+  table <- results[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table3"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(2.2969988471272, 99.050258294227, 91.8799538850881, "Total gauge r&amp;R",
+                                      13.7819930827632, 0.166666666666666, 7.18693281148909, 6.66666666666664,
+                                      "Repeatability", 0.999999999999996, 2.29094433060385, 98.7891778734707,
+                                      91.637773224154, "Reproducibility", 13.7456659836231, 0.318852107828483,
+                                      13.74941205459, 12.7540843131393, "Part-To-part", 1.9131126469709,
+                                      2.319023581245, 100, 92.7609432497999, "Total variation", 13.91414148747))
+})
+
+## Part labels reused across operators ####
+options$partLongFormat <- "PartReused"
+set.seed(1)
+resultsReused <- runAnalysis("msaGaugeRRnonrep", nestedData, options)
+
+test_that("LF4.4 Part labels reused across operators give the same variance components", {
+  table <- resultsReused[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table2"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(5.2762037037037, 98.109536681531, "Total gauge r&amp;R", 0.0277777777777775,
+                                      0.516520032368585, "Repeatability", 5.24842592592592, 97.5930166491624,
+                                      "Reproducibility", 0.101666666666667, 1.89046331846903, "Part-To-part",
+                                      5.37787037037037, 100, "Total variation"))
+})
+
+## Unequal number of parts per operator ####
+options$partLongFormat <- "Part"
+set.seed(1)
+resultsUnbalanced <- runAnalysis("msaGaugeRRnonrep", nestedData[nestedData$Part != 9, ], options)
+
+test_that("LF4.5 Unequal number of parts per operator gives an error", {
+  expect_identical(resultsUnbalanced[["results"]][["gaugeRRNonRep"]][["error"]][["errorMessage"]],
+                   "Unbalanced design. Some operators measured more parts than others.")
+})
+
+# Wide format, part labels reused across operators ####
+# 2 operators x 3 parts per operator x 2 replicates; reproducibility = (MS_O - MS_P(O)) / (3 * 2)
+nestedDataWide <- data.frame(
+  Operator = rep(c("A", "B"), each = 3),
+  Batch    = rep(1:3, 2),
+  Result1  = c(10.1, 11.0, 10.5, 12.2, 12.9, 12.4),
+  Result2  = c(10.3, 10.8, 10.6, 12.5, 13.0, 12.1)
+)
+
+options <- analysisOptions("msaGaugeRRnonrep")
+options$dataFormat <- "wideFormat"
+options$partWideFormat <- "Batch"
+options$operatorWideFormat <- "Operator"
+options$measurementsWideFormat <- c("Result1", "Result2")
+options$tolerance <- TRUE
+options$toleranceValue <- 15
+set.seed(1)
+results <- runAnalysis("msaGaugeRRnonrep", nestedDataWide, options)
+
+test_that("WF4.1 Reused part labels - Gauge r&R (nested) table results match", {
+  table <- results[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table1"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(1, 43.6489028213168, 11.6033333333333, 11.6033333333333, 0.00272033418242098,
+                                      "Operator", 4, 11.3928571428572, 0.265833333333332, 1.06333333333333,
+                                      0.00574955819130926, "Batch(Operator)", 6, "", 0.0233333333333331,
+                                      0.139999999999998, "", "Repeatability", 11, "", "", 12.8066666666666,
+                                      "", "Total"))
+})
+
+test_that("WF4.2 Reused part labels - Variance components table results match", {
+  table <- results[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table2"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(1.91291666666666, 94.0393281442032, "Total gauge r&amp;R", 0.0233333333333331,
+                                      1.14707087259319, "Repeatability", 1.88958333333333, 92.89225727161,
+                                      "Reproducibility", 0.121249999999999, 5.96067185579679, "Part-To-part",
+                                      2.03416666666666, 100, "Total variation"))
+  # moment estimators: (MS_O - MS_P(O)) / (b * r) and (MS_P(O) - MS_E) / r
+  expect_equal(table[[3]][["Var"]], (11.6033333333333 - 0.265833333333332) / (3 * 2))
+  expect_equal(table[[4]][["Var"]], (0.265833333333332 - 0.0233333333333331) / 2)
+})
+
+# Charts by operator depend on the data assignment ####
+# jasp-stats/INTERNAL-jasp#3434: the range/average chart containers are only built when absent, so they
+# must depend on the data format and the variable assignment. jaspTools runs are stateless (no old state
+# is reused), so the dependency vectors are tested directly.
+
+test_that("LF5.1 Range/average charts by operator depend on data assignment, data format and rules", {
+  required <- c("dataFormat", "report",
+                "measurementLongFormat", "operatorLongFormat", "partLongFormat",
+                "measurementsWideFormat", "operatorWideFormat", "partWideFormat",
+                jaspQualityControl:::.getDependenciesControlChartRules())
+  for (chart in c("rChart", "xBarChart")) {
+    deps <- jaspQualityControl:::.msaGaugeRRnonrepChartByOperatorDependencies(chart)
+    expect_true(chart %in% deps)
+    expect_true(all(required %in% deps), info = chart)
+  }
+})
+
+test_that("LF5.2 Chart and data dependency options exist in the QML of the non-replicable analysis", {
+  qml <- paste(readLines(system.file("qml", "msaGaugeRRnonrep.qml", package = "jaspQualityControl")), collapse = "\n")
+  deps <- c(jaspQualityControl:::.msaGaugeRRnonrepChartByOperatorDependencies("rChart"),
+            jaspQualityControl:::.msaGaugeRRnonrepChartByOperatorDependencies("xBarChart"))
+  deps <- setdiff(deps, jaspQualityControl:::.getDependenciesControlChartRules()) # defined in common/ControlChartTests.qml
+  for (dep in unique(deps))
+    expect_true(grepl(sprintf("name:\\s*\"%s\"", dep), qml), info = dep)
+})
+
+test_that("LF5.3 Measurements by part x operator plot depends on the data assignment", {
+  calls <- 0
+  testthat::local_mocked_bindings(
+    .msaGaugeRRnonrepDataDependencies = function() {
+      calls <<- calls + 1
+      c("dataFormat", "measurementLongFormat", "operatorLongFormat", "partLongFormat",
+        "measurementsWideFormat", "operatorWideFormat", "partWideFormat")
+    },
+    .package = "jaspQualityControl"
+  )
+  opts <- analysisOptions("msaGaugeRRnonrep")
+  opts$testSet <- "jaspDefault"
+  opts$partLongFormat <- "Batch"
+  opts$operatorLongFormat <- "Operator"
+  opts$measurementLongFormat <- "Result"
+  opts$partMeasurementPlot <- TRUE
+  set.seed(1)
+  runAnalysis("msaGaugeRRnonrep", "datasets/msaGaugeRRNested/msaGaugeRRNested_long.csv", opts, view = FALSE)
+  expect_gt(calls, 0)
+})
+
+# Other outputs that are not rebuilt in every run also depend on the data assignment ####
+# The measurements by operator plot and the report are skipped when the design is unbalanced, and the
+# unbalanced-design error plot is only replaced when the ANOVA is ticked, so they must depend on the
+# data format and the variables. Counted as in LF5.3: the helper is called when the element gets its deps.
+
+.countDataDependencyCalls <- function(dataset, ...) {
+  calls <- 0
+  testthat::with_mocked_bindings(
+    {
+      opts <- analysisOptions("msaGaugeRRnonrep")
+      opts$testSet <- "jaspDefault"
+      opts$partLongFormat <- "Batch"
+      opts$operatorLongFormat <- "Operator"
+      opts$measurementLongFormat <- "Result"
+      opts$anova <- FALSE
+      extra <- list(...)
+      for (name in names(extra))
+        opts[[name]] <- extra[[name]]
+      set.seed(1)
+      res <- runAnalysis("msaGaugeRRnonrep", dataset, opts, view = FALSE)
+    },
+    .msaGaugeRRnonrepDataDependencies = function() {
+      calls <<- calls + 1
+      c("dataFormat", "measurementLongFormat", "operatorLongFormat", "partLongFormat",
+        "measurementsWideFormat", "operatorWideFormat", "partWideFormat")
+    },
+    .package = "jaspQualityControl"
+  )
+  list(calls = calls, results = res)
+}
+
+nestedLong <- read.csv(testthat::test_path("datasets", "msaGaugeRRNested", "msaGaugeRRNested_long.csv"))
+
+test_that("LF5.4 Measurements by operator plot depends on the data assignment", {
+  out <- .countDataDependencyCalls(nestedLong, operatorMeasurementPlot = TRUE)
+  expect_false(is.null(out$results[["results"]][["NRoperatorGraph"]]))
+  expect_gt(out$calls, 0)
+})
+
+test_that("LF5.5 Unbalanced-design error depends on the data assignment", {
+  out <- .countDataDependencyCalls(nestedLong[-1, ], operatorMeasurementPlot = TRUE)
+  expect_identical(out$results[["results"]][["gaugeRRNonRep"]][["error"]][["errorMessage"]],
+                   "Unbalanced design. Some parts have more repeated measurements than others.")
+  expect_gt(out$calls, 0)
+})
+
+test_that("LF5.6 Report depends on the data format", {
+  out <- .countDataDependencyCalls(nestedLong, report = TRUE)
+  expect_false(is.null(out$results[["results"]][["report"]]))
+  expect_gt(out$calls, 0)
+})
+
+# Report with "Graph variation components" unticked ####
+# The report builds its own components of variation plot. With the checkbox unticked it used to get the
+# ANOVA tables container instead, and the analysis stopped with "Expecting a single string value".
+
+test_that("LF6.1 Report is the same with and without Graph variation components", {
+  reportLayers <- function(varianceComponentsGraph) {
+    opts <- analysisOptions("msaGaugeRRnonrep")
+    opts$testSet <- "jaspDefault"
+    opts$partLongFormat <- "Batch"
+    opts$operatorLongFormat <- "Operator"
+    opts$measurementLongFormat <- "Result"
+    opts$report <- TRUE
+    opts$varianceComponentsGraph <- varianceComponentsGraph
+    set.seed(1)
+    results <- runAnalysis("msaGaugeRRnonrep", "datasets/msaGaugeRRNested/msaGaugeRRNested_long.csv", opts, view = FALSE)
+    expect_identical(results[["status"]], "complete", label = paste("status with varianceComponentsGraph =", varianceComponentsGraph))
+    reportKey <- results[["results"]][["report"]][["data"]]
+    report <- results[["state"]][["figures"]][[reportKey]][["obj"]]
+    lapply(report$subplots, function(p) if (inherits(p, "ggplot")) ggplot2::layer_data(p, 1) else class(p))
+  }
+  ticked   <- reportLayers(TRUE)
+  unticked <- reportLayers(FALSE)
+  expect_true(any(vapply(ticked, is.data.frame, logical(1)))) # the plot data, not only the classes, are compared
+  expect_identical(unticked, ticked)
+})
+
+# Plots ticked before the variables are assigned ####
+# Like the other plots, the measurements by part plot is shown empty until all variables are assigned.
+
+test_that("LF7.1 Measurements by part plot is shown empty before the variables are assigned", {
+  assigned <- list("no variables" = c(part = "", operator = "", measurement = ""),
+                   "part missing" = c(part = "", operator = "Operator", measurement = "Result"))
+  for (case in names(assigned)) {
+    opts <- analysisOptions("msaGaugeRRnonrep")
+    opts$testSet <- "jaspDefault"
+    opts$partLongFormat <- assigned[[case]][["part"]]
+    opts$operatorLongFormat <- assigned[[case]][["operator"]]
+    opts$measurementLongFormat <- assigned[[case]][["measurement"]]
+    opts$partMeasurementPlot <- TRUE
+    set.seed(1)
+    results <- runAnalysis("msaGaugeRRnonrep", "datasets/msaGaugeRRNested/msaGaugeRRNested_long.csv", opts, view = FALSE)
+    plots <- results[["results"]][["NRpartOperatorGraph"]][["collection"]]
+    expect_length(plots, 1)
+    expect_identical(plots[[1]][["data"]], "", label = paste("empty plot,", case))
+  }
+})

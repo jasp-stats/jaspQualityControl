@@ -19,6 +19,14 @@
 
 #' Attributes Agreement Analysis
 #'
+#' @param positiveReference, The rating category treated as positive in the kappa studies, as it is written in the results (for example, "Yes", "Go", "Good").
+#' @param positiveReferenceCategory, Whether the positive reference is the accept (good) or the reject (defect) category. The miss rate (bad part accepted) and false alarm rate (good part rejected) of the study effectiveness summary are computed relative to the accept category.
+#' \itemize{
+#'   \item \code{"accept"}
+#'   \item \code{"reject"}
+#' }
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 msaAttribute <- function(
           data = NULL,
           version = "1",
@@ -35,10 +43,17 @@ msaAttribute <- function(
           plotHeight = 320,
           plotWidth = 480,
           positiveReference = "",
+          positiveReferenceCategory = "accept",
           standardLongFormat = list(types = list(), value = ""),
-          standardWideFormat = list(types = list(), value = "")) {
+          standardWideFormat = list(types = list(), value = ""),
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to msaAttribute must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("msaAttribute has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

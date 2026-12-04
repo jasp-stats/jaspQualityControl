@@ -72,9 +72,7 @@ variablesChartsIndividualsInternal <- function(jaspResults, dataset, options) {
   # ImR chart
   if (options$xmrChart && is.null(jaspResults[["Ichart"]])) {
     jaspResults[["Ichart"]] <- createJaspContainer(position = 1)
-    jaspResults[["Ichart"]]$dependOn(c("xmrChart", "xmrChartMovingRangeLength", "axisLabels", "reportTitle",
-                                       "reportMeasurementName", "reportMiscellaneous","reportReportedByBy","reportDate", "report",
-                                       "stage", "controlLimitsNumberOfSigmas", .getDependenciesControlChartRules()))
+    jaspResults[["Ichart"]]$dependOn(.variablesChartsIndividualsXmrDependencies())
     jaspResults[["Ichart"]][["plot"]] <- createJaspPlot(title =  gettext("X-mR control chart"), width = 1200, height = 500)
     jaspResults[["Ichart"]][["plot"]]$info <- gettext("Plots the process value and the moving range (MR) over time.")
     if (ready) {
@@ -89,8 +87,6 @@ variablesChartsIndividualsInternal <- function(jaspResults, dataset, options) {
       )
       if (inherits(individualChart, "qcDataError")) {
         jaspResults[["Ichart"]][["plot"]]$setError(conditionMessage(individualChart))
-        if (!options[["report"]]) # in report mode, the error replaces the X-mR chart on the report
-          return()
       } else {
         mrChart <- .controlChart(dataset = dataset[columnsToPass], plotType = "MR", stages = stages, nSigmasControlLimits = options[["controlLimitsNumberOfSigmas"]],
                                  xAxisLabels = axisLabels, tableLabels = axisLabels, xAxisTitle = xAxisTitle, ruleList = ruleList2,
@@ -121,14 +117,7 @@ variablesChartsIndividualsInternal <- function(jaspResults, dataset, options) {
     plotHeight <- if ((options[["reportIMRChart"]] && nElements == 2) || nElements == 0) 1000 else ceiling(nElements/2) * 500
     reportPlot <- createJaspPlot(title = gettext("Variables Chart for Individuals Report"), width = 1250, height = plotHeight)
     jaspResults[["report"]] <- reportPlot
-    jaspResults[["report"]]$dependOn(c("xmrChart", "xmrChartMovingRangeLength", "axisLabels",
-                                      "stage", "controlLimitsNumberOfSigmas", "autocorrelationPlotLagsNumber",
-                                      "reportMetaData", "reportTitle", "reportTitleText", "reportIMRChart", "reportAutocorrelationChart",
-                                      "reportChartName", "reportChartNameText", "reportSubtitle", "reportSubtitleText",
-                                      "reportMeasurementName", "reportMeasurementNameText", "reportFootnote",
-                                      "reportFootnoteText", "reportLocation", "reportLocationText", "reportDate",
-                                      "reportDateText", "reportPerformedBy", "reportPerformedByText", "reportPrintDate",
-                                      "reportPrintDateText", .getDependenciesControlChartRules()))
+    jaspResults[["report"]]$dependOn(.variablesChartsIndividualsReportDependencies())
 
     if (nElements == 0) {
       reportPlot$setError(gettext("No report components selected."))
@@ -163,7 +152,7 @@ variablesChartsIndividualsInternal <- function(jaspResults, dataset, options) {
     plotIndexCounter <- 1
     if (options[["reportIMRChart"]]) {
       plots[[plotIndexCounter]] <- if (inherits(individualChart, "qcDataError")) # keep the I/MR slots, the error panel replaces both
-        list(.qcReportErrorPanel(gettext("X-mR control chart"), conditionMessage(individualChart)), ggplot2::ggplot() + ggplot2::theme_void())
+        list(.qcReportErrorPanel(gettext("X-mR control chart"), conditionMessage(individualChart)), .qcEmptyPanel())
       else
         list(individualChart$plotObject, mrChart$plotObject)
       plotIndexCounter <- plotIndexCounter + 1
@@ -180,6 +169,23 @@ variablesChartsIndividualsInternal <- function(jaspResults, dataset, options) {
                                   reportTitle = title)
     reportPlot$plotObject <- reportPlotObject
   }
+}
+
+.variablesChartsIndividualsXmrDependencies <- function() {
+  c("measurement", "xmrChart", "xmrChartMovingRangeLength", "axisLabels", "reportTitle",
+    "reportMeasurementName", "reportMiscellaneous", "reportReportedByBy", "reportDate", "report",
+    "stage", "controlLimitsNumberOfSigmas", .getDependenciesControlChartRules())
+}
+
+.variablesChartsIndividualsReportDependencies <- function() {
+  c("measurement", "report", "xmrChart", "xmrChartMovingRangeLength", "axisLabels",
+    "stage", "controlLimitsNumberOfSigmas", "autocorrelationPlotLagsNumber", "autocorrelationPlotCiLevel",
+    "reportMetaData", "reportTitle", "reportTitleText", "reportIMRChart", "reportAutocorrelationChart",
+    "reportChartName", "reportChartNameText", "reportSubtitle", "reportSubtitleText",
+    "reportMeasurementName", "reportMeasurementNameText", "reportFootnote",
+    "reportFootnoteText", "reportLocation", "reportLocationText", "reportDate",
+    "reportDateText", "reportPerformedBy", "reportPerformedByText", "reportPrintDate",
+    "reportPrintDateText", .getDependenciesControlChartRules())
 }
 
 .autocorrelationPlot <- function(dataset = dataset, options = options, variable, lags = NULL, CI = 0.95) {

@@ -9,7 +9,7 @@ msaGaugeRR(
   version = "1",
   anova = TRUE,
   anovaAlphaForInteractionRemoval = 0.05,
-  anovaModelType = "fixedEffect",
+  anovaModelType = "randomEffect",
   dataFormat = "longFormat",
   historicalSdValue = 3,
   measurementLongFormat = list(types = list(), value = ""),
@@ -59,16 +59,16 @@ msaGaugeRR(
   rule2Value = 7,
   rule3 = TRUE,
   rule3Value = 7,
-  rule4 = TRUE,
-  rule4Value = 2,
+  rule4 = FALSE,
+  rule4Value = 14,
   rule5 = TRUE,
-  rule5Value = 15,
-  rule6 = TRUE,
-  rule6Value = 8,
-  rule7 = FALSE,
-  rule7Value = 4,
-  rule8 = FALSE,
-  rule8Value = 14,
+  rule5Value = 2,
+  rule6 = FALSE,
+  rule6Value = 4,
+  rule7 = TRUE,
+  rule7Value = 15,
+  rule8 = TRUE,
+  rule8Value = 8,
   scatterPlot = FALSE,
   scatterPlotFitLine = FALSE,
   scatterPlotOriginLine = FALSE,
@@ -80,8 +80,13 @@ msaGaugeRR(
   trafficLightChart = FALSE,
   type3 = FALSE,
   varianceComponentsGraph = TRUE,
-  xBarChart = FALSE
+  xBarChart = FALSE,
+  ...
 )
+}
+\arguments{
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
 Type 2 and 3 Gauge r&R Study

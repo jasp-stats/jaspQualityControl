@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.95.0\n"
-"POT-Creation-Date: 2026-09-05 03:43\n"
-"PO-Revision-Date: 2026-08-10 14:03+0000\n"
-"Last-Translator: Koji Kosugi <kosugitti@gmail.com>\n"
+"POT-Creation-Date: 2026-11-28 03:40\n"
+"PO-Revision-Date: 2026-11-22 05:51+0000\n"
+"Last-Translator: Koji Kosugi <kosugitti@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/jasp/"
 "jaspprocesscontrol-r/ja/>\n"
 "Language: ja\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 msgid ""
 "One or more subgroups are assigned to more than one stage, only first stage "
@@ -62,11 +62,35 @@ msgstr "累積和管理図"
 msgid "Exponentially weighted moving average chart"
 msgstr "指数重み付き移動平均管理図"
 
-msgid "The number of Defectives/Defects is larger than the sample  size."
-msgstr "不適合品/不適合の数がサンプルサイズを超えています。"
-
 msgid "Attributes Control Charts"
 msgstr "計数値の管理図"
+
+msgid "Removed %i observation(s) with missing values."
+msgstr "欠測値のある %i 件の観測値を除きました。"
+
+msgid "Note."
+msgstr ""
+
+#, fuzzy
+msgid "No observations remain after removing rows with missing values."
+msgstr "欠測値のある %i 件の観測値を除きました。"
+
+msgid ""
+"At least two consecutive samples with complete data are required to estimate "
+"moving ranges."
+msgstr ""
+
+msgid "Defective item and defect counts must be nonnegative integers."
+msgstr "不適合品数と不適合数は、0以上の整数でなければなりません。"
+
+msgid "Sample sizes or exposures must be positive."
+msgstr "サンプルサイズまたは検査単位数は、正でなければなりません。"
+
+msgid "Sample sizes for defective items must be positive integers."
+msgstr "不適合品のサンプルサイズは、正の整数でなければなりません。"
+
+msgid "The number of defective items cannot exceed the sample size."
+msgstr "不適合品の数は、サンプルサイズを超えられません。"
 
 msgid "p Chart"
 msgstr "p管理図"
@@ -128,6 +152,9 @@ msgstr "不適合品の数"
 msgid "D"
 msgstr "D"
 
+msgid "Defects per unit"
+msgstr "単位あたりの不適合数"
+
 msgid "Moving Range"
 msgstr "移動範囲"
 
@@ -143,17 +170,43 @@ msgstr "検定2: シフト"
 msgid "Test 3: Trend"
 msgstr "検定3: トレンド"
 
-msgid "Test 4: Increasing variation"
-msgstr "検定4: ばらつきの増大"
+msgid "Test 5: Beyond 2 sigma, same side"
+msgstr "検定5: 2シグマの外、同じ側"
 
-msgid "Test 5: Reducing variation"
-msgstr "検定5: ばらつきの減少"
+msgid "Test 7: Reducing variation"
+msgstr "検定7: ばらつきの減少"
 
-msgid "Test 6: Bimodal distribution"
-msgstr "検定6: 二峰性の分布"
+msgid "Test 8: Bimodal distribution"
+msgstr "検定8: 二峰性の分布"
 
 msgid "Points where a test failed."
 msgstr "検定に不合格となった点です。"
+
+msgid ""
+"Cannot estimate the standard deviation from moving ranges of length %1$s: "
+"the data have fewer than %1$s consecutive non-missing observations."
+msgstr ""
+"長さ %1$s の移動範囲から標準偏差を推定できません: データには、欠測なく連続す"
+"る観測値が %1$s 個未満しかありません。"
+
+msgid ""
+"Cannot estimate the standard deviation from moving ranges of length %1$s: "
+"stage '%2$s' has fewer than %1$s consecutive non-missing observations."
+msgstr ""
+"長さ %1$s の移動範囲から標準偏差を推定できません: ステージ「%2$s」には、欠測"
+"なく連続する観測値が %1$s 個未満しかありません。"
+
+msgid "%1$s (occurrence %2$d)"
+msgstr "%1$s (%2$d 回目)"
+
+msgid "CL = %s"
+msgstr "CL = %s"
+
+msgid "LCL = %s"
+msgstr "LCL = %s"
+
+msgid "UCL = %s"
+msgstr "UCL = %s"
 
 msgid "Test results for %1$s chart"
 msgstr "%1$s 管理図の検定結果"
@@ -167,11 +220,11 @@ msgstr "- 上側"
 msgid "- lower"
 msgstr "- 下側"
 
-msgid "Test 7: Slightly increasing variation"
-msgstr "検定7: ばらつきのわずかな増大"
+msgid "Test 4: Oscillation"
+msgstr "検定4: 振動"
 
-msgid "Test 8: Oscillation"
-msgstr "検定8: 振動"
+msgid "Test 6: Beyond 1 sigma, same side"
+msgstr "検定6: 1シグマの外、同じ側"
 
 msgid "Test 9: Benneyan test"
 msgstr "検定9: Benneyan の検定"
@@ -209,14 +262,29 @@ msgstr "累積和"
 msgid "Exponentially weighted moving average"
 msgstr "指数重み付き移動平均"
 
-msgid "LSL = %g"
-msgstr "LSL = %g"
+msgid "LSL = %s"
+msgstr "LSL = %s"
 
-msgid "Tar. = %g"
-msgstr "目標 = %g"
+msgid "Tar. = %s"
+msgstr "目標 = %s"
 
-msgid "USL = %g"
-msgstr "USL = %g"
+msgid "USL = %s"
+msgstr "USL = %s"
+
+msgid ""
+"The parameters could not be estimated. The %s distribution requires all "
+"measurements to be greater than zero. Consider a transformation that yields "
+"positive measurements."
+msgstr ""
+"パラメータを推定できませんでした。%s 分布では、すべての測定値が0より大きい必"
+"要があります。測定値が正になるような変換を検討してください。"
+
+msgid ""
+"For capability estimates, consider the 3-parameter Weibull if a lower "
+"threshold is appropriate for the process."
+msgstr ""
+"能力の推定には、工程に下側のしきい値を置くのが適切であれば、3母数ワイブル分布"
+"を検討してください。"
 
 msgid ""
 "The parameters could not be estimated for the selected distribution, most "
@@ -226,6 +294,20 @@ msgid ""
 msgstr ""
 "選択した分布ではパラメータを推定できませんでした。観測された分布が選択した分"
 "布と大きく異なることが原因と考えられます。"
+
+msgid ""
+"The parameters could not be estimated: the historical threshold (%1$s) must "
+"be smaller than the smallest observation (%2$s)."
+msgstr ""
+"パラメータを推定できませんでした: 過去のしきい値 (%1$s) は、最小の観測値 "
+"(%2$s) より小さくなければなりません。"
+
+msgid ""
+"It can only equal the smallest observation with a historical shape of 1 "
+"(shifted exponential distribution)."
+msgstr ""
+"しきい値が最小の観測値と等しくてよいのは、過去の形状が1の場合 (シフトした指数"
+"分布) だけです。"
 
 msgid "Design of Experiments - Analysis"
 msgstr "実験計画法 - 分析"
@@ -247,35 +329,76 @@ msgid ""
 "dataset."
 msgstr "%2$s に指定した低/高の水準 %1$s が、データセットの水準と一致しません。"
 
-msgid "Terms removed from Regression:"
-msgstr "回帰から除かれた項:"
+msgid "Model omits lower-order terms: %s. Add these terms to continue."
+msgstr ""
+"モデルに低次の項が含まれていません: %s。続けるには、これらの項を追加してくだ"
+"さい。"
 
-msgid "and from ANOVA:"
-msgstr "および分散分析から:"
+msgid ""
+"Removing aliased terms leaves missing lower-order terms: %s. Remove the "
+"higher-order terms that require them or revise the design."
+msgstr ""
+"交絡した項を除くと、低次の項が欠けます: %s。それらを必要とする高次の項を除く"
+"か、計画を見直してください。"
 
-msgid "Terms removed from ANOVA:"
-msgstr "分散分析から除かれた項:"
+msgid ""
+"This model is not supported in both display units. Check lower-order terms, "
+"aliasing and predictor scales."
+msgstr ""
+"このモデルは、コード化した単位と非コード化の単位の両方で扱うことはできませ"
+"ん。低次の項・交絡・予測変数の尺度を確認してください。"
+
+msgid "ANOVA tests use coded units."
+msgstr "分散分析の検定はコード化した単位を使います。"
+
+msgid "Aliases: %s."
+msgstr "別名: %s。"
 
 msgid "Response Optimizer Settings"
-msgstr "反応の最適化の設定"
+msgstr "応答の最適化の設定"
 
-msgid "lower and upper bounds and target are"
-msgstr "下限・上限と目標値は"
+msgid ""
+"Bounds and targets that are not set manually are the observed minimum or "
+"maximum of the response."
+msgstr ""
+"手動で設定していない下限・上限と目標値には、応答の観測値の最小値または最大値"
+"を使っています。"
 
-msgid "lower and upper bounds are"
-msgstr "下限・上限は"
+msgid ""
+"The lower and upper bounds, and the targets of the goals maximize and "
+"minimize, are estimated from data."
+msgstr ""
+"下限・上限と、目標が最大化・最小化の場合の目標値は、データから推定していま"
+"す。"
 
-msgid "target is"
-msgstr "目標値は"
+msgid "The lower and upper bounds are estimated from data."
+msgstr "下限と上限は、データから推定しています。"
 
-msgid "The %s estimated from data."
-msgstr "%s はデータから推定されました。"
+msgid "The targets of the goals maximize and minimize are estimated from data."
+msgstr "目標が最大化・最小化の場合の目標値は、データから推定しています。"
 
-msgid "Response Optimizer Solution"
-msgstr "反応の最適化の解"
+msgid "Response Optimizer: Best Solution Found"
+msgstr "応答の最適化: 見つかった最良の解"
 
 msgid "%s fit"
 msgstr "%s のあてはめ"
+
+msgid ""
+"Search bounds use each factor's observed range; combinations may lie outside "
+"the sampled design region."
+msgstr ""
+"探索の範囲には、各因子の観測された範囲を使います。その組み合わせは、実行した"
+"計画の領域の外にあることがあります。"
+
+msgid "Some optimization runs failed; the best solution found is shown."
+msgstr "最適化の実行の一部が失敗しました。見つかった最良の解を表示します。"
+
+msgid ""
+"No acceptable setting was found. Very narrow feasible regions may be missed "
+"by the numerical search."
+msgstr ""
+"許容できる設定は見つかりませんでした。実行可能な領域がごく狭い場合、数値的な"
+"探索では見逃すことがあります。"
 
 msgid "Optimization Plot"
 msgstr "最適化のプロット"
@@ -320,13 +443,123 @@ msgid "Composite desirability"
 msgstr "総合的な望ましさ"
 
 msgid ""
-"One or more input parameters for continuous predictors are outside of the "
-"design space.\n"
-"                           Extrapolation beyond the design space might not "
-"be valid."
+"One or more settings are outside the observed factor ranges. Predictions "
+"involve extrapolation."
 msgstr ""
-"連続予測変数の入力パラメータのうち、1つ以上が計画空間の外にあります。\n"
-"                           計画空間の外への外挿は妥当でない可能性があります。"
+"1つ以上の設定が、観測された因子の範囲の外にあります。予測は外挿になります。"
+
+msgid "Predicted Responses (Manual Predictor Values)"
+msgstr "予測された応答 (予測変数の値を手動で指定)"
+
+msgid "Predicted Responses (Best Solution Found)"
+msgstr "予測された応答 (見つかった最良の解)"
+
+msgid "Response"
+msgstr "応答"
+
+msgid "Fit"
+msgstr "あてはめ値"
+
+msgid "Standard error"
+msgstr "標準誤差"
+
+msgid "Lower"
+msgstr "下限"
+
+msgid "%s%% CI"
+msgstr "%s%% 信頼区間"
+
+msgid "Upper"
+msgstr "上限"
+
+msgid "%s%% PI"
+msgstr "%s%% 予測区間"
+
+msgid "PI: prediction interval for a single new run."
+msgstr "PI: 新しい1回の実行についての予測区間です。"
+
+msgid ""
+"Intervals cannot be calculated when the model has no degrees of freedom for "
+"error."
+msgstr "モデルに誤差の自由度がない場合、区間を計算できません。"
+
+msgid ""
+"%1$s: predictions and optimization assume that the removed aliased terms "
+"(%2$s) have zero effects."
+msgstr ""
+"%1$s: 予測と最適化では、除いた交絡した項 (%2$s) の効果を0と仮定しています。"
+
+msgid ""
+"Predictions are averaged over the blocks; the prediction interval excludes "
+"variation between blocks."
+msgstr ""
+"予測値はブロックにわたって平均しています。予測区間には、ブロック間の変動を含"
+"めていません。"
+
+msgid "Predictions are averaged over the blocks."
+msgstr "予測値はブロックにわたって平均しています。"
+
+msgid "Covariates are held at their mean."
+msgstr "共変量はその平均値に固定しています。"
+
+msgid ""
+"Some contrasts of the model are aliased, so the data cannot estimate the "
+"response at some settings (e.g., combinations of factor levels without "
+"runs). These settings are left out."
+msgstr ""
+"モデルの対比の一部が交絡しているため、データから一部の設定での応答を推定でき"
+"ません (例: 実行のない要因の水準の組み合わせ)。これらの設定は除いています。"
+
+msgid "Optimization did not converge. Check the response goals and bounds."
+msgstr "最適化が収束しませんでした。応答の目標と下限・上限を確認してください。"
+
+msgid ""
+"The response optimizer cannot be used with this model: some contrasts are "
+"aliased, and it found no setting at which the data can estimate the response "
+"(e.g., when a factor is held constant within blocks, as the predictions are "
+"averaged over the blocks)."
+msgstr ""
+"このモデルでは応答の最適化を使えません: 対比の一部が交絡しており、データから"
+"応答を推定できる設定が見つかりませんでした (例: ブロック内で要因が一定に保た"
+"れている場合。予測値はブロックにわたって平均されるためです)。"
+
+msgid ""
+"Not shown: the data cannot estimate the response at these settings, because "
+"some contrasts of the model are aliased (e.g., a combination of factor "
+"levels without runs)."
+msgstr ""
+"表示していません: モデルの対比の一部が交絡しているため、データからこれらの設"
+"定での応答を推定できません (例: 実行のない要因の水準の組み合わせ)。"
+
+msgid "%1$s: the lower bound (%2$s) is above the target (%3$s)."
+msgstr "%1$s: 下限 (%2$s) が目標値 (%3$s) より大きくなっています。"
+
+msgid "%1$s: the target (%2$s) is above the upper bound (%3$s)."
+msgstr "%1$s: 目標値 (%2$s) が上限 (%3$s) より大きくなっています。"
+
+msgid "%1$s: the lower bound (%2$s) is above the upper bound (%3$s)."
+msgstr "%1$s: 下限 (%2$s) が上限 (%3$s) より大きくなっています。"
+
+msgid "%1$s: the target (%2$s) is outside the bounds (%3$s to %4$s)."
+msgstr "%1$s: 目標値 (%2$s) が下限・上限 (%3$s から %4$s) の範囲外にあります。"
+
+msgid ""
+"The target of %1$s is outside its observed range (%2$s to %3$s), so "
+"predictions beyond that range have desirability 0. Set the bounds manually "
+"to allow them."
+msgstr ""
+"%1$s の目標値が観測された範囲 (%2$s から %3$s) の外にあるため、その範囲を超え"
+"る予測値の望ましさは0になります。それらを許すには、下限・上限を手動で設定して"
+"ください。"
+
+msgid "the intercept"
+msgstr "切片"
+
+msgid "Lack of fit"
+msgstr "あてはまりの悪さ"
+
+msgid "Pure error"
+msgstr "純誤差"
 
 msgid "Model Summary"
 msgstr "モデルの要約"
@@ -337,8 +570,30 @@ msgstr "自由度調整済み %s"
 msgid "Predictive %s"
 msgstr "予測 %s"
 
-msgid "The following aliased terms were removed: %s."
-msgstr "次の交絡した項を除きました: %s。"
+msgid "%1$s (aliased with %2$s)"
+msgstr "%1$s (%2$s と交絡)"
+
+msgid ""
+"The following aliased terms were removed; their effects are assumed to be "
+"zero: %s."
+msgstr "次の交絡した項を除きました。それらの効果は0と仮定しています: %s。"
+
+msgid "The following terms are aliased and were not estimated: %s."
+msgstr "次の項は交絡しているため、推定されませんでした: %s。"
+
+msgid ""
+"Some contrasts of the following terms are aliased and were not estimated: %s."
+msgstr "次の項では対比の一部が交絡しているため、推定されませんでした: %s。"
+
+msgid ""
+"Each of these factors has a level that only occurs in the same runs as a "
+"level of another of these factors (e.g., center points entered as a factor "
+"level): %s. To estimate one effect per factor, enter these factors as "
+"continuous predictors."
+msgstr ""
+"これらの要因はいずれも、ある水準が、これらのうち別の要因のある水準と同じ実行"
+"にしか現れません (例: 中心点を要因の水準として入力した場合): %s。要因ごとに1"
+"つの効果を推定するには、これらの要因を連続予測変数として入力してください。"
 
 msgid "Analysis of Variance"
 msgstr "分散分析"
@@ -355,6 +610,20 @@ msgstr "df"
 msgid "Mean square"
 msgstr "平均平方"
 
+msgid ""
+"Type I (sequential) sums of squares, whatever type is selected: the model "
+"has no degrees of freedom for error, so there are no F-tests."
+msgstr ""
+"選んだ種類にかかわらず、タイプI (逐次) の平方和です: モデルに誤差の自由度がな"
+"いため、F検定はありません。"
+
+msgid ""
+"Type II sums of squares instead of the selected Type III: Type III sums of "
+"squares are not available when some coefficients are aliased."
+msgstr ""
+"選んだタイプIIIではなくタイプIIの平方和です: 係数の一部が交絡している場合、タ"
+"イプIIIの平方和は使えません。"
+
 msgid "Type I sums of squares."
 msgstr "タイプIの平方和です。"
 
@@ -363,6 +632,24 @@ msgstr "タイプIIの平方和です。"
 
 msgid "Type III sums of squares."
 msgstr "タイプIIIの平方和です。"
+
+msgid "Center-point curvature is not modeled automatically."
+msgstr "中心点による曲率は自動ではモデルに含めません。"
+
+msgid "Pure error assumes that omitted predictors (%s) have no effect."
+msgstr "純誤差は、除いた予測変数 (%s) に効果がないことを仮定しています。"
+
+msgid "Factor Coding"
+msgstr "因子のコード化"
+
+msgid "Factor"
+msgstr "因子"
+
+msgid "Low (−1)"
+msgstr "低水準 (−1)"
+
+msgid "High (+1)"
+msgstr "高水準 (+1)"
 
 msgid "Coded"
 msgstr "コード化"
@@ -382,11 +669,58 @@ msgstr "項"
 msgid "Effect"
 msgstr "効果"
 
+msgid "%s%% CI for effect"
+msgstr "効果の %s%% 信頼区間"
+
 msgid "Coefficient"
 msgstr "係数"
 
-msgid "Standard error"
-msgstr "標準誤差"
+msgid "%s%% CI for coefficient"
+msgstr "係数の %s%% 信頼区間"
+
+msgid ""
+"Effect = 2 × coefficient: the change in the response when a term goes from "
+"its −1 to its +1 setting."
+msgstr ""
+"効果 = 2 × 係数: 項を −1 の設定から +1 の設定に変えたときの応答の変化です。"
+
+#, fuzzy
+msgid ""
+"Effect = 2 × coefficient with continuous predictors in coded (−1/+1) units. "
+"For discrete predictors the sign follows the level shown in the Discrete "
+"Predictor Levels table, which has contrast +1; the other level has contrast "
+"−1."
+msgstr ""
+"効果 = コード化した (−1/+1) 単位での 2 × 係数であり、表示されている係数の 2 "
+"倍ではありません: 項を −1 の設定から +1 の設定に変えたときの応答の変化です。"
+"離散予測変数では、符号は「離散予測変数の水準」の表に示された水準に従います。"
+
+msgid ""
+"Not shown for squared terms, discrete predictors with more than two levels, "
+"blocks, and covariates."
+msgstr ""
+"2乗項、3水準以上の離散予測変数、ブロック、共変量については表示していません。"
+
+msgid "SE, t and p refer to the uncoded coefficients."
+msgstr "標準誤差・t・p は、非コード化の係数についての値です。"
+
+msgid "Levels without runs are left out of the model: %s."
+msgstr "実行のない水準は、モデルから除いています: %s。"
+
+msgid ""
+"Confidence intervals cannot be calculated: the model has no degrees of "
+"freedom for error."
+msgstr "信頼区間を計算できません: モデルに誤差の自由度がありません。"
+
+msgid ""
+"Effects are not shown: coding the continuous predictors changes this model "
+"(e.g., an interaction or squared term without its main effects)."
+msgstr ""
+"効果は表示していません: 連続予測変数をコード化すると、このモデルが変わるため"
+"です (例: 主効果を含まない交互作用項や2乗項)。"
+
+msgid "VIF is calculated without the aliased coefficients."
+msgstr "VIF は、交絡した係数を除いて計算しています。"
 
 msgid "Discrete Predictor Levels"
 msgstr "離散予測変数の水準"
@@ -400,6 +734,31 @@ msgstr "水準"
 msgid "Regression equation in %s Units"
 msgstr "%s 単位での回帰式"
 
+msgid ""
+"Not shown: some contrasts of the model are aliased, so the coefficients of "
+"the equation are not unique (see the coefficients table)."
+msgstr ""
+"表示していません: モデルの対比の一部が交絡しているため、式の係数が一意に定ま"
+"りません (係数の表を参照してください)。"
+
+msgid ""
+"Some contrasts of the model are aliased. Values left empty depend on which "
+"aliased contrasts are left out (e.g., on the order of the factor levels), so "
+"they are not shown."
+msgstr ""
+"モデルの対比の一部が交絡しています。空欄の値は、どの交絡した対比を除くか "
+"(例: 要因の水準の順序) によって変わるため、表示していません。"
+
+msgid ""
+"No effects to plot: some contrasts of the model are aliased, so no effect "
+"has a unique estimate."
+msgstr ""
+"プロットする効果がありません: モデルの対比の一部が交絡しているため、一意に推"
+"定される効果がありません。"
+
+msgid "There are no effects to plot."
+msgstr "プロットする効果がありません。"
+
 msgid "Stepwise results"
 msgstr "ステップワイズ法の結果"
 
@@ -409,14 +768,61 @@ msgstr "ステップ"
 msgid "Formula"
 msgstr "式"
 
-msgid "Pareto Chart of Standardized Effects"
-msgstr "標準化効果のパレート図"
+msgid ""
+"AIC selection in coded units. Tests and intervals do not account for model "
+"selection."
+msgstr ""
+"AIC による選択はコード化した単位で行っています。検定と区間は、モデル選択を考"
+"慮していません。"
+
+msgid ""
+"The model is saturated (no error degrees of freedom) and its effects are not "
+"available in uncoded units, because coding changes the model."
+msgstr ""
+"モデルが飽和しており (誤差の自由度なし)、コード化によってモデルが変わるため、"
+"非コード化の単位では効果を使えません。"
+
+msgid ""
+"The model is saturated (no error degrees of freedom). Lenth's method for "
+"assessing its effects applies to two-level factorial terms only, but the "
+"model has squared terms or terms of discrete factors with more than two "
+"levels."
+msgstr ""
+"モデルが飽和しています (誤差の自由度なし)。効果を評価する Lenth の方法は2水準"
+"の要因の項にのみ適用できますが、このモデルには2乗項か、3水準以上の離散要因の"
+"項があります。"
+
+msgid ""
+"Lenth's method requires orthogonal two-level effects with equal precision."
+msgstr "Lenth の方法には、直交し精度の等しい2水準の効果が必要です。"
+
+msgid ""
+"The model is saturated (no error degrees of freedom) and Lenth's pseudo "
+"standard error of its effects is zero, so the effects cannot be assessed."
+msgstr ""
+"モデルが飽和しており (誤差の自由度なし)、効果の Lenth の擬似標準誤差が0である"
+"ため、効果を評価できません。"
+
+msgid "Pareto Chart of Standardized Effects (α = .05)"
+msgstr "標準化効果のパレート図 (α = .05)"
+
+msgid "Pareto Chart of Effects (Lenth screening, α = .05)"
+msgstr "効果のパレート図 (Lenth のスクリーニング、α = .05)"
+
+msgid "ME = %s"
+msgstr "ME = %s"
 
 msgid "Standardized Effect"
 msgstr "標準化効果"
 
-msgid "Normal Plot of Standardized Effects"
-msgstr "標準化効果の正規プロット"
+msgid "Normal Plot of Standardized Effects (α = .05)"
+msgstr "標準化効果の正規プロット (α = .05)"
+
+msgid "Normal Plot of Effects (Lenth screening, α = .05)"
+msgstr "効果の正規プロット (Lenth のスクリーニング、α = .05)"
+
+msgid "Percent"
+msgstr "パーセント"
 
 msgid "Significant"
 msgstr "有意"
@@ -480,6 +886,27 @@ msgstr ""
 "次の選択された変数が最終モデルに含まれなかったため、プロットできませんでし"
 "た: %1$s。"
 
+msgid ""
+"Could not plot: some contrasts of the model are aliased, so the data cannot "
+"estimate the predicted response over this plot (averaged over the levels of "
+"the discrete predictors)."
+msgstr ""
+"プロットできません: モデルの対比の一部が交絡しているため、データからこのプ"
+"ロット全体にわたる応答の予測値を推定できません (離散予測変数の水準にわたって"
+"平均)。"
+
+msgid ""
+"Continuous predictors that are not on the axes of a plot are held at their "
+"mean (see \"Slice at\" in the plot)."
+msgstr ""
+"プロットの軸にない連続予測変数は、平均の値に固定しています (プロットの"
+"「Slice at」を参照)。"
+
+msgid ""
+"The prediction is averaged over the levels of the discrete factors and "
+"blocks (%s)."
+msgstr "予測値は、離散因子とブロックの水準にわたって平均しています (%s)。"
+
 msgid "The analysis failed with the following error message: %s"
 msgstr "分析が次のエラーメッセージで失敗しました: %s"
 
@@ -519,6 +946,9 @@ msgstr "値"
 msgid "Please select a row in the design table."
 msgstr "計画の表で行を選んでください。"
 
+msgid "This design uses the legacy block assignment."
+msgstr "この計画では、旧方式のブロックの割り当てを使っています。"
+
 msgid "Cannote create designs with more than 100000 total runs."
 msgstr "総実行数が 100000 を超える計画は作成できません。"
 
@@ -526,11 +956,13 @@ msgid "Click 'Display design' to show the design."
 msgstr "計画を表示するには「計画を表示」をクリックしてください。"
 
 msgid "The design is not exported until 'Export design' is checked."
-msgstr ""
-"「計画をエクスポート」にチェックを入れるまで、計画はエクスポートされません。"
+msgstr "「計画を書き出す」にチェックを入れるまで、計画は書き出されません。"
 
 msgid "The design is exported as '%1$s'."
-msgstr "計画を '%1$s' としてエクスポートしました。"
+msgstr "計画を '%1$s' として書き出しました。"
+
+msgid "Blocks = %s"
+msgstr "ブロック = %s"
 
 msgid ""
 "The selected design is a full factorial; no generators can be specified."
@@ -566,6 +998,16 @@ msgstr ""
 "生成子 %1$s が、基本因子でない因子または未知の因子を参照しています: %2$s。基"
 "本因子は %3$s です。"
 
+msgid "Factor codes in worksheet order: %s."
+msgstr "ワークシートの順での因子のコード: %s。"
+
+msgid ""
+"No aliasing among main effects and 2-factor interactions, except for the 2-"
+"factor interactions confounded with blocks."
+msgstr ""
+"ブロックと交絡している2因子交互作用を除き、主効果と2因子交互作用のあいだに交"
+"絡はありません。"
+
 msgid "No aliasing among main effects and 2-factor interactions."
 msgstr "主効果と2因子交互作用のあいだに交絡はありません。"
 
@@ -575,14 +1017,26 @@ msgstr "交絡構造"
 msgid "Factorial Design"
 msgstr "要因計画"
 
+msgid "%s (design)"
+msgstr "%s (計画)"
+
 msgid "Run Order"
 msgstr "実行順序"
 
 msgid "Standard Order"
 msgstr "標準順序"
 
+msgid "Block"
+msgstr "ブロック"
+
+msgid "Replication"
+msgstr "繰り返し"
+
 msgid "Hard-to-change factors: %1$s"
 msgstr "変更しにくい因子: %1$s"
+
+msgid "Run order randomized with seed %1$s."
+msgstr "実行順序はシード %1$s でランダム化しました。"
 
 msgid "Continuous factors"
 msgstr "連続因子"
@@ -635,8 +1089,8 @@ msgstr "測定者と基準のコーエンのκ"
 msgid "Appraiser"
 msgstr "測定者"
 
-msgid "Cohen's kappa correlations summary"
-msgstr "コーエンのκの相関の要約"
+msgid "Correlations between appraisers' ratings"
+msgstr "測定者間の評価の相関"
 
 msgid ""
 "Please inseret a vaild positive reference as used in the results variables."
@@ -654,6 +1108,13 @@ msgstr "測定者と基準"
 msgid "Between appraisers"
 msgstr "測定者間"
 
+msgid ""
+"Averaged over trials; trial k is the k-th row of an appraiser and part in "
+"the data."
+msgstr ""
+"試行にわたって平均しています。試行 k は、データ中のある測定者と部品の組の k "
+"行目です。"
+
 msgid "Each appraiser vs standard"
 msgstr "各測定者と基準"
 
@@ -666,20 +1127,8 @@ msgstr "検査済み"
 msgid "Matched"
 msgstr "一致"
 
-msgid "Percent"
-msgstr "パーセント"
-
-msgid "Lower"
-msgstr "下限"
-
 msgid "Confidence interval of 95%%"
 msgstr "95%% 信頼区間"
-
-msgid "Upper"
-msgstr "上限"
-
-msgid "Invalid reference and/or results were inserted."
-msgstr "無効な基準または結果が入力されました。"
 
 msgid "Invalid values (NA) found in appraiser %s."
 msgstr "測定者 %s に無効な値 (NA) が見つかりました。"
@@ -700,6 +1149,16 @@ msgid "False alarm rate"
 msgstr "誤警報率"
 
 msgid ""
+"The miss rate and false alarm rate need exactly two categories in the "
+"results and the standard."
+msgstr "見逃し率と誤警報率には、結果と基準にちょうど2つのカテゴリが必要です。"
+
+msgid ""
+"The results and the standard must have the same categories to calculate miss "
+"and false alarm rates."
+msgstr ""
+
+msgid ""
 "Acceptable: x >= 90%% (effectiveness), x =< 2%% (miss rate), x =< 5%% (false "
 "alarm rate)"
 msgstr ""
@@ -718,17 +1177,67 @@ msgid ""
 msgstr ""
 "許容できない: x < 80%% (有効性)、x > 5%% (見逃し率)、x > 10%% (誤警報率)"
 
+msgid ""
+"Accept (good) category: %1$s. Miss rate: percentage of ratings of parts with "
+"standard %2$s that are %1$s. False alarm rate: percentage of ratings of "
+"parts with standard %1$s that are %2$s."
+msgstr ""
+"合格 (良品) のカテゴリ: %1$s。見逃し率: 基準が %2$s である部品の評定のうち、"
+"%1$s とされたものの割合。誤警報率: 基準が %1$s である部品の評定のうち、%2$s "
+"とされたものの割合。"
+
 msgid "More than one measurement per operator required."
 msgstr "測定者1名につき2回以上の測定が必要です。"
 
-msgid "Kendall's tau is only available for numeric measurements."
-msgstr "ケンドールのタウは数値の測定値にのみ使えます。"
+msgid ""
+"Each appraiser must rate each part, and each part the same number of times."
+msgstr "すべての測定者がすべての部品を、同じ回数ずつ評価する必要があります。"
+
+msgid "Each appraiser must have exactly one row per part."
+msgstr "各測定者は、部品ごとにちょうど1行をもつ必要があります。"
+
+msgid "Each part must have a single reference value."
+msgstr "各部品の参照値は1つでなければなりません。"
+
+msgid ""
+"Kendall's tau is only available for numeric or ordinal measurements, with "
+"the same order of the levels in every column."
+msgstr ""
+"ケンドールのタウは、数値または順序尺度の測定値で、すべての列の水準の順序が同"
+"じ場合にのみ使えます。"
+
+msgid ""
+"Kendall's tau is only available for a numeric standard or an ordinal "
+"standard with the same order of the levels as the ratings."
+msgstr ""
+"ケンドールのタウは、基準が数値であるか、評定と同じ水準の順序をもつ順序尺度で"
+"ある場合にのみ使えます。"
 
 msgid "Kendall's tau is only available for non-binary measurements."
 msgstr "ケンドールのタウは二値でない測定値にのみ使えます。"
 
 msgid "Operator"
 msgstr "測定者"
+
+msgid ""
+"Between appraisers: Kendall's tau-b over all combinations of the two "
+"appraisers' ratings of each part."
+msgstr ""
+"測定者間: 各部品について、2人の測定者の評価のあらゆる組み合わせにわたるケン"
+"ドールのタウbです。"
+
+msgid ""
+"Appraiser vs standard: Kendall's tau-b of each trial with the standard, "
+"averaged over trials."
+msgstr ""
+"測定者と基準: 各試行と基準とのケンドールのタウbを、試行にわたって平均したもの"
+"です。"
+
+msgid "Order of the ordinal levels: %s."
+msgstr "順序尺度の水準の順序: %s。"
+
+msgid "Agreement counts and totals must have compatible lengths."
+msgstr "一致数と合計数の長さが対応している必要があります。"
 
 msgid "%g (unacceptable)"
 msgstr "%g (許容できない)"
@@ -819,6 +1328,12 @@ msgstr ""
 
 msgid "t-test not possible. No variance detected in Part(s) %s."
 msgstr "t検定を行えません。部品 %s に分散がありません。"
+
+msgid "Linearity requires at least 2 different reference values."
+msgstr "直線性には、少なくとも2つの異なる参照値が必要です。"
+
+msgid "The linearity slope could not be estimated from the reference values."
+msgstr "参照値から直線性の傾きを推定できませんでした。"
 
 msgid "Bias = %1$.2f %2$s %3$.2f * Reference value"
 msgstr "偏り = %1$.2f %2$s %3$.2f × 参照値"
@@ -961,11 +1476,11 @@ msgstr "*"
 msgid "Number of distinct categories = %i"
 msgstr "区別できるカテゴリの数 = %i"
 
-msgid "Study Variation is calculated as std. dev. <spam>&#215;</spam> %i"
-msgstr "調査変動は 標準偏差 <spam>&#215;</spam> %i として計算されます"
+msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %i"
+msgstr "調査変動は 標準偏差 <span>&#215;</span> %i として計算されます"
 
-msgid "Study Variation is calculated as std. dev. <spam>&#215;</spam> %.2f"
-msgstr "調査変動は 標準偏差 <spam>&#215;</spam> %.2f として計算されます"
+msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %.2f"
+msgstr "調査変動は 標準偏差 <span>&#215;</span> %.2f として計算されます"
 
 msgid ""
 "Historical standard deviation is used to calculate some values for std. "
@@ -982,11 +1497,11 @@ msgstr "%% 工程変動の値は %% 調査変動の値と同じであるため�
 msgid "Two-way Analysis of Variance table without interaction"
 msgstr "交互作用なしの二元配置分散分析表"
 
-msgid "Study variation is calculated as std. dev. <spam>&#215;</spam> %i"
-msgstr "調査変動は 標準偏差 <spam>&#215;</spam> %i として計算されます"
+msgid "Study variation is calculated as std. dev. <span>&#215;</span> %i"
+msgstr "調査変動は 標準偏差 <span>&#215;</span> %i として計算されます"
 
-msgid "Study variation is calculated as std. dev. <spam>&#215;</spam> %.2f"
-msgstr "調査変動は 標準偏差 <spam>&#215;</spam> %.2f として計算されます"
+msgid "Study variation is calculated as std. dev. <span>&#215;</span> %.2f"
+msgstr "調査変動は 標準偏差 <span>&#215;</span> %.2f として計算されます"
 
 msgid "Components of variation"
 msgstr "変動成分"
@@ -1021,6 +1536,12 @@ msgstr "測定者 %1$s と測定者 %2$s の散布図"
 msgid "Matrix plot for operators"
 msgstr "測定者の行列プロット"
 
+msgid "Repeat"
+msgstr "繰り返し性"
+
+msgid "Reprod"
+msgstr "再現性"
+
 msgid "%% Study Variation"
 msgstr "%% 調査変動"
 
@@ -1031,12 +1552,21 @@ msgstr ""
 msgid "%.2f"
 msgstr "%.2f"
 
-msgid "Gauge r&R - nested"
-msgstr "ゲージR&R - 入れ子型"
+msgid ""
+"At least 2 operators are required. The operator variable has only one level."
+msgstr ""
+"少なくとも2人の測定者が必要です。測定者の変数には水準が1つしかありません。"
 
 msgid ""
 "Unbalanced design. Some parts have more repeated measurements than others."
 msgstr "均衡していない計画です。部品によって繰り返し測定の回数が異なります。"
+
+msgid "Unbalanced design. Some operators measured more parts than others."
+msgstr ""
+"均衡していない計画です。ほかの測定者より多くの部品を測定した測定者がいます。"
+
+msgid "Gauge r&R - nested"
+msgstr "ゲージR&R - 入れ子型"
 
 msgid "Gauge r&R (non-replicable) report"
 msgstr "ゲージR&R(繰り返しのない測定)レポート"
@@ -1077,9 +1607,25 @@ msgstr "部品 × 測定者ごとの測定値"
 msgid "Operator %s"
 msgstr "測定者 %s"
 
+msgid "At least one complete pair of measurements is required."
+msgstr "欠けのない測定値の対が、少なくとも1つ必要です。"
+
+msgid "Test-retest requires exactly two measurement columns."
+msgstr "テスト・再テストには、測定値の列がちょうど2つ必要です。"
+
+msgid "Each part must occupy one row with two measurements."
+msgstr "各部品は、2つの測定値をもつ1行で表す必要があります。"
+
 msgid ""
-"Design is not balanced: not all parts were measured the same number of times."
-msgstr "計画が均衡していません。すべての部品が同じ回数だけ測定されていません。"
+"Test-retest requires exactly two observed measurement sets or operators."
+msgstr ""
+"テスト・再テストには、観測された測定の組または測定者がちょうど2つ必要です。"
+
+msgid "Each part must have only one reading in each measurement set."
+msgstr "各部品は、それぞれの測定の組で読み取り値を1つだけもつ必要があります。"
+
+msgid "Each part must have a reading in both measurement sets."
+msgstr "各部品は、両方の測定の組で読み取り値をもつ必要があります。"
 
 msgid "Scatterplot operators vs parts"
 msgstr "測定者と部品の散布図"
@@ -1089,6 +1635,13 @@ msgstr "範囲法による範囲管理図"
 
 msgid "Range chart by part"
 msgstr "部品別の範囲管理図"
+
+msgid ""
+"Enter a process std. dev. or a tolerance greater than zero to draw the "
+"traffic light chart."
+msgstr ""
+"信号灯チャートを描くには、工程の標準偏差または公差に0より大きい値を入力してく"
+"ださい。"
 
 msgid "Run chart of parts"
 msgstr "部品の推移図"
@@ -1114,11 +1667,19 @@ msgstr "工程の標準偏差"
 msgid "%%GRR of process std. dev."
 msgstr "%%GRR (工程の標準偏差に対して)"
 
+msgid ""
+"Enter a process standard deviation greater than zero to calculate its "
+"percentage."
+msgstr "割合を計算するには、工程の標準偏差に0より大きい値を入力してください。"
+
 msgid "Tolerance"
 msgstr "公差"
 
 msgid "%%GRR of tolerance"
 msgstr "%%GRR (公差に対して)"
+
+msgid "Enter a tolerance greater than zero to calculate its percentage."
+msgstr "割合を計算するには、公差に0より大きい値を入力してください。"
 
 msgid "Scatterplot of 1st measurement vs 2nd measurement"
 msgstr "1回目と2回目の測定値の散布図"
@@ -1220,6 +1781,9 @@ msgstr "%s に有効な測定値がありません。"
 msgid "Ref."
 msgstr "参照"
 
+msgid "Observation"
+msgstr "観測値"
+
 msgid ""
 "The stage variable must have at least two levels to define training and test "
 "phases."
@@ -1259,12 +1823,6 @@ msgstr ""
 "各標本のホテリングの T² 統計量を、上側・下側の管理限界とあわせて表示します。"
 "限界を超える点は管理外れです。"
 
-msgid "UCL = %s"
-msgstr "UCL = %s"
-
-msgid "LCL = %s"
-msgstr "LCL = %s"
-
 msgid "Hotelling T²"
 msgstr "ホテリングの T²"
 
@@ -1282,9 +1840,6 @@ msgid ""
 "variables, observations, confidence level, control limits, and the "
 "determinant of the covariance matrix."
 msgstr "変数の数・観測数・信頼水準を含む、ホテリングの T² 管理図の要約です。"
-
-msgid "Removed %i observation(s) with missing values."
-msgstr "欠測値のある %i 件の観測値を除きました。"
 
 msgid "Phase"
 msgstr "フェーズ"
@@ -1406,9 +1961,6 @@ msgstr "AIC"
 msgid "Detection Plot"
 msgstr "検出プロット"
 
-msgid "log(%s)"
-msgstr "log(%s)"
-
 msgid ""
 "The detection plot failed with the following error message:\n"
 "%s"
@@ -1428,6 +1980,11 @@ msgstr "水平の漸近線"
 msgid "Vertical asymptotes"
 msgstr "垂直の漸近線"
 
+msgid ""
+"X-coordinates are on the natural-log scale, including entered values for "
+"vertical asymptotes."
+msgstr "x 座標は自然対数の尺度です。入力した垂直の漸近線の値も同様です。"
+
 msgid "Label"
 msgstr "ラベル"
 
@@ -1437,15 +1994,13 @@ msgstr "<b><em>警告</em></b>"
 msgid "Probability of detecting %s"
 msgstr "%s を検出する確率"
 
+msgid "log(%s)"
+msgstr "log(%s)"
+
 msgid "Subgroup size is >5, results may be biased. An s-chart is recommended."
 msgstr ""
 "群の大きさが5を超えています。結果に偏りが生じる可能性があります。s管理図を推"
 "奨します。"
-
-msgid ""
-"All zero values have been replaced with a value equal to one-half of the "
-"smallest data point."
-msgstr "0 の値はすべて、最小のデータ点の半分の値に置き換えられました。"
 
 msgid "Process Capability Report"
 msgstr "工程能力レポート"
@@ -1473,6 +2028,19 @@ msgstr "報告者: %s"
 msgid "Conclusion: %s"
 msgstr "結論: %s"
 
+msgid "Capability of the process"
+msgstr "工程の能力"
+
+msgid "Probability plot"
+msgstr "確率プロット"
+
+msgid "Process capability tables"
+msgstr "工程能力の表"
+
+#, fuzzy
+msgid "Some process capability estimates are unavailable"
+msgstr "工程能力の表"
+
 msgid "X-bar & %s control chart"
 msgstr "X-bar & %s 管理図"
 
@@ -1492,6 +2060,12 @@ msgstr ""
 
 msgid "X-mR control chart"
 msgstr "X-mR 管理図"
+
+msgid "Stage %1$s: %2$s"
+msgstr ""
+
+msgid "%1$s chart not shown. %2$s"
+msgstr "%1$s 管理図は表示していません。%2$s"
 
 msgid "Capability study"
 msgstr "能力調査"
@@ -1586,9 +2160,6 @@ msgstr "群内標準偏差は過去の値にもとづいています。"
 msgid "The mean is based on a historical value."
 msgstr "平均は過去の値にもとづいています。"
 
-msgid "Capability of the process"
-msgstr "工程の能力"
-
 msgid "No valid measurements detected."
 msgstr "有効な測定値が検出されませんでした。"
 
@@ -1647,14 +2218,14 @@ msgstr "ロジスティック分布"
 msgid "Log-logistic dist."
 msgstr "対数ロジスティック分布"
 
-msgid "Target = %g"
-msgstr "目標 = %g"
+msgid "Target = %s"
+msgstr "目標 = %s"
 
-msgid "LB = %g"
-msgstr "LB = %g"
+msgid "LB = %s"
+msgstr "LB = %s"
 
-msgid "UB = %g"
-msgstr "UB = %g"
+msgid "UB = %s"
+msgstr "UB = %s"
 
 msgid "Lognormal dist."
 msgstr "対数正規分布"
@@ -1692,6 +2263,11 @@ msgid ""
 msgstr ""
 "* と表示された統計量は、該当する規格限界が設定されていないか計算できないた"
 "め、計算されていません。"
+
+msgid ""
+"Confidence intervals for Cp and Cpk are not computed when a historical "
+"standard deviation is used."
+msgstr "過去の標準偏差を使う場合、Cp と Cpk の信頼区間は計算しません。"
 
 msgid "Process performance (total)"
 msgstr "工程パフォーマンス (全体)"
@@ -1757,6 +2333,9 @@ msgstr "形状 (%1$s)"
 msgid "Threshold"
 msgstr "しきい値"
 
+msgid "Distribution fit unavailable for stage %1$s: %2$s"
+msgstr ""
+
 msgid "Calculations based on %s distribution."
 msgstr "%s 分布にもとづく計算です。"
 
@@ -1781,18 +2360,15 @@ msgstr "対数標準偏差 (%1$s) は過去の値にもとづいています。"
 msgid "The threshold is based on a historical value."
 msgstr "しきい値は過去の値にもとづいています。"
 
-msgid "Probability table and plot"
-msgstr "確率の表とプロット"
-
-msgid "Probability plot"
-msgstr "確率プロット"
-
 msgid ""
 "Probability plot and table for %s distribution are not implemented in "
 "Quality Control module. Please use the Distributions module."
 msgstr ""
 "%s 分布についての確率プロットと表は、品質管理モジュールでは実装されていませ"
 "ん。別の分布を選んでください。"
+
+msgid "Probability table and plot"
+msgstr "確率の表とプロット"
 
 msgid ""
 "Need at least 2 measurements to calculate probability table/plot. %1$i "
@@ -1817,11 +2393,10 @@ msgid "AD"
 msgstr "AD"
 
 msgid ""
-"The Anderson-Darling statistic A<i>D</i> is calculated against the %1$s "
+"The Anderson-Darling statistic (AD) is calculated against the %1$s "
 "distribution."
 msgstr ""
-"アンダーソン・ダーリング統計量 A<i>D</i> は %1$s 分布に対して計算されていま"
-"す。"
+"アンダーソン・ダーリング統計量 (AD) は %1$s 分布に対して計算されています。"
 
 msgid ""
 "Red dotted lines in the probability plot below represent a 95%% confidence "
@@ -1953,15 +2528,6 @@ msgstr ""
 msgid "Variables Charts for Individuals"
 msgstr "個々の値の計量値管理図"
 
-msgid ""
-"Moving range length is larger than the number of observations\n"
-"                                                           in one of the "
-"stages."
-msgstr ""
-"移動範囲の長さが、いずれかのステージの観測数より\n"
-"                                                           大きくなっていま"
-"す。"
-
 msgid "Variables Chart for Individuals Report"
 msgstr "個々の値の計量値管理図レポート"
 
@@ -1996,6 +2562,50 @@ msgstr "X-bar & %1$s 管理図"
 msgid "Variables Chart for Subgroups Report"
 msgstr "群の計量値管理図レポート"
 
+msgid "Stage %s has no observations, so no control limits are shown for it."
+msgid_plural ""
+"Stages %s have no observations, so no control limits are shown for them."
+msgstr[0] "ステージ %s には観測値がないため、管理限界を表示しません。"
+
+msgid ""
+"%1$s cannot be analysed: after leaving out its runs with a missing value, "
+"the factor %2$s has fewer than 2 levels left."
+msgid_plural ""
+"%1$s cannot be analysed: after leaving out its runs with a missing value, "
+"the factors %2$s have fewer than 2 levels left."
+msgstr[0] ""
+"%1$s は分析できません: 値が欠測している実行を除くと、因子 %2$s の水準が2つ未"
+"満になります。"
+
+msgid ""
+"%1$d run with a missing value of a predictor, block or covariate was left "
+"out of the analysis of all responses."
+msgid_plural ""
+"%1$d runs with a missing value of a predictor, block or covariate were left "
+"out of the analysis of all responses."
+msgstr[0] ""
+"予測変数・ブロック・共変量の値が欠測している %1$d 件の実行を、すべての応答の"
+"分析から除きました。"
+
+msgid ""
+"%1$d run with a missing value of %2$s was left out of the analysis of this "
+"response."
+msgid_plural ""
+"%1$d runs with a missing value of %2$s were left out of the analysis of this "
+"response."
+msgstr[0] ""
+"%2$s の値が欠測している %1$d 件の実行を、この応答の分析から除きました。"
+
+msgid ""
+"The response optimizer cannot be used because the response %1$s could not be "
+"analysed, see its output."
+msgid_plural ""
+"The response optimizer cannot be used because the responses %1$s could not "
+"be analysed, see their output."
+msgstr[0] ""
+"応答 %1$s を分析できなかったため、応答の最適化を使えません。その出力を確認し"
+"てください。"
+
 msgid "The following covariate was considered but not included: %1$s."
 msgid_plural "The following covariates were considered but not included: %1$s."
 msgstr[0] "次の共変量は検討されましたが、含まれませんでした: %1$s。"
@@ -2009,3 +2619,106 @@ msgid_plural ""
 msgstr[0] ""
 "主効果 %1$s は、周辺性を保つために残されました(その2乗項がモデルに含まれてい"
 "るため)。"
+
+msgid ""
+"The Box-Cox transformation requires measurement + shift > 0, but %1$i "
+"measurement is smaller than or equal to -shift (%2$s). Increase the shift or "
+"use the Yeo-Johnson or Johnson transformation."
+msgid_plural ""
+"The Box-Cox transformation requires measurement + shift > 0, but %1$i "
+"measurements are smaller than or equal to -shift (%2$s). Increase the shift "
+"or use the Yeo-Johnson or Johnson transformation."
+msgstr[0] ""
+"Box-Cox 変換には 測定値 + shift > 0 が必要ですが、%1$i 件の測定値が -shift "
+"(%2$s) 以下です。shift を大きくするか、Yeo-Johnson 変換か Johnson 変換を使っ"
+"てください。"
+
+#~ msgid "Test 4: Increasing variation"
+#~ msgstr "検定4: ばらつきの増大"
+
+#~ msgid "Test 7: Slightly increasing variation"
+#~ msgstr "検定7: ばらつきのわずかな増大"
+
+#~ msgid ""
+#~ "Calculated with the continuous predictors in coded (−1/+1) units, so the "
+#~ "table is the same in coded and uncoded units."
+#~ msgstr ""
+#~ "連続予測変数をコード化した (−1/+1) 単位で計算しているため、この表はコード"
+#~ "化した単位でも非コード化の単位でも同じです。"
+
+#~ msgid ""
+#~ "Calculated in uncoded units: coding the predictors changes this model "
+#~ "(e.g., an interaction or squared term without its main effects)."
+#~ msgstr ""
+#~ "非コード化の単位で計算しています: 予測変数をコード化すると、このモデルが変"
+#~ "わるためです (例: 主効果を含まない交互作用項や2乗項)。"
+
+#~ msgid ""
+#~ "Type III sums of squares are unavailable for this model, because some of "
+#~ "its coefficients are aliased. Use Type I or Type II sums of squares."
+#~ msgstr ""
+#~ "このモデルでは係数の一部が交絡しているため、タイプIIIの平方和を使えませ"
+#~ "ん。タイプIかタイプIIの平方和を使ってください。"
+
+#~ msgid ""
+#~ "No factor setting with a composite desirability above 0 was found. The "
+#~ "optimizer starts from the design points and can miss acceptable settings "
+#~ "that lie between them."
+#~ msgstr ""
+#~ "総合的な望ましさが0を超える要因の設定は見つかりませんでした。最適化は計画"
+#~ "点から始めるため、計画点のあいだにある許容できる設定を見逃すことがありま"
+#~ "す。"
+
+#~ msgid ""
+#~ "One or more input parameters for continuous predictors are outside of the "
+#~ "design space. Extrapolation beyond the design space might not be valid."
+#~ msgstr ""
+#~ "連続予測変数の入力パラメータのうち、1つ以上が計画空間の外にあります。計画"
+#~ "空間の外への外挿は妥当でない可能性があります。"
+
+#~ msgid "VIF is not available when some coefficients are aliased."
+#~ msgstr "係数の一部が交絡している場合、VIF は使えません。"
+
+#~ msgid "Invalid reference and/or results were inserted."
+#~ msgstr "無効な基準または結果が入力されました。"
+
+#~ msgid ""
+#~ "All zero values have been replaced with a value equal to one-half of the "
+#~ "smallest data point."
+#~ msgstr "0 の値はすべて、最小のデータ点の半分の値に置き換えられました。"
+
+#~ msgid "Terms removed from Regression:"
+#~ msgstr "回帰から除かれた項:"
+
+#~ msgid "and from ANOVA:"
+#~ msgstr "および分散分析から:"
+
+#~ msgid "Terms removed from ANOVA:"
+#~ msgstr "分散分析から除かれた項:"
+
+#~ msgid "lower and upper bounds are"
+#~ msgstr "下限・上限は"
+
+#~ msgid "target is"
+#~ msgstr "目標値は"
+
+#~ msgid "The %s estimated from data."
+#~ msgstr "%s はデータから推定されました。"
+
+#~ msgid "Cohen's kappa correlations summary"
+#~ msgstr "コーエンのκの相関の要約"
+
+#~ msgid ""
+#~ "Design is not balanced: not all parts were measured the same number of "
+#~ "times."
+#~ msgstr ""
+#~ "計画が均衡していません。すべての部品が同じ回数だけ測定されていません。"
+
+#~ msgid ""
+#~ "Moving range length is larger than the number of observations\n"
+#~ "                                                           in one of the "
+#~ "stages."
+#~ msgstr ""
+#~ "移動範囲の長さが、いずれかのステージの観測数より\n"
+#~ "                                                           大きくなってい"
+#~ "ます。"

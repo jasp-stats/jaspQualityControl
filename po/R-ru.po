@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.17.2.1\n"
-"POT-Creation-Date: 2026-09-05 03:43\n"
+"POT-Creation-Date: 2026-11-28 03:40\n"
 "PO-Revision-Date: 2025-06-19 08:01+0000\n"
 "Last-Translator: Иван Рудаков <riv@polygene.ru>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/jasp/"
@@ -61,10 +61,33 @@ msgstr ""
 msgid "Exponentially weighted moving average chart"
 msgstr ""
 
-msgid "The number of Defectives/Defects is larger than the sample  size."
+msgid "Attributes Control Charts"
 msgstr ""
 
-msgid "Attributes Control Charts"
+msgid "Removed %i observation(s) with missing values."
+msgstr ""
+
+msgid "Note."
+msgstr ""
+
+msgid "No observations remain after removing rows with missing values."
+msgstr ""
+
+msgid ""
+"At least two consecutive samples with complete data are required to estimate "
+"moving ranges."
+msgstr ""
+
+msgid "Defective item and defect counts must be nonnegative integers."
+msgstr ""
+
+msgid "Sample sizes or exposures must be positive."
+msgstr ""
+
+msgid "Sample sizes for defective items must be positive integers."
+msgstr ""
+
+msgid "The number of defective items cannot exceed the sample size."
 msgstr ""
 
 msgid "p Chart"
@@ -127,6 +150,9 @@ msgstr ""
 msgid "D"
 msgstr ""
 
+msgid "Defects per unit"
+msgstr ""
+
 msgid "Moving Range"
 msgstr ""
 
@@ -142,16 +168,38 @@ msgstr ""
 msgid "Test 3: Trend"
 msgstr ""
 
-msgid "Test 4: Increasing variation"
+msgid "Test 5: Beyond 2 sigma, same side"
 msgstr ""
 
-msgid "Test 5: Reducing variation"
+msgid "Test 7: Reducing variation"
 msgstr ""
 
-msgid "Test 6: Bimodal distribution"
+msgid "Test 8: Bimodal distribution"
 msgstr ""
 
 msgid "Points where a test failed."
+msgstr ""
+
+msgid ""
+"Cannot estimate the standard deviation from moving ranges of length %1$s: "
+"the data have fewer than %1$s consecutive non-missing observations."
+msgstr ""
+
+msgid ""
+"Cannot estimate the standard deviation from moving ranges of length %1$s: "
+"stage '%2$s' has fewer than %1$s consecutive non-missing observations."
+msgstr ""
+
+msgid "%1$s (occurrence %2$d)"
+msgstr ""
+
+msgid "CL = %s"
+msgstr ""
+
+msgid "LCL = %s"
+msgstr ""
+
+msgid "UCL = %s"
 msgstr ""
 
 msgid "Test results for %1$s chart"
@@ -168,10 +216,10 @@ msgstr "Верхний"
 msgid "- lower"
 msgstr "Нижний"
 
-msgid "Test 7: Slightly increasing variation"
+msgid "Test 4: Oscillation"
 msgstr ""
 
-msgid "Test 8: Oscillation"
+msgid "Test 6: Beyond 1 sigma, same side"
 msgstr ""
 
 msgid "Test 9: Benneyan test"
@@ -211,13 +259,24 @@ msgstr ""
 msgid "Exponentially weighted moving average"
 msgstr ""
 
-msgid "LSL = %g"
+msgid "LSL = %s"
 msgstr ""
 
-msgid "Tar. = %g"
+msgid "Tar. = %s"
 msgstr ""
 
-msgid "USL = %g"
+msgid "USL = %s"
+msgstr ""
+
+msgid ""
+"The parameters could not be estimated. The %s distribution requires all "
+"measurements to be greater than zero. Consider a transformation that yields "
+"positive measurements."
+msgstr ""
+
+msgid ""
+"For capability estimates, consider the 3-parameter Weibull if a lower "
+"threshold is appropriate for the process."
 msgstr ""
 
 msgid ""
@@ -225,6 +284,16 @@ msgid ""
 "likely because the observed distribution of the data are very far away from "
 "the selected distribution, please try one that describes your data more "
 "closely."
+msgstr ""
+
+msgid ""
+"The parameters could not be estimated: the historical threshold (%1$s) must "
+"be smaller than the smallest observation (%2$s)."
+msgstr ""
+
+msgid ""
+"It can only equal the smallest observation with a historical shape of 1 "
+"(shifted exponential distribution)."
 msgstr ""
 
 msgid "Design of Experiments - Analysis"
@@ -245,34 +314,61 @@ msgid ""
 "dataset."
 msgstr ""
 
-msgid "Terms removed from Regression:"
+msgid "Model omits lower-order terms: %s. Add these terms to continue."
 msgstr ""
 
-msgid "and from ANOVA:"
+msgid ""
+"Removing aliased terms leaves missing lower-order terms: %s. Remove the "
+"higher-order terms that require them or revise the design."
 msgstr ""
 
-msgid "Terms removed from ANOVA:"
+msgid ""
+"This model is not supported in both display units. Check lower-order terms, "
+"aliasing and predictor scales."
+msgstr ""
+
+msgid "ANOVA tests use coded units."
+msgstr ""
+
+msgid "Aliases: %s."
 msgstr ""
 
 msgid "Response Optimizer Settings"
 msgstr ""
 
-msgid "lower and upper bounds and target are"
+msgid ""
+"Bounds and targets that are not set manually are the observed minimum or "
+"maximum of the response."
 msgstr ""
 
-msgid "lower and upper bounds are"
+msgid ""
+"The lower and upper bounds, and the targets of the goals maximize and "
+"minimize, are estimated from data."
 msgstr ""
 
-msgid "target is"
+msgid "The lower and upper bounds are estimated from data."
 msgstr ""
 
-msgid "The %s estimated from data."
+msgid "The targets of the goals maximize and minimize are estimated from data."
 msgstr ""
 
-msgid "Response Optimizer Solution"
+msgid "Response Optimizer: Best Solution Found"
 msgstr ""
 
 msgid "%s fit"
+msgstr ""
+
+msgid ""
+"Search bounds use each factor's observed range; combinations may lie outside "
+"the sampled design region."
+msgstr ""
+
+msgid "Some optimization runs failed; the best solution found is shown."
+msgstr ""
+
+msgid ""
+"No acceptable setting was found. Very narrow feasible regions may be missed "
+"by the numerical search."
 msgstr ""
 
 msgid "Optimization Plot"
@@ -313,11 +409,110 @@ msgid "Composite desirability"
 msgstr ""
 
 msgid ""
-"One or more input parameters for continuous predictors are outside of the "
-"design space.\n"
-"                           Extrapolation beyond the design space might not "
-"be valid."
+"One or more settings are outside the observed factor ranges. Predictions "
+"involve extrapolation."
 msgstr ""
+
+msgid "Predicted Responses (Manual Predictor Values)"
+msgstr ""
+
+msgid "Predicted Responses (Best Solution Found)"
+msgstr ""
+
+msgid "Response"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Standard error"
+msgstr "Стандартная ошибка"
+
+msgid "Lower"
+msgstr "Нижний"
+
+msgid "%s%% CI"
+msgstr ""
+
+msgid "Upper"
+msgstr "Верхний"
+
+msgid "%s%% PI"
+msgstr ""
+
+msgid "PI: prediction interval for a single new run."
+msgstr ""
+
+msgid ""
+"Intervals cannot be calculated when the model has no degrees of freedom for "
+"error."
+msgstr ""
+
+msgid ""
+"%1$s: predictions and optimization assume that the removed aliased terms "
+"(%2$s) have zero effects."
+msgstr ""
+
+msgid ""
+"Predictions are averaged over the blocks; the prediction interval excludes "
+"variation between blocks."
+msgstr ""
+
+msgid "Predictions are averaged over the blocks."
+msgstr ""
+
+msgid "Covariates are held at their mean."
+msgstr ""
+
+msgid ""
+"Some contrasts of the model are aliased, so the data cannot estimate the "
+"response at some settings (e.g., combinations of factor levels without "
+"runs). These settings are left out."
+msgstr ""
+
+msgid "Optimization did not converge. Check the response goals and bounds."
+msgstr ""
+
+msgid ""
+"The response optimizer cannot be used with this model: some contrasts are "
+"aliased, and it found no setting at which the data can estimate the response "
+"(e.g., when a factor is held constant within blocks, as the predictions are "
+"averaged over the blocks)."
+msgstr ""
+
+msgid ""
+"Not shown: the data cannot estimate the response at these settings, because "
+"some contrasts of the model are aliased (e.g., a combination of factor "
+"levels without runs)."
+msgstr ""
+
+msgid "%1$s: the lower bound (%2$s) is above the target (%3$s)."
+msgstr ""
+
+msgid "%1$s: the target (%2$s) is above the upper bound (%3$s)."
+msgstr ""
+
+msgid "%1$s: the lower bound (%2$s) is above the upper bound (%3$s)."
+msgstr ""
+
+msgid "%1$s: the target (%2$s) is outside the bounds (%3$s to %4$s)."
+msgstr ""
+
+msgid ""
+"The target of %1$s is outside its observed range (%2$s to %3$s), so "
+"predictions beyond that range have desirability 0. Set the bounds manually "
+"to allow them."
+msgstr ""
+
+msgid "the intercept"
+msgstr ""
+
+msgid "Lack of fit"
+msgstr ""
+
+#, fuzzy
+msgid "Pure error"
+msgstr "Стандартное отклонение"
 
 msgid "Model Summary"
 msgstr "Сводка по Модели"
@@ -328,7 +523,26 @@ msgstr ""
 msgid "Predictive %s"
 msgstr ""
 
-msgid "The following aliased terms were removed: %s."
+msgid "%1$s (aliased with %2$s)"
+msgstr ""
+
+msgid ""
+"The following aliased terms were removed; their effects are assumed to be "
+"zero: %s."
+msgstr ""
+
+msgid "The following terms are aliased and were not estimated: %s."
+msgstr ""
+
+msgid ""
+"Some contrasts of the following terms are aliased and were not estimated: %s."
+msgstr ""
+
+msgid ""
+"Each of these factors has a level that only occurs in the same runs as a "
+"level of another of these factors (e.g., center points entered as a factor "
+"level): %s. To estimate one effect per factor, enter these factors as "
+"continuous predictors."
 msgstr ""
 
 msgid "Analysis of Variance"
@@ -346,6 +560,16 @@ msgstr "df"
 msgid "Mean square"
 msgstr ""
 
+msgid ""
+"Type I (sequential) sums of squares, whatever type is selected: the model "
+"has no degrees of freedom for error, so there are no F-tests."
+msgstr ""
+
+msgid ""
+"Type II sums of squares instead of the selected Type III: Type III sums of "
+"squares are not available when some coefficients are aliased."
+msgstr ""
+
 msgid "Type I sums of squares."
 msgstr ""
 
@@ -353,6 +577,24 @@ msgid "Type II sums of squares."
 msgstr ""
 
 msgid "Type III sums of squares."
+msgstr ""
+
+msgid "Center-point curvature is not modeled automatically."
+msgstr ""
+
+msgid "Pure error assumes that omitted predictors (%s) have no effect."
+msgstr ""
+
+msgid "Factor Coding"
+msgstr ""
+
+msgid "Factor"
+msgstr ""
+
+msgid "Low (−1)"
+msgstr ""
+
+msgid "High (+1)"
 msgstr ""
 
 msgid "Coded"
@@ -373,11 +615,50 @@ msgstr ""
 msgid "Effect"
 msgstr "Эффект"
 
+msgid "%s%% CI for effect"
+msgstr ""
+
 msgid "Coefficient"
 msgstr ""
 
-msgid "Standard error"
-msgstr "Стандартная ошибка"
+msgid "%s%% CI for coefficient"
+msgstr ""
+
+msgid ""
+"Effect = 2 × coefficient: the change in the response when a term goes from "
+"its −1 to its +1 setting."
+msgstr ""
+
+msgid ""
+"Effect = 2 × coefficient with continuous predictors in coded (−1/+1) units. "
+"For discrete predictors the sign follows the level shown in the Discrete "
+"Predictor Levels table, which has contrast +1; the other level has contrast "
+"−1."
+msgstr ""
+
+msgid ""
+"Not shown for squared terms, discrete predictors with more than two levels, "
+"blocks, and covariates."
+msgstr ""
+
+msgid "SE, t and p refer to the uncoded coefficients."
+msgstr ""
+
+msgid "Levels without runs are left out of the model: %s."
+msgstr ""
+
+msgid ""
+"Confidence intervals cannot be calculated: the model has no degrees of "
+"freedom for error."
+msgstr ""
+
+msgid ""
+"Effects are not shown: coding the continuous predictors changes this model "
+"(e.g., an interaction or squared term without its main effects)."
+msgstr ""
+
+msgid "VIF is calculated without the aliased coefficients."
+msgstr ""
 
 msgid "Discrete Predictor Levels"
 msgstr ""
@@ -391,6 +672,25 @@ msgstr ""
 msgid "Regression equation in %s Units"
 msgstr ""
 
+msgid ""
+"Not shown: some contrasts of the model are aliased, so the coefficients of "
+"the equation are not unique (see the coefficients table)."
+msgstr ""
+
+msgid ""
+"Some contrasts of the model are aliased. Values left empty depend on which "
+"aliased contrasts are left out (e.g., on the order of the factor levels), so "
+"they are not shown."
+msgstr ""
+
+msgid ""
+"No effects to plot: some contrasts of the model are aliased, so no effect "
+"has a unique estimate."
+msgstr ""
+
+msgid "There are no effects to plot."
+msgstr ""
+
 msgid "Stepwise results"
 msgstr ""
 
@@ -400,13 +700,51 @@ msgstr ""
 msgid "Formula"
 msgstr ""
 
-msgid "Pareto Chart of Standardized Effects"
+msgid ""
+"AIC selection in coded units. Tests and intervals do not account for model "
+"selection."
+msgstr ""
+
+msgid ""
+"The model is saturated (no error degrees of freedom) and its effects are not "
+"available in uncoded units, because coding changes the model."
+msgstr ""
+
+msgid ""
+"The model is saturated (no error degrees of freedom). Lenth's method for "
+"assessing its effects applies to two-level factorial terms only, but the "
+"model has squared terms or terms of discrete factors with more than two "
+"levels."
+msgstr ""
+
+msgid ""
+"Lenth's method requires orthogonal two-level effects with equal precision."
+msgstr ""
+
+msgid ""
+"The model is saturated (no error degrees of freedom) and Lenth's pseudo "
+"standard error of its effects is zero, so the effects cannot be assessed."
+msgstr ""
+
+msgid "Pareto Chart of Standardized Effects (α = .05)"
+msgstr ""
+
+msgid "Pareto Chart of Effects (Lenth screening, α = .05)"
+msgstr ""
+
+msgid "ME = %s"
 msgstr ""
 
 msgid "Standardized Effect"
 msgstr ""
 
-msgid "Normal Plot of Standardized Effects"
+msgid "Normal Plot of Standardized Effects (α = .05)"
+msgstr ""
+
+msgid "Normal Plot of Effects (Lenth screening, α = .05)"
+msgstr ""
+
+msgid "Percent"
 msgstr ""
 
 msgid "Significant"
@@ -469,6 +807,22 @@ msgid ""
 "selection."
 msgstr ""
 
+msgid ""
+"Could not plot: some contrasts of the model are aliased, so the data cannot "
+"estimate the predicted response over this plot (averaged over the levels of "
+"the discrete predictors)."
+msgstr ""
+
+msgid ""
+"Continuous predictors that are not on the axes of a plot are held at their "
+"mean (see \"Slice at\" in the plot)."
+msgstr ""
+
+msgid ""
+"The prediction is averaged over the levels of the discrete factors and "
+"blocks (%s)."
+msgstr ""
+
 msgid "The analysis failed with the following error message: %s"
 msgstr ""
 
@@ -508,6 +862,9 @@ msgstr "Значение"
 msgid "Please select a row in the design table."
 msgstr ""
 
+msgid "This design uses the legacy block assignment."
+msgstr ""
+
 msgid "Cannote create designs with more than 100000 total runs."
 msgstr ""
 
@@ -518,6 +875,9 @@ msgid "The design is not exported until 'Export design' is checked."
 msgstr ""
 
 msgid "The design is exported as '%1$s'."
+msgstr ""
+
+msgid "Blocks = %s"
 msgstr ""
 
 msgid ""
@@ -548,6 +908,14 @@ msgid ""
 "are: %3$s."
 msgstr ""
 
+msgid "Factor codes in worksheet order: %s."
+msgstr ""
+
+msgid ""
+"No aliasing among main effects and 2-factor interactions, except for the 2-"
+"factor interactions confounded with blocks."
+msgstr ""
+
 msgid "No aliasing among main effects and 2-factor interactions."
 msgstr ""
 
@@ -557,13 +925,25 @@ msgstr ""
 msgid "Factorial Design"
 msgstr ""
 
+msgid "%s (design)"
+msgstr ""
+
 msgid "Run Order"
 msgstr "Порядок Выполнения"
 
 msgid "Standard Order"
 msgstr ""
 
+msgid "Block"
+msgstr ""
+
+msgid "Replication"
+msgstr ""
+
 msgid "Hard-to-change factors: %1$s"
+msgstr ""
+
+msgid "Run order randomized with seed %1$s."
 msgstr ""
 
 msgid "Continuous factors"
@@ -617,7 +997,7 @@ msgstr ""
 msgid "Appraiser"
 msgstr ""
 
-msgid "Cohen's kappa correlations summary"
+msgid "Correlations between appraisers' ratings"
 msgstr ""
 
 msgid ""
@@ -636,6 +1016,11 @@ msgstr ""
 msgid "Between appraisers"
 msgstr ""
 
+msgid ""
+"Averaged over trials; trial k is the k-th row of an appraiser and part in "
+"the data."
+msgstr ""
+
 msgid "Each appraiser vs standard"
 msgstr ""
 
@@ -648,19 +1033,7 @@ msgstr ""
 msgid "Matched"
 msgstr ""
 
-msgid "Percent"
-msgstr ""
-
-msgid "Lower"
-msgstr "Нижний"
-
 msgid "Confidence interval of 95%%"
-msgstr ""
-
-msgid "Upper"
-msgstr "Верхний"
-
-msgid "Invalid reference and/or results were inserted."
 msgstr ""
 
 msgid "Invalid values (NA) found in appraiser %s."
@@ -682,6 +1055,16 @@ msgid "False alarm rate"
 msgstr ""
 
 msgid ""
+"The miss rate and false alarm rate need exactly two categories in the "
+"results and the standard."
+msgstr ""
+
+msgid ""
+"The results and the standard must have the same categories to calculate miss "
+"and false alarm rates."
+msgstr ""
+
+msgid ""
 "Acceptable: x >= 90%% (effectiveness), x =< 2%% (miss rate), x =< 5%% (false "
 "alarm rate)"
 msgstr ""
@@ -696,16 +1079,55 @@ msgid ""
 "alarm rate)"
 msgstr ""
 
+msgid ""
+"Accept (good) category: %1$s. Miss rate: percentage of ratings of parts with "
+"standard %2$s that are %1$s. False alarm rate: percentage of ratings of "
+"parts with standard %1$s that are %2$s."
+msgstr ""
+
 msgid "More than one measurement per operator required."
 msgstr ""
 
-msgid "Kendall's tau is only available for numeric measurements."
+msgid ""
+"Each appraiser must rate each part, and each part the same number of times."
+msgstr ""
+
+msgid "Each appraiser must have exactly one row per part."
+msgstr ""
+
+msgid "Each part must have a single reference value."
+msgstr ""
+
+msgid ""
+"Kendall's tau is only available for numeric or ordinal measurements, with "
+"the same order of the levels in every column."
+msgstr ""
+
+msgid ""
+"Kendall's tau is only available for a numeric standard or an ordinal "
+"standard with the same order of the levels as the ratings."
 msgstr ""
 
 msgid "Kendall's tau is only available for non-binary measurements."
 msgstr ""
 
 msgid "Operator"
+msgstr ""
+
+msgid ""
+"Between appraisers: Kendall's tau-b over all combinations of the two "
+"appraisers' ratings of each part."
+msgstr ""
+
+msgid ""
+"Appraiser vs standard: Kendall's tau-b of each trial with the standard, "
+"averaged over trials."
+msgstr ""
+
+msgid "Order of the ordinal levels: %s."
+msgstr ""
+
+msgid "Agreement counts and totals must have compatible lengths."
 msgstr ""
 
 msgid "%g (unacceptable)"
@@ -791,6 +1213,12 @@ msgid ""
 msgstr ""
 
 msgid "t-test not possible. No variance detected in Part(s) %s."
+msgstr ""
+
+msgid "Linearity requires at least 2 different reference values."
+msgstr ""
+
+msgid "The linearity slope could not be estimated from the reference values."
 msgstr ""
 
 msgid "Bias = %1$.2f %2$s %3$.2f * Reference value"
@@ -933,10 +1361,10 @@ msgstr ""
 msgid "Number of distinct categories = %i"
 msgstr ""
 
-msgid "Study Variation is calculated as std. dev. <spam>&#215;</spam> %i"
+msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %i"
 msgstr ""
 
-msgid "Study Variation is calculated as std. dev. <spam>&#215;</spam> %.2f"
+msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %.2f"
 msgstr ""
 
 msgid ""
@@ -952,10 +1380,10 @@ msgstr ""
 msgid "Two-way Analysis of Variance table without interaction"
 msgstr ""
 
-msgid "Study variation is calculated as std. dev. <spam>&#215;</spam> %i"
+msgid "Study variation is calculated as std. dev. <span>&#215;</span> %i"
 msgstr ""
 
-msgid "Study variation is calculated as std. dev. <spam>&#215;</spam> %.2f"
+msgid "Study variation is calculated as std. dev. <span>&#215;</span> %.2f"
 msgstr ""
 
 msgid "Components of variation"
@@ -991,6 +1419,12 @@ msgstr ""
 msgid "Matrix plot for operators"
 msgstr ""
 
+msgid "Repeat"
+msgstr ""
+
+msgid "Reprod"
+msgstr ""
+
 msgid "%% Study Variation"
 msgstr ""
 
@@ -1000,11 +1434,18 @@ msgstr ""
 msgid "%.2f"
 msgstr ""
 
-msgid "Gauge r&R - nested"
+msgid ""
+"At least 2 operators are required. The operator variable has only one level."
 msgstr ""
 
 msgid ""
 "Unbalanced design. Some parts have more repeated measurements than others."
+msgstr ""
+
+msgid "Unbalanced design. Some operators measured more parts than others."
+msgstr ""
+
+msgid "Gauge r&R - nested"
 msgstr ""
 
 msgid "Gauge r&R (non-replicable) report"
@@ -1046,8 +1487,23 @@ msgstr ""
 msgid "Operator %s"
 msgstr ""
 
+msgid "At least one complete pair of measurements is required."
+msgstr ""
+
+msgid "Test-retest requires exactly two measurement columns."
+msgstr ""
+
+msgid "Each part must occupy one row with two measurements."
+msgstr ""
+
 msgid ""
-"Design is not balanced: not all parts were measured the same number of times."
+"Test-retest requires exactly two observed measurement sets or operators."
+msgstr ""
+
+msgid "Each part must have only one reading in each measurement set."
+msgstr ""
+
+msgid "Each part must have a reading in both measurement sets."
 msgstr ""
 
 msgid "Scatterplot operators vs parts"
@@ -1057,6 +1513,11 @@ msgid "Range method range chart"
 msgstr ""
 
 msgid "Range chart by part"
+msgstr ""
+
+msgid ""
+"Enter a process std. dev. or a tolerance greater than zero to draw the "
+"traffic light chart."
 msgstr ""
 
 msgid "Run chart of parts"
@@ -1084,10 +1545,18 @@ msgstr "Стандартное отклонение"
 msgid "%%GRR of process std. dev."
 msgstr ""
 
+msgid ""
+"Enter a process standard deviation greater than zero to calculate its "
+"percentage."
+msgstr ""
+
 msgid "Tolerance"
 msgstr ""
 
 msgid "%%GRR of tolerance"
+msgstr ""
+
+msgid "Enter a tolerance greater than zero to calculate its percentage."
 msgstr ""
 
 msgid "Scatterplot of 1st measurement vs 2nd measurement"
@@ -1189,6 +1658,9 @@ msgstr ""
 msgid "Ref."
 msgstr ""
 
+msgid "Observation"
+msgstr ""
+
 msgid ""
 "The stage variable must have at least two levels to define training and test "
 "phases."
@@ -1220,12 +1692,6 @@ msgid ""
 "control limits. Points exceeding the UCL are flagged as out of control."
 msgstr ""
 
-msgid "UCL = %s"
-msgstr ""
-
-msgid "LCL = %s"
-msgstr ""
-
 msgid "Hotelling T²"
 msgstr ""
 
@@ -1242,9 +1708,6 @@ msgid ""
 "Summary of the Hotelling T² control chart, including the number of "
 "variables, observations, confidence level, control limits, and the "
 "determinant of the covariance matrix."
-msgstr ""
-
-msgid "Removed %i observation(s) with missing values."
 msgstr ""
 
 msgid "Phase"
@@ -1358,9 +1821,6 @@ msgstr ""
 msgid "Detection Plot"
 msgstr ""
 
-msgid "log(%s)"
-msgstr ""
-
 msgid ""
 "The detection plot failed with the following error message:\n"
 "%s"
@@ -1378,6 +1838,11 @@ msgstr ""
 msgid "Vertical asymptotes"
 msgstr ""
 
+msgid ""
+"X-coordinates are on the natural-log scale, including entered values for "
+"vertical asymptotes."
+msgstr ""
+
 msgid "Label"
 msgstr "Метка"
 
@@ -1387,12 +1852,10 @@ msgstr ""
 msgid "Probability of detecting %s"
 msgstr ""
 
-msgid "Subgroup size is >5, results may be biased. An s-chart is recommended."
+msgid "log(%s)"
 msgstr ""
 
-msgid ""
-"All zero values have been replaced with a value equal to one-half of the "
-"smallest data point."
+msgid "Subgroup size is >5, results may be biased. An s-chart is recommended."
 msgstr ""
 
 msgid "Process Capability Report"
@@ -1420,6 +1883,18 @@ msgstr ""
 msgid "Conclusion: %s"
 msgstr ""
 
+msgid "Capability of the process"
+msgstr ""
+
+msgid "Probability plot"
+msgstr ""
+
+msgid "Process capability tables"
+msgstr ""
+
+msgid "Some process capability estimates are unavailable"
+msgstr ""
+
 msgid "X-bar & %s control chart"
 msgstr ""
 
@@ -1434,6 +1909,12 @@ msgid ""
 msgstr ""
 
 msgid "X-mR control chart"
+msgstr ""
+
+msgid "Stage %1$s: %2$s"
+msgstr ""
+
+msgid "%1$s chart not shown. %2$s"
 msgstr ""
 
 msgid "Capability study"
@@ -1526,9 +2007,6 @@ msgstr ""
 msgid "The mean is based on a historical value."
 msgstr ""
 
-msgid "Capability of the process"
-msgstr ""
-
 msgid "No valid measurements detected."
 msgstr ""
 
@@ -1579,13 +2057,13 @@ msgstr ""
 msgid "Log-logistic dist."
 msgstr ""
 
-msgid "Target = %g"
+msgid "Target = %s"
 msgstr ""
 
-msgid "LB = %g"
+msgid "LB = %s"
 msgstr ""
 
-msgid "UB = %g"
+msgid "UB = %s"
 msgstr ""
 
 msgid "Lognormal dist."
@@ -1621,6 +2099,11 @@ msgstr ""
 msgid ""
 "Statistics displayed as * were not calculated because the relevant "
 "specification limit is not set or set as boundary."
+msgstr ""
+
+msgid ""
+"Confidence intervals for Cp and Cpk are not computed when a historical "
+"standard deviation is used."
 msgstr ""
 
 msgid "Process performance (total)"
@@ -1685,6 +2168,9 @@ msgstr ""
 msgid "Threshold"
 msgstr ""
 
+msgid "Distribution fit unavailable for stage %1$s: %2$s"
+msgstr ""
+
 msgid "Calculations based on %s distribution."
 msgstr ""
 
@@ -1709,15 +2195,12 @@ msgstr ""
 msgid "The threshold is based on a historical value."
 msgstr ""
 
-msgid "Probability table and plot"
-msgstr ""
-
-msgid "Probability plot"
-msgstr ""
-
 msgid ""
 "Probability plot and table for %s distribution are not implemented in "
 "Quality Control module. Please use the Distributions module."
+msgstr ""
+
+msgid "Probability table and plot"
 msgstr ""
 
 msgid ""
@@ -1741,7 +2224,7 @@ msgid "AD"
 msgstr ""
 
 msgid ""
-"The Anderson-Darling statistic A<i>D</i> is calculated against the %1$s "
+"The Anderson-Darling statistic (AD) is calculated against the %1$s "
 "distribution."
 msgstr ""
 
@@ -1856,12 +2339,6 @@ msgstr ""
 msgid "Variables Charts for Individuals"
 msgstr ""
 
-msgid ""
-"Moving range length is larger than the number of observations\n"
-"                                                           in one of the "
-"stages."
-msgstr ""
-
 msgid "Variables Chart for Individuals Report"
 msgstr ""
 
@@ -1893,6 +2370,53 @@ msgstr ""
 msgid "Variables Chart for Subgroups Report"
 msgstr ""
 
+msgid "Stage %s has no observations, so no control limits are shown for it."
+msgid_plural ""
+"Stages %s have no observations, so no control limits are shown for them."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid ""
+"%1$s cannot be analysed: after leaving out its runs with a missing value, "
+"the factor %2$s has fewer than 2 levels left."
+msgid_plural ""
+"%1$s cannot be analysed: after leaving out its runs with a missing value, "
+"the factors %2$s have fewer than 2 levels left."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid ""
+"%1$d run with a missing value of a predictor, block or covariate was left "
+"out of the analysis of all responses."
+msgid_plural ""
+"%1$d runs with a missing value of a predictor, block or covariate were left "
+"out of the analysis of all responses."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid ""
+"%1$d run with a missing value of %2$s was left out of the analysis of this "
+"response."
+msgid_plural ""
+"%1$d runs with a missing value of %2$s were left out of the analysis of this "
+"response."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid ""
+"The response optimizer cannot be used because the response %1$s could not be "
+"analysed, see its output."
+msgid_plural ""
+"The response optimizer cannot be used because the responses %1$s could not "
+"be analysed, see their output."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "The following covariate was considered but not included: %1$s."
 msgid_plural "The following covariates were considered but not included: %1$s."
 msgstr[0] ""
@@ -1905,6 +2429,18 @@ msgid ""
 msgid_plural ""
 "The main effects %1$s were retained to respect marginality (their squared "
 "terms are in the model)."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid ""
+"The Box-Cox transformation requires measurement + shift > 0, but %1$i "
+"measurement is smaller than or equal to -shift (%2$s). Increase the shift or "
+"use the Yeo-Johnson or Johnson transformation."
+msgid_plural ""
+"The Box-Cox transformation requires measurement + shift > 0, but %1$i "
+"measurements are smaller than or equal to -shift (%2$s). Increase the shift "
+"or use the Yeo-Johnson or Johnson transformation."
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""

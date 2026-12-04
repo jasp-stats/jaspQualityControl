@@ -27,7 +27,7 @@ Form
 
 	infoBottom: 							"## " + qsTr("Data transformation") + "\n"
 		+ "- **" + qsTr("None") + "**: " + qsTr("the data is analysed as is.") + "\n"
-		+ "- **" + qsTr("Box-Cox") + "**: " + qsTr("the data is transformed using the equation $y = (x+\\text{shift})^\\lambda$ if $\\lambda \\neq 0$, otherwise $y = \\ln(x + \\text{shift})$.") + "\n"
+		+ "- **" + qsTr("Box-Cox") + "**: " + qsTr("the data is transformed using the equation $y = (x+\\text{shift})^\\lambda$ if $\\lambda > 0$, $y = -(x+\\text{shift})^\\lambda$ if $\\lambda < 0$ (the sign keeps the order of the data and specification limits), otherwise $y = \\ln(x + \\text{shift})$. All measurements must satisfy $x + \\text{shift} > 0$; otherwise the analysis stops (increase the shift or use the Yeo-Johnson or Johnson transformation).") + "\n"
 		+ "- **" + qsTr("Box-Cox (auto)") + "**: " + qsTr("the data is transformed using the Box-Cox transformation, but with the $\\lambda$ parameter automatically estimated using the specified method (see 'Method').") + "\n"
 		+ "- **" + qsTr("Continuity adjustment") + "**: " + qsTr("if enabled, the Box-Cox transform includes the adjustment term $y = \\frac{(x+\\text{shift})^\\lambda-1}{\\lambda}$.") + "\n"
 		+ "- **" + qsTr("Yeo-Johnson") + "**: " + qsTr("the data is transformed using the Yeo-Johnson transform as described in Yeo & Johnson (2000) [2]. It can be used for unbounded data.") + "\n"
@@ -39,6 +39,9 @@ Form
 		+ "3. Chou, Y. M., Polansky, A. M., & Mason, R. L. (1998). Transforming non-normal data to normality in statistical process control. Journal of Quality Technology, 30(2), 133-141.\n"
 		+ "\n---\n## " + qsTr("R Packages") + "\n"
 		+ "- ggplot2\n- qcc\n- jaspGraphs\n- ggrepel\n- FAdist\n- goftest\n- fitdistrplus\n- tidyr\n- tibble\n- EnvStats\n- weibullness\n"
+
+	// Bool, so dependent defaults re-evaluate only when it flips, not on every subgroup size edit
+	property bool	individualObservations:	dataFormat.currentValue == "longFormat" && subgroupSizeType.value == "manual" && manualSubgroupSizeValue.value == 1
 
 	DropDown
 	{
@@ -95,9 +98,9 @@ Form
 			id:									stagesLongFormat
 			name:								"stagesLongFormat"
 			title:								qsTr("Stages")
+			info:									qsTr("Column that assigns a stage to each subgroup. A new stage starts each time the stage value changes from one row to the next, so a recurring value (e.g., A, B, A) forms separate stages, plotted in row order and each with its own limits and estimates.") + " " + qsTr("Moving ranges do not span a stage change.") + " " + qsTr("The first stage is the baseline for reported changes.") + " " + qsTr("Only the first specified stage of each subgroup is considered.")
 			singleVariable:						true
 			allowedColumns:						["nominal"]
-			info:								qsTr("A column that splits the analysis into multiple stages by assigning a stage to each subgroup. Only the first specified stage of each subgroup is considered.")
 		}
 	}
 
@@ -135,9 +138,9 @@ Form
 			id:									stagesWideFormat
 			name:								"stagesWideFormat"
 			title:								qsTr("Stages")
+			info:									qsTr("Column that assigns a stage to each subgroup. A new stage starts each time the stage value changes from one row to the next, so a recurring value (e.g., A, B, A) forms separate stages, plotted in row order and each with its own limits and estimates.") + " " + qsTr("Moving ranges do not span a stage change.") + " " + qsTr("The first stage is the baseline for reported changes.") + " " + qsTr("Only one stage per subgroup is possible.")
 			singleVariable:						true
 			allowedColumns:						["nominal"]
-			info:								qsTr("A column that splits the analysis into multiple stages by assigning a stage to each subgroup row. Only one stage per subgroup is possible.")
 		}
 	}
 
@@ -276,7 +279,7 @@ Form
 				{
 					name:		"dataTransformationMethod"
 					label:		qsTr("Type")
-					info:		qsTr("Method for selecting the best lambda value. 'Log-Lik' maximises the normal likelihood of the transformed variable. 'SD' minimises the sums of squares of the power-transformed variable. 'Average moving range' minimises the estimate of variability based on the average moving range of the power-transformed variable. 'Log-Lik' and 'SD' are appropriate for grouped data, 'Average moving range' is appropriate for individuals data.")
+					info:		qsTr("Method for selecting the best lambda value. 'Log-Lik' maximises the normal likelihood of the transformed variable. 'SD' minimises the sums of squares of the power-transformed variable. 'Average moving range' minimises the estimate of variability based on the average moving range of the power-transformed variable. 'Log-Lik' and 'SD' are appropriate for grouped data: they use the variation within subgroups (with subgroup size 1, the overall variation). 'Average moving range' is appropriate for individuals data.")
 					values:
 					[
 						{label: qsTr("Log. Lik"),					value: "loglik"},
@@ -364,7 +367,7 @@ Form
 							name: 					"nonNormalDistribution"
 							id: 					nonNormalDistribution
 							label:					qsTr("Specify a distribution")
-							info:					qsTr("The non-normal distribution used to model the data.")
+							info:					qsTr("The non-normal distribution used to model the data. The two-parameter Weibull, log-normal, gamma and log-logistic fits require positive measurements. If a measurement is zero or negative, consider the 3-parameter Weibull for capability estimates when a lower threshold is appropriate for the process. To keep the selected distribution, you can use Transform data to select a suitable transformation that yields positive measurements. The probability table and plot use their own selected distribution and the same measurements after any selected transformation.")
 							values:
 							[
 								{label: qsTr("Weibull"),					value: "weibull"},
@@ -660,7 +663,7 @@ Form
 					{
 						name: "processCapabilityTableZBench"
 						label: qsTr("Z.bench (ST) / Z.bench (LT)")
-						info:  qsTr("Short-term and long-term sigma level computed from the total expected defect probability across both specification limits (based on the within and overall standard deviation, respectively), i.e., the standard normal quantile of one minus that probability. It equals Z (ST) / Z (LT) only for one-sided tolerances; for two-sided tolerances it is smaller because both tails contribute.")
+						info:  qsTr("Sigma level based on total defect probability across both specification limits, as opposed to Z (ST)/Z (LT) which equal 3·Cpk/3·Ppk (distance to the nearest bound).") + " " + qsTr("Z.bench (ST) uses the within and Z.bench (LT) the overall standard deviation; it is the standard normal quantile of one minus the total defect probability. It equals Z (ST) / Z (LT) only for one-sided tolerances; for two-sided tolerances it is smaller because both tails contribute.")
 					}
 
 				}
@@ -692,25 +695,18 @@ Form
 						name: 					"controlChartType"
 						id: 					controlChartType
 						label: 					""
-						values: dataFormat.currentValue == "longFormat" && subgroupSizeType.value == "manual" &&manualSubgroupSizeValue.value == 1 ?
+						values: individualObservations ?
 						[
 							{ label: qsTr("X-bar & R control chart"),			value: "xBarR"},
 							{ label: qsTr("X-bar & s control chart"),			value: "xBarS"},
 							{ label: qsTr("X-mR control chart"),				value: "xmr"}
-						] : dataFormat.currentValue == "longFormat" ?
-						[
-							{ label: qsTr("X-bar & R control chart"),			value: "xBarR"},
-							{ label: qsTr("X-bar & s control chart"),			value: "xBarS"},
-							{ label: qsTr("X-bar & mR control chart"),			value: "xBarMR"}
 						] :
 						[
 							{ label: qsTr("X-bar & R control chart"),			value: "xBarR"},
 							{ label: qsTr("X-bar & s control chart"),			value: "xBarS"},
 							{ label: qsTr("X-bar & mR control chart"),			value: "xBarMR"}
 						]
-						indexDefaultValue: 
-						(dataFormat.currentValue == "wideFormat" || (dataFormat.currentValue == "longFormat" && manualSubgroupSizeValue.value > 1)) ? 1 :
-						(dataFormat.currentValue == "longFormat" && subgroupSizeType.value == "manual" &&  manualSubgroupSizeValue.value == 1) ? 2 : 1
+						indexDefaultValue:		individualObservations ? 2 : 1 // alias of currentIndex: must not re-evaluate on other edits
 					}
 				
 
@@ -1089,8 +1085,7 @@ Form
 						{ label: qsTr(" > 1"),		value: "largerThanOne"},
 						{ label: qsTr("= 1"),		value: "equalOne"}
 					]
-						indexDefaultValue:
-						(dataFormat.currentValue == "longFormat" && manualSubgroupSizeValue.value == 1) ? 1 : 0
+						indexDefaultValue:		individualObservations ? 1 : 0
 				}
 
 				DropDown

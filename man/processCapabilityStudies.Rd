@@ -98,16 +98,16 @@ processCapabilityStudies(
   rule2Value = 7,
   rule3 = TRUE,
   rule3Value = 7,
-  rule4 = TRUE,
-  rule4Value = 2,
+  rule4 = FALSE,
+  rule4Value = 14,
   rule5 = TRUE,
-  rule5Value = 15,
-  rule6 = TRUE,
-  rule6Value = 8,
-  rule7 = FALSE,
-  rule7Value = 4,
-  rule8 = FALSE,
-  rule8Value = 14,
+  rule5Value = 2,
+  rule6 = FALSE,
+  rule6Value = 4,
+  rule7 = TRUE,
+  rule7Value = 15,
+  rule8 = TRUE,
+  rule8Value = 8,
   stagesLongFormat = list(types = list(), value = ""),
   stagesWideFormat = list(types = list(), value = ""),
   subgroup = list(types = list(), value = ""),
@@ -121,12 +121,20 @@ processCapabilityStudies(
   upperSpecificationLimitValue = 1,
   xBarMovingRangeLength = 2,
   xmrChartMovingRangeLength = 2,
-  xmrChartSpecificationLimits = FALSE
+  xmrChartSpecificationLimits = FALSE,
+  ...
 )
 }
 \arguments{
 \item{processCapabilityTableZBench, }{Sigma level based on total defect probability across both specification limits, as opposed to Z (ST)/Z (LT) which equal 3·Cpk/3·Ppk (distance to the nearest bound).
 Defaults to \code{FALSE}.}
+
+\item{stagesLongFormat, }{Column that assigns a stage to each subgroup. A new stage starts each time the stage value changes from one row to the next, so a recurring value (e.g., A, B, A) forms separate stages, plotted in row order and each with its own limits and estimates.}
+
+\item{stagesWideFormat, }{Column that assigns a stage to each subgroup. A new stage starts each time the stage value changes from one row to the next, so a recurring value (e.g., A, B, A) forms separate stages, plotted in row order and each with its own limits and estimates.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
 Process Capability Study

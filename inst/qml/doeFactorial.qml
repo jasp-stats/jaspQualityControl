@@ -449,7 +449,9 @@ Form
 		IntegerField { name: "selectedRow"; label: qsTr("debug selected row"); defaultValue: selectedDesign2.rowSelected; negativeValues: true; visible: false }
 		IntegerField { name: "selectedCol"; label: qsTr("debug selected col"); defaultValue: selectedDesign2.colSelected; negativeValues: true; visible: false }
 		CheckBox { name: "showAliasStructure"; label: qsTr("Alias structure"); enabled: factorialTypeDefault.checked; info: qsTr("Check to display the alias structure of the generated design. Only available for two-level factorial designs with the default generator.")}
-		SetSeed{ info: qsTr("Set a seed to reproduce a certain random order.") }
+		SetSeed{ info: qsTr("Set a seed to reproduce a certain random order. Without it, a seed is drawn when the analysis is created and saved with it, so the run order stays the same when the file is reopened. The seed used is shown below the design table.") }
+		// Seed drawn once when the form is created; stored in the options (and the .jasp file) so the run order survives reopening
+		IntegerField { name: "randomSeed"; defaultValue: Math.floor(Math.random() * 999999) + 1; min: 1; max: 999999; visible: false }
 
 	}
 
@@ -463,15 +465,18 @@ Form
 			{
 				id: 									blocks
 				name:									"blocks"
-				enabled:								!factorialTypeSplit.checked & !generalFullFactorial.checked
+				enabled:								factorialTypeDefault.checked
 				label:									qsTr("Blocks")
-				info:									qsTr("Select the number of blocks in the design. Not available for split-plot and general full factorial designs.")
+				info:									qsTr("Select the number of blocks. The legacy choices give the block assignment of earlier JASP versions, in which blocks can be confounded with 2-factor interactions that could be kept clear; analyses saved with those versions keep it. In R syntax, use %1 for the current assignment and %2 for the legacy assignment.").arg("\"higherOrder2\", \"higherOrder4\", \"higherOrder8\"").arg("\"2\", \"4\", \"8\"")
 				indexDefaultValue:						0
 				values: [
 						{ label: qsTr("1"), value: "1"},
-						{ label: qsTr("2"), value: "2"},
-						{ label: qsTr("4"), value: "4"},
-						{ label: qsTr("8"), value: "8"}
+						{ label: qsTr("2"), value: "higherOrder2"},
+						{ label: qsTr("4"), value: "higherOrder4"},
+						{ label: qsTr("8"), value: "higherOrder8"},
+						{ label: qsTr("2 (legacy assignment)"), value: "2"},
+						{ label: qsTr("4 (legacy assignment)"), value: "4"},
+						{ label: qsTr("8 (legacy assignment)"), value: "8"}
 						]
 			}
 

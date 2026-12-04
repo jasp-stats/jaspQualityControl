@@ -24,6 +24,7 @@ doeFactorial(
   numberOfCategorical = 3,
   plotHeight = 320,
   plotWidth = 480,
+  randomSeed = 492787,
   replications = 1,
   runOrder = "runOrderRandom",
   seed = 1,
@@ -33,14 +34,15 @@ doeFactorial(
     0))),
   selectedRow = -1,
   setSeed = FALSE,
-  showAliasStructure = FALSE
+  showAliasStructure = FALSE,
+  ...
 )
 }
 \arguments{
 \item{actualExporter, }{Check to save the selected design to the specified file.
 Defaults to \code{FALSE}.}
 
-\item{blocks, }{Select the number of blocks in the design. Not available for split-plot and general full factorial designs.}
+\item{blocks, }{Select the number of blocks. The legacy choices give the block assignment of earlier JASP versions, in which blocks can be confounded with 2-factor interactions that could be kept clear; analyses saved with those versions keep it. In R syntax, use "higherOrder2", "higherOrder4", "higherOrder8" for the current assignment and "2", "4", "8" for the legacy assignment.}
 
 \item{categoricalNoLevels, }{Set the maximum number of levels for the factors in the design. Only applicable for general full factorial designs, else factors always have two levels. If a factor has fewer levels than the maximum number of levels in the design, leave the remaining level cells empty or add a space.}
 
@@ -82,6 +84,9 @@ Defaults to \code{TRUE}.}
 
 \item{showAliasStructure, }{Check to display the alias structure of the generated design. Only available for two-level factorial designs with the default generator.
 Defaults to \code{FALSE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
 A factorial design is an experimental setup used to study the effects of multiple factors by varying them simultaneously. Each factor is tested at different levels and in different combinations with other factors. This design allows for the examination of both the main effects of each factor and the interactions between factors. It provides a systematic approach to understanding how different variables influence the outcome.

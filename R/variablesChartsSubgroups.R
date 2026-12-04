@@ -48,8 +48,7 @@ variablesChartsSubgroupsInternal <- function(jaspResults, dataset, options) {
   if (!ready) {
     plot <- createJaspPlot(title = gettext("Control charts"), width = 700, height = 400)
     jaspResults[["plot"]] <- plot
-    plot$dependOn(c("report", "chartType", "measurementLongFormat", "variables", "stagesWideFormat", "stagesLongFormat",
-                    "subgroup", "subgroupSizeType", "measurementsWideFormat", "dataFormat", "groupingVariableMethod"))
+    plot$dependOn(.variablesChartsSubgroupsDependencies("notReadyPlot"))
     return()
   }
 
@@ -63,6 +62,8 @@ variablesChartsSubgroupsInternal <- function(jaspResults, dataset, options) {
   }
   if (!wideFormat && !identical(subgroupVariable, "")) # empty strings should also be treated as NA
     dataset[,subgroupVariable][dataset[[subgroupVariable]] == ""] <- NA
+  if (wideFormat || options[["subgroupSizeType"]] == "manual")
+    dataset <- .qcRemoveTrailingEmptyRows(dataset, measurements, labelColumns = if (wideFormat) factorVariables else stages)
 
   # error handling
   .hasErrors(dataset, type = c('infinity'),
@@ -72,14 +73,18 @@ variablesChartsSubgroupsInternal <- function(jaspResults, dataset, options) {
   plotNotes <- ""
   if (!identical(stages, "")) {
     if ((!wideFormat && options[["subgroupSizeType"]] == "manual" &&
-         any(lapply(split(dataset[[stages]], ceiling(seq_along(dataset[[stages]])/options[["manualSubgroupSizeValue"]])), FUN = function(x)length(unique(x))) > 1)) ||
+         any(lapply(split(dataset[[stages]], ceiling(seq_along(dataset[[stages]])/options[["manualSubgroupSizeValue"]])), FUN = function(x)length(unique(na.omit(x)))) > 1)) ||
         (!wideFormat && options[["subgroupSizeType"]] == "groupingVariable" &&
          any(table(dplyr::count(dataset, dplyr::across(dplyr::all_of(c(stages, subgroupVariable))))[[subgroupVariable]]) > 1))) {
       plotNotes <- paste0(plotNotes, gettext("One or more subgroups are assigned to more than one stage, only first stage is considered.<br>"))
     }
     if (anyNA(dataset[[stages]])) {
       nDroppedStageRows <- sum(is.na(dataset[[stages]]))
-      dataset <- dataset[!is.na(dataset[[stages]]),]
+      if (!wideFormat && options[["subgroupSizeType"]] == "manual") {
+        dataset <- .removeObservationsWithoutStageManualSubgroups(dataset, measurements, stages, options[["manualSubgroupSizeValue"]])
+      } else {
+        dataset <- dataset[!is.na(dataset[[stages]]),]
+      }
       removalType <- if (wideFormat) "subgroup(s)" else "observation(s)"
       plotNotes <- paste0(plotNotes, gettextf("Removed %1$i %2$s that were not assigned to any stage.<br>", nDroppedStageRows, removalType))
     }
@@ -115,8 +120,7 @@ variablesChartsSubgroupsInternal <- function(jaspResults, dataset, options) {
     plot <- createJaspPlot(title = gettext("Control charts"), width = 700, height = 400)
     plot$setError(gettext("All subgroups are of size 1. Variables charts for subgroups cannot be calculated. Use variables charts for individuals."))
     jaspResults[["plot"]] <- plot
-    plot$dependOn(c("report", "chartType", "measurementLongFormat", "variables", "subgroup", "stagesWideFormat", "stagesLongFormat",
-                    "subgroupSizeType", "groupingVariableMethod"))
+    plot$dependOn(.variablesChartsSubgroupsDependencies("subgroupSizeOnePlot"))
     return()
   }
 
@@ -130,12 +134,7 @@ variablesChartsSubgroupsInternal <- function(jaspResults, dataset, options) {
 
     if (is.null(jaspResults[["controlCharts"]])) {
       jaspResults[["controlCharts"]] <- createJaspContainer(position = 1)
-      jaspResults[["controlCharts"]]$dependOn(c("chartType", "variables", "warningLimits", "knownParameters", "knownParametersMean", "manualTicks", 'nTicks',
-                                                "knownParametersSd", "manualSubgroupSizeValue", "dataFormat", "subgroup", "measurementLongFormat",
-                                                "report", "reportTitle", "reportMeasurementName", "reportMiscellaneous","reportReportedBy","reportDate", "reportSubtitle",
-                                                "reportChartName", "subgroupSizeUnequal", "axisLabels", "stagesWideFormat", "stagesLongFormat",
-                                                "subgroupSizeType", "fixedSubgroupSizeValue", "xBarAndSUnbiasingConstant", "controlLimitsNumberOfSigmas",
-                                                "groupingVariableMethod", .getDependenciesControlChartRules()))
+      jaspResults[["controlCharts"]]$dependOn(.variablesChartsSubgroupsDependencies("controlCharts"))
       secondPlotType <- ifelse(options[["chartType"]] == "xBarAndR", "R", "s")
       jaspResults[["controlCharts"]][["plot"]] <- createJaspPlot(title =  gettextf("X-bar & %1$s control chart", secondPlotType), width = 1200, height = 500)
       jaspResults[["controlCharts"]][["plot"]]$info <- if (secondPlotType == "R") gettext("Plots the process mean (X-bar) and process range (R) over time.") else gettext("Plots the process mean (X-bar) and process standard deviation (s) over time.")
@@ -167,6 +166,9 @@ variablesChartsSubgroupsInternal <- function(jaspResults, dataset, options) {
                                    xAxisLabels = axisLabels, tableLabels = axisLabels, xAxisTitle = xAxisTitle, clLabelSize = clLabelSize,
                                    unbiasingConstantUsed = options[["xBarAndSUnbiasingConstant"]])
       jaspResults[["controlCharts"]][["plot"]]$plotObject <- jaspGraphs::ggMatrixPlot(plotList = list(secondChart$plotObject, xBarChart$plotObject), layout = matrix(2:1, 2), removeXYlabels= "x")
+      emptyStagesNote <- .controlChartEmptyStagesNote(xBarChart$controlChartData$emptyStages)
+      if (length(emptyStagesNote) > 0)
+        plotNotes <- paste0(plotNotes, if (!identical(plotNotes, "") && !endsWith(plotNotes, "<br>")) "<br>", emptyStagesNote)
       if (!identical(plotNotes, ""))
         jaspResults[["controlCharts"]][["plotNote"]] <- createJaspHtml(paste0("<i>Note.</i> ", plotNotes))
 
@@ -180,16 +182,7 @@ variablesChartsSubgroupsInternal <- function(jaspResults, dataset, options) {
         jaspResults[["NelsonTables"]] <- NULL
         reportPlot <- createJaspPlot(title = gettext("Variables Chart for Subgroups Report"), width = 1250, height = 1000)
         jaspResults[["report"]] <- reportPlot
-        jaspResults[["report"]]$dependOn(c("chartType", "variables", "warningLimits", "knownParameters", "knownParametersMean", "manualTicks", 'nTicks',
-                                           "knownParametersSd", "manualSubgroupSizeValue", "dataFormat", "subgroup", "measurementLongFormat",
-                                           "subgroupSizeUnequal", "axisLabels", "stagesWideFormat", "stagesLongFormat",
-                                           "subgroupSizeType", "fixedSubgroupSizeValue", "xBarAndSUnbiasingConstant", "controlLimitsNumberOfSigmas",
-                                           "groupingVariableMethod", "report", "reportMetaData", "reportTitle", "reportTitleText",
-                                           "reportChartName", "reportChartNameText", "reportSubtitle", "reportSubtitleText",
-                                           "reportMeasurementName", "reportMeasurementNameText", "reportFootnote",
-                                           "reportFootnoteText", "reportLocation", "reportLocationText", "reportDate",
-                                           "reportDateText", "reportPerformedBy", "reportPerformedByText", "reportPrintDate",
-                                           "reportPrintDateText", .getDependenciesControlChartRules()))
+        jaspResults[["report"]]$dependOn(.variablesChartsSubgroupsDependencies("report"))
 
         # Plot meta data
         if (options[["reportTitle"]] ) {
@@ -219,4 +212,26 @@ variablesChartsSubgroupsInternal <- function(jaspResults, dataset, options) {
       }
     }
   }
+}
+
+.variablesChartsSubgroupsDependencies <- function(element = c("notReadyPlot", "subgroupSizeOnePlot", "controlCharts", "report")) {
+  element <- match.arg(element)
+  # options that determine the data, the subgroups and the stages
+  dataDependencies <- c("dataFormat", "measurementsWideFormat", "measurementLongFormat", "subgroup", "stagesWideFormat",
+                        "stagesLongFormat", "subgroupSizeType", "manualSubgroupSizeValue", "groupingVariableMethod")
+  chartDependencies <- c(dataDependencies, "chartType", "warningLimits", "knownParameters", "knownParametersMean",
+                         "knownParametersSd", "subgroupSizeUnequal", "fixedSubgroupSizeValue",
+                         "axisLabels", "xBarAndSUnbiasingConstant", "controlLimitsNumberOfSigmas",
+                         .getDependenciesControlChartRules())
+  switch(element,
+         notReadyPlot        = ,
+         subgroupSizeOnePlot = c("report", "chartType", dataDependencies),
+         controlCharts       = c(chartDependencies, "report", "reportTitle", "reportMeasurementName", "reportDate",
+                                 "reportSubtitle", "reportChartName"),
+         report              = c(chartDependencies, "report", "reportMetaData", "reportTitle", "reportTitleText",
+                                 "reportChartName", "reportChartNameText", "reportSubtitle", "reportSubtitleText",
+                                 "reportMeasurementName", "reportMeasurementNameText", "reportFootnote",
+                                 "reportFootnoteText", "reportLocation", "reportLocationText", "reportDate",
+                                 "reportDateText", "reportPerformedBy", "reportPerformedByText", "reportPrintDate",
+                                 "reportPrintDateText"))
 }

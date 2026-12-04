@@ -58,8 +58,8 @@ Form
 			title:								qsTr("Results")
 			id:									measurementLongFormat
 			singleVariable:						true
-			allowedColumns:						["nominal"]
-			info:								qsTr("The ratings made by the operators.")
+			allowedColumns:						["ordinal", "nominal"]
+			info:								qsTr("The ratings made by the operators (nominal or ordinal columns).")
 		}
 
 		AssignedVariablesList
@@ -85,8 +85,8 @@ Form
 			name:								"standardLongFormat"
 			title:								qsTr("Standard")
 			singleVariable:						true
-			allowedColumns:						["nominal"]
-			info:								qsTr("The ratings by the known standard (optional).")
+			allowedColumns:						["ordinal", "nominal"]
+			info:								qsTr("The ratings by the known standard (optional; nominal or ordinal column).")
 		}
 	}
 
@@ -105,8 +105,8 @@ Form
 			name:								"measurementsWideFormat"
 			title:								qsTr("Results")
 			id:									measurementsWideFormat
-			allowedColumns:						["nominal"]
-			info:								qsTr("The ratings made by the operators (one column per repeated rating).")
+			allowedColumns:						["ordinal", "nominal"]
+			info:								qsTr("The ratings made by the operators, one column per repeated rating (nominal or ordinal columns).")
 		}
 
 		AssignedVariablesList
@@ -132,8 +132,8 @@ Form
 			name:								"standardWideFormat"
 			title:								qsTr("Standard")
 			singleVariable:						true
-			allowedColumns:						["nominal"]
-			info:								qsTr("The ratings by the known standard (optional).")
+			allowedColumns:						["ordinal", "nominal"]
+			info:								qsTr("The ratings by the known standard (optional; nominal or ordinal column).")
 		}
 
 	}
@@ -153,7 +153,28 @@ Form
 				label: 							qsTr("Positive reference:")
 				id:								positiveReference
 				enabled:						!kendallsTau.checked
-				info:							qsTr("The positive reference category used for the rating classifications (for example \"Yes\", \"fit\", \"Good\").")
+				info:							qsTr("The rating category treated as positive in the kappa studies, as it is written in the results (for example, \"Yes\", \"Go\", \"Good\").")
+			}
+
+			RadioButtonGroup
+			{
+				name:							"positiveReferenceCategory"
+				title:							qsTr("Positive reference is the")
+				enabled:						!kendallsTau.checked && positiveReference.value != ""
+				info:							qsTr("Whether the positive reference is the accept (good) or the reject (defect) category. The miss rate (bad part accepted) and false alarm rate (good part rejected) of the study effectiveness summary are computed relative to the accept category.") + " " + qsTr("The kappas and the effectiveness do not depend on this choice.")
+
+				RadioButton
+				{
+					value:						"accept"
+					label:						qsTr("Accept (good) category")
+					checked:					true
+				}
+
+				RadioButton
+				{
+					value:						"reject"
+					label:						qsTr("Reject (defect) category")
+				}
 			}
 
 			CheckBox
@@ -189,7 +210,7 @@ Form
 			name: 								"kendallsTau"
 			label: 								qsTr("Kendall's tau")
 			id:									kendallsTau
-			info:								qsTr("Compute Kendall's tau correlations between the operators and their ratings.")
+			info:								qsTr("Compute Kendall's tau-b between the operators and, if a standard is given, between each operator and the standard. Requires numeric or ordinal ratings with more than two distinct values. Ordinal ratings in text (e.g. poor < fair < good) are ranked by the order of their labels in the data, shown below the table; in the \"Across rows\" format the trial columns must have their labels in the same order. A standard in text must be ordinal, with its labels in the same order as text ratings.")
 		}
 	}
 }
