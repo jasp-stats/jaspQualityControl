@@ -30,9 +30,48 @@ msaTestRetest(
 )
 }
 \arguments{
+\item{dataFormat, }{Layout of the measurement data: all observations in one column ("Single column") or spread across rows with a subgroup index ("Across rows"). The paired range method requires exactly two measurement sets. In across-rows format, select two measurement columns and use one row per unique part; rows with a missing value are excluded. In single-column format, use exactly two operator/repetition levels, with one reading for every part at each level; the first level is plotted as the 1st measurement. Rows with missing values are excluded, and a part left without a reading in both levels produces an error, as do duplicate readings and extra levels.}
+
+\item{manualProcessSd, }{Specify the historical process standard deviation.
+Defaults to \code{FALSE}.}
+
+\item{measurementLongFormat, }{The observations/data collected from the process.}
+
+\item{measurementsWideFormat, }{The measurement columns (repeated observations of each part).}
+
+\item{operator, }{The operators of the measurement system (or repetition index).}
+
+\item{partLongFormat, }{The parts of the measurement system.}
+
+\item{partWideFormat, }{The parts of the measurement system.}
+
+\item{rChart, }{Plot the range chart by part.
+Defaults to \code{FALSE}.}
+
+\item{repeatabilityAndReproducibilityTable, }{Output the short gauge study table.
+Defaults to \code{TRUE}.}
+
+\item{runChartPart, }{Plot the measurement values against the parts.
+Defaults to \code{FALSE}.}
+
+\item{scatterPlotMeasurement, }{Plot a scatter plot of the measurements.
+Defaults to \code{TRUE}.}
+
+\item{scatterPlotMeasurementAllValues, }{Display all measurement values on the scatter plot.
+Defaults to \code{FALSE}.}
+
+\item{scatterPlotMeasurementFitLine, }{Fit a regression line to the scatter plot.
+Defaults to \code{TRUE}.}
+
+\item{tolerance, }{Include a tolerance (specification) value in the analysis.
+Defaults to \code{FALSE}.}
+
+\item{trafficLightChart, }{Plot the traffic light graph: GRR as a percentage of each selected positive reference (process standard deviation or tolerance), one panel each.
+Defaults to \code{FALSE}.}
+
 \item{...}{options that are not an argument of this function: the options of an older version of the
 analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
-Test-retest (Range method)
+The Test-retest (range method) study approximates an overall picture of the measurement system's variability. It does not separate the variability into its repeatability and reproducibility components.
 }

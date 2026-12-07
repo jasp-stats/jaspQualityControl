@@ -19,8 +19,38 @@
 
 #' Type 1 Instrument Capability Study
 #'
+#' A Type 1 Instrument Capability Study (Type 1 Gauge) is performed before a Gauge r&R study to assess the capability of a measurement instrument using bias and repeatability. A single part with a known reference value is measured repeatedly by one operator.
+#'
+#' @param biasTable, Display the basic statistics and capability tables.
+#'    Defaults to \code{TRUE}.
+#' @param histogram, Display a histogram of the measurements (bias).
+#'    Defaults to \code{FALSE}.
+#' @param histogramBinBoundaryDirection, Whether the histogram bin intervals are left-open or right-open.
+#' @param histogramBinWidthType, Method used to determine the histogram bin width.
+#' @param histogramManualNumberOfBins, Number of bins to use when the bin width type is set to Manual.
+#' @param histogramMeanCi, Show a confidence interval for the mean; set its width below.
+#'    Defaults to \code{TRUE}.
+#' @param histogramMeanLine, Show the mean value of the measurements on the histogram.
+#'    Defaults to \code{TRUE}.
+#' @param histogramReferenceValueLine, Show the reference value on the histogram.
+#'    Defaults to \code{TRUE}.
+#' @param measurement, The observations/data collected from the process. Repeated measurements of a single reference part.
+#' @param percentToleranceForCg, Percentage of the tolerance used to compute the capability index Cg.
+#' @param referenceValue, The known reference (master) value of the measured part.
+#' @param runChart, Display the run chart of the measurements across observations.
+#'    Defaults to \code{TRUE}.
+#' @param runChartIndividualMeasurementDots, Show the individual measurement values as dots on the run chart.
+#'    Defaults to \code{TRUE}.
+#' @param runChartToleranceLimitLines, Show the boundaries of the reference interval (tolerance limits) on the run chart.
+#'    Defaults to \code{TRUE}.
+#' @param studyVarianceMultiplier, Number of standard deviations used to express the instrument (study) variation.
+#' @param tTest, Display the one-sample t-test table for the observed bias against zero.
+#'    Defaults to \code{TRUE}.
+#' @param tTestCiLevel, Width of the confidence interval for the bias.
+#' @param toleranceRange, The width of the tolerance (specification) range of the process.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 msaType1Gauge <- function(
           data = NULL,
           version = "1",

@@ -19,8 +19,24 @@
 
 #' Type 4 Linearity Study
 #'
+#' A Type 4 Linearity Study (Gauge Linearity and Bias) investigates the linearity (accuracy across the expected range of measurements) and bias (agreement between measurements and reference values) of a measurement system.
+#'
+#' @param biasTable, Output the gauge bias table.
+#'    Defaults to \code{TRUE}.
+#' @param linearityAndBiasPlot, Plot the linear relationship between the bias and the reference values.
+#'    Defaults to \code{TRUE}.
+#' @param linearityTable, Output the regression model and gauge linearity tables.
+#'    Defaults to \code{TRUE}.
+#' @param manualProcessVariation, Manually specify the process variation (number of standard deviations, by default 6) used to compute the bias.
+#'    Defaults to \code{FALSE}.
+#' @param measurement, The observations/data collected from the process.
+#' @param part, The parts of the measurement system.
+#' @param percentProcessVariationPlot, Plot the percentage of gauge bias and linearity relative to the process variation.
+#'    Defaults to \code{FALSE}.
+#' @param standard, The reference (standard) values.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 msaGaugeLinearity <- function(
           data = NULL,
           version = "1",

@@ -342,9 +342,13 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
 
   if (standards != "") {
     tableWithin <- createJaspTable(title = gettext("Within appraisers"))
+    tableWithin$info <- gettextf("The agreement between the inspected items and operators, with a 95%% confidence interval.")
     tableBetween <- createJaspTable(title = gettext("Between appraisers"))
+    tableBetween$info <- gettextf("The agreement between the different operators, with a 95%% confidence interval.")
     tableEachVsStandard <- createJaspTable(title = gettext("Each appraiser vs standard"))
+    tableEachVsStandard$info <- gettextf("The agreement between the known standard and the inspected items per operator, with a 95%% confidence interval.")
     tableAllVsStandard <- createJaspTable(title = gettext("All appraisers vs standard"))
+    tableAllVsStandard$info <- gettextf("The agreement between all operators and the known standard, with a 95%% confidence interval.")
 
 
     allTables <- list(tableWithin, tableBetween, tableEachVsStandard, tableAllVsStandard)
@@ -413,6 +417,7 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
         tableWithin$setError(gettext("More than 1 measurement per operator required."))
       }else{
         tableDecisions <- createJaspTable(title = gettext("Study effectiveness summary"))
+        tableDecisions$info <- gettext("The effectiveness, miss rate, and false alarm rate per operator, with an acceptance evaluation. Miss rate: percentage of ratings of bad parts (standard = reject category) rated as the accept category (bad part accepted). False alarm rate: percentage of ratings of good parts (standard = accept category) rated as the reject category (good part rejected). A footnote names the accept category used.")
         tableDecisions$addColumnInfo(name = "Appraiser", title = gettext("Appraiser"), type = "string")
         tableDecisions$addColumnInfo(name = "Effectiveness", title = gettext("Effectiveness"), type = "string")
         tableDecisions$addColumnInfo(name = "Miss", title = gettext("Miss rate"), type = "string")
@@ -501,6 +506,7 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
 
       if (length(measurements) > 1) {
         plotWithin <- createJaspPlot(title = "Within Appraisers", width = 500, height = 500)
+        plotWithin$info <- gettext("The agreement percentages within appraisers and their confidence intervals.")
 
         withinDataframe <- data.frame(x = appraiserVector, y = percentWithin)
 
@@ -519,6 +525,7 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
       }
 
       plotVs <- createJaspPlot(title = "Each Appraiser vs Standard", width = 500, height = 500)
+      plotVs$info <- gettext("The agreement percentages of each appraiser versus the standard and their confidence intervals.")
 
       vsDataframe <- data.frame(x = appraiserVector, y = percentEachVsStandard)
 
@@ -539,7 +546,9 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
 
   } else{
     tableWithin <- createJaspTable(title = gettext("Within appraisers"))
+    tableWithin$info <- gettextf("The agreement between the inspected items and operators, with a 95%% confidence interval.")
     tableBetween <- createJaspTable(title = gettext("Between appraisers"))
+    tableBetween$info <- gettextf("The agreement between the different operators, with a 95%% confidence interval.")
 
 
     allTables <- list(tableWithin, tableBetween)
@@ -616,6 +625,7 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
 
       if (length(measurements) > 1) {
         plotWithin <- createJaspPlot(title = "Within Appraisers", width = 500, height = 500)
+        plotWithin$info <- gettext("The agreement percentages within appraisers and their confidence intervals.")
 
         withinDataframe <- data.frame(x = appraiserVector, y = percentWithin)
 
@@ -770,6 +780,7 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
   operatorVector <- as.character(unique(dataset[[operators]]))
 
   table <- createJaspTable(title = gettext("Kendall's tau"))
+  table$info <- gettext("Kendall's tau-b between each pair of operators and, if a standard is given, between each operator and the standard. With more than one trial, operator vs standard is the tau-b of each trial with the standard, averaged over trials (in the \"Single column\" format, an operator's k-th rating of a part, in data order, is trial k); between two operators, tau-b is computed over all combinations of the two operators' ratings of the same part, so it does not depend on the order of the trials.")
 
   table$dependOn(c("kendallsTau", "measurementsWideFormat", "measurementLongFormat", "partWideFormat", "partLongFormat",
                    "operatorWideFormat", "operatorLongFormat", "standardLongFormat", "standardWideFormat"))

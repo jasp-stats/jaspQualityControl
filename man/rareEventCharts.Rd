@@ -59,11 +59,77 @@ rareEventCharts(
 )
 }
 \arguments{
-\item{stage, }{Column that assigns a stage to each subgroup. A new stage starts each time the stage value changes from one row to the next, so a recurring value (e.g., A, B, A) forms separate stages, plotted in row order and each with its own limits and estimates.}
+\item{dataType, }{Whether the variable contains the timepoint at which each event occurred or the interval between events.
+\itemize{
+\item \code{"dataTypeDates"}: The data specify a timepoint at which each event took place.
+\item \code{"dataTypeInterval"}: The data specify the time or number of opportunities between events.
+}}
+
+\item{dataTypeDatesFormatDate, }{The date format in the data, where D = day, M = month, Y = year (e.g. DMY = 30/12/2024). The separator symbol does not matter.}
+
+\item{dataTypeDatesFormatTime, }{The time format in the data, where H = hour, M = minute, S = second (e.g. HMS = 01:02:03). Ip and IMp refer to integer hours with am/pm (e.g. 12pm, 12:30pm). The separator symbol does not matter.}
+
+\item{dataTypeDatesStructure, }{The structure of the timepoints: date only, time only, date and time, or time and date.}
+
+\item{dataTypeIntervalTimeFormat, }{The time format of the interval, where H = hour, M = minute, S = second.}
+
+\item{dataTypeIntervalType, }{The unit in which the interval is expressed. Opportunities, hours, and days are read as is (times treated as decimal, e.g. 1.25 hours = 1 hour 15 minutes). Select Time to specify a time format.}
+
+\item{gChart, }{Display the g chart, monitoring the number of opportunities between rare events.
+Defaults to \code{TRUE}.}
+
+\item{gChartHistoricalProportion, }{The historical proportion value. Only used when the proportion source is Historical.}
+
+\item{gChartProportionSource, }{Source of the proportion used in the g chart calculations: estimated from the data or a historical value.}
+
+\item{report, }{Display a formatted report of the rare event charts combining the selected metadata and charts.
+Defaults to \code{FALSE}.}
+
+\item{reportMetaData, }{Include a metadata header (title, chart name, measurement, date, etc.) in the report.
+Defaults to \code{TRUE}.}
+
+\item{rule1, }{Test 1 (beyond limit): flag one point beyond the control limits.
+Defaults to \code{TRUE}.}
+
+\item{rule2, }{Test 2 (shift): flag N consecutive points on the same side of the central line.
+Defaults to \code{FALSE}.}
+
+\item{rule3, }{Test 3 (trend): flag N consecutive points all increasing or all decreasing.
+Defaults to \code{FALSE}.}
+
+\item{rule4, }{Test 4 (oscillation): flag N points in a row alternating up and down.
+Defaults to \code{FALSE}.}
+
+\item{rule9, }{Test 9 (Benneyan test): flag N points in a row equal to 0.
+Defaults to \code{FALSE}.}
+
+\item{stage, }{Column that assigns a stage to each subgroup. A new stage starts each time the stage value changes from one row to the next, so a recurring value (e.g., A, B, A) forms separate stages, plotted in row order and each with its own limits and estimates. Moving ranges do not span a stage change.}
+
+\item{tChart, }{Display the t chart, monitoring the time between rare events.
+Defaults to \code{FALSE}.}
+
+\item{tChartDistribution, }{Distribution used to calculate the t chart control limits.}
+
+\item{tChartDistributionParameterSource, }{Source of the distribution parameters: best-fit estimate from the data or historical values.}
+
+\item{tChartHistoricalParametersScale, }{Historical scale parameter of the distribution. Only used with historical parameters.}
+
+\item{tChartHistoricalParametersWeibullShape, }{Historical Weibull shape parameter. Only used with a Weibull distribution and historical parameters.}
+
+\item{testSet, }{Predefined JASP test set, or a custom selection of tests that can be individually modified.}
+
+\item{variable, }{Either the timepoint at which each event took place or the interval between events.}
 
 \item{...}{options that are not an argument of this function: the options of an older version of the
 analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
-Rare Event Charts
+Two very effective alternatives to the Shewhart control chart may be used when monitoring rare events or when small process shifts are of interest: the g chart and the t chart. These charts are particularly useful for situations where events occur infrequently and traditional Shewhart control charts may not be as effective. The g and t charts belong to the broader category of rare event control charts and are designed to handle scenarios where monitoring the time between events or the number of opportunities between events is more meaningful than tracking continuous data points.
+\itemize{
+\item \strong{G chart}: used to monitor the number of opportunities (such as units produced or time intervals) between rare events. It is particularly effective in processes where defects are infrequent and the main interest is in the distance between these occurrences.
+\item \strong{T chart}: used to monitor the time between rare events. This chart is suitable for processes where time intervals are of interest, such as monitoring the time between machine breakdowns, customer complaints, or other rare events.
+}
+}
+\details{
+The g and t charts are essential tools in Statistical Quality Control (SQC) when dealing with rare events, providing a more sensitive approach to detect shifts in processes where events do not occur frequently enough for traditional methods to be effective.
 }

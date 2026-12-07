@@ -76,9 +76,90 @@ msaGaugeRRnonrep(
 )
 }
 \arguments{
+\item{anova, }{Display the Gauge r&R tables based on a nested analysis of variance.
+Defaults to \code{TRUE}.}
+
+\item{dataFormat, }{Layout of the measurement data: all observations in one column ("Single column") or spread across rows with a part identification ("Across rows").}
+
+\item{historicalSdValue, }{The historically known process standard deviation. Only used when the std. dev. source is set to Historical.}
+
+\item{measurementLongFormat, }{The repeated measurements of each part.}
+
+\item{measurementsWideFormat, }{The measurement columns (repeated measurements of each part).}
+
+\item{operatorLongFormat, }{The appraisers using the measurement system.}
+
+\item{operatorMeasurementPlot, }{Display the main effect for the operators (average measurement per operator).
+Defaults to \code{FALSE}.}
+
+\item{operatorWideFormat, }{The appraisers using the measurement system.}
+
+\item{partLongFormat, }{The parts selected from the process, representing its entire operating range.}
+
+\item{partMeasurementPlot, }{Display the main effect for the parts (average measurement per part).
+Defaults to \code{FALSE}.}
+
+\item{partMeasurementPlotAllValues, }{Display all measurement values across parts.
+Defaults to \code{FALSE}.}
+
+\item{partWideFormat, }{The parts selected from the process, representing its entire operating range.}
+
+\item{processVariationReference, }{Source of the process standard deviation: estimated from the data (Study std. dev.) or a historically known value (Historical std. dev.).}
+
+\item{rChart, }{Display the variation in the measurements made by each operator, for comparison across operators.
+Defaults to \code{FALSE}.}
+
+\item{report, }{Display a formatted Gauge r&R report combining the selected metadata and output components.
+Defaults to \code{FALSE}.}
+
+\item{reportMetaData, }{Include a metadata header (title, part, gauge, operator, date, etc.) in the report.
+Defaults to \code{TRUE}.}
+
+\item{rule1, }{Test 1 (beyond limit): flag one point beyond the control limits (a sporadic issue).
+Defaults to \code{TRUE}.}
+
+\item{rule2, }{Test 2 (shift): flag N consecutive points on the same side of the central line (a mean shift).
+Defaults to \code{TRUE}.}
+
+\item{rule3, }{Test 3 (trend): flag N consecutive points all increasing or all decreasing (a trend).
+Defaults to \code{TRUE}.}
+
+\item{rule4, }{Test 4 (oscillation): flag N consecutive points alternating up and down.
+Defaults to \code{FALSE}.}
+
+\item{rule5, }{Test 5 (beyond 2 sigma, same side): flag when k out of k+1 consecutive points are more than two standard deviations from the central line on the same side (a shift).
+Defaults to \code{TRUE}.}
+
+\item{rule6, }{Test 6 (beyond 1 sigma, same side): flag when k out of k+1 consecutive points are more than one standard deviation from the central line on the same side (a shift).
+Defaults to \code{FALSE}.}
+
+\item{rule7, }{Test 7 (reducing variation): flag N consecutive points within one standard deviation of the central line (hugging the central line).
+Defaults to \code{TRUE}.}
+
+\item{rule8, }{Test 8 (bimodal distribution): flag N consecutive points more than one standard deviation from the central line, on either side.
+Defaults to \code{TRUE}.}
+
+\item{studyVarianceMultiplierType, }{Whether the study variation multiplier is expressed in standard deviations or as a percentage.}
+
+\item{studyVarianceMultiplierValue, }{Value of the study variation multiplier.}
+
+\item{testSet, }{Predefined set of out-of-control tests, or a custom selection that can be individually modified.}
+
+\item{tolerance, }{Include a tolerance (specification) width in the analysis.
+Defaults to \code{FALSE}.}
+
+\item{trafficLightChart, }{Display the total Gauge r&R in relation to the tolerance and process variation as a percentage.
+Defaults to \code{FALSE}.}
+
+\item{varianceComponentsGraph, }{Display the components of variation (contribution, study variation, and tolerance) plot.
+Defaults to \code{TRUE}.}
+
+\item{xBarChart, }{Display the measurements relative to the overall average for each operator, for comparison across operators.
+Defaults to \code{FALSE}.}
+
 \item{...}{options that are not an argument of this function: the options of an older version of the
 analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
-Gauge r&R Study (Non-replicable Measurements)
+Gauge Repeatability and Reproducibility for non-replicable (destructive) measurements quantifies the variation in measurements attributable to the measurement system, split into repeatability (equipment variation) and reproducibility (operator variation). This is the version of the analysis for measurements that cannot be replicated, using a nested model.
 }

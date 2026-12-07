@@ -22,9 +22,30 @@ msaGaugeLinearity(
 )
 }
 \arguments{
+\item{biasTable, }{Output the gauge bias table.
+Defaults to \code{TRUE}.}
+
+\item{linearityAndBiasPlot, }{Plot the linear relationship between the bias and the reference values.
+Defaults to \code{TRUE}.}
+
+\item{linearityTable, }{Output the regression model and gauge linearity tables.
+Defaults to \code{TRUE}.}
+
+\item{manualProcessVariation, }{Manually specify the process variation (number of standard deviations, by default 6) used to compute the bias.
+Defaults to \code{FALSE}.}
+
+\item{measurement, }{The observations/data collected from the process.}
+
+\item{part, }{The parts of the measurement system.}
+
+\item{percentProcessVariationPlot, }{Plot the percentage of gauge bias and linearity relative to the process variation.
+Defaults to \code{FALSE}.}
+
+\item{standard, }{The reference (standard) values.}
+
 \item{...}{options that are not an argument of this function: the options of an older version of the
 analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
-Type 4 Linearity Study
+A Type 4 Linearity Study (Gauge Linearity and Bias) investigates the linearity (accuracy across the expected range of measurements) and bias (agreement between measurements and reference values) of a measurement system.
 }

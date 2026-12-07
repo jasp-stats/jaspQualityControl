@@ -19,8 +19,61 @@
 
 #' Gauge r&R Study (Non-replicable Measurements)
 #'
+#' Gauge Repeatability and Reproducibility for non-replicable (destructive) measurements quantifies the variation in measurements attributable to the measurement system, split into repeatability (equipment variation) and reproducibility (operator variation). This is the version of the analysis for measurements that cannot be replicated, using a nested model.
+#'
+#' @param anova, Display the Gauge r&R tables based on a nested analysis of variance.
+#'    Defaults to \code{TRUE}.
+#' @param dataFormat, Layout of the measurement data: all observations in one column ("Single column") or spread across rows with a part identification ("Across rows").
+#' @param historicalSdValue, The historically known process standard deviation. Only used when the std. dev. source is set to Historical.
+#' @param measurementLongFormat, The repeated measurements of each part.
+#' @param measurementsWideFormat, The measurement columns (repeated measurements of each part).
+#' @param operatorLongFormat, The appraisers using the measurement system.
+#' @param operatorMeasurementPlot, Display the main effect for the operators (average measurement per operator).
+#'    Defaults to \code{FALSE}.
+#' @param operatorWideFormat, The appraisers using the measurement system.
+#' @param partLongFormat, The parts selected from the process, representing its entire operating range.
+#' @param partMeasurementPlot, Display the main effect for the parts (average measurement per part).
+#'    Defaults to \code{FALSE}.
+#' @param partMeasurementPlotAllValues, Display all measurement values across parts.
+#'    Defaults to \code{FALSE}.
+#' @param partWideFormat, The parts selected from the process, representing its entire operating range.
+#' @param processVariationReference, Source of the process standard deviation: estimated from the data (Study std. dev.) or a historically known value (Historical std. dev.).
+#' @param rChart, Display the variation in the measurements made by each operator, for comparison across operators.
+#'    Defaults to \code{FALSE}.
+#' @param report, Display a formatted Gauge r&R report combining the selected metadata and output components.
+#'    Defaults to \code{FALSE}.
+#' @param reportMetaData, Include a metadata header (title, part, gauge, operator, date, etc.) in the report.
+#'    Defaults to \code{TRUE}.
+#' @param rule1, Test 1 (beyond limit): flag one point beyond the control limits (a sporadic issue).
+#'    Defaults to \code{TRUE}.
+#' @param rule2, Test 2 (shift): flag N consecutive points on the same side of the central line (a mean shift).
+#'    Defaults to \code{TRUE}.
+#' @param rule3, Test 3 (trend): flag N consecutive points all increasing or all decreasing (a trend).
+#'    Defaults to \code{TRUE}.
+#' @param rule4, Test 4 (oscillation): flag N consecutive points alternating up and down.
+#'    Defaults to \code{FALSE}.
+#' @param rule5, Test 5 (beyond 2 sigma, same side): flag when k out of k+1 consecutive points are more than two standard deviations from the central line on the same side (a shift).
+#'    Defaults to \code{TRUE}.
+#' @param rule6, Test 6 (beyond 1 sigma, same side): flag when k out of k+1 consecutive points are more than one standard deviation from the central line on the same side (a shift).
+#'    Defaults to \code{FALSE}.
+#' @param rule7, Test 7 (reducing variation): flag N consecutive points within one standard deviation of the central line (hugging the central line).
+#'    Defaults to \code{TRUE}.
+#' @param rule8, Test 8 (bimodal distribution): flag N consecutive points more than one standard deviation from the central line, on either side.
+#'    Defaults to \code{TRUE}.
+#' @param studyVarianceMultiplierType, Whether the study variation multiplier is expressed in standard deviations or as a percentage.
+#' @param studyVarianceMultiplierValue, Value of the study variation multiplier.
+#' @param testSet, Predefined set of out-of-control tests, or a custom selection that can be individually modified.
+#' @param tolerance, Include a tolerance (specification) width in the analysis.
+#'    Defaults to \code{FALSE}.
+#' @param trafficLightChart, Display the total Gauge r&R in relation to the tolerance and process variation as a percentage.
+#'    Defaults to \code{FALSE}.
+#' @param varianceComponentsGraph, Display the components of variation (contribution, study variation, and tolerance) plot.
+#'    Defaults to \code{TRUE}.
+#' @param xBarChart, Display the measurements relative to the overall average for each operator, for comparison across operators.
+#'    Defaults to \code{FALSE}.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 msaGaugeRRnonrep <- function(
           data = NULL,
           version = "1",

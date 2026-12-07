@@ -19,14 +19,32 @@
 
 #' Attributes Agreement Analysis
 #'
+#' Attribute Agreement Analysis assesses the agreement between the operators' ratings and a known standard's ratings. One of the aims is thus to determine the accuracy of the investigated operators.
+#'
+#' @param cohensKappa, Compute Cohen's kappa (interrater kappa) per operator.
+#'    Defaults to \code{FALSE}.
+#' @param dataFormat, Layout of the data: all observations in one column ("Single column") or spread across rows with a subgroup index ("Across rows").
+#' @param fleissKappa, Compute Fleiss' kappa (multirater kappa) per operator.
+#'    Defaults to \code{FALSE}.
+#' @param kendallsTau, Compute Kendall's tau-b between the operators and, if a standard is given, between each operator and the standard. Requires numeric or ordinal ratings with more than two distinct values. Ordinal ratings in text (e.g. poor < fair < good) are ranked by the order of their labels in the data, shown below the table; in the "Across rows" format the trial columns must have their labels in the same order. A standard in text must be ordinal, with its labels in the same order as text ratings.
+#'    Defaults to \code{FALSE}.
+#' @param measurementLongFormat, The ratings made by the operators (nominal or ordinal columns).
+#' @param measurementsWideFormat, The ratings made by the operators, one column per repeated rating (nominal or ordinal columns).
+#' @param operatorLongFormat, The operators in the measurement system.
+#' @param operatorWideFormat, The operators in the measurement system.
+#' @param partLongFormat, The parts of the measurement system.
+#' @param partWideFormat, The parts of the measurement system.
 #' @param positiveReference, The rating category treated as positive in the kappa studies, as it is written in the results (for example, "Yes", "Go", "Good").
-#' @param positiveReferenceCategory, Whether the positive reference is the accept (good) or the reject (defect) category. The miss rate (bad part accepted) and false alarm rate (good part rejected) of the study effectiveness summary are computed relative to the accept category.
+#' @param positiveReferenceCategory, Whether the positive reference is the accept (good) or the reject (defect) category. The miss rate (bad part accepted) and false alarm rate (good part rejected) of the study effectiveness summary are computed relative to the accept category. The kappas and the effectiveness do not depend on this choice.
 #' \itemize{
 #'   \item \code{"accept"}
 #'   \item \code{"reject"}
 #' }
+#' @param standardLongFormat, The ratings by the known standard (optional; nominal or ordinal column).
+#' @param standardWideFormat, The ratings by the known standard (optional; nominal or ordinal column).
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 msaAttribute <- function(
           data = NULL,
           version = "1",

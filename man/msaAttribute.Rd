@@ -27,17 +27,44 @@ msaAttribute(
 )
 }
 \arguments{
+\item{cohensKappa, }{Compute Cohen's kappa (interrater kappa) per operator.
+Defaults to \code{FALSE}.}
+
+\item{dataFormat, }{Layout of the data: all observations in one column ("Single column") or spread across rows with a subgroup index ("Across rows").}
+
+\item{fleissKappa, }{Compute Fleiss' kappa (multirater kappa) per operator.
+Defaults to \code{FALSE}.}
+
+\item{kendallsTau, }{Compute Kendall's tau-b between the operators and, if a standard is given, between each operator and the standard. Requires numeric or ordinal ratings with more than two distinct values. Ordinal ratings in text (e.g. poor < fair < good) are ranked by the order of their labels in the data, shown below the table; in the "Across rows" format the trial columns must have their labels in the same order. A standard in text must be ordinal, with its labels in the same order as text ratings.
+Defaults to \code{FALSE}.}
+
+\item{measurementLongFormat, }{The ratings made by the operators (nominal or ordinal columns).}
+
+\item{measurementsWideFormat, }{The ratings made by the operators, one column per repeated rating (nominal or ordinal columns).}
+
+\item{operatorLongFormat, }{The operators in the measurement system.}
+
+\item{operatorWideFormat, }{The operators in the measurement system.}
+
+\item{partLongFormat, }{The parts of the measurement system.}
+
+\item{partWideFormat, }{The parts of the measurement system.}
+
 \item{positiveReference, }{The rating category treated as positive in the kappa studies, as it is written in the results (for example, "Yes", "Go", "Good").}
 
-\item{positiveReferenceCategory, }{Whether the positive reference is the accept (good) or the reject (defect) category. The miss rate (bad part accepted) and false alarm rate (good part rejected) of the study effectiveness summary are computed relative to the accept category.
+\item{positiveReferenceCategory, }{Whether the positive reference is the accept (good) or the reject (defect) category. The miss rate (bad part accepted) and false alarm rate (good part rejected) of the study effectiveness summary are computed relative to the accept category. The kappas and the effectiveness do not depend on this choice.
 \itemize{
 \item \code{"accept"}
 \item \code{"reject"}
 }}
 
+\item{standardLongFormat, }{The ratings by the known standard (optional; nominal or ordinal column).}
+
+\item{standardWideFormat, }{The ratings by the known standard (optional; nominal or ordinal column).}
+
 \item{...}{options that are not an argument of this function: the options of an older version of the
 analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
-Attributes Agreement Analysis
+Attribute Agreement Analysis assesses the agreement between the operators' ratings and a known standard's ratings. One of the aims is thus to determine the accuracy of the investigated operators.
 }

@@ -36,6 +36,11 @@
 #' @param contourSurfacePlot, Show contour (2D) or surface (3D) plots of the predicted response.
 #'    Defaults to \code{FALSE}.
 #' @param contourSurfacePlotResponseDivision, Select the number of divisions of the response in the contour/surface plot.
+#' @param contourSurfacePlotType, Whether to show a 2D contour plot or a 3D surface plot.
+#' \itemize{
+#'   \item \code{"contourPlot"}: Two-dimensional plot with the predicted response shown as colored regions.
+#'   \item \code{"surfacePlot"}: Three-dimensional plot of the predicted response.
+#' }
 #' @param contourSurfacePlotVariables, The continuous factors to plot. At least two are needed. A plot is shown for each pair of factors.
 #' @param covariates, The columns corresponding to the covariates in the design. The difference between a covariate and a continuous factor is that the covariate will not be analysed for interaction effects and is excluded from effect plots.
 #' @param dependentFactorial, The measured outcome variables of the process under investigation. Each response is analysed separately.
@@ -119,6 +124,7 @@
 #'    Defaults to \code{TRUE}.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 doeAnalysis <- function(
           data = NULL,
           version = "1",

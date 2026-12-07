@@ -19,8 +19,42 @@
 
 #' Probability of Detection
 #'
+#' Probability of Detection (POD) models the probability that an inspection detects a flaw as a function of a covariate such as flaw size. A binary detection outcome is regressed on the covariate using a logistic or probit link, producing a detection curve from which detection thresholds (e.g. the size detected with 90% probability) can be read.
+#'
+#' @param covariate, The continuous covariate that drives detection, e.g. flaw size.
+#' @param detectionPlotCi, Display a confidence interval band around the detection curve; set its width alongside.
+#'    Defaults to \code{FALSE}.
+#' @param detectionPlotDataDisplay, Overlay the observed data on the detection plot.
+#'    Defaults to \code{TRUE}.
+#' @param detectionPlotDataDisplayType, How the observed data are displayed on the plot.
+#' \itemize{
+#'   \item \code{"rug"}: Display the data as rug marks along the axis.
+#'   \item \code{"points"}: Display the data as points.
+#' }
+#' @param detectionPlotDataDisplayTypePointsJitter, Add random jitter to the points to reduce overlap.
+#'    Defaults to \code{TRUE}.
+#' @param detectionPlotDensityDisplay, Overlay the density of the covariate on the plot.
+#'    Defaults to \code{TRUE}.
+#' @param linkFunction, Link function used to fit the detection model.
+#' \itemize{
+#'   \item \code{"logit"}
+#'   \item \code{"probit"}
+#' }
+#' @param logTransformedCovariate, Log-transform the covariate before fitting the model.
+#'    Defaults to \code{FALSE}.
+#' @param logarithmicXAxis, Use a logarithmic scale for the x-axis (covariate).
+#'    Defaults to \code{FALSE}.
+#' @param modelFitTable, Display the model fit table with the fitted coefficients of the detection model.
+#'    Defaults to \code{FALSE}.
+#' @param outcome, The binary detection outcome (detected / not detected).
+#' @param xAxisTicksType, Whether the x-axis tick marks are based on the observed data only or on both the data and the fitted model.
+#' \itemize{
+#'   \item \code{"dataBased"}
+#'   \item \code{"dataAndModelBased"}
+#' }
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 probabilityOfDetection <- function(
           data = NULL,
           version = "1",

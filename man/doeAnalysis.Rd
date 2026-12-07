@@ -91,6 +91,12 @@ Defaults to \code{FALSE}.}
 
 \item{contourSurfacePlotResponseDivision, }{Select the number of divisions of the response in the contour/surface plot.}
 
+\item{contourSurfacePlotType, }{Whether to show a 2D contour plot or a 3D surface plot.
+\itemize{
+\item \code{"contourPlot"}: Two-dimensional plot with the predicted response shown as colored regions.
+\item \code{"surfacePlot"}: Three-dimensional plot of the predicted response.
+}}
+
 \item{contourSurfacePlotVariables, }{The continuous factors to plot. At least two are needed. A plot is shown for each pair of factors.}
 
 \item{covariates, }{The columns corresponding to the covariates in the design. The difference between a covariate and a continuous factor is that the covariate will not be analysed for interaction effects and is excluded from effect plots.}
