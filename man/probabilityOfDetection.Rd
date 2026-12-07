@@ -28,9 +28,52 @@ probabilityOfDetection(
 )
 }
 \arguments{
+\item{covariate, }{The continuous covariate that drives detection, e.g. flaw size.}
+
+\item{detectionPlotCi, }{Display a confidence interval band around the detection curve; set its width alongside.
+Defaults to \code{FALSE}.}
+
+\item{detectionPlotDataDisplay, }{Overlay the observed data on the detection plot.
+Defaults to \code{TRUE}.}
+
+\item{detectionPlotDataDisplayType, }{How the observed data are displayed on the plot.
+\itemize{
+\item \code{"rug"}: Display the data as rug marks along the axis.
+\item \code{"points"}: Display the data as points.
+}}
+
+\item{detectionPlotDataDisplayTypePointsJitter, }{Add random jitter to the points to reduce overlap.
+Defaults to \code{TRUE}.}
+
+\item{detectionPlotDensityDisplay, }{Overlay the density of the covariate on the plot.
+Defaults to \code{TRUE}.}
+
+\item{linkFunction, }{Link function used to fit the detection model.
+\itemize{
+\item \code{"logit"}
+\item \code{"probit"}
+}}
+
+\item{logTransformedCovariate, }{Log-transform the covariate before fitting the model.
+Defaults to \code{FALSE}.}
+
+\item{logarithmicXAxis, }{Use a logarithmic scale for the x-axis (covariate).
+Defaults to \code{FALSE}.}
+
+\item{modelFitTable, }{Display the model fit table with the fitted coefficients of the detection model.
+Defaults to \code{FALSE}.}
+
+\item{outcome, }{The binary detection outcome (detected / not detected).}
+
+\item{xAxisTicksType, }{Whether the x-axis tick marks are based on the observed data only or on both the data and the fitted model.
+\itemize{
+\item \code{"dataBased"}
+\item \code{"dataAndModelBased"}
+}}
+
 \item{...}{options that are not an argument of this function: the options of an older version of the
 analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
-Probability of Detection
+Probability of Detection (POD) models the probability that an inspection detects a flaw as a function of a covariate such as flaw size. A binary detection outcome is regressed on the covariate using a logistic or probit link, producing a detection curve from which detection thresholds (e.g. the size detected with 90\% probability) can be read.
 }

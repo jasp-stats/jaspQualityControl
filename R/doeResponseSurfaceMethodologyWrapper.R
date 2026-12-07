@@ -60,6 +60,7 @@
 #' @param selectedDesign2, Select one of the pre-set designs by clicking on it in the table.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 doeResponseSurfaceMethodology <- function(
           data = NULL,
           version = "1",

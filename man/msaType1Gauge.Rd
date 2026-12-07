@@ -32,9 +32,54 @@ msaType1Gauge(
 )
 }
 \arguments{
+\item{biasTable, }{Display the basic statistics and capability tables.
+Defaults to \code{TRUE}.}
+
+\item{histogram, }{Display a histogram of the measurements (bias).
+Defaults to \code{FALSE}.}
+
+\item{histogramBinBoundaryDirection, }{Whether the histogram bin intervals are left-open or right-open.}
+
+\item{histogramBinWidthType, }{Method used to determine the histogram bin width.}
+
+\item{histogramManualNumberOfBins, }{Number of bins to use when the bin width type is set to Manual.}
+
+\item{histogramMeanCi, }{Show a confidence interval for the mean; set its width below.
+Defaults to \code{TRUE}.}
+
+\item{histogramMeanLine, }{Show the mean value of the measurements on the histogram.
+Defaults to \code{TRUE}.}
+
+\item{histogramReferenceValueLine, }{Show the reference value on the histogram.
+Defaults to \code{TRUE}.}
+
+\item{measurement, }{The observations/data collected from the process. Repeated measurements of a single reference part.}
+
+\item{percentToleranceForCg, }{Percentage of the tolerance used to compute the capability index Cg.}
+
+\item{referenceValue, }{The known reference (master) value of the measured part.}
+
+\item{runChart, }{Display the run chart of the measurements across observations.
+Defaults to \code{TRUE}.}
+
+\item{runChartIndividualMeasurementDots, }{Show the individual measurement values as dots on the run chart.
+Defaults to \code{TRUE}.}
+
+\item{runChartToleranceLimitLines, }{Show the boundaries of the reference interval (tolerance limits) on the run chart.
+Defaults to \code{TRUE}.}
+
+\item{studyVarianceMultiplier, }{Number of standard deviations used to express the instrument (study) variation.}
+
+\item{tTest, }{Display the one-sample t-test table for the observed bias against zero.
+Defaults to \code{TRUE}.}
+
+\item{tTestCiLevel, }{Width of the confidence interval for the bias.}
+
+\item{toleranceRange, }{The width of the tolerance (specification) range of the process.}
+
 \item{...}{options that are not an argument of this function: the options of an older version of the
 analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
-Type 1 Instrument Capability Study
+A Type 1 Instrument Capability Study (Type 1 Gauge) is performed before a Gauge r&R study to assess the capability of a measurement instrument using bias and repeatability. A single part with a known reference value is measured repeatedly by one operator.
 }
