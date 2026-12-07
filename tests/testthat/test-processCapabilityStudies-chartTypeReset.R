@@ -1,14 +1,17 @@
 context("[Quality Control] Process Capability Study - editing the subgroup size keeps the control chart type")
 
-# The form keeps its state between option updates, like the GUI (and RPC partial updates): each update
-# below sends only the option that is edited. Editing the subgroup size must not reset X-bar & R / R-bar
-# to X-bar & s / S-bar (the defaults), which changed the within std. dev. and Cp.
+# Every options request starts from the defaults of the form (jasp-desktop#6443), as the desktop sends the whole set
+# of options of an analysis. So each update below sends all the options edited so far, plus the new edit. Editing the
+# subgroup size must not reset X-bar & R / R-bar to X-bar & s / S-bar (the defaults), which changed the within std.
+# dev. and Cp.
 
 datasetPath <- testthat::test_path("datasets/processCapabilityStudy/processCapabilityAnalysisLongFormatDebug.csv")
 runInfo <- jaspTools:::analysisRunInfo("processCapabilityStudies")
+editedOptions <- new.env()
 
-formUpdate <- function(options) {
-  json <- as.character(jsonlite::toJSON(options, auto_unbox = TRUE, digits = NA, null = "null"))
+formUpdate <- function(edit) {
+  editedOptions$options <- utils::modifyList(editedOptions$options, edit)
+  json <- as.character(jsonlite::toJSON(editedOptions$options, auto_unbox = TRUE, digits = NA, null = "null"))
   status <- jaspSyntax::loadQmlAndParseOptionsStatus(runInfo$moduleName, runInfo$analysisName, runInfo$qmlFile, json,
                                                     runInfo$version, runInfo$preloadData)
   parsed <- jsonlite::fromJSON(status$options, simplifyVector = FALSE)
@@ -21,6 +24,7 @@ formUpdate <- function(options) {
 startForm <- function(options) {
   jaspSyntax::clearQmlForms()
   invisible(jaspSyntax::loadDataSet(jaspTools:::loadCorrectDataset(datasetPath)))
+  editedOptions$options <- list()
   formUpdate(options)
 }
 
@@ -67,8 +71,10 @@ test_that("Editing the subgroup size or the data format keeps X-bar & mR and a p
 })
 
 test_that("Subgroup size 1 switches to the X-mR chart and the moving range method", {
+  # No chart type is given: the form gives the default of the subgroup size (in the desktop the user edits the size, and
+  # the next request carries the chart type the form switched to)
   on.exit(jaspSyntax::clearQmlForms())
-  startForm(list(manualSubgroupSizeValue = 5, controlChartType = "xBarR"))
+  startForm(list(manualSubgroupSizeValue = 5))
   expect_equal(formUpdate(list(manualSubgroupSizeValue = 1))[c("chart", "sdGroup")], c(chart = "xmr", sdGroup = "equalOne"))
   expect_equal(formUpdate(list(controlLimitsNumberOfSigmas = 2))[c("chart", "sdGroup")], c(chart = "xmr", sdGroup = "equalOne"))
   expect_equal(formUpdate(list(manualSubgroupSizeValue = 4))[c("chart", "sdGroup")], c(chart = "xBarS", sdGroup = "largerThanOne"))
