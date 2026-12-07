@@ -71,7 +71,7 @@ doeFactorial <- function(
           numberOfCategorical = 3,
           plotHeight = 320,
           plotWidth = 480,
-          randomSeed = 946464,
+          randomSeed = 804417,
           replications = 1,
           runOrder = "runOrderRandom",
           seed = 1,
