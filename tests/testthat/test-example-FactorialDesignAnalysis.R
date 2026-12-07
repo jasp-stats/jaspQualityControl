@@ -6,7 +6,7 @@ context("Example: FactorialDesignAnalysis")
 test_that("doeAnalysis results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "FactorialDesignAnalysis.jasp")
+  jaspFile <- exampleJaspFile("FactorialDesignAnalysis.jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspQualityControl::doeAnalysis(
           data = NULL,

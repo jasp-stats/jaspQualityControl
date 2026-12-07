@@ -6,7 +6,7 @@ context("Example: RangeMethodDataWideFormat")
 test_that("msaTestRetest results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "RangeMethodDataWideFormat.jasp")
+  jaspFile <- exampleJaspFile("RangeMethodDataWideFormat.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

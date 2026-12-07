@@ -6,7 +6,7 @@ context("Example: AttributesAgreementAnalysisLongFormat")
 test_that("msaAttribute results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "AttributesAgreementAnalysisLongFormat.jasp")
+  jaspFile <- exampleJaspFile("AttributesAgreementAnalysisLongFormat.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

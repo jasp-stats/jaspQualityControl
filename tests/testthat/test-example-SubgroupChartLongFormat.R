@@ -6,7 +6,7 @@ context("Example: SubgroupChartLongFormat")
 test_that("variablesChartsSubgroups results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "SubgroupChartLongFormat.jasp")
+  jaspFile <- exampleJaspFile("SubgroupChartLongFormat.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

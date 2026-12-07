@@ -6,7 +6,7 @@ context("Example: GaugerRNestedWideFormat")
 test_that("msaGaugeRRnonrep results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "GaugerRNestedWideFormat.jasp")
+  jaspFile <- exampleJaspFile("GaugerRNestedWideFormat.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
