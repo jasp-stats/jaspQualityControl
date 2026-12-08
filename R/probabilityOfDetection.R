@@ -70,11 +70,8 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
     colnames(dataset)[colnames(dataset) == unlist(options[["outcome"]])] <- "outcome"
   }
 
-  if (options[["logTransformedCovariate"]]) {
+  if (options[["logTransformedCovariate"]])
     dataset[[options[["covariate"]]]] <- log(dataset[[options[["covariate"]]]])
-    # filter out any infinite values caused by the log transformation
-    dataset <- dataset[is.finite(dataset[[options[["covariate"]]]]), ]
-  }
 
   return(na.omit(dataset))
 
@@ -100,8 +97,9 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
     exitAnalysisIfErrors = TRUE
   )
 
-  if (options[["logarithmicXAxis"]] || options[["logTransformedCovariate"]])
-    jaspBase::.hasErrors(dataset, type = "negativeValues", negativeValues.target = options[["covariate"]])
+  if ((options[["logarithmicXAxis"]] || options[["logTransformedCovariate"]]) &&
+      any(dataset[[options[["covariate"]]]] <= 0, na.rm = TRUE))
+    .quitAnalysis(gettext("The covariate must be greater than zero when either logarithmic option is enabled."))
 
 }
 
@@ -578,7 +576,11 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
     geomDensity +
     geomBeeswarm +
     geomRug +
-    ggplot2::geom_function(fun = .podCreateModelPlotFunction(model, toModelX)) +
+    # Explicit depth data keep Plotly from evaluating the function at log-axis coordinates.
+    ggplot2::stat_function(
+      fun = .podCreateModelPlotFunction(model, toModelX), geom = "line",
+      data = data.frame(x = xLimits), mapping = ggplot2::aes(x = x)
+    ) +
     geomYasymptote + geomXasymptote +
     xscale + yscale + #ann +
     jaspGraphs::geom_rangeframe() +

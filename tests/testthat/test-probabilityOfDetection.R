@@ -61,7 +61,9 @@ options$verticalAsymptotes <- list()
 options$detectionPlotCi <- TRUE
 options$xAxisTicksType <- "dataAndModelBased"
 set.seed(1)
-results <- runAnalysis("probabilityOfDetection", "EXAMPLE 3 hm.csv", options)
+# This fixture also contains a zero depth. The log-scale fit uses the positive rows.
+example3 <- subset(read.csv("EXAMPLE 3 hm.csv"), depth.inch > 0)
+results <- runAnalysis("probabilityOfDetection", example3, options)
 
 
 test_that("Detection plot matches for example 3", {
@@ -76,9 +78,7 @@ test_that("Parameter estimates table results matches for example 3", {
 })
 
 test_that("Detection plot confidence band is a two-sided interval on the link scale", {
-  dataset          <- read.csv("EXAMPLE 3 hm.csv")[c("depth.inch", "hit.miss")]
-  dataset$logDepth <- log(dataset$depth.inch)
-  dataset          <- na.omit(dataset[is.finite(dataset$logDepth), ])
+  dataset <- na.omit(transform(example3, logDepth = log(depth.inch)))
 
   checkBand <- function(results, ciLevel, link) {
     model    <- glm(hit.miss ~ logDepth, family = binomial(link), data = dataset)
@@ -98,11 +98,11 @@ test_that("Detection plot confidence band is a two-sided interval on the link sc
 
   options$detectionPlotCiLevel <- 0.8
   set.seed(1)
-  checkBand(runAnalysis("probabilityOfDetection", "EXAMPLE 3 hm.csv", options), 0.8, "logit")
+  checkBand(runAnalysis("probabilityOfDetection", example3, options), 0.8, "logit")
 
   options$linkFunction <- "probit"
   set.seed(1)
-  checkBand(runAnalysis("probabilityOfDetection", "EXAMPLE 3 hm.csv", options), 0.8, "probit")
+  checkBand(runAnalysis("probabilityOfDetection", example3, options), 0.8, "probit")
 })
 
 test_that("Detection plot uses raw depths on the logarithmic axis for a log-depth fit", {
@@ -140,7 +140,8 @@ test_that("Detection plot uses raw depths on the logarithmic axis for a log-dept
   points <- findLayer(function(layer) inherits(layer$geom, "GeomPoint"))
   band <- findLayer(isBand)
   curve <- findLayer(function(layer) inherits(layer$stat, "StatFunction") && !isBand(layer))
-  densityLayer <- findLayer(function(layer) inherits(layer$geom, "GeomLine"))
+  densityLayer <- findLayer(function(layer) inherits(layer$geom, "GeomLine") &&
+                              inherits(layer$stat, "StatIdentity"))
 
   model <- glm(Outcome ~ log(Depth), family = binomial("logit"), data = data)
   estimates <- coef(model)
@@ -177,11 +178,8 @@ test_that("Detection plot omits off-scale reference lines with both log options"
     formula = formula(model), dataset = data, model = model,
     yAsymptotes = c(0.01, 0.5, 0.99), xAsymptotes = c(-1000, 2.1, 1000),
     geoms = "none", xBreaks = "dataBased", addJitter = FALSE,
-    logarithmicXaxis = TRUE
+    logarithmicXaxis = TRUE, logTransformedCovariate = TRUE
   )
-  # The original plot builder receives log depths without a separate fitting flag.
-  if ("logTransformedCovariate" %in% names(formals(fillPlot)))
-    plotArgs$logTransformedCovariate <- TRUE
   plot <- do.call(fillPlot, plotArgs)
 
   referenceFeet <- function(color) {
@@ -192,4 +190,50 @@ test_that("Detection plot omits off-scale reference lines with both log options"
   halfProbabilityLogDepth <- -coef(model)[[1L]] / coef(model)[[2L]]
   expect_equal(referenceFeet("orange"), exp(halfProbabilityLogDepth), tolerance = 1e-4)
   expect_equal(referenceFeet("green"), exp(2.1), tolerance = 1e-8)
+})
+
+test_that("Interactive detection curves predict at raw depths on a logarithmic axis", {
+  options <- analysisOptions("probabilityOfDetection")
+  options$covariate <- "depth.inch"
+  options$outcome <- "hit.miss"
+  options$logarithmicXAxis <- TRUE
+  options$detectionPlotDataDisplay <- FALSE
+  options$detectionPlotDensityDisplay <- FALSE
+
+  for (logCovariate in c(FALSE, TRUE)) {
+    options$logTransformedCovariate <- logCovariate
+    results <- runAnalysis("probabilityOfDetection", example3, options, view = FALSE)
+    plotName <- results$results$mainContainer$collection$mainContainer_detectionPlot$data
+    plot <- results$state$figures[[plotName]]$obj
+    traces <- jaspGraphs::convertGgplotToPlotly(plot, returnJSON = FALSE)$x$data
+    expect_length(traces, 1L)
+    curve <- traces[[1L]]
+    expect_true(any(curve$x < 0))
+    expect_true(all(is.finite(curve$y)))
+
+    toModelX <- if (logCovariate) log else identity
+    modelData <- transform(example3, depth = toModelX(depth.inch))
+    model <- glm(hit.miss ~ depth, family = binomial("logit"), data = modelData)
+    expected <- predict(model, data.frame(depth = toModelX(10^curve$x)), type = "response")
+    expect_equal(as.numeric(curve$y), unname(expected), tolerance = 1e-8)
+  }
+})
+
+test_that("Either logarithmic option rejects zero and negative depths", {
+  options <- analysisOptions("probabilityOfDetection")
+  options$covariate <- "Depth"
+  options$outcome <- "Outcome"
+  logOptions <- expand.grid(logTransformedCovariate = c(FALSE, TRUE), logarithmicXAxis = c(FALSE, TRUE))
+
+  for (invalidDepth in c(0, -1)) {
+    data <- data.frame(Depth = c(invalidDepth, 1:7), Outcome = factor(rep(0:1, 4L)))
+    for (i in seq_len(nrow(logOptions))) {
+      options[names(logOptions)] <- logOptions[i, ]
+      results <- runAnalysis("probabilityOfDetection", data, options, view = FALSE)
+      if (any(unlist(logOptions[i, ])))
+        expect_match(results$results$errorMessage, "The covariate must be greater than zero", fixed = TRUE)
+      else
+        expect_identical(results$status, "complete")
+    }
+  }
 })

@@ -34,7 +34,7 @@
 * DOE Analysis: the contour plot is now drawn with ggplot2 instead of base graphics, so it renders correctly in interactive (plotly) mode, and always shows its legend. The "Show legend next to graph" option was removed; surface plots no longer show a color legend.
 
 ## Fixed
-* Probability of Detection shows observations at their original sizes when both log options are enabled, keeps the density near the observations, and omits reference lines whose crossings fall outside the plotted range ([INTERNAL-jasp#3457](https://github.com/jasp-stats/INTERNAL-jasp/issues/3457)).
+* Probability of Detection shows observations at their original sizes when both log options are enabled, keeps the density near the observations, and omits reference lines whose crossings fall outside the plotted range. The interactive fitted curve uses the correct depth values, and either log option requires positive depths ([INTERNAL-jasp#3457](https://github.com/jasp-stats/INTERNAL-jasp/issues/3457)).
 * Attributes Control Charts with a timestamp and more than 60 samples stopped with "`breaks` and `labels` must have the same length". The thinned axis now shows the timestamps of the samples at its breaks.
 * Attributes Control Charts keep the original sample numbers when rows are omitted. Gaps interrupt the tests for runs and trends. X-mR and Laney charts estimate moving ranges from consecutive complete samples, and the X-mR plot and test table identify each moving range by the later sample. Interactive hover uses the same sample identifiers, and reports include the omission note.
 * Process Capability Study: the note on observations without a subgroup read "Removed NA observation(s)" when the subgroup column had empty cells; it now gives the number.
