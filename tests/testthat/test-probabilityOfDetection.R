@@ -139,9 +139,10 @@ test_that("Detection plot uses raw depths on the logarithmic axis for a log-dept
   isBand <- function(layer) inherits(layer$geom, "GeomRibbon")
   points <- findLayer(function(layer) inherits(layer$geom, "GeomPoint"))
   band <- findLayer(isBand)
-  curve <- findLayer(function(layer) inherits(layer$stat, "StatFunction") && !isBand(layer))
+  curve <- findLayer(function(layer) inherits(layer$geom, "GeomLine") &&
+                       "probability" %in% names(layer$data))
   densityLayer <- findLayer(function(layer) inherits(layer$geom, "GeomLine") &&
-                              inherits(layer$stat, "StatIdentity"))
+                              "g" %in% names(layer$data))
 
   model <- glm(Outcome ~ log(Depth), family = binomial("logit"), data = data)
   estimates <- coef(model)
@@ -216,6 +217,11 @@ test_that("Interactive detection curves predict at raw depths on a logarithmic a
     model <- glm(hit.miss ~ depth, family = binomial("logit"), data = modelData)
     expected <- predict(model, data.frame(depth = toModelX(10^curve$x)), type = "response")
     expect_equal(as.numeric(curve$y), unname(expected), tolerance = 1e-8)
+
+    hover <- strcapture("covariate: ([^<]+)<br />probability: ([^<]+)", curve$text[[1L]],
+                        list(covariate = numeric(), probability = numeric()))
+    expect_equal(hover$covariate, 10^curve$x[1L], tolerance = 1e-6)
+    expect_equal(hover$probability, unname(expected[1L]), tolerance = 1e-6)
   }
 })
 

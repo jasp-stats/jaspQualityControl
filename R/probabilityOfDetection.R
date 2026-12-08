@@ -99,7 +99,7 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
 
   if ((options[["logarithmicXAxis"]] || options[["logTransformedCovariate"]]) &&
       any(dataset[[options[["covariate"]]]] <= 0, na.rm = TRUE))
-    .quitAnalysis(gettext("The covariate must be greater than zero when either logarithmic option is enabled."))
+    .quitAnalysis(gettext("The covariate must be greater than zero when Log transform covariate or Logarithmic x-axis is enabled."))
 
 }
 
@@ -220,17 +220,6 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
     detectionPlot$plotObject <- plotObject
   }
 
-}
-
-.podCreateModelPlotFunction <- function(model, toModelX) {
-
-  # returns a closure over model pdf -- this might be a bit memory inefficient
-  nms <- all.vars(stats::formula(model))[-1L]
-  distributionFunction <- function(x) {
-    predict(model, setNames(data.frame(x = toModelX(x)), nms), type = "response")
-  }
-
-  return(distributionFunction)
 }
 
 .podFindModelPoint <- function(model, point, interval) {
@@ -362,6 +351,18 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
 
   left    <- xLimits[1L]
   right   <- xLimits[2L]
+
+  # Sample evenly on the displayed axis and give Plotly the raw coordinates for hover.
+  if (logarithmicXaxis) {
+    curveX <- 10^seq(log10(left), log10(right), length.out = 101L)
+    curveX[c(1L, length(curveX))] <- xLimits
+  } else {
+    curveX <- seq(left, right, length.out = 101L)
+  }
+  curveData <- data.frame(
+    covariate = curveX,
+    probability = predict(model, setNames(data.frame(x = toModelX(curveX)), xvar), type = "response")
+  )
 
   geomRug <- geomDensity <- geomBeeswarm <- geomPoint <-
     geomXasymptote <- geomYasymptote <- geomRibbon <- NULL
@@ -576,11 +577,7 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
     geomDensity +
     geomBeeswarm +
     geomRug +
-    # Explicit depth data keep Plotly from evaluating the function at log-axis coordinates.
-    ggplot2::stat_function(
-      fun = .podCreateModelPlotFunction(model, toModelX), geom = "line",
-      data = data.frame(x = xLimits), mapping = ggplot2::aes(x = x)
-    ) +
+    ggplot2::geom_line(data = curveData, mapping = ggplot2::aes(x = covariate, y = probability)) +
     geomYasymptote + geomXasymptote +
     xscale + yscale + #ann +
     jaspGraphs::geom_rangeframe() +
