@@ -196,11 +196,13 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
   if (!ready || container$getError())
     return()
 
+  logXAxis <- options[["logarithmicXAxis"]]
+  logCovariate <- options[["logTransformedCovariate"]]
   plotObject <- try(.podFillDetectionPlot(
     formula          = stats::formula(model),
     dataset          = dataset,
     model            = model,
-    xName            = .podGetCovariateLabel(options[["covariate"]], options[["logTransformedCovariate"]]),
+    xName            = .podGetCovariateLabel(options[["covariate"]], logCovariate && !logXAxis),
     xBreaks          = options[["xAxisTicksType"]],
     addJitter        = options[["detectionPlotDataDisplayTypePointsJitter"]],
     geoms            = if (!options[["detectionPlotDataDisplay"]]) "none" else options[["detectionPlotDataDisplayType"]],
@@ -209,8 +211,9 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
     showDensity      = options[["detectionPlotDensityDisplay"]],
     xAsymptotes      = vapply(options[["verticalAsymptotes"]],   `[[`, FUN.VALUE = numeric(1), "verticalAsymptoteValue"),
     yAsymptotes      = vapply(options[["horizontalAsymptotes"]], `[[`, FUN.VALUE = numeric(1), "horizontalAsymptoteValue"),
-    logarithmicXaxis = options[["logarithmicXAxis"]],
-    logarithmicYaxis = FALSE#options[["logarithmicYAxis"]]
+    logarithmicXaxis = logXAxis,
+    logarithmicYaxis = FALSE, #options[["logarithmicYAxis"]]
+    logTransformedCovariate = logCovariate
   ))
 
   if (jaspBase::isTryError(plotObject)) {
@@ -221,12 +224,12 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
 
 }
 
-.podCreateModelPlotFunction <- function(model) {
+.podCreateModelPlotFunction <- function(model, toModelX) {
 
   # returns a closure over model pdf -- this might be a bit memory inefficient
   nms <- all.vars(stats::formula(model))[-1L]
   distributionFunction <- function(x) {
-    predict(model, setNames(data.frame(x = x), nms), type = "response")
+    predict(model, setNames(data.frame(x = toModelX(x)), nms), type = "response")
   }
 
   return(distributionFunction)
@@ -276,7 +279,8 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
   logarithmicYaxis = FALSE,
   showCI           = FALSE,
   CIvalue          = 0.95,
-  refLevel         = 2L
+  refLevel         = 2L,
+  logTransformedCovariate = FALSE
 ) {
 
   vars <- all.vars(formula)
@@ -294,8 +298,30 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
 
   geoms <- match.arg(geoms, several.ok = TRUE)
 
+  # With both log options, plot raw depths and predict on the fitted log-depth scale.
+  rawLogAxis <- logarithmicXaxis && logTransformedCovariate
+  toPlotX <- if (rawLogAxis) exp else identity
+  toModelX <- if (rawLogAxis) log else identity
+
   # determine the x-range here
-  if (is.character(xBreaks)) {
+  if (rawLogAxis) {
+    modelRange <- range(dataset[[xvar]])
+    if (identical(xBreaks, "dataAndModelBased")) {
+      interval <- modelRange + c(-1, 1) * diff(modelRange)
+      crossings <- lapply(c(0.01, 0.99), function(p) .podFindModelPoint(model, p, interval))
+      crossings <- as.numeric(unlist(Filter(is.numeric, crossings)))
+      crossingDepths <- exp(crossings)
+      modelRange <- range(modelRange, crossings[is.finite(crossingDepths) & crossingDepths > 0])
+    } else if (is.numeric(xBreaks)) {
+      modelRange <- log(range(xBreaks))
+    }
+
+    xLog10Limits <- c(floor(modelRange[1] / log(10)), ceiling(modelRange[2] / log(10)))
+    dataset[[xvar]] <- toPlotX(dataset[[xvar]])
+    xBreaks <- 10^jaspGraphs::getPrettyAxisBreaks(xLog10Limits)
+    xBreaks <- xBreaks[is.finite(xBreaks) & xBreaks > 0]
+    xLimits <- range(xBreaks, dataset[[xvar]], exp(modelRange))
+  } else if (is.character(xBreaks)) {
     if (xBreaks == "dataBased") {
       xBreaks <- pretty(dataset[[xvar]])
       xLimits <- range(xBreaks)
@@ -315,15 +341,17 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
   }
 
   xscale <- if (logarithmicXaxis) {
-    if (xLimits[1] <= sqrt(.Machine$double.eps))
-      xLimits[1] <-  sqrt(.Machine$double.eps)
-    if (xBreaks[1] <= sqrt(.Machine$double.eps))
-      xBreaks[1] <-  sqrt(.Machine$double.eps)
+    if (!rawLogAxis) {
+      if (xLimits[1] <= sqrt(.Machine$double.eps))
+        xLimits[1] <-  sqrt(.Machine$double.eps)
+      if (xBreaks[1] <= sqrt(.Machine$double.eps))
+        xBreaks[1] <-  sqrt(.Machine$double.eps)
 
-    xLog10Limits <- c(floor(log10(xLimits[1])), ceiling(log10(xLimits[2])))
+      xLog10Limits <- c(floor(log10(xLimits[1])), ceiling(log10(xLimits[2])))
 
-    xBreaks <- exp(log(10) * jaspGraphs::getPrettyAxisBreaks(xLog10Limits))
-    xLimits <- range(xBreaks)
+      xBreaks <- exp(log(10) * jaspGraphs::getPrettyAxisBreaks(xLog10Limits))
+      xLimits <- range(xBreaks)
+    }
 
     # xLabels <- rep("", 10 * length(xBreaks0))
     # xLabels[seq(1, 10 * length(xBreaks0), 10)] <- scales::trans_format("log10", scales::math_format(10^.x))(xBreaks0)
@@ -383,13 +411,27 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
   if (showDensity) {
 
     npoints <- 512L
-    idx0  <- dataset[[yvar]] == 0L
-    dens0 <- dens1 <- NULL
-    if (sum(idx0) > 2)
-      dens0 <- density(dataset[[xvar]][ idx0], n = npoints, from = left, to = right)
+    estimateDensity <- function(x) {
+      if (length(x) <= 2L)
+        return(NULL)
 
-    if (sum(!idx0) > 2)
-      dens1 <- density(dataset[[xvar]][!idx0], n = npoints, from = left, to = right)
+      if (rawLogAxis) {
+        # Keep the density grid near the data even when the model extends the axis.
+        x <- log(x)
+        bw <- stats::bw.nrd0(x)
+        from <- max(log(left), min(x) - 3 * bw)
+        to <- min(log(right), max(x) + 3 * bw)
+        estimate <- density(x, bw = bw, n = npoints, from = from, to = to)
+        estimate[["x"]] <- pmin(right, pmax(left, exp(estimate[["x"]])))
+        return(estimate)
+      }
+
+      density(x, n = npoints, from = left, to = right)
+    }
+
+    idx0 <- dataset[[yvar]] == 0L
+    dens0 <- estimateDensity(dataset[[xvar]][idx0])
+    dens1 <- estimateDensity(dataset[[xvar]][!idx0])
 
     # rescale max y to height of jitterWidth
     maxVal <- max(dens0[["y"]], dens1[["y"]])
@@ -421,7 +463,7 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
       fun = function(x) {
 
         inverseLinkFunction <- stats::family(model)[["linkinv"]]
-        predictions <- predict(model, setNames(data.frame(x), xvar), se.fit = TRUE, type = "link")
+        predictions <- predict(model, setNames(data.frame(x = toModelX(x)), xvar), se.fit = TRUE, type = "link")
         offset <- qnorm(1 - (1 - CIvalue) / 2) * predictions[["se.fit"]]
 
         lower <- inverseLinkFunction(predictions[["fit"]] - offset)
@@ -438,8 +480,20 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
 
   }
 
-  if (!is.null(yAsymptotes) && length(yAsymptotes) > 0L) {
-    interval <- xLimits + c(-1, 1) * abs(xLimits)
+  modelLimits <- toModelX(xLimits)
+  interval <- modelLimits + c(-1, 1) * abs(modelLimits)
+  yCrossings <- vapply(yAsymptotes, function(y) .podFindModelPoint(model, y, interval), numeric(1L))
+
+  if (rawLogAxis) {
+    # Filter in model coordinates before exp() can turn off-scale crossings into zero or infinity.
+    inRange <- function(x) is.finite(x) & x >= modelLimits[1L] & x <= modelLimits[2L]
+    keep <- inRange(yCrossings)
+    yCrossings <- yCrossings[keep]
+    yAsymptotes <- yAsymptotes[keep]
+    xAsymptotes <- xAsymptotes[inRange(xAsymptotes)]
+  }
+
+  if (length(yAsymptotes) > 0L) {
     dfYAsymptote <- data.frame(
       x = numeric(3 * length(yAsymptotes)),
       y = numeric(3 * length(yAsymptotes)),
@@ -447,9 +501,8 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
     )
 
     for (i in seq_along(yAsymptotes)) {
-      xAsymptote <- .podFindModelPoint(model, yAsymptotes[i], interval)
       idx <- (1 + 3 * (i - 1)) : (3 * i)
-      dfYAsymptote[["x"]][idx] <- c(xLimits[1], xAsymptote, xAsymptote)
+      dfYAsymptote[["x"]][idx] <- c(left, rep(toPlotX(yCrossings[i]), 2L))
       dfYAsymptote[["y"]][idx] <- c(yAsymptotes[i], yAsymptotes[i], 0)
     }
 
@@ -460,7 +513,7 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
     )
   }
 
-  if (!is.null(xAsymptotes) && length(xAsymptotes) > 0L) {
+  if (length(xAsymptotes) > 0L) {
 
     dfXAsymptote <- data.frame(
       x = numeric(3 * length(xAsymptotes)),
@@ -471,7 +524,7 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
     yAsymptote <- predict(model, setNames(data.frame(xAsymptotes), xvar), type = "response")
     for (i in seq_along(xAsymptotes)) {
       idx <- seq(from = 1 + 3 * (i - 1), to = 3 * i, by = 1)
-      dfXAsymptote[["x"]][idx] <- c(xLimits[1], xAsymptotes[i], xAsymptotes[i])
+      dfXAsymptote[["x"]][idx] <- c(xLimits[1], rep(toPlotX(xAsymptotes[i]), 2L))
       dfXAsymptote[["y"]][idx] <- c(yAsymptote[i], yAsymptote[i], 0)
     }
 
@@ -525,7 +578,7 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
     geomDensity +
     geomBeeswarm +
     geomRug +
-    ggplot2::geom_function(fun = .podCreateModelPlotFunction(model)) +
+    ggplot2::geom_function(fun = .podCreateModelPlotFunction(model, toModelX)) +
     geomYasymptote + geomXasymptote +
     xscale + yscale + #ann +
     jaspGraphs::geom_rangeframe() +
