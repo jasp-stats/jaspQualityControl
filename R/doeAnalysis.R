@@ -130,7 +130,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   if (isTryError(p)) {
     jaspResults[["errorPlot"]] <- createJaspPlot(title = gettext("Error"))
     stepwisePrefix <- if (stepwiseMethod != "enter") gettext("Stepwise method failed. Please consider a different method or starting model.") else NULL
-    jaspResults[["errorPlot"]]$setError(paste(stepwisePrefix, .extractErrorMessage(p)))
+    jaspResults[["errorPlot"]]$setError(paste(c(stepwisePrefix, .extractErrorMessage(p)), collapse = " "))
     jaspResults[["errorPlot"]]$dependOn(.doeAnalysisBaseDependencies())
     return()
   }
@@ -948,13 +948,13 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     return()
 
   tb1 <- createJaspTable(gettext("Response Optimizer Settings"))
-  tb1$addColumnInfo(name = "response", title = "Response", type = "string")
-  tb1$addColumnInfo(name = "goal", title = "Goal", type = "string")
-  tb1$addColumnInfo(name = "lb", title = "Lower", type = "number")
-  tb1$addColumnInfo(name = "target", title = "Target", type = "number")
-  tb1$addColumnInfo(name = "ub", title = "Upper", type = "number")
-  tb1$addColumnInfo(name = "weight", title = "Weight", type = "number")
-  tb1$addColumnInfo(name = "importance", title = "Importance", type = "number")
+  tb1$addColumnInfo(name = "response", title = gettext("Response"), type = "string")
+  tb1$addColumnInfo(name = "goal", title = gettext("Goal"), type = "string")
+  tb1$addColumnInfo(name = "lb", title = gettext("Lower"), type = "number")
+  tb1$addColumnInfo(name = "target", title = gettext("Target"), type = "number")
+  tb1$addColumnInfo(name = "ub", title = gettext("Upper"), type = "number")
+  tb1$addColumnInfo(name = "weight", title = gettext("Weight"), type = "number")
+  tb1$addColumnInfo(name = "importance", title = gettext("Importance"), type = "number")
   tb1$dependOn(options = c(.doeResponseOptimizerDependencies(), "optimizationSolutionTable"))
   tb1$position <- 1
   jaspResults[["tableRoSettings"]] <- tb1
@@ -977,7 +977,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     tb1$addFootnote(note)
 
   tb2 <- createJaspTable(gettext("Response Optimizer: Best Solution Found"))
-  tb2$addColumnInfo(name = "desi", title = "Composite desirability", type = "number")
+  tb2$addColumnInfo(name = "desi", title = gettext("Composite desirability"), type = "number")
   allPredictors <- c(continuousPredictors, unlist(discretePredictors))
   allPredictors <- allPredictors[allPredictors != ""]
   for (pred in allPredictors) {
@@ -1050,13 +1050,13 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     # if any of the values is == "" then return empty plot and table with note that asks to set value
     if (any(unlist(currentSettings) == "")) {
       jaspTable <- createJaspTable(gettext("Response Optimizer Settings"))
-      jaspTable$addColumnInfo(name = "response", title = "Response", type = "string")
-      jaspTable$addColumnInfo(name = "goal", title = "Goal", type = "string")
-      jaspTable$addColumnInfo(name = "lb", title = "Lower", type = "number")
-      jaspTable$addColumnInfo(name = "target", title = "Target", type = "number")
-      jaspTable$addColumnInfo(name = "ub", title = "Upper", type = "number")
-      jaspTable$addColumnInfo(name = "weight", title = "Weight", type = "number")
-      jaspTable$addColumnInfo(name = "importance", title = "Importance", type = "number")
+      jaspTable$addColumnInfo(name = "response", title = gettext("Response"), type = "string")
+      jaspTable$addColumnInfo(name = "goal", title = gettext("Goal"), type = "string")
+      jaspTable$addColumnInfo(name = "lb", title = gettext("Lower"), type = "number")
+      jaspTable$addColumnInfo(name = "target", title = gettext("Target"), type = "number")
+      jaspTable$addColumnInfo(name = "ub", title = gettext("Upper"), type = "number")
+      jaspTable$addColumnInfo(name = "weight", title = gettext("Weight"), type = "number")
+      jaspTable$addColumnInfo(name = "importance", title = gettext("Importance"), type = "number")
       jaspTable$addFootnote(gettext("Enter values for all predictors to create an optimization Plot with manual input parameters."))
       jaspTable$dependOn(options = .doeOptimizationPlotDependencies())
       jaspResults[["plotRo"]][["table"]] <- jaspTable
@@ -1069,9 +1069,8 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
         # check if entered factor level is plausible
         if (!unlist(currentSettings[discPred]) %in% levels(dataset[[discPred]])) {
           jaspPlot <- createJaspPlot(title = gettext("Summary Plot"), width = 500, height = 500)
-          jaspPlot$setError(paste0(gettextf("Enter plausible values for all discrete predictors.
-                                   Value %1$s is not a possible for the discrete predictor %2$s. Allowed values: ",
-                                            unlist(currentSettings[discPred]), discPred), paste0(levels(dataset[[discPred]]), collapse = ", "), "."))
+          jaspPlot$setError(gettextf("Enter plausible values for all discrete predictors. Value %1$s is not a level of the discrete predictor %2$s. Allowed values: %3$s.",
+                                     unlist(currentSettings[discPred]), discPred, paste(levels(dataset[[discPred]]), collapse = ", ")))
           jaspPlot$dependOn(options = .doeOptimizationPlotDependencies())
           jaspResults[["plotRo"]][["plot"]] <- jaspPlot
           return()
