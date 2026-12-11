@@ -2880,10 +2880,6 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     predictorVars <- setdiff(modelVars, responseVars)
     factors <- factors[factors %in% predictorVars]
 
-    # Fallback for encoded/renamed predictor columns in the model frame.
-    if (length(factors) == 0) {
-      factors <- predictorVars
-    }
   }
 
   return(factors)
@@ -3124,7 +3120,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     if (length(emmErrors) > 0) {
       errorPlot$setError(gettextf("Failed to compute main effects plot: %s", emmErrors[[1]]))
     } else {
-      errorPlot$setError(gettext("Main effects plot requires at least one factor with two or more levels."))
+      errorPlot$setError(gettext("Main effects plot requires at least one design factor with two or more levels in the fitted model."))
     }
     mainEffectContainer[["plot"]] <- errorPlot
   }
@@ -3146,7 +3142,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   if (length(factorPairs) == 0) {
     errorPlot <- createJaspPlot(title = gettext("Interaction Effects"), width = 1000, height = 600)
-    errorPlot$setError(gettext("Interaction plot requires at least two factors with two or more levels."))
+    errorPlot$setError(gettext("Interaction plot requires at least two design factors with two or more levels in the fitted model."))
     interactionEffectContainer[["plot"]] <- errorPlot
     return()
   }

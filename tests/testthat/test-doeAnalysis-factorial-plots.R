@@ -45,3 +45,12 @@ test_that("Numeric-looking discrete labels retain their spelling and order", {
   expect_equal(as.character(axis$emm$x), labels)
   expect_equal(levels(axis$emm$x), c("01", "1", "02", "10"))
 })
+
+test_that("Dropping the design factor leaves no factorial plot candidates", {
+  runs <- expand.grid(A = -1:1, adjustment = 1:4, Block = factor(1:2))
+  runs$y <- with(runs, adjustment + as.integer(Block))
+  options <- list(designType = "factorialDesign", continuousFactorsFactorial = "A")
+  nuisanceOnly <- lm(y ~ adjustment + Block, runs)
+  expect_length(jaspQualityControl:::.doeAnalysisPlotFactorCandidates(options, nuisanceOnly), 0)
+  expect_equal(jaspQualityControl:::.doeAnalysisPlotFactorCandidates(options, update(nuisanceOnly, . ~ . + A)), "A")
+})
