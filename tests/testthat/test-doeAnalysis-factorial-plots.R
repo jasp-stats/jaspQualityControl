@@ -63,3 +63,38 @@ test_that("An x predictor named trace keeps its coordinates and point groups", {
   expect_equal(axis$emmForPoints$x, c(10, 30, 10, 30))
   expect_equal(as.character(axis$emmForPoints$trace), c("blue", "blue", "red", "red"))
 })
+
+factorialTestPlots <- function(model, fixed = character(), continuous = character(), interaction = FALSE) {
+  # Exercise the subplot builders, capturing their ggplots and error messages in memory.
+  newPlot <- function(title, ...) {
+    plot <- new.env(parent = emptyenv())
+    plot$setError <- function(message) plot$error <- message
+    plot
+  }
+  testthat::local_mocked_bindings(
+    createJaspPlot = newPlot, createJaspContainer = function(...) new.env(parent = emptyenv()),
+    .package = "jaspQualityControl"
+  )
+  options <- list(designType = "factorialDesign", fixedFactorsFactorial = fixed,
+                  continuousFactorsFactorial = continuous, mainEffectsPlotCi = TRUE,
+                  mainEffectsPlotCiLevel = .95, interactionPlotCi = TRUE, interactionPlotCiLevel = .95)
+  result <- list(y = list(doeResult = list(object = list(regression = list(object = model)))))
+  container <- new.env(parent = emptyenv())
+  if (interaction) {
+    jaspQualityControl:::.doeAnalysisPlotInteractionEffectsSubplots(container, "y", options, result, TRUE)
+    return(Filter(is.environment, as.list(container$interactionEffect)))
+  }
+  jaspQualityControl:::.doeAnalysisPlotMainEffectsSubplots(container, "y", options, result, TRUE)
+  Filter(is.environment, as.list(container$mainEffect))
+}
+
+test_that("Continuous main-effect intervals cover the fitted predictor range", {
+  runs <- expand.grid(A = seq(0, .001, length.out = 5), replicate = 1:2)
+  runs$y <- with(runs, 200*A + replicate)
+  plot <- factorialTestPlots(lm(y ~ A, runs), continuous = "A")[[1]]$plotObject
+  built <- ggplot2::ggplot_build(plot)
+  expect_equal(built$layout$panel_params[[1]]$x.range, c(-.00015, .00115))
+  band <- built$data[[1]]
+  expect_equal(range(band$x), range(runs$A))
+  expect_true(all(band$ymin < band$ymax))
+})

@@ -3094,12 +3094,18 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       next
     }
 
-    xAxis <- .doeAnalysisPlotXAxis(emm, factorName, .doeAnalysisPlotFactorType(factorName, options))
+    factorType <- .doeAnalysisPlotFactorType(factorName, options)
+    xAxis <- .doeAnalysisPlotXAxis(emm, factorName, factorType)
     emm   <- xAxis[["emm"]]
 
     factorPlot <- createJaspPlot(title = gettextf("Main Effect: %s", factorName), width = 500, height = 500)
 
-    p <- ggplot2::ggplot(emm, ggplot2::aes(x = x, y = emmean, group = 1)) +
+    hasCi <- includeCi && all(c("lower.CL", "upper.CL") %in% names(emm))
+    p <- ggplot2::ggplot(emm, ggplot2::aes(x = x, y = emmean, group = 1))
+    if (hasCi && factorType == "continuous")
+      p <- p + ggplot2::geom_ribbon(ggplot2::aes(ymin = lower.CL, ymax = upper.CL), alpha = 0.2)
+
+    p <- p +
       ggplot2::geom_line(color = "black", linewidth = 0.9) +
       ggplot2::geom_point(data = xAxis[["emmForPoints"]], color = "black", fill = "black", shape = 21, size = 3.2, stroke = 0.2) +
       ggplot2::scale_y_continuous(name = dep, expand = ggplot2::expansion(mult = c(0.15, 0.15))) +
@@ -3108,7 +3114,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       ggplot2::theme(plot.margin = ggplot2::margin(10, 10, 10, 10, unit = "pt")) +
       xAxis[["xScale"]]
 
-    if (includeCi && all(c("lower.CL", "upper.CL") %in% names(emm))) {
+    if (hasCi && factorType == "discrete") {
       p <- p + ggplot2::geom_errorbar(ggplot2::aes(ymin = lower.CL, ymax = upper.CL), width = 0.25, linewidth = 0.6)
     }
 
