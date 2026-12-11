@@ -195,23 +195,13 @@ test_that("LF11.1 Basic test of adding known parameters to X-bar & r control cha
 })
 
 test_that("LF11.2 Basic test of adding known parameters to X-bar & r control chart - x-bar table", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 1", "Point 7", "Point 2", "Point 8", "Point 3", "Point 9",
-                                      "Point 4", "Point 10", "Point 5", "Point 11", "Point 6", "Point 12",
-                                      "Point 7", "Point 13", "Point 8", "Point 14", "Point 9", "Point 15",
-                                      "Point 10", "Point 16", "Point 11", "Point 17", "Point 12",
-                                      "Point 18", "Point 13", "Point 19", "Point 14", "Point 20",
-                                      "Point 15", "", "Point 16", "", "Point 17", "", "Point 18",
-                                      "", "Point 19", "", "Point 20", ""))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]]
+  jaspTools::expect_snapshot_table(table, "lf11-2-basic-test-of-adding-known-parameters-x-bar-r-control-chart-x-bar-table")
 })
 
 test_that("LF11.3 Basic test of adding known parameters to X-bar & r control chart - R table", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 9", "Point 10", "Point 11", "Point 12", "Point 13", "Point 14",
-                                      "Point 15", "Point 16", "Point 17", "Point 18", "Point 19",
-                                      "Point 20"))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]]
+  jaspTools::expect_snapshot_table(table, "lf11-3-basic-test-of-adding-known-parameters-to-x-bar-r-control-chart-r-table")
 })
 
 
@@ -235,24 +225,14 @@ test_that("LF12.1 Basic test of adding known parameters to X-bar & s control cha
 })
 
 test_that("LF12.2 Basic test of adding known parameters to X-bar & s control chart - x-bar table", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 1", "Point 7", "Point 2", "Point 8", "Point 3", "Point 9",
-                                      "Point 4", "Point 10", "Point 5", "Point 11", "Point 6", "Point 12",
-                                      "Point 7", "Point 13", "Point 8", "Point 14", "Point 9", "Point 15",
-                                      "Point 10", "Point 16", "Point 11", "Point 17", "Point 12",
-                                      "Point 18", "Point 13", "Point 19", "Point 14", "Point 20",
-                                      "Point 15", "", "Point 16", "", "Point 17", "", "Point 18",
-                                      "", "Point 19", "", "Point 20", ""))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]]
+  jaspTools::expect_snapshot_table(table, "lf12-2-basic-test-of-adding-known-parameters-x-bar-s-control-chart-x-bar-table")
 })
 
 
 test_that("LF12.3 Basic test of adding known parameters to X-bar & s control chart - s table", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 7", "Point 8", "Point 9", "Point 10", "Point 11", "Point 12",
-                                      "Point 13", "Point 14", "Point 15", "Point 16", "Point 17",
-                                      "Point 18", "Point 19", "Point 20"))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]]
+  jaspTools::expect_snapshot_table(table, "lf12-3-basic-test-of-adding-known-parameters-to-x-bar-s-control-chart-s-table")
 })
 
 ### x-bar & r chart with changed manual subgroup size value (verified with Minitab) ####
@@ -906,23 +886,13 @@ test_that("WF11.1 Basic test of adding known parameters to X-bar & R control cha
 })
 
 test_that("WF11.2 Basic test of adding known parameters to X-bar & R control chart - R table", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 9", "Point 10", "Point 11", "Point 12", "Point 13", "Point 14",
-                                      "Point 15", "Point 16", "Point 17", "Point 18", "Point 19",
-                                      "Point 20"))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]]
+  jaspTools::expect_snapshot_table(table, "wf11-2-basic-test-of-adding-known-parameters-to-x-bar-r-control-chart-r-table")
 })
 
 test_that("WF11.3 Basic test of adding known parameters to X-bar & R control chart - X-bar table", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 1", "Point 7", "Point 2", "Point 8", "Point 3", "Point 9",
-                                      "Point 4", "Point 10", "Point 5", "Point 11", "Point 6", "Point 12",
-                                      "Point 7", "Point 13", "Point 8", "Point 14", "Point 9", "Point 15",
-                                      "Point 10", "Point 16", "Point 11", "Point 17", "Point 12",
-                                      "Point 18", "Point 13", "Point 19", "Point 14", "Point 20",
-                                      "Point 15", "", "Point 16", "", "Point 17", "", "Point 18",
-                                      "", "Point 19", "", "Point 20", ""))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]]
+  jaspTools::expect_snapshot_table(table, "wf11-3-basic-test-of-adding-known-parameters-x-bar-r-control-chart-x-bar-table")
 })
 
 ### x-bar & s chart with known parameters (verified with Minitab) ####
@@ -946,23 +916,13 @@ test_that("WF12.1 Basic test of adding known parameters to X-bar & s control cha
 })
 
 test_that("WF12.2 Basic test of adding known parameters to X-bar & s control chart - s table", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 7", "Point 8", "Point 9", "Point 10", "Point 11", "Point 12",
-                                      "Point 13", "Point 14", "Point 15", "Point 16", "Point 17",
-                                      "Point 18", "Point 19", "Point 20"))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]]
+  jaspTools::expect_snapshot_table(table, "wf12-2-basic-test-of-adding-known-parameters-to-x-bar-s-control-chart-s-table")
 })
 
 test_that("WF12.3 Basic test of adding known parameters to X-bar & s control chart - X-bar table", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 1", "Point 7", "Point 2", "Point 8", "Point 3", "Point 9",
-                                      "Point 4", "Point 10", "Point 5", "Point 11", "Point 6", "Point 12",
-                                      "Point 7", "Point 13", "Point 8", "Point 14", "Point 9", "Point 15",
-                                      "Point 10", "Point 16", "Point 11", "Point 17", "Point 12",
-                                      "Point 18", "Point 13", "Point 19", "Point 14", "Point 20",
-                                      "Point 15", "", "Point 16", "", "Point 17", "", "Point 18",
-                                      "", "Point 19", "", "Point 20", ""))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]]
+  jaspTools::expect_snapshot_table(table, "wf12-3-basic-test-of-adding-known-parameters-x-bar-s-control-chart-x-bar-table")
 })
 
 ### Report function with x-bar & r chart (verified with Minitab) ####
@@ -1286,67 +1246,13 @@ test_that("WF28.1 Test of all rules for xbar & r chart", {
 })
 
 test_that("WF28.2 Test of all rules for xbar & r chart - r table", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 7", "Point 8", "Point 9", "Point 10", "Point 11", "Point 12",
-                                      "Point 13", "Point 14", "Point 15", "Point 16", "Point 17",
-                                      "Point 18", "Point 19", "Point 20", "Point 21", "Point 22",
-                                      "Point 23", "Point 24", "Point 25", "Point 26", "Point 27",
-                                      "Point 28", "Point 29", "Point 30", "Point 31", "Point 32",
-                                      "Point 33", "Point 34", "Point 35", "Point 36", "Point 37",
-                                      "Point 38", "Point 39", "Point 40", "Point 47", "Point 48",
-                                      "Point 49", "Point 50", "Point 51", "Point 52", "Point 53",
-                                      "Point 54", "Point 55"))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]]
+  jaspTools::expect_snapshot_table(table, "wf28-2-test-of-all-rules-for-xbar-r-chart-r-table")
 })
 
 test_that("WF28.3 Test of all rules for xbar & r chart - xbar table", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 1", "Point 7", "Point 23", "Point 36", "Point 2", "Point 4",
-                                      "Point 55", "Point 8", "Point 2", "Point 8", "Point 24", "Point 37",
-                                      "Point 3", "Point 5", "", "Point 9", "Point 3", "Point 9", "",
-                                      "Point 38", "Point 4", "Point 6", "", "Point 10", "Point 4",
-                                      "Point 10", "", "Point 39", "Point 5", "Point 7", "", "Point 11",
-                                      "Point 5", "Point 17", "", "Point 40", "Point 6", "Point 8",
-                                      "", "Point 12", "Point 6", "Point 18", "", "", "Point 7", "Point 9",
-                                      "", "Point 13", "Point 7", "Point 19", "", "", "Point 8", "Point 10",
-                                      "", "Point 14", "Point 8", "Point 20", "", "", "Point 9", "Point 14",
-                                      "", "Point 15", "Point 9", "Point 21", "", "", "Point 10", "Point 15",
-                                      "", "Point 16", "Point 10", "Point 22", "", "", "Point 12",
-                                      "Point 16", "", "Point 17", "Point 11", "Point 23", "", "",
-                                      "Point 13", "Point 17", "", "Point 18", "Point 12", "Point 24",
-                                      "", "", "Point 14", "Point 18", "", "Point 19", "Point 13",
-                                      "Point 25", "", "", "Point 15", "Point 19", "", "Point 20",
-                                      "Point 14", "Point 26", "", "", "Point 16", "Point 20", "",
-                                      "Point 21", "Point 15", "Point 27", "", "", "Point 17", "Point 21",
-                                      "", "Point 22", "Point 16", "Point 28", "", "", "Point 18",
-                                      "Point 22", "", "Point 23", "Point 17", "Point 29", "", "",
-                                      "Point 19", "Point 23", "", "Point 24", "Point 18", "Point 30",
-                                      "", "", "Point 20", "Point 24", "", "Point 25", "Point 19",
-                                      "Point 31", "", "", "Point 21", "Point 25", "", "Point 26",
-                                      "Point 20", "Point 32", "", "", "Point 22", "Point 26", "",
-                                      "Point 27", "Point 21", "Point 33", "", "", "Point 23", "Point 27",
-                                      "", "Point 28", "Point 22", "Point 34", "", "", "Point 24",
-                                      "Point 28", "", "Point 29", "Point 23", "Point 35", "", "",
-                                      "Point 25", "Point 29", "", "Point 30", "Point 24", "Point 36",
-                                      "", "", "Point 26", "Point 30", "", "Point 31", "Point 25",
-                                      "Point 37", "", "", "Point 27", "Point 31", "", "Point 32",
-                                      "Point 26", "Point 38", "", "", "Point 28", "Point 32", "",
-                                      "Point 33", "Point 27", "Point 39", "", "", "Point 29", "Point 33",
-                                      "", "Point 34", "Point 28", "Point 40", "", "", "Point 30",
-                                      "Point 34", "", "Point 35", "Point 29", "Point 47", "", "",
-                                      "Point 31", "Point 35", "", "Point 36", "Point 30", "Point 48",
-                                      "", "", "Point 32", "Point 36", "", "Point 37", "Point 31",
-                                      "Point 49", "", "", "Point 33", "Point 37", "", "Point 38",
-                                      "Point 32", "Point 50", "", "", "Point 34", "Point 38", "",
-                                      "Point 39", "Point 33", "Point 51", "", "", "Point 35", "Point 39",
-                                      "", "Point 40", "Point 34", "Point 52", "", "", "Point 36",
-                                      "Point 40", "", "", "Point 35", "Point 53", "", "", "Point 37",
-                                      "", "", "", "Point 36", "Point 54", "", "", "Point 38", "",
-                                      "", "", "Point 37", "Point 55", "", "", "Point 39", "", "",
-                                      "", "Point 38", "", "", "", "Point 40", "", "", "", "Point 39",
-                                      "", "", "", "", "", "", "", "Point 40", "", "", "", "", "",
-                                      "", ""))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]]
+  jaspTools::expect_snapshot_table(table, "wf28-3-test-of-all-rules-for-xbar-r-chart-xbar-table")
 })
 
 ## Real data example 1 ####
@@ -1387,15 +1293,13 @@ test_that("29.1 Test of all rules for xbar & r chart", {
 })
 
 test_that("29.2 Test of all rules for xbar & r chart - Test results for range chart table results match", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]]
+  jaspTools::expect_snapshot_table(table, "test-of-all-rules-for-xbar-r-chart-test-results-for-range-chart")
 })
 
 test_that("29.3 Test of all rules for xbar & r chart - Test results for x-bar chart table results match", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 10 (11:00)"))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]]
+  jaspTools::expect_snapshot_table(table, "test-of-all-rules-for-xbar-r-chart-test-results-for-x-bar-chart")
 })
 
 # Recurring stage (A, B, A): test results use the label of the flagged subgroup (jasp-issues#4672) ####
@@ -1425,9 +1329,8 @@ options$rule8 <- FALSE
 results <- runAnalysis("variablesChartsSubgroups", interleavedStagesDataset, options)
 
 test_that("WF recurring stage - x-bar chart test results use the flagged subgroup's label", {
-  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list("B", "Point 4 (R4)", "", "Point 5 (R5)", "", "Point 7 (R7)", "",
-                                        "Point 8 (R8)", "", "Point 9 (R9)"))
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]]
+  jaspTools::expect_snapshot_table(table, "wf-recurring-stage-x-bar-chart-test-results-use-the-flagged-subgroup-s-label")
 })
 
 ### Rows without observations carry the previous limits, they do not get infinite limits (jasp-issues#4673) ####

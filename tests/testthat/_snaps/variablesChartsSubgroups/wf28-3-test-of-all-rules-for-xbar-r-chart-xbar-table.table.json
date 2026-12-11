@@ -1,0 +1,462 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "test1": "Point 1",
+      "test2": "Point 7",
+      "test3": "Point 23",
+      "test4": "Point 36",
+      "test5": "Point 2",
+      "test6": "Point 4",
+      "test7": "Point 55",
+      "test8": "Point 8"
+    },
+    {
+      "test1": "Point 2",
+      "test2": "Point 8",
+      "test3": "Point 24",
+      "test4": "Point 37",
+      "test5": "Point 3",
+      "test6": "Point 5",
+      "test7": "",
+      "test8": "Point 9"
+    },
+    {
+      "test1": "Point 3",
+      "test2": "Point 9",
+      "test3": "",
+      "test4": "Point 38",
+      "test5": "Point 4",
+      "test6": "Point 6",
+      "test7": "",
+      "test8": "Point 10"
+    },
+    {
+      "test1": "Point 4",
+      "test2": "Point 10",
+      "test3": "",
+      "test4": "Point 39",
+      "test5": "Point 5",
+      "test6": "Point 7",
+      "test7": "",
+      "test8": "Point 11"
+    },
+    {
+      "test1": "Point 5",
+      "test2": "Point 17",
+      "test3": "",
+      "test4": "Point 40",
+      "test5": "Point 6",
+      "test6": "Point 8",
+      "test7": "",
+      "test8": "Point 12"
+    },
+    {
+      "test1": "Point 6",
+      "test2": "Point 18",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 7",
+      "test6": "Point 9",
+      "test7": "",
+      "test8": "Point 13"
+    },
+    {
+      "test1": "Point 7",
+      "test2": "Point 19",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 8",
+      "test6": "Point 10",
+      "test7": "",
+      "test8": "Point 14"
+    },
+    {
+      "test1": "Point 8",
+      "test2": "Point 20",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 9",
+      "test6": "Point 14",
+      "test7": "",
+      "test8": "Point 15"
+    },
+    {
+      "test1": "Point 9",
+      "test2": "Point 21",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 10",
+      "test6": "Point 15",
+      "test7": "",
+      "test8": "Point 16"
+    },
+    {
+      "test1": "Point 10",
+      "test2": "Point 22",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 12",
+      "test6": "Point 16",
+      "test7": "",
+      "test8": "Point 17"
+    },
+    {
+      "test1": "Point 11",
+      "test2": "Point 23",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 13",
+      "test6": "Point 17",
+      "test7": "",
+      "test8": "Point 18"
+    },
+    {
+      "test1": "Point 12",
+      "test2": "Point 24",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 14",
+      "test6": "Point 18",
+      "test7": "",
+      "test8": "Point 19"
+    },
+    {
+      "test1": "Point 13",
+      "test2": "Point 25",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 15",
+      "test6": "Point 19",
+      "test7": "",
+      "test8": "Point 20"
+    },
+    {
+      "test1": "Point 14",
+      "test2": "Point 26",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 16",
+      "test6": "Point 20",
+      "test7": "",
+      "test8": "Point 21"
+    },
+    {
+      "test1": "Point 15",
+      "test2": "Point 27",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 17",
+      "test6": "Point 21",
+      "test7": "",
+      "test8": "Point 22"
+    },
+    {
+      "test1": "Point 16",
+      "test2": "Point 28",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 18",
+      "test6": "Point 22",
+      "test7": "",
+      "test8": "Point 23"
+    },
+    {
+      "test1": "Point 17",
+      "test2": "Point 29",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 19",
+      "test6": "Point 23",
+      "test7": "",
+      "test8": "Point 24"
+    },
+    {
+      "test1": "Point 18",
+      "test2": "Point 30",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 20",
+      "test6": "Point 24",
+      "test7": "",
+      "test8": "Point 25"
+    },
+    {
+      "test1": "Point 19",
+      "test2": "Point 31",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 21",
+      "test6": "Point 25",
+      "test7": "",
+      "test8": "Point 26"
+    },
+    {
+      "test1": "Point 20",
+      "test2": "Point 32",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 22",
+      "test6": "Point 26",
+      "test7": "",
+      "test8": "Point 27"
+    },
+    {
+      "test1": "Point 21",
+      "test2": "Point 33",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 23",
+      "test6": "Point 27",
+      "test7": "",
+      "test8": "Point 28"
+    },
+    {
+      "test1": "Point 22",
+      "test2": "Point 34",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 24",
+      "test6": "Point 28",
+      "test7": "",
+      "test8": "Point 29"
+    },
+    {
+      "test1": "Point 23",
+      "test2": "Point 35",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 25",
+      "test6": "Point 29",
+      "test7": "",
+      "test8": "Point 30"
+    },
+    {
+      "test1": "Point 24",
+      "test2": "Point 36",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 26",
+      "test6": "Point 30",
+      "test7": "",
+      "test8": "Point 31"
+    },
+    {
+      "test1": "Point 25",
+      "test2": "Point 37",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 27",
+      "test6": "Point 31",
+      "test7": "",
+      "test8": "Point 32"
+    },
+    {
+      "test1": "Point 26",
+      "test2": "Point 38",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 28",
+      "test6": "Point 32",
+      "test7": "",
+      "test8": "Point 33"
+    },
+    {
+      "test1": "Point 27",
+      "test2": "Point 39",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 29",
+      "test6": "Point 33",
+      "test7": "",
+      "test8": "Point 34"
+    },
+    {
+      "test1": "Point 28",
+      "test2": "Point 40",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 30",
+      "test6": "Point 34",
+      "test7": "",
+      "test8": "Point 35"
+    },
+    {
+      "test1": "Point 29",
+      "test2": "Point 47",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 31",
+      "test6": "Point 35",
+      "test7": "",
+      "test8": "Point 36"
+    },
+    {
+      "test1": "Point 30",
+      "test2": "Point 48",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 32",
+      "test6": "Point 36",
+      "test7": "",
+      "test8": "Point 37"
+    },
+    {
+      "test1": "Point 31",
+      "test2": "Point 49",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 33",
+      "test6": "Point 37",
+      "test7": "",
+      "test8": "Point 38"
+    },
+    {
+      "test1": "Point 32",
+      "test2": "Point 50",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 34",
+      "test6": "Point 38",
+      "test7": "",
+      "test8": "Point 39"
+    },
+    {
+      "test1": "Point 33",
+      "test2": "Point 51",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 35",
+      "test6": "Point 39",
+      "test7": "",
+      "test8": "Point 40"
+    },
+    {
+      "test1": "Point 34",
+      "test2": "Point 52",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 36",
+      "test6": "Point 40",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "Point 35",
+      "test2": "Point 53",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 37",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "Point 36",
+      "test2": "Point 54",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 38",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "Point 37",
+      "test2": "Point 55",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 39",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "Point 38",
+      "test2": "",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 40",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "Point 39",
+      "test2": "",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "Point 40",
+      "test2": "",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "controlCharts_xBarTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      },
+      {
+        "name": "test2",
+        "title": "Test 2: Shift",
+        "type": "string"
+      },
+      {
+        "name": "test3",
+        "title": "Test 3: Trend",
+        "type": "string"
+      },
+      {
+        "name": "test4",
+        "title": "Test 4: Oscillation",
+        "type": "string"
+      },
+      {
+        "name": "test5",
+        "title": "Test 5: Beyond 2 sigma, same side",
+        "type": "string"
+      },
+      {
+        "name": "test6",
+        "title": "Test 6: Beyond 1 sigma, same side",
+        "type": "string"
+      },
+      {
+        "name": "test7",
+        "title": "Test 7: Reducing variation",
+        "type": "string"
+      },
+      {
+        "name": "test8",
+        "title": "Test 8: Bimodal distribution",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for x-bar chart"
+}

@@ -1,0 +1,64 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ad": 0.431,
+      "mean": 7.08,
+      "n": 100,
+      "p": 0.301,
+      "sd": 1.8563568100073342
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Red dotted lines in the probability plot below represent a 95% confidence interval."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The Anderson-Darling statistic (AD) is calculated against the normal distribution."
+    }
+  ],
+  "name": "probabilityContainer_probabilityTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "n",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean (μ)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. dev. (σ)",
+        "type": "number"
+      },
+      {
+        "name": "ad",
+        "title": "AD",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "<i>p<\/i>-value",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Summary of test against the normal distribution"
+}

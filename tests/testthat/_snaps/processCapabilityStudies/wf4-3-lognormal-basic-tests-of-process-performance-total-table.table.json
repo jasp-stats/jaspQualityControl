@@ -1,0 +1,40 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "pp": 0.961,
+      "ppk": 0.596,
+      "ppl": 1.788,
+      "ppu": 0.596
+    }
+  ],
+  "footnotes": [],
+  "name": "capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "pp",
+        "title": "Pp",
+        "type": "integer"
+      },
+      {
+        "name": "ppl",
+        "title": "PpL",
+        "type": "integer"
+      },
+      {
+        "name": "ppu",
+        "title": "PpU",
+        "type": "integer"
+      },
+      {
+        "name": "ppk",
+        "title": "Ppk",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process performance (total)"
+}

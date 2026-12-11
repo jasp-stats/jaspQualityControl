@@ -1,0 +1,126 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "cp": 1.011,
+      "cpk": 0.734,
+      "cpklci": "0.504",
+      "cpkuci": "0.963",
+      "cpl": 1.289,
+      "cplci": "0.73",
+      "cpu": 0.734,
+      "cpuci": "1.281",
+      "stage": "1 (BL)"
+    },
+    {
+      "cp": 1,
+      "cpk": 0.807,
+      "cpklci": "0.531",
+      "cpkuci": "1.083",
+      "cpl": 1.194,
+      "cplci": "0.69",
+      "cpu": 0.807,
+      "cpuci": "1.297",
+      "stage": "2"
+    },
+    {
+      "cp": -0.011,
+      "cpk": 0.073,
+      "cpklci": "-",
+      "cpkuci": "-",
+      "cpl": -0.095,
+      "cplci": "-",
+      "cpu": 0.073,
+      "cpuci": "-",
+      "stage": "Change (2 vs. BL)"
+    },
+    {
+      "cp": 1.489,
+      "cpk": 1.298,
+      "cpklci": "0.881",
+      "cpkuci": "1.714",
+      "cpl": 1.68,
+      "cplci": "1.026",
+      "cpu": 1.298,
+      "cpuci": "1.93",
+      "stage": "3"
+    },
+    {
+      "cp": 0.477,
+      "cpk": 0.564,
+      "cpklci": "-",
+      "cpkuci": "-",
+      "cpl": 0.391,
+      "cplci": "-",
+      "cpu": 0.564,
+      "cpuci": "-",
+      "stage": "Change (3 vs. BL)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+    }
+  ],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "cp",
+        "title": "Cp",
+        "type": "integer"
+      },
+      {
+        "name": "cplci",
+        "overTitle": "90 % CI for Cp",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "cpuci",
+        "overTitle": "90 % CI for Cp",
+        "title": "Upper",
+        "type": "integer"
+      },
+      {
+        "name": "cpl",
+        "title": "CpL",
+        "type": "integer"
+      },
+      {
+        "name": "cpu",
+        "title": "CpU",
+        "type": "integer"
+      },
+      {
+        "name": "cpk",
+        "title": "Cpk",
+        "type": "integer"
+      },
+      {
+        "name": "cpklci",
+        "overTitle": "90 % CI for Cpk",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "cpkuci",
+        "overTitle": "90 % CI for Cpk",
+        "title": "Upper",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process capability (within)"
+}

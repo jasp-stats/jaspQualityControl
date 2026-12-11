@@ -1,0 +1,55 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "expOverall1": "68.389",
+      "expWithin1": "72.548",
+      "observed1": "0",
+      "rowNames": "ppm &lt; LSL"
+    },
+    {
+      "expOverall1": "4020.391",
+      "expWithin1": "4142.819",
+      "observed1": "10000",
+      "rowNames": "ppm &gt; USL"
+    },
+    {
+      "expOverall1": "4088.78",
+      "expWithin1": "4215.367",
+      "observed1": "10000",
+      "rowNames": "ppm total"
+    }
+  ],
+  "footnotes": [],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "rowNames",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "observed1",
+        "overTitle": "",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverall1",
+        "overTitle": "",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "expWithin1",
+        "overTitle": "",
+        "title": "Expected within",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Non-conformance statistics"
+}

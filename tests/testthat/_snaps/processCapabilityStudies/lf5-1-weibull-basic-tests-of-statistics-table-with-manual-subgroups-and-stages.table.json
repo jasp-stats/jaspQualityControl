@@ -1,0 +1,90 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "expOverall1": "0",
+      "expOverall2": "0",
+      "expOverallComparison2": "0",
+      "observed1": "0",
+      "observed2": "0",
+      "observedComparison2": "0",
+      "rowNames": "ppm &lt; LSL"
+    },
+    {
+      "expOverall1": "3561.714",
+      "expOverall2": "2044.215",
+      "expOverallComparison2": "-1517.499",
+      "observed1": "0",
+      "observed2": "16666.667",
+      "observedComparison2": "16666.667",
+      "rowNames": "ppm &gt; USL"
+    },
+    {
+      "expOverall1": "3561.714",
+      "expOverall2": "2044.215",
+      "expOverallComparison2": "-1517.499",
+      "observed1": "0",
+      "observed2": "16666.667",
+      "observedComparison2": "16666.667",
+      "rowNames": "Total ppm"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Rows titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+    }
+  ],
+  "name": "capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "rowNames",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "observed1",
+        "overTitle": "1 (BL)",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverall1",
+        "overTitle": "1 (BL)",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "observed2",
+        "overTitle": "2",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverall2",
+        "overTitle": "2",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "observedComparison2",
+        "overTitle": "Change (2 vs. BL)",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverallComparison2",
+        "overTitle": "Change (2 vs. BL)",
+        "title": "Expected total",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Non-conformance statistics"
+}

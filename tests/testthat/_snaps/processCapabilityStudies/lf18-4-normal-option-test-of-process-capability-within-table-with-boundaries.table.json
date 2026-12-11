@@ -1,0 +1,48 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "cp": "*",
+      "cpk": "*",
+      "cpl": "*",
+      "cpu": "*"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Statistics displayed as * were not calculated because the relevant specification limit is not set or set as boundary."
+    }
+  ],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "cp",
+        "title": "Cp",
+        "type": "integer"
+      },
+      {
+        "name": "cpl",
+        "title": "CpL",
+        "type": "integer"
+      },
+      {
+        "name": "cpu",
+        "title": "CpU",
+        "type": "integer"
+      },
+      {
+        "name": "cpk",
+        "title": "Cpk",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process capability (within)"
+}

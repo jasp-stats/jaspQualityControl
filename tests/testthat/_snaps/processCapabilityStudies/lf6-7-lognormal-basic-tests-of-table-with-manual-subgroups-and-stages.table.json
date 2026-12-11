@@ -1,0 +1,93 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "ad": "0.402",
+      "mean": 1.9154739657974411,
+      "n": 40,
+      "p": "0.343",
+      "sd": 0.30242047591579213,
+      "stage": "1 (BL)"
+    },
+    {
+      "ad": "0.465",
+      "mean": 1.9258979025169627,
+      "n": 60,
+      "p": "0.245",
+      "sd": 0.2541227195764209,
+      "stage": "2"
+    },
+    {
+      "ad": "-",
+      "mean": 0.010423936719521576,
+      "n": 20,
+      "p": "-",
+      "sd": -0.04829775633937122,
+      "stage": "Change (2 vs. BL)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Red dotted lines in the probability plot below represent a 95% confidence interval."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The Anderson-Darling statistic (AD) is calculated against the lognormal distribution."
+    }
+  ],
+  "name": "probabilityContainer_probabilityTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Log mean (μ)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Log std.dev (σ)",
+        "type": "number"
+      },
+      {
+        "name": "ad",
+        "title": "AD",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "<i>p<\/i>-value",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Summary of test against the lognormal distribution"
+}

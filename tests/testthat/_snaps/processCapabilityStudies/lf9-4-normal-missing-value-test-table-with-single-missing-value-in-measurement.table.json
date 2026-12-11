@@ -1,0 +1,104 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "cp": 1.079,
+      "cpk": 0.902,
+      "cpklci": "0.685",
+      "cpkuci": "1.119",
+      "cpl": 1.256,
+      "cplci": "0.839",
+      "cpu": 0.902,
+      "cpuci": "1.312",
+      "stage": "1 (BL)"
+    },
+    {
+      "cp": 1.183,
+      "cpk": 0.97,
+      "cpklci": "0.784",
+      "cpkuci": "1.156",
+      "cpl": 1.395,
+      "cplci": "0.971",
+      "cpu": 0.97,
+      "cpuci": "1.388",
+      "stage": "2"
+    },
+    {
+      "cp": 0.103,
+      "cpk": 0.068,
+      "cpklci": "-",
+      "cpkuci": "-",
+      "cpl": 0.139,
+      "cplci": "-",
+      "cpu": 0.068,
+      "cpuci": "-",
+      "stage": "Change (2 vs. BL)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+    }
+  ],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "cp",
+        "title": "Cp",
+        "type": "integer"
+      },
+      {
+        "name": "cplci",
+        "overTitle": "90 % CI for Cp",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "cpuci",
+        "overTitle": "90 % CI for Cp",
+        "title": "Upper",
+        "type": "integer"
+      },
+      {
+        "name": "cpl",
+        "title": "CpL",
+        "type": "integer"
+      },
+      {
+        "name": "cpu",
+        "title": "CpU",
+        "type": "integer"
+      },
+      {
+        "name": "cpk",
+        "title": "Cpk",
+        "type": "integer"
+      },
+      {
+        "name": "cpklci",
+        "overTitle": "90 % CI for Cpk",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "cpkuci",
+        "overTitle": "90 % CI for Cpk",
+        "title": "Upper",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process capability (within)"
+}

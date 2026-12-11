@@ -1,0 +1,52 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "stage": "B",
+      "test1": "Point 4 (R4)"
+    },
+    {
+      "stage": "",
+      "test1": "Point 5 (R5)"
+    },
+    {
+      "stage": "",
+      "test1": "Point 7 (R7)"
+    },
+    {
+      "stage": "",
+      "test1": "Point 8 (R8)"
+    },
+    {
+      "stage": "",
+      "test1": "Point 9 (R9)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "controlCharts_xBarTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for x-bar chart"
+}

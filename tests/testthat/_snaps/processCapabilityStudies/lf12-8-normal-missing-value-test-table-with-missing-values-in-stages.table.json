@@ -1,0 +1,109 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "ad": "0.564",
+      "mean": 7.355555555555556,
+      "n": 18,
+      "p": "0.123",
+      "sd": 2.553940950586949,
+      "stage": "1 (BL)"
+    },
+    {
+      "ad": "0.17",
+      "mean": 6.796428571428572,
+      "n": 28,
+      "p": "0.925",
+      "sd": 1.6040416875660481,
+      "stage": "2"
+    },
+    {
+      "ad": "-",
+      "mean": -0.5591269841269844,
+      "n": 10,
+      "p": "-",
+      "sd": -0.9498992630209009,
+      "stage": "Change (2 vs. BL)"
+    },
+    {
+      "ad": "0.747",
+      "mean": 7.135897435897436,
+      "n": 39,
+      "p": "0.047",
+      "sd": 1.8863062177436927,
+      "stage": "3"
+    },
+    {
+      "ad": "-",
+      "mean": -0.21965811965811977,
+      "n": 21,
+      "p": "-",
+      "sd": -0.6676347328432564,
+      "stage": "Change (3 vs. BL)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Red dotted lines in the probability plot below represent a 95% confidence interval."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The Anderson-Darling statistic (AD) is calculated against the normal distribution."
+    }
+  ],
+  "name": "probabilityContainer_probabilityTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean (μ)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. dev. (σ)",
+        "type": "number"
+      },
+      {
+        "name": "ad",
+        "title": "AD",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "<i>p<\/i>-value",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Summary of test against the normal distribution"
+}
