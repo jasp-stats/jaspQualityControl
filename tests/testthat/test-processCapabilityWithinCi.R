@@ -106,8 +106,8 @@ test_that("Within Cp/Cpk confidence intervals of individuals use the number of c
 results <- runAnalysis("processCapabilityStudies", .pcWithinCiData, .pcWithinCiOptions("rBar"))
 
 test_that("Process capability (within) table with R-bar confidence intervals matches", {
-  table <- .pcWithinTable(results)[["data"]]
-  jaspTools::expect_equal_tables(table, list(1, 0.946, 0.673, 1.219, 1.055, 0.723, 0.946, 1.267))
+  table <- .pcWithinTable(results)
+  jaspTools::expect_snapshot_table(table, "process-capability-within-table-with-r-bar-confidence-intervals")
 })
 
 options <- .pcWithinCiOptions("rBar")

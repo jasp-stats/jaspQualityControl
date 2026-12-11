@@ -19,29 +19,13 @@ test_that("1.1 Basic test to create x-mR control chart - plot", {
 })
 
 test_that("1.2 Basic test to create x-mR control chart - I table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 3 (Mar Year 1)", "Point 11 (Nov Year 1)", "Point 4 (Apr Year 1)",
-                                      "Point 4 (Apr Year 1)", "Point 12 (Dec Year 1)", "Point 24 (Dec Year 2)",
-                                      "Point 23 (Nov Year 2)", "Point 13 (Jan Year 2)", "", "Point 24 (Dec Year 2)",
-                                      "Point 14 (Feb Year 2)", "", "", "Point 15 (Mar Year 2)", "",
-                                      "", "Point 16 (Apr Year 2)", "", "", "Point 17 (May Year 2)",
-                                      "", "", "Point 18 (Jun Year 2)", "", "", "Point 19 (Jul Year 2)",
-                                      "", "", "Point 20 (Aug Year 2)", "", "", "Point 21 (Sep Year 2)",
-                                      "", "", "Point 22 (Oct Year 2)", "", "", "Point 31 (Jul Year 3)",
-                                      "", "", "Point 32 (Aug Year 3)", "", "", "Point 33 (Sep Year 3)",
-                                      "", "", "Point 34 (Oct Year 3)", "", "", "Point 35 (Nov Year 3)",
-                                      "", "", "Point 36 (Dec Year 3)", ""))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]]
+  jaspTools::expect_snapshot_table(table, "basic-test-to-create-x-m-r-control-chart-i-table")
 })
 
 test_that("1.3 Basic test to create x-mR control chart - MR table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 3 (Mar Year 1)", "Point 12 (Dec Year 1)", "Point 5 (May Year 1)",
-                                      "Point 13 (Jan Year 2)", "Point 23 (Nov Year 2)", "Point 14 (Feb Year 2)",
-                                      "Point 25 (Jan Year 3)", "Point 15 (Mar Year 2)", "", "Point 32 (Aug Year 3)",
-                                      "", "Point 33 (Sep Year 3)", "", "Point 34 (Oct Year 3)", "",
-                                      "Point 35 (Nov Year 3)", "", "Point 36 (Dec Year 3)"))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]]
+  jaspTools::expect_snapshot_table(table, "basic-test-to-create-x-m-r-control-chart-mr-table")
 })
 
 ## Autocorrelation plot (verified with Minitab) ####
@@ -66,25 +50,13 @@ test_that("3.1 Basic test to create x-mR control chart with changed MR length - 
 })
 
 test_that("3.2 Basic test to create x-mR control chart with changed MR length - I table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 3", "Point 11", "Point 4", "Point 4", "Point 12", "Point 24",
-                                      "Point 23", "Point 13", "", "Point 24", "Point 14", "", "",
-                                      "Point 15", "", "", "Point 16", "", "", "Point 17", "", "",
-                                      "Point 18", "", "", "Point 19", "", "", "Point 20", "", "",
-                                      "Point 21", "", "", "Point 22", "", "", "Point 31", "", "",
-                                      "Point 32", "", "", "Point 33", "", "", "Point 34", "", "",
-                                      "Point 35", "", "", "Point 36", ""))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]]
+  jaspTools::expect_snapshot_table(table, "basic-test-to-create-x-m-r-control-chart-with-changed-mr-length-i-table")
 })
 
 test_that("3.3 Basic test to create x-mR control chart with changed MR length - MR table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 4", "Point 14", "Point 5", "Point 15", "Point 6", "Point 16",
-                                      "Point 7", "Point 17", "Point 23", "Point 18", "Point 24", "Point 19",
-                                      "Point 25", "Point 20", "Point 26", "Point 21", "Point 27",
-                                      "Point 22", "", "Point 34", "", "Point 35", "", "Point 36"
-                                 ))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]]
+  jaspTools::expect_snapshot_table(table, "basic-test-to-create-x-m-r-control-chart-with-changed-mr-length-mr-table")
 })
 
 ## X-mR chart with stages (verified with Minitab) ####
@@ -102,19 +74,13 @@ test_that("4.1 Basic test to create x-mR control chart with stages - plot", {
 })
 
 test_that("4.2 Basic test to create x-mR control chart with stages - I table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Zero", "Point 3", "Point 11", "Point 4", "", "Point 4", "Point 12",
-                                      "", "One", "Point 23", "Point 19", "Point 24", "", "Point 24",
-                                      "Point 20", "", "", "", "Point 21", "", "", "", "Point 22", ""
-                                 ))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]]
+  jaspTools::expect_snapshot_table(table, "basic-test-to-create-x-m-r-control-chart-with-stages-i-table")
 })
 
 test_that("4.3 Basic test to create x-mR control chart with stages - MR table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Zero", "Point 3", "Point 12", "", "Point 5", "", "One", "Point 23",
-                                      "Point 20", "", "", "Point 21", "", "", "Point 22"))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]]
+  jaspTools::expect_snapshot_table(table, "basic-test-to-create-x-m-r-control-chart-with-stages-mr-table")
 })
 
 
@@ -132,23 +98,13 @@ test_that("5.1 Test X-mR control chart with large moving range length - plot", {
 })
 
 test_that("5.2 Test X-mR control chart with large moving range length - I table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 3", "Point 11", "Point 4", "Point 19", "Point 4", "Point 12",
-                                      "Point 24", "Point 20", "Point 23", "Point 13", "", "Point 21",
-                                      "Point 24", "Point 14", "", "Point 22", "", "Point 15", "",
-                                      "", "", "Point 16", "", "", "", "Point 17", "", "", "", "Point 18",
-                                      "", "", "", "Point 19", "", "", "", "Point 20", "", "", "",
-                                      "Point 21", "", "", "", "Point 22", "", "", "", "Point 31",
-                                      "", "", "", "Point 32", "", "", "", "Point 33", "", "", "",
-                                      "Point 34", "", "", "", "Point 35", "", "", "", "Point 36",
-                                      "", ""))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]]
+  jaspTools::expect_snapshot_table(table, "test-x-m-r-control-chart-with-large-moving-range-length-i-table")
 })
 
 test_that("5.3 Test X-mR control chart with large moving range length - MR table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]]
+  jaspTools::expect_snapshot_table(table, "test-x-m-r-control-chart-with-large-moving-range-length-mr-table")
 })
 
 ## X-mR chart with stages and large moving range length (verified with Minitab) ####
@@ -166,17 +122,13 @@ test_that("6.1 Test X-mR control chart with stages and large moving range length
 })
 
 test_that("6.2 Test X-mR control chart with stages and large moving range length - I table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Zero", "Point 11", "Point 4", "", "Point 12", "", "One", "Point 19",
-                                      "Point 24", "", "Point 20", "", "", "Point 21", "", "", "Point 22",
-                                      ""))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]]
+  jaspTools::expect_snapshot_table(table, "test-x-m-r-control-chart-with-stages-and-large-moving-range-length-i-table")
 })
 
 test_that("6.3 Test X-mR control chart with stages and large moving range length - MR table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]]
+  jaspTools::expect_snapshot_table(table, "test-x-m-r-control-chart-with-stages-and-large-moving-range-length-mr-table")
 })
 
 ## X-mR chart with stages: test results use chart positions and timestamps (jasp-issues#4672) ####
@@ -204,15 +156,13 @@ options$rule8 <- FALSE
 results <- runAnalysis("variablesChartsIndividuals", stagedDataset, options)
 
 test_that("6.4 X-mR chart with stages reports chart positions in later stages - I table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("After", "Point 18 (Day 18)"))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]]
+  jaspTools::expect_snapshot_table(table, "x-m-r-chart-with-stages-reports-chart-positions-in-later-stages-i-table")
 })
 
 test_that("6.5 X-mR chart with stages reports chart positions in later stages - MR table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("After", "Point 18 (Day 18)", "", "Point 19 (Day 19)"))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]]
+  jaspTools::expect_snapshot_table(table, "x-m-r-chart-with-stages-reports-chart-positions-in-later-stages-mr-table")
 })
 
 ## Autocorrelation plot with different number of lags ####
@@ -299,29 +249,13 @@ test_that("10.1 X-mR control chart with single missing value in measurements - p
 })
 
 test_that("10.2 X-mR control chart with single missing value in measurements - I table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 3 (Mar Year 1)", "Point 11 (Nov Year 1)", "Point 4 (Apr Year 1)",
-                                      "Point 4 (Apr Year 1)", "Point 12 (Dec Year 1)", "Point 24 (Dec Year 2)",
-                                      "Point 23 (Nov Year 2)", "Point 13 (Jan Year 2)", "", "Point 24 (Dec Year 2)",
-                                      "Point 14 (Feb Year 2)", "", "", "Point 15 (Mar Year 2)", "",
-                                      "", "Point 16 (Apr Year 2)", "", "", "Point 17 (May Year 2)",
-                                      "", "", "Point 18 (Jun Year 2)", "", "", "Point 19 (Jul Year 2)",
-                                      "", "", "Point 20 (Aug Year 2)", "", "", "Point 21 (Sep Year 2)",
-                                      "", "", "Point 22 (Oct Year 2)", "", "", "Point 31 (Jul Year 3)",
-                                      "", "", "Point 32 (Aug Year 3)", "", "", "Point 33 (Sep Year 3)",
-                                      "", "", "Point 34 (Oct Year 3)", "", "", "Point 35 (Nov Year 3)",
-                                      "", "", "Point 36 (Dec Year 3)", ""))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]]
+  jaspTools::expect_snapshot_table(table, "x-m-r-control-chart-with-single-missing-value-in-measurements-i-table")
 })
 
 test_that("10.3 X-mR control chart with single missing value in measurements - MR table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 3 (Mar Year 1)", "Point 12 (Dec Year 1)", "Point 5 (May Year 1)",
-                                      "Point 13 (Jan Year 2)", "Point 23 (Nov Year 2)", "Point 14 (Feb Year 2)",
-                                      "Point 25 (Jan Year 3)", "Point 15 (Mar Year 2)", "", "Point 32 (Aug Year 3)",
-                                      "", "Point 33 (Sep Year 3)", "", "Point 34 (Oct Year 3)", "",
-                                      "Point 35 (Nov Year 3)", "", "Point 36 (Dec Year 3)"))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]]
+  jaspTools::expect_snapshot_table(table, "x-m-r-control-chart-with-single-missing-value-in-measurements-mr-table")
 })
 
 ## Missing values in axis label (verified with Minitab) ####
@@ -339,31 +273,13 @@ test_that("11.1 X-mR control chart with missing values in axis labels - plot", {
 })
 
 test_that("11.2 X-mR control chart with missing values in axis labels - I table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 3 (Mar Year 1)", "Point 11 (Nov Year 1)",
-                                      "Point 4 (Apr Year 1)", "Point 4 (Apr Year 1)",
-                                      "Point 12 (Dec Year 1)", "Point 24 (Dec Year 2)",
-                                      "Point 23 (Nov Year 2)", "Point 13 ()", "",
-                                      "Point 24 (Dec Year 2)", "Point 14 (Feb Year 2)", "", "",
-                                      "Point 15 (Mar Year 2)", "", "", "Point 16 (Apr Year 2)", "", "",
-                                      "Point 17 (May Year 2)", "", "", "Point 18 (Jun Year 2)", "", "",
-                                      "Point 19 (Jul Year 2)", "", "", "Point 20 (Aug Year 2)", "", "",
-                                      "Point 21 (Sep Year 2)", "", "", "Point 22 ()", "", "",
-                                      "Point 31 (Jul Year 3)", "", "", "Point 32 ()", "", "",
-                                      "Point 33 (Sep Year 3)", "", "", "Point 34 (Oct Year 3)", "", "",
-                                      "Point 35 (Nov Year 3)", "", "", "Point 36 (Dec Year 3)", ""))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]]
+  jaspTools::expect_snapshot_table(table, "x-m-r-control-chart-with-missing-values-in-axis-labels-i-table")
 })
 
 test_that("11.3 X-mR control chart with missing values in axis labels - MR table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 3 (Mar Year 1)", "Point 12 (Dec Year 1)",
-                                      "Point 5 (May Year 1)", "Point 13 ()", "Point 23 (Nov Year 2)",
-                                      "Point 14 (Feb Year 2)", "Point 25 (Jan Year 3)",
-                                      "Point 15 (Mar Year 2)", "", "Point 32 ()", "",
-                                      "Point 33 (Sep Year 3)", "", "Point 34 (Oct Year 3)", "",
-                                      "Point 35 (Nov Year 3)", "", "Point 36 (Dec Year 3)"))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]]
+  jaspTools::expect_snapshot_table(table, "x-m-r-control-chart-with-missing-values-in-axis-labels-mr-table")
 })
 
 # Out of control rules (verified with Minitab) ####
@@ -395,36 +311,13 @@ test_that("12.1 Test of all rules for x-mr chart", {
 })
 
 test_that("12.2 Test of all rules for x-mr chart - I Table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 37", "Point 22", "Point 21", "Point 14", "Point 38", "Point 40",
-                                      "Point 29", "Point 44", "Point 38", "Point 23", "Point 22",
-                                      "Point 15", "Point 39", "Point 41", "Point 30", "Point 45",
-                                      "Point 39", "Point 24", "", "Point 16", "Point 40", "Point 42",
-                                      "Point 31", "", "Point 40", "Point 25", "", "", "Point 41",
-                                      "Point 43", "Point 32", "", "Point 41", "Point 26", "", "",
-                                      "Point 42", "Point 44", "Point 33", "", "Point 42", "Point 27",
-                                      "", "", "Point 43", "", "Point 34", "", "Point 43", "Point 28",
-                                      "", "", "Point 44", "", "Point 35", "", "Point 44", "Point 29",
-                                      "", "", "", "", "Point 36", "", "Point 45", "Point 30", "",
-                                      "", "", "", "", "", "", "Point 31", "", "", "", "", "", "",
-                                      "", "Point 32", "", "", "", "", "", "", "", "Point 33", "",
-                                      "", "", "", "", "", "", "Point 34", "", "", "", "", "", "",
-                                      "", "Point 35", "", "", "", "", "", "", "", "Point 36", "",
-                                      "", "", "", "", "", "", "Point 43", "", "", "", "", "", "",
-                                      "", "Point 44", "", "", "", "", "", ""))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]]
+  jaspTools::expect_snapshot_table(table, "test-of-all-rules-for-x-mr-chart-i-table")
 })
 
 test_that("12.3 Test of all rules for x-mr chart - MR Table", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 37", "Point 8", "Point 45", "Point 9", "", "Point 10",
-                                      "", "Point 11", "", "Point 12", "", "Point 13", "", "Point 14",
-                                      "", "Point 15", "", "Point 16", "", "Point 23", "", "Point 24",
-                                      "", "Point 25", "", "Point 26", "", "Point 27", "", "Point 28",
-                                      "", "Point 29", "", "Point 30", "", "Point 31", "", "Point 32",
-                                      "", "Point 33", "", "Point 34", "", "Point 35", "", "Point 36",
-                                      "", "Point 44"))
+  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableMR"]]
+  jaspTools::expect_snapshot_table(table, "test-of-all-rules-for-x-mr-chart-mr-table")
 })
 
 # Std. dev. from moving ranges without a complete moving range ####
