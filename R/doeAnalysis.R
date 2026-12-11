@@ -3057,6 +3057,10 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   }
 }
 
+.doeFactorialPlotKeys <- function(labels) {
+  make.unique(gsub("[^[:alnum:]_]", "_", labels), sep = "_")
+}
+
 .doeAnalysisPlotMainEffectsSubplots <- function(depContainer, dep, options, jaspResults, ready) {
   mainEffectContainer <- createJaspContainer(title = gettext("Main Effects"))
   mainEffectContainer$position <- 1
@@ -3072,7 +3076,9 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   # Build one plot per factor inside the main effects container.
   plotCount <- 0
   emmErrors <- character(0)
-  for (factorName in factors) {
+  plotKeys <- .doeFactorialPlotKeys(paste0("mainEffect_", factors))
+  for (i in seq_along(factors)) {
+    factorName <- factors[[i]]
     if (!factorName %in% names(model$model)) {
       next
     }
@@ -3095,8 +3101,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     }
 
     factorPlot <- createJaspPlot(title = gettextf("Main Effect: %s", factorName), width = 500, height = 500)
-    factorPlotKey <- gsub("[^[:alnum:]_]", "_", paste0("mainEffect_", factorName))
-    mainEffectContainer[[factorPlotKey]] <- factorPlot
+    mainEffectContainer[[plotKeys[[i]]]] <- factorPlot
     plotCount <- plotCount + 1
     if (!any(is.finite(emm[["emmean"]]))) {
       factorPlot$setError(gettext("No marginal means are estimable for this factor in the fitted design."))
@@ -3163,8 +3168,11 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   # Each pair contributes one separate interaction plot.
   plotCount <- 0
   emmErrors <- character(0)
-  for (pair in factorPairs) {
-    orderedPair <- .doeAnalysisInteractionPlotOrder(pair[[1]], pair[[2]], options)
+  factorPairs <- lapply(factorPairs, function(pair) .doeAnalysisInteractionPlotOrder(pair[[1]], pair[[2]], options))
+  pairLabels <- vapply(factorPairs, paste, character(1), collapse = "_x_")
+  plotKeys <- .doeFactorialPlotKeys(paste0("interaction_", pairLabels))
+  for (i in seq_along(factorPairs)) {
+    orderedPair <- factorPairs[[i]]
     factorA <- orderedPair[[1]]
     factorB <- orderedPair[[2]]
 
@@ -3193,8 +3201,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
     pairTitle <- gettextf("Interaction: %1$s x %2$s", factorA, factorB)
     pairPlot <- createJaspPlot(title = pairTitle, width = 600, height = 500)
-    pairPlotKey <- gsub("[^[:alnum:]_]", "_", paste0("interaction_", factorA, "_x_", factorB))
-    interactionEffectContainer[[pairPlotKey]] <- pairPlot
+    interactionEffectContainer[[plotKeys[[i]]]] <- pairPlot
     plotCount <- plotCount + 1
     if (!any(is.finite(emm[["emmean"]]))) {
       pairPlot$setError(gettext("No marginal means are estimable for this factor pair in the fitted design."))
