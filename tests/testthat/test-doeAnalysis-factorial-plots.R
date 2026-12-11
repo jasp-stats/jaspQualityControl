@@ -38,3 +38,10 @@ test_that("Interaction estimates respect the fitted model's estimable cells", {
   expect_error(jaspQualityControl:::.doeAnalysisEmmeansByTerms(fit, c("A", "B"), .95),
                "limit")
 })
+
+test_that("Numeric-looking discrete labels retain their spelling and order", {
+  labels <- c("10", "01", "1", "02")
+  axis <- jaspQualityControl:::.doeAnalysisPlotXAxis(data.frame(A = factor(labels)), "A", "discrete")
+  expect_equal(as.character(axis$emm$x), labels)
+  expect_equal(levels(axis$emm$x), c("01", "1", "02", "10"))
+})
