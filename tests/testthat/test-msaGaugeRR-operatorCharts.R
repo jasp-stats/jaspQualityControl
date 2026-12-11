@@ -64,8 +64,9 @@ test_that("Range chart by operator with Operator = Trial matches a fresh analysi
   names(values) <- sub(" = .*$", "", lineLabels)
   expect_equal(values[["CL"]], 0.54967, tolerance = 1e-3)
   expect_equal(values[["UCL"]], 1.41498, tolerance = 1e-3)
-  table <- results[["results"]][["rChart"]][["collection"]][["rChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table, list("No test violations occurred."))
+  snapshotTableNode <- results[["results"]][["rChart"]][["collection"]][["rChart_table"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "range-chart-by-operator-with-operator-trial-matches-a-fresh-analysis")
 })
 
 test_that("Range/average charts by operator are not shown for a Type 3 study", {
