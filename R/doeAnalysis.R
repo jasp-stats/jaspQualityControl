@@ -3037,7 +3037,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   }
 
   emm <- do.call(emmeans::emmeans, c(list(model), emmArgs))
-  as.data.frame(emm, infer = c(includeCi, FALSE))
+  as.data.frame(emm, infer = c(includeCi && stats::df.residual(model) > 0, FALSE))
 }
 
 .doeAnalysisPlotFactorialPlots <- function(jaspResults, dependent, options, ready) {
@@ -3061,6 +3061,14 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
       next
+    }
+
+    ciRequested <- (options[["mainEffectsPlot"]] && options[["mainEffectsPlotCi"]]) ||
+                   (options[["interactionPlot"]] && options[["interactionPlotCi"]])
+    if (ciRequested && jaspResults[[dep]][["doeResult"]]$object[["regression"]][["saturated"]]) {
+      note <- createJaspHtml(text = gettext("Confidence intervals cannot be calculated: the model has no degrees of freedom for error."), elementType = "p")
+      note$position <- 0
+      container[["ciNote"]] <- note
     }
 
     if (options[["mainEffectsPlot"]]) {
