@@ -1,0 +1,56 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Var": 0.08066666666666636,
+      "percentVar": 5.0189246642816165,
+      "sources": "Total gauge r&amp;R"
+    },
+    {
+      "Var": 0.08066666666666636,
+      "percentVar": 5.0189246642816165,
+      "sources": "Repeatability"
+    },
+    {
+      "Var": 0,
+      "percentVar": 0,
+      "sources": "Reproducibility"
+    },
+    {
+      "Var": 1.5265833333333352,
+      "percentVar": 94.98107533571837,
+      "sources": "Part-To-part"
+    },
+    {
+      "Var": 1.6072500000000016,
+      "percentVar": 100,
+      "sources": "Total variation"
+    }
+  ],
+  "footnotes": [],
+  "name": "gaugeRRNonRep_Table2",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "sources",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Var",
+        "title": "Variation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "percentVar",
+        "title": "% Contribution",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Variance components"
+}
