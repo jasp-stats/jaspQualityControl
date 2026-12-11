@@ -3094,11 +3094,18 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       next
     }
 
+    factorPlot <- createJaspPlot(title = gettextf("Main Effect: %s", factorName), width = 500, height = 500)
+    factorPlotKey <- gsub("[^[:alnum:]_]", "_", paste0("mainEffect_", factorName))
+    mainEffectContainer[[factorPlotKey]] <- factorPlot
+    plotCount <- plotCount + 1
+    if (!any(is.finite(emm[["emmean"]]))) {
+      factorPlot$setError(gettext("No marginal means are estimable for this factor in the fitted design."))
+      next
+    }
+
     factorType <- .doeAnalysisPlotFactorType(factorName, options)
     xAxis <- .doeAnalysisPlotXAxis(emm, factorName, factorType)
     emm   <- xAxis[["emm"]]
-
-    factorPlot <- createJaspPlot(title = gettextf("Main Effect: %s", factorName), width = 500, height = 500)
 
     hasCi <- includeCi && all(c("lower.CL", "upper.CL") %in% names(emm))
     p <- ggplot2::ggplot(emm, ggplot2::aes(x = x, y = emmean, group = 1))
@@ -3119,9 +3126,6 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     }
 
     factorPlot$plotObject <- p
-    factorPlotKey <- gsub("[^[:alnum:]_]", "_", paste0("mainEffect_", factorName))
-    mainEffectContainer[[factorPlotKey]] <- factorPlot
-    plotCount <- plotCount + 1
   }
 
   if (plotCount == 0) {
@@ -3187,13 +3191,20 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       next
     }
 
+    pairTitle <- gettextf("Interaction: %1$s x %2$s", factorA, factorB)
+    pairPlot <- createJaspPlot(title = pairTitle, width = 600, height = 500)
+    pairPlotKey <- gsub("[^[:alnum:]_]", "_", paste0("interaction_", factorA, "_x_", factorB))
+    interactionEffectContainer[[pairPlotKey]] <- pairPlot
+    plotCount <- plotCount + 1
+    if (!any(is.finite(emm[["emmean"]]))) {
+      pairPlot$setError(gettext("No marginal means are estimable for this factor pair in the fitted design."))
+      next
+    }
+
     xFactorType <- .doeAnalysisPlotFactorType(factorA, options)
     traces <- factor(emm[[factorB]])
     xAxis <- .doeAnalysisPlotXAxis(emm, factorA, xFactorType, trace = traces)
     emm   <- xAxis[["emm"]]
-
-    pairTitle <- gettextf("Interaction: %1$s x %2$s", factorA, factorB)
-    pairPlot <- createJaspPlot(title = pairTitle, width = 600, height = 500)
 
     hasCi <- includeCi && all(c("lower.CL", "upper.CL") %in% names(emm))
 
@@ -3221,9 +3232,6 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     }
 
     pairPlot$plotObject <- p
-    pairPlotKey <- gsub("[^[:alnum:]_]", "_", paste0("interaction_", factorA, "_x_", factorB))
-    interactionEffectContainer[[pairPlotKey]] <- pairPlot
-    plotCount <- plotCount + 1
   }
 
   if (plotCount == 0) {
