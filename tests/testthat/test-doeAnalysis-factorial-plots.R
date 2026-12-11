@@ -15,3 +15,26 @@ test_that("Quadratic main effects average over unplotted factor levels", {
     }
   }
 })
+
+test_that("Interaction estimates respect the fitted model's estimable cells", {
+  runs <- expand.grid(replicate = 1:2, Z = -1:1, cell = 1:5)
+  runs$A <- factor(c("a", "b", "a", "b", "c")[runs$cell])
+  runs$B <- factor(c("x", "x", "y", "y", "z")[runs$cell])
+  runs$y <- seq_len(nrow(runs)) + runs$Z^2
+  fit <- lm(y ~ A + B + Z + I(Z^2), runs)
+  observed <- unique(paste(runs$A, runs$B))
+
+  for (ci in c(FALSE, TRUE)) {
+    emm <- jaspQualityControl:::.doeAnalysisEmmeansByTerms(fit, c("A", "B"), .95, ci)
+    estimable <- paste(emm$A, emm$B) %in% observed
+    expect_equal(is.finite(emm$emmean), estimable)
+    if (ci) expect_equal(is.finite(emm$lower.CL) & is.finite(emm$upper.CL), estimable)
+  }
+
+  # An emmeans error must not substitute arbitrary values for the aliased cells.
+  old <- options("emmeans")
+  on.exit(options(old), add = TRUE)
+  emmeans::emm_options(rg.limit = 1)
+  expect_error(jaspQualityControl:::.doeAnalysisEmmeansByTerms(fit, c("A", "B"), .95),
+               "limit")
+})
