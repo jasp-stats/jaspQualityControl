@@ -56,14 +56,13 @@ test_that("Range chart by operator with Operator = Trial matches a fresh analysi
   plotName <- results[["results"]][["rChart"]][["collection"]][["rChart_plot"]][["data"]]
   plot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   built <- ggplot2::ggplot_build(plot)
-  labels <- unlist(lapply(built$data, function(d) if ("label" %in% names(d)) as.character(d$label)))
-  expect_true(all(c("1", "2", "3") %in% labels))
-  expect_false(any(c("A", "B", "C") %in% labels))
-  lineLabels <- grep("^(CL|UCL) = ", labels, value = TRUE)
-  values <- as.numeric(sub("^.* = ", "", lineLabels))
-  names(values) <- sub(" = .*$", "", lineLabels)
-  expect_equal(values[["CL"]], 0.54967, tolerance = 1e-3)
-  expect_equal(values[["UCL"]], 1.41498, tolerance = 1e-3)
+  labelLayers <- Filter(function(layer) all(c("label", "y") %in% names(layer)), built$data)
+  labels <- do.call(rbind, lapply(labelLayers, function(layer) layer[c("label", "y")]))
+  expect_true(all(c("1", "2", "3") %in% labels[["label"]]))
+  expect_false(any(c("A", "B", "C") %in% labels[["label"]]))
+  # The limit labels display rounded values. Check where they are plotted.
+  expect_equal(labels$y[grepl("^CL = ", labels$label)], 0.54967, tolerance = 1e-3)
+  expect_equal(labels$y[grepl("^UCL = ", labels$label)], 1.41498, tolerance = 1e-3)
   snapshotTableNode <- results[["results"]][["rChart"]][["collection"]][["rChart_table"]]
   table <- snapshotTableNode[["data"]]
   jaspTools::expect_snapshot_table(snapshotTableNode, "range-chart-by-operator-with-operator-trial-matches-a-fresh-analysis")
