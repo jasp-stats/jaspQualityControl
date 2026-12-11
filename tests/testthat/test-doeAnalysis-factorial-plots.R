@@ -98,3 +98,16 @@ test_that("Continuous main-effect intervals cover the fitted predictor range", {
   expect_equal(range(band$x), range(runs$A))
   expect_true(all(band$ymin < band$ymax))
 })
+
+test_that("Unestimable marginal means produce an explanation for the affected subplot", {
+  runs <- expand.grid(cell = 1:5, Z = -1:1, replicate = 1:2)
+  runs$A <- factor(c("a", "b", "a", "b", "c")[runs$cell])
+  runs$B <- factor(c("x", "x", "y", "y", "z")[runs$cell])
+  runs$y <- seq_len(nrow(runs))
+  fit <- lm(y ~ A + B + Z, runs)
+  main <- factorialTestPlots(fit, c("A", "B"), "Z")
+  pairs <- factorialTestPlots(fit, c("A", "B"), "Z", interaction = TRUE)
+  expect_match(main$mainEffect_A$error, "No marginal means are estimable")
+  expect_match(pairs$interaction_Z_x_A$error, "No marginal means are estimable")
+  expect_equal(sum(is.finite(pairs$interaction_A_x_B$plotObject$data$emmean)), 5)
+})
