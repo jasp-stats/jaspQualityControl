@@ -3091,7 +3091,6 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   # Build one plot per factor inside the main effects container.
   plotCount <- 0
-  emmErrors <- character(0)
   plotKeys <- .doeFactorialPlotKeys(paste0("mainEffect_", factors))
   for (i in seq_along(factors)) {
     factorName <- factors[[i]]
@@ -3105,20 +3104,21 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       next
     }
 
+    factorPlot <- createJaspPlot(title = gettextf("Main Effect: %s", factorName), width = 500, height = 500)
+    mainEffectContainer[[plotKeys[[i]]]] <- factorPlot
+    plotCount <- plotCount + 1
+
     emm <- try(.doeAnalysisEmmeansByTerms(model, factorName, ciLevel, includeCi = includeCi, options = options))
     if (isTryError(emm)) {
-      emmErrors <- c(emmErrors, .extractErrorMessage(emm))
+      factorPlot$setError(.extractErrorMessage(emm))
       next
     }
 
     if (!factorName %in% names(emm)) {
-      emmErrors <- c(emmErrors, gettextf("Estimated means output did not contain factor '%s'.", factorName))
+      factorPlot$setError(gettextf("Estimated means output did not contain factor '%s'.", factorName))
       next
     }
 
-    factorPlot <- createJaspPlot(title = gettextf("Main Effect: %s", factorName), width = 500, height = 500)
-    mainEffectContainer[[plotKeys[[i]]]] <- factorPlot
-    plotCount <- plotCount + 1
     if (!any(is.finite(emm[["emmean"]]))) {
       factorPlot$setError(gettext("No marginal means are estimable for this factor in the fitted design."))
       next
@@ -3154,11 +3154,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   if (plotCount == 0) {
     errorPlot <- createJaspPlot(title = gettext("Main Effects"), width = 900, height = 500)
-    if (length(emmErrors) > 0) {
-      errorPlot$setError(gettextf("Failed to compute main effects plot: %s", emmErrors[[1]]))
-    } else {
-      errorPlot$setError(gettext("Main effects plot requires at least one design factor with two or more levels in the fitted model."))
-    }
+    errorPlot$setError(gettext("Main effects plot requires at least one design factor with two or more levels in the fitted model."))
     mainEffectContainer[["plot"]] <- errorPlot
   }
 }
@@ -3186,7 +3182,6 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   # Each pair contributes one separate interaction plot.
   plotCount <- 0
-  emmErrors <- character(0)
   factorPairs <- lapply(factorPairs, function(pair) .doeAnalysisInteractionPlotOrder(pair[[1]], pair[[2]], options))
   pairLabels <- vapply(factorPairs, paste, character(1), collapse = "_x_")
   plotKeys <- .doeFactorialPlotKeys(paste0("interaction_", pairLabels))
@@ -3207,21 +3202,22 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       next
     }
 
-    emm <- try(.doeAnalysisEmmeansByTerms(model, c(factorA, factorB), ciLevel, includeCi = includeCi, options = options))
-    if (isTryError(emm)) {
-      emmErrors <- c(emmErrors, .extractErrorMessage(emm))
-      next
-    }
-
-    if (!all(c(factorA, factorB) %in% names(emm))) {
-      emmErrors <- c(emmErrors, gettextf("Estimated means output did not contain factors '%1$s' and '%2$s'.", factorA, factorB))
-      next
-    }
-
     pairTitle <- gettextf("Interaction: %1$s x %2$s", factorA, factorB)
     pairPlot <- createJaspPlot(title = pairTitle, width = 600, height = 500)
     interactionEffectContainer[[plotKeys[[i]]]] <- pairPlot
     plotCount <- plotCount + 1
+
+    emm <- try(.doeAnalysisEmmeansByTerms(model, c(factorA, factorB), ciLevel, includeCi = includeCi, options = options))
+    if (isTryError(emm)) {
+      pairPlot$setError(.extractErrorMessage(emm))
+      next
+    }
+
+    if (!all(c(factorA, factorB) %in% names(emm))) {
+      pairPlot$setError(gettextf("Estimated means output did not contain factors '%1$s' and '%2$s'.", factorA, factorB))
+      next
+    }
+
     if (!any(is.finite(emm[["emmean"]]))) {
       pairPlot$setError(gettext("No marginal means are estimable for this factor pair in the fitted design."))
       next
@@ -3264,11 +3260,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   if (plotCount == 0) {
     errorPlot <- createJaspPlot(title = gettext("Interaction Effects"), width = 1000, height = 600)
-    if (length(emmErrors) > 0) {
-      errorPlot$setError(gettextf("Failed to compute interaction plot: %s", emmErrors[[1]]))
-    } else {
-      errorPlot$setError(gettext("Interaction plot requires at least two factors with two or more levels."))
-    }
+    errorPlot$setError(gettext("Interaction plot requires at least two factors with two or more levels."))
     interactionEffectContainer[["plot"]] <- errorPlot
   }
 }
