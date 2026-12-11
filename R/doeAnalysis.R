@@ -2913,12 +2913,13 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   }
 
   # Discrete x: all levels, numeric-looking levels sorted numerically.
-  emm[["x"]] <- as.character(emm[[factorName]])
-  numericX   <- suppressWarnings(as.numeric(unique(emm[["x"]])))
+  values   <- emm[[factorName]]
+  labels   <- unique(as.character(values))
+  numericX <- suppressWarnings(as.numeric(labels))
   if (!anyNA(numericX)) {
-    emm[["x"]] <- factor(emm[["x"]], levels = as.character(sort(numericX)))
-  } else if (is.factor(emm[[factorName]])) {
-    emm[["x"]] <- factor(emm[["x"]], levels = levels(emm[[factorName]]))
+    emm[["x"]] <- factor(values, levels = labels[order(numericX)])
+  } else {
+    emm[["x"]] <- values
   }
   xScale <- ggplot2::scale_x_discrete(name = factorName, expand = ggplot2::expansion(add = c(0.5, 0.5)))
 
