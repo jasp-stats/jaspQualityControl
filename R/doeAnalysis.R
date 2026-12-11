@@ -3012,7 +3012,10 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     }
   }
 
-  emmArgs <- list(specs = specs, level = level)
+  # The cached fit has display labels such as A^2. emmeans matches coefficients
+  # to the original model-matrix columns, including I(A^2).
+  names(model$coefficients) <- colnames(stats::model.matrix(model))
+  emmArgs <- list(specs = specs, level = level, data = modelData)
   if (length(atList) > 0) {
     emmArgs[["at"]] <- atList
   }
