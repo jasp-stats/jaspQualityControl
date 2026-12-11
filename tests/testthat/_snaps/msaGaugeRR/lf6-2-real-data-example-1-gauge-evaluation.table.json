@@ -1,0 +1,105 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "SD": 0.1626601774661927,
+      "percentStudyVar": 29.45,
+      "percentTolerance": 9.76,
+      "source": "Total gauge r&amp;R",
+      "studyVar": 0.9759610647971563
+    },
+    {
+      "SD": 0.11180339887498944,
+      "percentStudyVar": 20.24,
+      "percentTolerance": 6.71,
+      "source": "Repeatability",
+      "studyVar": 0.6708203932499366
+    },
+    {
+      "SD": 0.11814539065631513,
+      "percentStudyVar": 21.39,
+      "percentTolerance": 7.09,
+      "source": "Reproducibility",
+      "studyVar": 0.7088723439378908
+    },
+    {
+      "SD": 0,
+      "percentStudyVar": 0,
+      "percentTolerance": 0,
+      "source": "Appraiser",
+      "studyVar": 0
+    },
+    {
+      "SD": 0.11814539065631513,
+      "percentStudyVar": 21.39,
+      "percentTolerance": 7.09,
+      "source": "Part  *  Appraiser",
+      "studyVar": 0.7088723439378908
+    },
+    {
+      "SD": 0.5277704677856335,
+      "percentStudyVar": 95.56,
+      "percentTolerance": 31.67,
+      "source": "Part-to-part",
+      "studyVar": 3.166622806713801
+    },
+    {
+      "SD": 0.5522680508593628,
+      "percentStudyVar": 100,
+      "percentTolerance": 33.14,
+      "source": "Total variation",
+      "studyVar": 3.313608305156177
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Number of distinct categories = 4"
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Study Variation is calculated as std. dev. <span>&#215;<\/span> 6"
+    }
+  ],
+  "name": "gaugeANOVA_RRtable2",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "source",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SD",
+        "title": "Std. dev.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "studyVar",
+        "title": "Study variation",
+        "type": "number"
+      },
+      {
+        "name": "percentStudyVar",
+        "title": "% Study variation",
+        "type": "integer"
+      },
+      {
+        "name": "percentTolerance",
+        "title": "% Tolerance",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Gauge evaluation"
+}
