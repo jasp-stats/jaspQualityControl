@@ -1,0 +1,22 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "formula": "Result = 105.323 – 1.622 A – 0.12 B + 1.191 C – 0.48 D + 1.545 A^2 + 0.00121 B^2 + 0.846 C^2 – 2.711 D^2"
+    }
+  ],
+  "footnotes": [],
+  "name": "Result_tableEquation",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "formula",
+        "title": "",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression equation in Uncoded Units"
+}

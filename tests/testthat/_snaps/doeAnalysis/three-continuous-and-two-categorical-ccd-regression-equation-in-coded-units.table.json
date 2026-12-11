@@ -1,0 +1,22 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "formula": "Result = 99.363 – 0.139 A + 0.734 B + 0.217 C + 0.569 D – 0.941 E – 1.512 A^2 – 0.441 B^2 + 1.71 C^2 + 2.264 A✻B + 0.259 A✻C – 1.135 A✻D + 0.865 A✻E + 1.595 B✻C + 0.762 B✻D – 0.228 B✻E + 2.791 C✻D + 0.00331 C✻E + 1.056 D✻E"
+    }
+  ],
+  "footnotes": [],
+  "name": "Result_tableEquation",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "formula",
+        "title": "",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression equation in Coded Units"
+}

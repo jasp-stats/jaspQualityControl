@@ -1,0 +1,81 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "test1": "Point 3"
+    },
+    {
+      "test1": "Point 6"
+    },
+    {
+      "test1": "Point 7"
+    },
+    {
+      "test1": "Point 9"
+    },
+    {
+      "test1": "Point 11"
+    },
+    {
+      "test1": "Point 12"
+    },
+    {
+      "test1": "Point 13"
+    },
+    {
+      "test1": "Point 16"
+    },
+    {
+      "test1": "Point 17"
+    },
+    {
+      "test1": "Point 18"
+    },
+    {
+      "test1": "Point 20"
+    },
+    {
+      "test1": "Point 21"
+    },
+    {
+      "test1": "Point 23"
+    },
+    {
+      "test1": "Point 24"
+    },
+    {
+      "test1": "Point 27"
+    },
+    {
+      "test1": "Point 30"
+    },
+    {
+      "test1": "Point 34"
+    },
+    {
+      "test1": "Point 37"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "gChart_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for g chart"
+}

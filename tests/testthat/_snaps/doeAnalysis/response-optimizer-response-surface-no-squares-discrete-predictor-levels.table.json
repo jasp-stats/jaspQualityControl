@@ -1,0 +1,32 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "factorLevel": "1",
+      "factorName": "A1"
+    },
+    {
+      "factorLevel": "2",
+      "factorName": "A2"
+    }
+  ],
+  "footnotes": [],
+  "name": "Syruploss_tableCoefficientsLegend",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "factorName",
+        "title": "Name",
+        "type": "string"
+      },
+      {
+        "name": "factorLevel",
+        "title": "Level",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Discrete Predictor Levels"
+}

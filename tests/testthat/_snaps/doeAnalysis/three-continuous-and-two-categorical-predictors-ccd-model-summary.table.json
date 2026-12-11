@@ -1,0 +1,44 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjrsq": 0,
+      "predrsq": 0,
+      "rsq": 0.2031911704792262,
+      "s": 9.250391361229566
+    }
+  ],
+  "footnotes": [],
+  "name": "Result_tableSummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "s",
+        "title": "S",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rsq",
+        "title": "R²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjrsq",
+        "title": "Adjusted R²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "predrsq",
+        "title": "Predictive R²",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Model Summary"
+}

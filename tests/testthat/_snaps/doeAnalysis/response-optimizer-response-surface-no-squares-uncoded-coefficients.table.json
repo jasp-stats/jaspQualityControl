@@ -1,0 +1,175 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "",
+      "coef": 31.30555555555541,
+      "effects": "",
+      "pval": 0.8937642450765797,
+      "se": 233.0717652482078,
+      "terms": "(Intercept)",
+      "tval": 0.13431723710599106,
+      "vif": ""
+    },
+    {
+      "alias": "B",
+      "coef": -0.3187499999999993,
+      "effects": 12.500000000000009,
+      "pval": 0.8692106430208351,
+      "se": 1.9245267615923562,
+      "terms": "Speed",
+      "tval": -0.1656251325579204,
+      "vif": 14.4999999999996
+    },
+    {
+      "alias": "C",
+      "coef": -4.383333333333321,
+      "effects": 6.666666666666673,
+      "pval": 0.7713829096172075,
+      "se": 14.99274966236253,
+      "terms": "Pressure",
+      "tval": -0.29236353784637287,
+      "vif": 54.9999999999984
+    },
+    {
+      "alias": "A1",
+      "coef": -16.944444444444624,
+      "effects": "",
+      "pval": 0.8615659050745793,
+      "se": 96.60166306687381,
+      "terms": "Nozzle1",
+      "tval": -0.17540530780215038,
+      "vif": 91.33333333333354
+    },
+    {
+      "alias": "A2",
+      "coef": 109.86111111111111,
+      "effects": "",
+      "pval": 0.26158550985841195,
+      "se": 96.60166306687388,
+      "terms": "Nozzle2",
+      "tval": 1.137259003864749,
+      "vif": 91.33333333333343
+    },
+    {
+      "alias": "Speed✻Pressure",
+      "coef": 0.04208333333333327,
+      "effects": 8.416666666666663,
+      "pval": 0.7355237263812157,
+      "se": 0.12379855588403721,
+      "terms": "Speed✻Pressure",
+      "tval": 0.33993395991430597,
+      "vif": 68.499999999998
+    },
+    {
+      "alias": "Speed✻Nozzle1",
+      "coef": -0.13749999999999868,
+      "effects": "",
+      "pval": 0.8483339343001526,
+      "se": 0.7147512956493578,
+      "terms": "Speed✻Nozzle1",
+      "tval": -0.19237460755503594,
+      "vif": 73.33333333333346
+    },
+    {
+      "alias": "Speed✻Nozzle2",
+      "coef": -0.566666666666667,
+      "effects": "",
+      "pval": 0.4321390148317179,
+      "se": 0.7147512956493578,
+      "terms": "Speed✻Nozzle2",
+      "tval": -0.7928165644692471,
+      "vif": 73.33333333333346
+    },
+    {
+      "alias": "Pressure✻Nozzle1",
+      "coef": 2.600000000000003,
+      "effects": "",
+      "pval": 0.3680899682790738,
+      "se": 2.8590051825974303,
+      "terms": "Pressure✻Nozzle1",
+      "tval": 0.9094072357147255,
+      "vif": 19.333333333333368
+    },
+    {
+      "alias": "Pressure✻Nozzle2",
+      "coef": -3.1166666666666654,
+      "effects": "",
+      "pval": 0.281593315476976,
+      "se": 2.8590051825974303,
+      "terms": "Pressure✻Nozzle2",
+      "tval": -1.0901227761452141,
+      "vif": 19.333333333333368
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Aliases: A = Nozzle, B = Speed, C = Pressure."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient with continuous predictors in coded (−1/+1) units. For discrete predictors the sign follows the level shown in the Discrete Predictor Levels table, which has contrast +1; the other level has contrast −1. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. SE, t and p refer to the uncoded coefficients."
+    }
+  ],
+  "name": "Syruploss_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Uncoded Coefficients"
+}

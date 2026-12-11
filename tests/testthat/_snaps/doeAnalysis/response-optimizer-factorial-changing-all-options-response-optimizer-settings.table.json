@@ -1,0 +1,72 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "goal": "Maximize",
+      "importance": 1,
+      "lb": 18,
+      "response": "Strength",
+      "target": 37,
+      "ub": "",
+      "weight": 1
+    },
+    {
+      "goal": "Target",
+      "importance": 3,
+      "lb": 0.4,
+      "response": "Density",
+      "target": 0.5,
+      "ub": 1.5,
+      "weight": 0.8
+    }
+  ],
+  "footnotes": [],
+  "name": "tableRoSettings",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "response",
+        "title": "Response",
+        "type": "string"
+      },
+      {
+        "name": "goal",
+        "title": "Goal",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lb",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "target",
+        "title": "Target",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ub",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "weight",
+        "title": "Weight",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "importance",
+        "title": "Importance",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Response Optimizer Settings"
+}

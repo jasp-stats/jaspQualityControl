@@ -1,0 +1,145 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "",
+      "coef": 149.24999999999997,
+      "effects": "",
+      "pval": 0.008394611929005527,
+      "se": 44.4250500218565,
+      "terms": "(Intercept)",
+      "tval": 3.35959103988788,
+      "vif": ""
+    },
+    {
+      "alias": "A1",
+      "coef": -1.5624999999999851,
+      "effects": 14.375000000000002,
+      "pval": 0.9257310619636547,
+      "se": 16.299537207983693,
+      "terms": "Ball1",
+      "tval": -0.09586161742277292,
+      "vif": 35.00000000000003
+    },
+    {
+      "alias": "B",
+      "coef": 7.5000000000000115,
+      "effects": 32.624999999999986,
+      "pval": 0.6770152043206935,
+      "se": 17.424938227213993,
+      "terms": "Angle",
+      "tval": 0.4304175947256232,
+      "vif": 9.999999999999998
+    },
+    {
+      "alias": "C",
+      "coef": 19.750000000000043,
+      "effects": 61.625,
+      "pval": 0.4998792983166538,
+      "se": 28.096868647195897,
+      "terms": "Vertical",
+      "tval": 0.7029253063035236,
+      "vif": 25.99999999999999
+    },
+    {
+      "alias": "Ball1✻Angle",
+      "coef": 4.624999999999996,
+      "effects": 4.624999999999993,
+      "pval": 0.4230096920243398,
+      "se": 5.510249288573275,
+      "terms": "Ball1✻Angle",
+      "tval": 0.8393449656789503,
+      "vif": 25.999999999999943
+    },
+    {
+      "alias": "Angle✻Vertical",
+      "coef": 16.749999999999986,
+      "effects": 8.375000000000007,
+      "pval": 0.1628580101097548,
+      "se": 11.020498577146553,
+      "terms": "Angle✻Vertical",
+      "tval": 1.519894937851072,
+      "vif": 34.999999999999986
+    },
+    {
+      "alias": "Ball1✻Vertical",
+      "coef": -1.8749999999999978,
+      "effects": -1.8750000000000058,
+      "pval": 0.7414568396354411,
+      "se": 5.510249288573273,
+      "terms": "Ball1✻Vertical",
+      "tval": -0.340274986086061,
+      "vif": 10.000000000000036
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Aliases: A = Ball, B = Angle, C = Vertical."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient with continuous predictors in coded (−1/+1) units. For discrete predictors the sign follows the level shown in the Discrete Predictor Levels table, which has contrast +1; the other level has contrast −1. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. SE, t and p refer to the uncoded coefficients."
+    }
+  ],
+  "name": "Distance_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Uncoded Coefficients"
+}

@@ -1,0 +1,30 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "formula": "Syruploss = 3.056 – 3.111 A + 6.25 B + 3.333 C + 8.417 Nozzle✻Speed – 5.208 Nozzle✻Pressure + 4.208 Speed✻Pressure"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Aliases: A = Nozzle, B = Speed, C = Pressure."
+    }
+  ],
+  "name": "Syruploss_tableEquation",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "formula",
+        "title": "",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression equation in Coded Units"
+}

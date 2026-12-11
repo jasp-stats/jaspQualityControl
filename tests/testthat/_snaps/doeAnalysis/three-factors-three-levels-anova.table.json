@@ -1,0 +1,152 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjms": 103.87253062731875,
+      "adjss": 2700.6857963102875,
+      "df": 26,
+      "fval": "",
+      "pval": "",
+      "terms": "Model"
+    },
+    {
+      "adjms": 58.42971126526399,
+      "adjss": 350.57826759158394,
+      "df": 6,
+      "fval": "",
+      "pval": "",
+      "terms": "  Linear terms"
+    },
+    {
+      "adjms": 132.13668413262116,
+      "adjss": 264.2733682652423,
+      "df": 2,
+      "fval": "",
+      "pval": "",
+      "terms": "    A"
+    },
+    {
+      "adjms": 5.81490099225339,
+      "adjss": 11.62980198450678,
+      "df": 2,
+      "fval": "",
+      "pval": "",
+      "terms": "    B"
+    },
+    {
+      "adjms": 37.33754867091742,
+      "adjss": 74.67509734183484,
+      "df": 2,
+      "fval": "",
+      "pval": "",
+      "terms": "    C"
+    },
+    {
+      "adjms": 117.5053764359352,
+      "adjss": 2350.107528718704,
+      "df": 20,
+      "fval": "",
+      "pval": "",
+      "terms": "  Interaction terms"
+    },
+    {
+      "adjms": 61.06486206160505,
+      "adjss": 244.2594482464202,
+      "df": 4,
+      "fval": "",
+      "pval": "",
+      "terms": "    A ✻ B"
+    },
+    {
+      "adjms": 89.79499087150262,
+      "adjss": 359.1799634860105,
+      "df": 4,
+      "fval": "",
+      "pval": "",
+      "terms": "    B ✻ C"
+    },
+    {
+      "adjms": 151.30987055301276,
+      "adjss": 605.239482212051,
+      "df": 4,
+      "fval": "",
+      "pval": "",
+      "terms": "    A ✻ C"
+    },
+    {
+      "adjms": 142.67857934677778,
+      "adjss": 1141.4286347742222,
+      "df": 8,
+      "fval": "",
+      "pval": "",
+      "terms": "    A ✻ B ✻ C"
+    },
+    {
+      "adjms": 0,
+      "adjss": 0,
+      "df": 0,
+      "fval": "",
+      "pval": "",
+      "terms": "Error"
+    },
+    {
+      "adjms": "",
+      "adjss": 2700.6857963102875,
+      "df": 26,
+      "fval": "",
+      "pval": "",
+      "terms": "Total"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Type I (sequential) sums of squares, whatever type is selected: the model has no degrees of freedom for error, so there are no F-tests. ANOVA tests use coded units."
+    }
+  ],
+  "name": "Result_tableAnova",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "terms",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjss",
+        "title": "Sum of squares",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjms",
+        "title": "Mean square",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fval",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Analysis of Variance"
+}

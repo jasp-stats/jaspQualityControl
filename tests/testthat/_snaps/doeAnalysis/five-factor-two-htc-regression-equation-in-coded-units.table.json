@@ -1,0 +1,30 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "formula": "Result = 100.472 – 2.096 A – 1.366 B – 0.536 C – 2.113 D – 1.223 E – 2.66 AHTC✻BHTC + 3.536 AHTC✻C + 1.222 AHTC✻D – 6.138 AHTC✻E + 1.127 BHTC✻C – 2.25 BHTC✻D – 0.478 BHTC✻E + 1.569 C✻D + 0.54 C✻E – 1.065 D✻E"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Aliases: A = AHTC, B = BHTC."
+    }
+  ],
+  "name": "Result_tableEquation",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "formula",
+        "title": "",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression equation in Coded Units"
+}

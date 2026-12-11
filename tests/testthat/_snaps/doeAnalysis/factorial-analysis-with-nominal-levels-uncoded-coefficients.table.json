@@ -1,0 +1,126 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coef": 106.66044881999996,
+      "effects": "",
+      "pval": 0.020651917671919567,
+      "se": 3.4612745549999944,
+      "terms": "(Intercept)",
+      "tval": 30.815367901377048,
+      "vif": ""
+    },
+    {
+      "coef": 2.590816339999991,
+      "effects": 5.181632679999982,
+      "pval": 0.5909398963403021,
+      "se": 3.4612745549999944,
+      "terms": "A1",
+      "tval": 0.7485151203210446,
+      "vif": 1
+    },
+    {
+      "coef": 2.932852430000005,
+      "effects": 5.86570486000001,
+      "pval": 0.5524921157316776,
+      "se": 3.4612745549999944,
+      "terms": "B1",
+      "tval": 0.8473330801693684,
+      "vif": 1
+    },
+    {
+      "coef": 0.5996020650000031,
+      "effects": 1.1992041300000063,
+      "pval": 0.8908010670821149,
+      "se": 3.4612745549999944,
+      "terms": "C1",
+      "tval": 0.1732315814513605,
+      "vif": 1
+    },
+    {
+      "coef": 0.46327101000000676,
+      "effects": 0.9265420200000135,
+      "pval": 0.9152956409451333,
+      "se": 3.4612745549999944,
+      "terms": "A1✻B1",
+      "tval": 0.1338440515592117,
+      "vif": 1
+    },
+    {
+      "coef": -0.4089814049999943,
+      "effects": -0.8179628099999886,
+      "pval": 0.9251246936475207,
+      "se": 3.461274554999995,
+      "terms": "A1✻C1",
+      "tval": -0.11815919208408329,
+      "vif": 1
+    },
+    {
+      "coef": 2.5883462849999925,
+      "effects": 5.176692569999985,
+      "pval": 0.5912311680162196,
+      "se": 3.4612745549999944,
+      "terms": "B1✻C1",
+      "tval": 0.7478014944700037,
+      "vif": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient with continuous predictors in coded (−1/+1) units. For discrete predictors the sign follows the level shown in the Discrete Predictor Levels table, which has contrast +1; the other level has contrast −1. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. SE, t and p refer to the uncoded coefficients."
+    }
+  ],
+  "name": "Result_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Uncoded Coefficients"
+}

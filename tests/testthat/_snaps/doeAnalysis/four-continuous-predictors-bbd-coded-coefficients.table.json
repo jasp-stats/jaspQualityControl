@@ -1,0 +1,218 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "(Intercept)",
+      "coef": 104.8980524333333,
+      "effects": "",
+      "pval": 3.996683703016685e-11,
+      "se": 4.713795661029078,
+      "terms": "(Intercept)",
+      "tval": 22.253415289205133,
+      "vif": ""
+    },
+    {
+      "alias": "A",
+      "coef": -3.6303972216666596,
+      "effects": -7.260794443333319,
+      "pval": 0.14942527920731455,
+      "se": 2.356897830514539,
+      "terms": "A",
+      "tval": -1.540328636508652,
+      "vif": 1
+    },
+    {
+      "alias": "B",
+      "coef": -3.43304496666666,
+      "effects": -6.86608993333332,
+      "pval": 0.17089158164357632,
+      "se": 2.3568978305145385,
+      "terms": "B",
+      "tval": -1.4565947332206528,
+      "vif": 1
+    },
+    {
+      "alias": "C",
+      "coef": -0.16078562666666793,
+      "effects": -0.32157125333333586,
+      "pval": 0.9467347035346652,
+      "se": 2.3568978305145394,
+      "terms": "C",
+      "tval": -0.06821917547082068,
+      "vif": 1
+    },
+    {
+      "alias": "D",
+      "coef": 2.68629018,
+      "effects": 5.37258036,
+      "pval": 0.27662724973282565,
+      "se": 2.3568978305145394,
+      "terms": "D",
+      "tval": 1.1397567366819419,
+      "vif": 1
+    },
+    {
+      "alias": "A^2",
+      "coef": 4.88646003083333,
+      "effects": "",
+      "pval": 0.19210470226458248,
+      "se": 3.5353467457718084,
+      "terms": "A^2",
+      "tval": 1.3821727774446513,
+      "vif": 1.2499999999999998
+    },
+    {
+      "alias": "B^2",
+      "coef": -2.6206589041666706,
+      "effects": "",
+      "pval": 0.4727854452124196,
+      "se": 3.535346745771808,
+      "terms": "B^2",
+      "tval": -0.7412735136379246,
+      "vif": 1.2499999999999998
+    },
+    {
+      "alias": "C^2",
+      "coef": -3.310523506666662,
+      "effects": "",
+      "pval": 0.3675270837789295,
+      "se": 3.535346745771808,
+      "terms": "C^2",
+      "tval": -0.9364070188096743,
+      "vif": 1.25
+    },
+    {
+      "alias": "D^2",
+      "coef": -1.281680636666662,
+      "effects": "",
+      "pval": 0.7232582993076192,
+      "se": 3.5353467457718084,
+      "terms": "D^2",
+      "tval": -0.36253321918126474,
+      "vif": 1.25
+    },
+    {
+      "alias": "A✻B",
+      "coef": 2.198759402499985,
+      "effects": 4.39751880499997,
+      "pval": 0.600003542981556,
+      "se": 4.082266790700043,
+      "terms": "A✻B",
+      "tval": 0.538612372789808,
+      "vif": 1
+    },
+    {
+      "alias": "A✻C",
+      "coef": -6.916653637500002,
+      "effects": -13.833307275000005,
+      "pval": 0.11597680249406193,
+      "se": 4.082266790700042,
+      "terms": "A✻C",
+      "tval": -1.6943169058075964,
+      "vif": 1
+    },
+    {
+      "alias": "A✻D",
+      "coef": -4.087359695000004,
+      "effects": -8.174719390000009,
+      "pval": 0.3364699732222737,
+      "se": 4.082266790700043,
+      "terms": "A✻D",
+      "tval": -1.0012475677267256,
+      "vif": 1
+    },
+    {
+      "alias": "B✻C",
+      "coef": 1.050183149999996,
+      "effects": 2.100366299999992,
+      "pval": 0.8013401794404305,
+      "se": 4.082266790700042,
+      "terms": "B✻C",
+      "tval": 0.25725490367078796,
+      "vif": 1
+    },
+    {
+      "alias": "B✻D",
+      "coef": 6.896454352500002,
+      "effects": 13.792908705000004,
+      "pval": 0.11693941344673424,
+      "se": 4.082266790700042,
+      "terms": "B✻D",
+      "tval": 1.6893688497310027,
+      "vif": 1
+    },
+    {
+      "alias": "C✻D",
+      "coef": -0.43444114749999574,
+      "effects": -0.8688822949999915,
+      "pval": 0.917006303790719,
+      "se": 4.082266790700041,
+      "terms": "C✻D",
+      "tval": -0.10642154708989421,
+      "vif": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient: the change in the response when a term goes from its −1 to its +1 setting. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. "
+    }
+  ],
+  "name": "Result_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Coded Coefficients"
+}

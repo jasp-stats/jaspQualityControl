@@ -1,0 +1,108 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "(Intercept)",
+      "coef": 99.3133959225,
+      "effects": "",
+      "pval": "",
+      "se": "",
+      "terms": "(Intercept)",
+      "tval": "",
+      "vif": ""
+    },
+    {
+      "alias": "A",
+      "coef": 3.937312327500006,
+      "effects": 7.874624655000012,
+      "pval": "",
+      "se": "",
+      "terms": "A",
+      "tval": "",
+      "vif": 1
+    },
+    {
+      "alias": "B",
+      "coef": 4.655146877499997,
+      "effects": 9.310293754999995,
+      "pval": "",
+      "se": "",
+      "terms": "B",
+      "tval": "",
+      "vif": 1
+    },
+    {
+      "alias": "A✻B",
+      "coef": -1.7533264275000038,
+      "effects": -3.5066528550000076,
+      "pval": "",
+      "se": "",
+      "terms": "A✻B",
+      "tval": "",
+      "vif": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient: the change in the response when a term goes from its −1 to its +1 setting. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. "
+    }
+  ],
+  "name": "Result_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Coded Coefficients"
+}

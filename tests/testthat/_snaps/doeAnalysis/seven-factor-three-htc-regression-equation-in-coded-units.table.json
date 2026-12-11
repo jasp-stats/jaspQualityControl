@@ -1,0 +1,30 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "formula": "Result = 98.685 + 0.581 A + 2.245 B + 0.331 C + 1.106 D + 0.784 E – 0.882 F – 0.868 G + 0.69 AHTC✻BHTC – 0.391 AHTC✻CHTC + 0.653 AHTC✻D – 1.363 AHTC✻E + 0.775 AHTC✻F – 0.751 AHTC✻G – 1.058 BHTC✻CHTC – 1.132 BHTC✻D + 0.959 BHTC✻E + 0.777 BHTC✻F + 0.727 BHTC✻G + 0.706 CHTC✻D + 0.712 CHTC✻E + 1.003 CHTC✻F + 0.545 CHTC✻G – 0.55 D✻E + 1.053 D✻F + 0.398 D✻G + 0.465 E✻F – 1.698 E✻G – 1.336 F✻G"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Aliases: A = AHTC, B = BHTC, C = CHTC."
+    }
+  ],
+  "name": "Result_tableEquation",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "formula",
+        "title": "",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression equation in Coded Units"
+}

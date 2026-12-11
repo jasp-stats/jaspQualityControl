@@ -1,0 +1,120 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjms": 107.3026826891216,
+      "adjss": 321.9080480673648,
+      "df": 3,
+      "fval": "",
+      "pval": "",
+      "terms": "Model"
+    },
+    {
+      "adjms": 138.31601707475272,
+      "adjss": 276.63203414950544,
+      "df": 2,
+      "fval": "",
+      "pval": "",
+      "terms": "  Linear terms"
+    },
+    {
+      "adjms": 2.9502069391810792,
+      "adjss": 2.9502069391810792,
+      "df": 1,
+      "fval": "",
+      "pval": "",
+      "terms": "    AHTC"
+    },
+    {
+      "adjms": 273.68182721032434,
+      "adjss": 273.68182721032434,
+      "df": 1,
+      "fval": "",
+      "pval": "",
+      "terms": "    B"
+    },
+    {
+      "adjms": 45.27601391785927,
+      "adjss": 45.27601391785927,
+      "df": 1,
+      "fval": "",
+      "pval": "",
+      "terms": "  Interaction terms"
+    },
+    {
+      "adjms": 45.27601391785927,
+      "adjss": 45.27601391785927,
+      "df": 1,
+      "fval": "",
+      "pval": "",
+      "terms": "    AHTC ✻ B"
+    },
+    {
+      "adjms": 0,
+      "adjss": 0,
+      "df": 0,
+      "fval": "",
+      "pval": "",
+      "terms": "Error"
+    },
+    {
+      "adjms": "",
+      "adjss": 321.9080480673648,
+      "df": 3,
+      "fval": "",
+      "pval": "",
+      "terms": "Total"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Type I (sequential) sums of squares, whatever type is selected: the model has no degrees of freedom for error, so there are no F-tests. ANOVA tests use coded units."
+    }
+  ],
+  "name": "Result_tableAnova",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "terms",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjss",
+        "title": "Sum of squares",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjms",
+        "title": "Mean square",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fval",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Analysis of Variance"
+}

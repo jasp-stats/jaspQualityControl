@@ -1,0 +1,145 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "(Intercept)",
+      "coef": 260.4375,
+      "effects": "",
+      "pval": 8.414374979434594e-15,
+      "se": 2.755124644286634,
+      "terms": "(Intercept)",
+      "tval": 94.52839113470793,
+      "vif": ""
+    },
+    {
+      "alias": "A",
+      "coef": -7.187500000000001,
+      "effects": -14.375000000000002,
+      "pval": 0.028327612889330167,
+      "se": 2.755124644286634,
+      "terms": "Ball",
+      "tval": -2.608774893326473,
+      "vif": 1
+    },
+    {
+      "alias": "B",
+      "coef": 16.312499999999993,
+      "effects": 32.624999999999986,
+      "pval": 0.0002232512673695525,
+      "se": 2.755124644286634,
+      "terms": "Angle",
+      "tval": 5.92078475789747,
+      "vif": 1
+    },
+    {
+      "alias": "C",
+      "coef": 30.8125,
+      "effects": 61.625,
+      "pval": 1.399867139115645e-06,
+      "se": 2.755124644286634,
+      "terms": "Vertical",
+      "tval": 11.183704542695226,
+      "vif": 1
+    },
+    {
+      "alias": "Ball✻Angle",
+      "coef": -2.3124999999999964,
+      "effects": -4.624999999999993,
+      "pval": 0.4230096920243396,
+      "se": 2.755124644286634,
+      "terms": "Ball✻Angle",
+      "tval": -0.8393449656789508,
+      "vif": 1
+    },
+    {
+      "alias": "Angle✻Vertical",
+      "coef": 4.1875000000000036,
+      "effects": 8.375000000000007,
+      "pval": 0.16285801010975384,
+      "se": 2.755124644286635,
+      "terms": "Angle✻Vertical",
+      "tval": 1.5198949378510762,
+      "vif": 1
+    },
+    {
+      "alias": "Ball✻Vertical",
+      "coef": 0.9375000000000029,
+      "effects": 1.8750000000000058,
+      "pval": 0.7414568396354397,
+      "se": 2.755124644286634,
+      "terms": "Ball✻Vertical",
+      "tval": 0.3402749860860627,
+      "vif": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Aliases: A = Ball, B = Angle, C = Vertical."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient: the change in the response when a term goes from its −1 to its +1 setting. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. "
+    }
+  ],
+  "name": "Distance_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Coded Coefficients"
+}

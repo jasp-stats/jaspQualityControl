@@ -1,0 +1,49 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "A": "3",
+      "B": "3",
+      "C": 50,
+      "Result fit": 116.054,
+      "desi": 0.9433887051607542
+    }
+  ],
+  "footnotes": [],
+  "name": "plotRo_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "desi",
+        "title": "Composite desirability",
+        "type": "number"
+      },
+      {
+        "name": "A",
+        "title": "A",
+        "type": "string"
+      },
+      {
+        "name": "B",
+        "title": "B",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "C",
+        "title": "C",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Result fit",
+        "title": "Result fit",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Optimization Plot Summary"
+}

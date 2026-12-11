@@ -1,0 +1,145 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "",
+      "coef": -4.3781458775000175,
+      "effects": "",
+      "pval": 0.8916573551063393,
+      "se": 31.24755688546796,
+      "terms": "(Intercept)",
+      "tval": -0.1401116219596715,
+      "vif": ""
+    },
+    {
+      "alias": "A1",
+      "coef": -6.523345685208293,
+      "effects": -6.72962545875,
+      "pval": 0.5371405902576354,
+      "se": 10.167615265935718,
+      "terms": "Material1",
+      "tval": -0.6415806966126343,
+      "vif": 162.11111111111765
+    },
+    {
+      "alias": "C",
+      "coef": 0.2816380375000001,
+      "effects": 4.293164096250001,
+      "pval": 0.42455306422128125,
+      "se": 0.3367064608687747,
+      "terms": "InjTemp",
+      "tval": 0.8364497573741642,
+      "vif": 9.999999999999712
+    },
+    {
+      "alias": "B",
+      "coef": 0.06699737366666683,
+      "effects": 5.306798663750002,
+      "pval": 0.8050108587948508,
+      "se": 0.26350253619668246,
+      "terms": "InjPress",
+      "tval": 0.2542570353731204,
+      "vif": 153.11111111110625
+    },
+    {
+      "alias": "Material1✻InjTemp",
+      "coef": 0.02940322858333288,
+      "effects": 0.4410484287500012,
+      "pval": 0.7886700129077865,
+      "se": 0.10647593192396866,
+      "terms": "Material1✻InjTemp",
+      "tval": 0.2761490606565328,
+      "vif": 153.11111111111734
+    },
+    {
+      "alias": "Material1✻InjPress",
+      "coef": 0.003899860550000005,
+      "effects": 0.29248954125000015,
+      "pval": 0.8587524807866473,
+      "se": 0.021295186384793705,
+      "terms": "Material1✻InjPress",
+      "tval": 0.18313343116756123,
+      "vif": 9.999999999999991
+    },
+    {
+      "alias": "InjTemp✻InjPress",
+      "coef": 4.064801999999869e-05,
+      "effects": 0.022864511249997384,
+      "pval": 0.9888902694831794,
+      "se": 0.0028393581846391587,
+      "terms": "InjTemp✻InjPress",
+      "tval": 0.014315918371941672,
+      "vif": 162.11111111110597
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Aliases: A = Material, B = InjPress, C = InjTemp."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient with continuous predictors in coded (−1/+1) units. For discrete predictors the sign follows the level shown in the Discrete Predictor Levels table, which has contrast +1; the other level has contrast −1. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. SE, t and p refer to the uncoded coefficients."
+    }
+  ],
+  "name": "Strength_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Uncoded Coefficients"
+}
