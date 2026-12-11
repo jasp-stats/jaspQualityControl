@@ -2,7 +2,7 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "formula": "Result = 101.708 – 0.859 A + 8.272 B + 3.364 AHTC✻B"
+      "formula": "Result = 101.708 – 0.859 A + 8.272 B + 3.364 AB"
     }
   ],
   "footnotes": [

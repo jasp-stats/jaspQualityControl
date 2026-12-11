@@ -42,7 +42,7 @@
       "vif": 1
     },
     {
-      "alias": "Material✻InjTemp",
+      "alias": "AC",
       "coef": -0.2205242143750006,
       "effects": -0.4410484287500012,
       "pval": 0.7886700129077824,
@@ -52,7 +52,7 @@
       "vif": 1
     },
     {
-      "alias": "Material✻InjPress",
+      "alias": "AB",
       "coef": -0.14624477062500008,
       "effects": -0.29248954125000015,
       "pval": 0.8587524807866473,
@@ -62,7 +62,7 @@
       "vif": 1
     },
     {
-      "alias": "InjTemp✻InjPress",
+      "alias": "CB",
       "coef": 0.011432255624998692,
       "effects": 0.022864511249997384,
       "pval": 0.9888902694831803,

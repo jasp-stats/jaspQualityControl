@@ -2,7 +2,7 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "formula": "Strength = 29.634 + 3.365 A + 2.147 C + 2.653 B – 0.221 Material✻InjTemp – 0.146 Material✻InjPress + 0.0114 InjTemp✻InjPress"
+      "formula": "Strength = 29.634 + 3.365 A + 2.147 C + 2.653 B – 0.221 AC – 0.146 AB + 0.0114 CB"
     }
   ],
   "footnotes": [

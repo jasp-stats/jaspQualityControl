@@ -29,7 +29,7 @@
       },
       {
         "name": "low",
-        "title": "Low (b\b\u00121)",
+        "title": "Low (−1)",
         "type": "string"
       },
       {

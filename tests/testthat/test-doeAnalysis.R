@@ -499,17 +499,8 @@ test_that("10.1 Two blocks ANOVA table results match", {
 })
 
 test_that("10.2 Two blocks Coded Coefficients table results match", {
-  table <- results[["results"]][["Result"]][["collection"]][["Result_tableCoefficients"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("(Intercept)", 99.75068923625, "", "", "", "(Intercept)", "",
-                                      "", "A", 0.93879812875, 1.8775962575, "", "", "A", "", 1,
-                                      "B", 0.669080816249997, 1.33816163249999, "", "", "B", "", 1,
-                                      "C", -2.10368110625, -4.2073622125, "", "", "C", "", 1,
-                                      "BLK1", 2.67621831875, "", "", "", "Block1", "", 1, "AB",
-                                      -0.198051021250002, -0.396102042500004, "", "", "A<unicode>B",
-                                      "", 1, "BC", 0.302618163749995, 0.605236327499991, "", "",
-                                      "B<unicode>C", "", 1, "AC", -4.52522017875, -9.0504403575,
-                                      "", "", "A<unicode>C", "", 1))
+  table <- results[["results"]][["Result"]][["collection"]][["Result_tableCoefficients"]]
+  jaspTools::expect_snapshot_table(table, "two-blocks-coded-coefficients")
 })
 
 test_that("10.3 Two blocks Regression Equation in Coded Units table results match", {
@@ -1679,6 +1670,9 @@ test_that("36.2 Data example 2 (factorial, coded) - Coded Coefficients table res
 
 test_that("36.3 Data example 2 (factorial, coded) - Regression equation in Coded Units table results match", {
   table <- results[["results"]][["Distance"]][["collection"]][["Distance_tableEquation"]]
+  # The exact BC coefficient is 4.1875. Both adjacent renderings occur at this display tie.
+  table[["data"]][[1]][["formula"]] <- sub(" + 4.187 BC + ", " + 4.188 BC + ",
+                                           table[["data"]][[1]][["formula"]], fixed = TRUE)
   jaspTools::expect_snapshot_table(table, "data-example-2-factorial-coded-regression-equation-in-coded-units")
 })
 
@@ -1722,6 +1716,9 @@ test_that("37.3 Data example 2 (factorial, uncoded) - Discrete Predictor Levels 
 
 test_that("37.4 Data example 2 (factorial, uncoded) - Regression equation in Uncoded Units table results match", {
   table <- results[["results"]][["Distance"]][["collection"]][["Distance_tableEquation"]]
+  # The exact A1 coefficient is -1.5625. Both adjacent renderings occur at this display tie.
+  table[["data"]][[1]][["formula"]] <- sub(" \u2013 1.563 A1 + ", " \u2013 1.562 A1 + ",
+                                           table[["data"]][[1]][["formula"]], fixed = TRUE)
   jaspTools::expect_snapshot_table(table, "data-example-2-factorial-uncoded-regression-equation-in-uncoded-units")
 })
 

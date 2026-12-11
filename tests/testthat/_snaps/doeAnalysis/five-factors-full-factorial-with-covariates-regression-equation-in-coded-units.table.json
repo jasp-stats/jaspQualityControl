@@ -2,7 +2,7 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "formula": "Result = 109.732 + 2.138 A – 2.983 B – 0.0183 C + 1.701 D – 3.633 E – 0.17 COV1 + 1.712 A✻B + 1.244 A✻C – 0.71 A✻D – 1.511 A✻E – 1.913 B✻C + 1.623 B✻D – 0.355 B✻E + 1.088 C✻D – 2.519 C✻E + 2.514 D✻E"
+      "formula": "Result = 109.732 + 2.138 A – 2.983 B – 0.0183 C + 1.701 D – 3.633 E – 0.17 COV1 + 1.712 AB + 1.244 AC – 0.71 AD – 1.511 AE – 1.913 BC + 1.623 BD – 0.355 BE + 1.088 CD – 2.519 CE + 2.514 DE"
     }
   ],
   "footnotes": [],

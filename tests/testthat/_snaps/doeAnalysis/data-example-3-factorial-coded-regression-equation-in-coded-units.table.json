@@ -2,7 +2,7 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "formula": "Syruploss = 3.056 – 3.111 A + 6.25 B + 3.333 C + 8.417 Nozzle✻Speed – 5.208 Nozzle✻Pressure + 4.208 Speed✻Pressure"
+      "formula": "Syruploss = 3.056 – 3.111 A + 6.25 B + 3.333 C + 8.417 AB – 5.208 AC + 4.208 BC"
     }
   ],
   "footnotes": [

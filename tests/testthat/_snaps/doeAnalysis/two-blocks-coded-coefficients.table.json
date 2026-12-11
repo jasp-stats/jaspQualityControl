@@ -1,0 +1,148 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "(Intercept)",
+      "coef": 99.75068923625,
+      "effects": "",
+      "pval": "",
+      "se": "",
+      "terms": "(Intercept)",
+      "tval": "",
+      "vif": ""
+    },
+    {
+      "alias": "A",
+      "coef": 0.9387981287500001,
+      "effects": 1.8775962575000003,
+      "pval": "",
+      "se": "",
+      "terms": "A",
+      "tval": "",
+      "vif": 1
+    },
+    {
+      "alias": "B",
+      "coef": 0.6690808162499974,
+      "effects": 1.3381616324999948,
+      "pval": "",
+      "se": "",
+      "terms": "B",
+      "tval": "",
+      "vif": 1
+    },
+    {
+      "alias": "C",
+      "coef": -2.103681106250002,
+      "effects": -4.207362212500004,
+      "pval": "",
+      "se": "",
+      "terms": "C",
+      "tval": "",
+      "vif": 1
+    },
+    {
+      "alias": "BLK1",
+      "coef": 2.6762183187499997,
+      "effects": "",
+      "pval": "",
+      "se": "",
+      "terms": "Block1",
+      "tval": "",
+      "vif": 1
+    },
+    {
+      "alias": "AB",
+      "coef": -0.19805102125000212,
+      "effects": -0.39610204250000425,
+      "pval": "",
+      "se": "",
+      "terms": "A✻B",
+      "tval": "",
+      "vif": 1
+    },
+    {
+      "alias": "BC",
+      "coef": 0.3026181637499954,
+      "effects": 0.6052363274999908,
+      "pval": "",
+      "se": "",
+      "terms": "B✻C",
+      "tval": "",
+      "vif": 1
+    },
+    {
+      "alias": "AC",
+      "coef": -4.5252201787500015,
+      "effects": -9.050440357500003,
+      "pval": "",
+      "se": "",
+      "terms": "A✻C",
+      "tval": "",
+      "vif": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient: the change in the response when a term goes from its −1 to its +1 setting. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. "
+    }
+  ],
+  "name": "Result_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Coded Coefficients"
+}

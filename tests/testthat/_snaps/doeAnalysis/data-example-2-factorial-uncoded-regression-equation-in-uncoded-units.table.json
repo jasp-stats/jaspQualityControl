@@ -2,7 +2,7 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "formula": "Distance = 149.25 – 1.562 A1 + 7.5 B + 19.75 C + 4.625 Ball1✻Angle + 16.75 Angle✻Vertical – 1.875 Ball1✻Vertical"
+      "formula": "Distance = 149.25 – 1.562 A1 + 7.5 B + 19.75 C + 4.625 A1B + 16.75 BC – 1.875 A1C"
     }
   ],
   "footnotes": [
