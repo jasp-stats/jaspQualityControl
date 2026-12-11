@@ -111,3 +111,16 @@ test_that("Unestimable marginal means produce an explanation for the affected su
   expect_match(pairs$interaction_Z_x_A$error, "No marginal means are estimable")
   expect_equal(sum(is.finite(pairs$interaction_A_x_B$plotObject$data$emmean)), 5)
 })
+
+test_that("Distinct main effects and factor pairs survive result-key collisions", {
+  factors <- c("A.B", "A_B", "A", "B_x_C", "A_x_B", "C")
+  runs <- expand.grid(setNames(rep(list(factor(1:2)), length(factors)), factors))
+  runs$y <- seq_len(nrow(runs)) + rep(c(.1, -.2, .5), length.out = nrow(runs))
+  fit <- lm(y ~ ., runs)
+  main <- factorialTestPlots(fit, fixed = factors)
+  pairs <- factorialTestPlots(fit, fixed = factors, interaction = TRUE)
+  expect_length(main, length(factors))
+  expect_length(pairs, choose(length(factors), 2))
+  expect_setequal(vapply(main, function(p) p$plotObject$scales$get_scales("x")$name, ""), factors)
+  expect_true(all(c("interaction_A_x_B_x_C", "interaction_A_x_B_x_C_1") %in% names(pairs)))
+})
