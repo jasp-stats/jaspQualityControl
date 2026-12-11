@@ -1,0 +1,192 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjms": 32.07055323245269,
+      "adjss": 288.6349790920742,
+      "df": 9,
+      "fval": 63.742405134531595,
+      "pval": 3.312239325826853e-08,
+      "terms": "Model"
+    },
+    {
+      "adjms": 19.715061737114777,
+      "adjss": 59.14518521134433,
+      "df": 3,
+      "fval": 39.185025696027374,
+      "pval": 3.646774772121108e-06,
+      "terms": "  Linear terms"
+    },
+    {
+      "adjms": 24.67726107142863,
+      "adjss": 24.67726107142863,
+      "df": 1,
+      "fval": 49.04773426963767,
+      "pval": 2.2595259643462593e-05,
+      "terms": "    Inlet_feeding"
+    },
+    {
+      "adjms": 26.45442330658235,
+      "adjss": 26.45442330658235,
+      "df": 1,
+      "fval": 52.579965047257296,
+      "pval": 1.6416076130720675e-05,
+      "terms": "    Time"
+    },
+    {
+      "adjms": 6.650678571428589,
+      "adjss": 6.650678571428589,
+      "df": 1,
+      "fval": 13.21867586277144,
+      "pval": 0.003917071890940805,
+      "terms": "    Oil_temperature"
+    },
+    {
+      "adjms": 4.950802790384739,
+      "adjss": 14.852408371154219,
+      "df": 3,
+      "fval": 9.840057167661742,
+      "pval": 0.001902174458358273,
+      "terms": "  Squared terms"
+    },
+    {
+      "adjms": 0.9718166804453237,
+      "adjss": 0.9718166804453237,
+      "df": 1,
+      "fval": 1.9315517294774136,
+      "pval": 0.1920739046812902,
+      "terms": "    Inlet_feeding^2"
+    },
+    {
+      "adjms": 5.0780647367207585,
+      "adjss": 5.0780647367207585,
+      "df": 1,
+      "fval": 10.092998938973343,
+      "pval": 0.008808916632403366,
+      "terms": "    Time^2"
+    },
+    {
+      "adjms": 0.36468056419208317,
+      "adjss": 0.36468056419208317,
+      "df": 1,
+      "fval": 0.7248274171927512,
+      "pval": 0.4127154670887635,
+      "terms": "    Oil_temperature^2"
+    },
+    {
+      "adjms": 38.954111273007314,
+      "adjss": 116.86233381902194,
+      "df": 3,
+      "fval": 77.42394477645122,
+      "pval": 1.1123705048293667e-07,
+      "terms": "  Interaction terms"
+    },
+    {
+      "adjms": 101.9617453289217,
+      "adjss": 101.9617453289217,
+      "df": 1,
+      "fval": 202.6559015640345,
+      "pval": 1.97376239173673e-08,
+      "terms": "    Inlet_feeding ✻ Time"
+    },
+    {
+      "adjms": 0.09821239045061425,
+      "adjss": 0.09821239045061425,
+      "df": 1,
+      "fval": 0.1952038038121203,
+      "pval": 0.6671803232913771,
+      "terms": "    Inlet_feeding ✻ Oil_temperature"
+    },
+    {
+      "adjms": 9.926283748540259,
+      "adjss": 9.926283748540259,
+      "df": 1,
+      "fval": 19.729163871719734,
+      "pval": 0.0009921345088710477,
+      "terms": "    Time ✻ Oil_temperature"
+    },
+    {
+      "adjms": 0.5031274418460702,
+      "adjss": 5.534401860306772,
+      "df": 11,
+      "fval": "",
+      "pval": "",
+      "terms": "Error"
+    },
+    {
+      "adjms": 0.38233703872802105,
+      "adjss": 1.9116851936401051,
+      "df": 5,
+      "fval": 0.6332325830159113,
+      "pval": 0.6836696443202683,
+      "terms": "  Lack of fit"
+    },
+    {
+      "adjms": 0.6037861111111112,
+      "adjss": 3.6227166666666673,
+      "df": 6,
+      "fval": "",
+      "pval": "",
+      "terms": "  Pure error"
+    },
+    {
+      "adjms": "",
+      "adjss": 294.169380952381,
+      "df": 20,
+      "fval": "",
+      "pval": "",
+      "terms": "Total"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Type III sums of squares. ANOVA tests use coded units."
+    }
+  ],
+  "name": "Vdk_tableAnova",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "terms",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjss",
+        "title": "Sum of squares",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjms",
+        "title": "Mean square",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fval",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Analysis of Variance"
+}

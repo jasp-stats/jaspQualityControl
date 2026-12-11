@@ -1,0 +1,81 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Appraiser": "A",
+      "Effectiveness": "80 (marginally acceptable)",
+      "False": "16.67 (unacceptable)",
+      "Miss": "20 (unacceptable)"
+    },
+    {
+      "Appraiser": "B",
+      "Effectiveness": "73.33 (unacceptable)",
+      "False": "26.67 (unacceptable)",
+      "Miss": "20 (unacceptable)"
+    },
+    {
+      "Appraiser": "C",
+      "Effectiveness": "60 (unacceptable)",
+      "False": "10 (marginally acceptable)",
+      "Miss": "66.67 (unacceptable)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Accept (good) category: Yes. Miss rate: percentage of ratings of parts with standard No that are Yes. False alarm rate: percentage of ratings of parts with standard Yes that are No."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Acceptable: x >= 90% (effectiveness), x =< 2% (miss rate), x =< 5% (false alarm rate)"
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Marginally acceptable: x >= 80% (effectiveness), x =< 5% (miss rate), x =< 10% (false alarm rate)"
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Unacceptable: x < 80% (effectiveness), x > 5% (miss rate), x > 10% (false alarm rate)"
+    }
+  ],
+  "name": "AAAtableGraphs_StudyEffectiveness",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Appraiser",
+        "title": "Appraiser",
+        "type": "string"
+      },
+      {
+        "name": "Effectiveness",
+        "title": "Effectiveness",
+        "type": "string"
+      },
+      {
+        "name": "Miss",
+        "title": "Miss rate",
+        "type": "string"
+      },
+      {
+        "name": "False",
+        "title": "False alarm rate",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Study effectiveness summary"
+}

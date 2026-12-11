@@ -52,9 +52,8 @@ test_that("c Chart plot matches", {
 })
 
 test_that("Test results for c chart table results match", {
-  table <- results[["results"]][["NelsonTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 3, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20))
+  table <- results[["results"]][["NelsonTable"]]
+  jaspTools::expect_snapshot_table(table, "test-results-for-c-chart")
 })
 
 # U
@@ -158,7 +157,7 @@ test_that("p chart test table and point colours use each subgroup's limits", {
   plot <- result$state$figures[[result$results$PchartPlot$data]]$obj
   points <- .acLayers(plot, "GeomPoint")[[1]]
   expect_identical(which(points$fill == "red"), beyond)
-  jaspTools::expect_equal_tables(result$results$NelsonTable$data, list(7))
+  jaspTools::expect_snapshot_table(result$results$NelsonTable, "p-chart-test-table-and-point-colours-use-each-subgroup-s-limits")
 
   # Subgroup 2 lies just below its own UCL (0.2004): no point is out of control.
   counts <- c(5, 8, 1, 2, 3, 2, 4, 3)

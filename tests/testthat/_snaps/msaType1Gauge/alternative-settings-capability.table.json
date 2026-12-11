@@ -1,0 +1,40 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Cg": 1.34,
+      "Cgk": 1.27,
+      "percentRep": 11.2,
+      "percentRepBias": 11.77
+    }
+  ],
+  "footnotes": [],
+  "name": "biasTable_Capability",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Cg",
+        "title": "Cg",
+        "type": "string"
+      },
+      {
+        "name": "Cgk",
+        "title": "Cgk",
+        "type": "string"
+      },
+      {
+        "name": "percentRep",
+        "title": "% Var(repeatability)",
+        "type": "integer"
+      },
+      {
+        "name": "percentRepBias",
+        "title": "% Var(repeatability and bias)",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Capability"
+}

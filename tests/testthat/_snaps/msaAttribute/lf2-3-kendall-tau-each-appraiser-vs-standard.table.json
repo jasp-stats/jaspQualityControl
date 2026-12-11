@@ -1,0 +1,79 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Appraiser": "A",
+      "CIL": 50.604,
+      "CIU": 85.265,
+      "Inspected": 30,
+      "Matched": 21,
+      "Percent": 70
+    },
+    {
+      "Appraiser": "B",
+      "CIL": 50.604,
+      "CIU": 85.265,
+      "Inspected": 30,
+      "Matched": 21,
+      "Percent": 70
+    },
+    {
+      "Appraiser": "C",
+      "CIL": 47.188,
+      "CIU": 82.713,
+      "Inspected": 30,
+      "Matched": 20,
+      "Percent": 66.67
+    },
+    {
+      "Appraiser": "D",
+      "CIL": 47.188,
+      "CIU": 82.713,
+      "Inspected": 30,
+      "Matched": 20,
+      "Percent": 66.67
+    }
+  ],
+  "footnotes": [],
+  "name": "AAAtableGraphs_EachVsStandard",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Appraiser",
+        "title": "Appraiser",
+        "type": "string"
+      },
+      {
+        "name": "Inspected",
+        "title": "Inspected",
+        "type": "integer"
+      },
+      {
+        "name": "Matched",
+        "title": "Matched",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Percent",
+        "title": "Percent",
+        "type": "number"
+      },
+      {
+        "name": "CIL",
+        "overTitle": "Confidence interval of 95%",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "CIU",
+        "overTitle": "Confidence interval of 95%",
+        "title": "Upper",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Each appraiser vs standard"
+}

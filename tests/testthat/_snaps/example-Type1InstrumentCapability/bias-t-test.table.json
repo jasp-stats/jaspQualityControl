@@ -1,0 +1,59 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "bias": 0.05400000000000007,
+      "df": 49,
+      "lci": -0.06536682204761973,
+      "p": 0.367744349288335,
+      "t": 0.9091057376201876,
+      "uci": 0.17336682204761986
+    }
+  ],
+  "footnotes": [],
+  "name": "biasTtest",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "bias",
+        "title": "Bias",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lci",
+        "overTitle": "95 % CI for bias",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uci",
+        "overTitle": "95 % CI for bias",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "t",
+        "title": "<i>t<\/i>",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "<i>p<\/i>-value",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "t-test of observed bias against 0"
+}

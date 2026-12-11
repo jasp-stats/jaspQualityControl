@@ -1,0 +1,41 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Appraiser": "A",
+      "CK": 0.6129032258064515
+    },
+    {
+      "Appraiser": "B",
+      "CK": 0.4923076923076923
+    },
+    {
+      "Appraiser": "C",
+      "CK": 0.2641509433962264
+    },
+    {
+      "Appraiser": "All",
+      "CK": 0.4666666666666665
+    }
+  ],
+  "footnotes": [],
+  "name": "cohensKappa",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Appraiser",
+        "title": "Appraiser",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "CK",
+        "title": "Cohen's kappa",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Cohen's kappa for appraiser vs standard"
+}

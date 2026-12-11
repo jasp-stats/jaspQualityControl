@@ -1,0 +1,599 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "run.order": 31,
+      "std.order": 1,
+      "x1": -1,
+      "x2": -1,
+      "x3": -1,
+      "x4": -1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 15,
+      "std.order": 2,
+      "x1": 1,
+      "x2": -1,
+      "x3": -1,
+      "x4": -1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 51,
+      "std.order": 3,
+      "x1": -1,
+      "x2": 1,
+      "x3": -1,
+      "x4": -1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 14,
+      "std.order": 4,
+      "x1": 1,
+      "x2": 1,
+      "x3": -1,
+      "x4": -1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 3,
+      "std.order": 5,
+      "x1": -1,
+      "x2": -1,
+      "x3": 1,
+      "x4": -1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 42,
+      "std.order": 6,
+      "x1": 1,
+      "x2": -1,
+      "x3": 1,
+      "x4": -1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 50,
+      "std.order": 7,
+      "x1": -1,
+      "x2": 1,
+      "x3": 1,
+      "x4": -1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 43,
+      "std.order": 8,
+      "x1": 1,
+      "x2": 1,
+      "x3": 1,
+      "x4": -1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 37,
+      "std.order": 9,
+      "x1": -1,
+      "x2": -1,
+      "x3": -1,
+      "x4": 1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 57,
+      "std.order": 10,
+      "x1": 1,
+      "x2": -1,
+      "x3": -1,
+      "x4": 1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 25,
+      "std.order": 11,
+      "x1": -1,
+      "x2": 1,
+      "x3": -1,
+      "x4": 1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 26,
+      "std.order": 12,
+      "x1": 1,
+      "x2": 1,
+      "x3": -1,
+      "x4": 1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 27,
+      "std.order": 13,
+      "x1": -1,
+      "x2": -1,
+      "x3": 1,
+      "x4": 1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 5,
+      "std.order": 14,
+      "x1": 1,
+      "x2": -1,
+      "x3": 1,
+      "x4": 1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 48,
+      "std.order": 15,
+      "x1": -1,
+      "x2": 1,
+      "x3": 1,
+      "x4": 1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 28,
+      "std.order": 16,
+      "x1": 1,
+      "x2": 1,
+      "x3": 1,
+      "x4": 1,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 9,
+      "std.order": 17,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 29,
+      "std.order": 18,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 35,
+      "std.order": 19,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 8,
+      "std.order": 20,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 49,
+      "std.order": 21,
+      "x1": -2,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 7,
+      "std.order": 22,
+      "x1": 2,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 44,
+      "std.order": 23,
+      "x1": 0,
+      "x2": -2,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 19,
+      "std.order": 24,
+      "x1": 0,
+      "x2": 2,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 36,
+      "std.order": 25,
+      "x1": 0,
+      "x2": 0,
+      "x3": -2,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 58,
+      "std.order": 26,
+      "x1": 0,
+      "x2": 0,
+      "x3": 2,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 17,
+      "std.order": 27,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": -2,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 12,
+      "std.order": 28,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 2,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 59,
+      "std.order": 29,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 10,
+      "std.order": 30,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "a"
+    },
+    {
+      "run.order": 13,
+      "std.order": 31,
+      "x1": -1,
+      "x2": -1,
+      "x3": -1,
+      "x4": -1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 39,
+      "std.order": 32,
+      "x1": 1,
+      "x2": -1,
+      "x3": -1,
+      "x4": -1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 38,
+      "std.order": 33,
+      "x1": -1,
+      "x2": 1,
+      "x3": -1,
+      "x4": -1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 45,
+      "std.order": 34,
+      "x1": 1,
+      "x2": 1,
+      "x3": -1,
+      "x4": -1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 60,
+      "std.order": 35,
+      "x1": -1,
+      "x2": -1,
+      "x3": 1,
+      "x4": -1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 23,
+      "std.order": 36,
+      "x1": 1,
+      "x2": -1,
+      "x3": 1,
+      "x4": -1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 21,
+      "std.order": 37,
+      "x1": -1,
+      "x2": 1,
+      "x3": 1,
+      "x4": -1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 53,
+      "std.order": 38,
+      "x1": 1,
+      "x2": 1,
+      "x3": 1,
+      "x4": -1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 24,
+      "std.order": 39,
+      "x1": -1,
+      "x2": -1,
+      "x3": -1,
+      "x4": 1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 6,
+      "std.order": 40,
+      "x1": 1,
+      "x2": -1,
+      "x3": -1,
+      "x4": 1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 2,
+      "std.order": 41,
+      "x1": -1,
+      "x2": 1,
+      "x3": -1,
+      "x4": 1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 47,
+      "std.order": 42,
+      "x1": 1,
+      "x2": 1,
+      "x3": -1,
+      "x4": 1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 41,
+      "std.order": 43,
+      "x1": -1,
+      "x2": -1,
+      "x3": 1,
+      "x4": 1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 33,
+      "std.order": 44,
+      "x1": 1,
+      "x2": -1,
+      "x3": 1,
+      "x4": 1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 32,
+      "std.order": 45,
+      "x1": -1,
+      "x2": 1,
+      "x3": 1,
+      "x4": 1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 30,
+      "std.order": 46,
+      "x1": 1,
+      "x2": 1,
+      "x3": 1,
+      "x4": 1,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 20,
+      "std.order": 47,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 1,
+      "std.order": 48,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 46,
+      "std.order": 49,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 11,
+      "std.order": 50,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 34,
+      "std.order": 51,
+      "x1": -2,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 22,
+      "std.order": 52,
+      "x1": 2,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 52,
+      "std.order": 53,
+      "x1": 0,
+      "x2": -2,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 54,
+      "std.order": 54,
+      "x1": 0,
+      "x2": 2,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 16,
+      "std.order": 55,
+      "x1": 0,
+      "x2": 0,
+      "x3": -2,
+      "x4": 0,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 55,
+      "std.order": 56,
+      "x1": 0,
+      "x2": 0,
+      "x3": 2,
+      "x4": 0,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 4,
+      "std.order": 57,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": -2,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 56,
+      "std.order": 58,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 2,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 18,
+      "std.order": 59,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "b"
+    },
+    {
+      "run.order": 40,
+      "std.order": 60,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x_cat1": "b"
+    }
+  ],
+  "footnotes": [],
+  "name": "designTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "run.order",
+        "title": "Run order",
+        "type": "integer"
+      },
+      {
+        "name": "std.order",
+        "title": "Standard order",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "x1",
+        "overTitle": "Continuous factors",
+        "title": "A",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "x2",
+        "overTitle": "Continuous factors",
+        "title": "B",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "x3",
+        "overTitle": "Continuous factors",
+        "title": "C",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "x4",
+        "overTitle": "Continuous factors",
+        "title": "D",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "x_cat1",
+        "overTitle": "Discrete factors",
+        "title": "C",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Response Surface Design - Central Composite Design"
+}

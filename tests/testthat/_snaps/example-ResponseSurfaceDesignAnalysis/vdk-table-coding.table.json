@@ -1,0 +1,44 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "factor": "Inlet_feeding",
+      "high": "1500",
+      "low": "900"
+    },
+    {
+      "factor": "Time",
+      "high": "35",
+      "low": "23"
+    },
+    {
+      "factor": "Oil_temperature",
+      "high": "115",
+      "low": "75"
+    }
+  ],
+  "footnotes": [],
+  "name": "Vdk_tableCoding",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "factor",
+        "title": "Factor",
+        "type": "string"
+      },
+      {
+        "name": "low",
+        "title": "Low (b\b\u00121)",
+        "type": "string"
+      },
+      {
+        "name": "high",
+        "title": "High (+1)",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Coding"
+}

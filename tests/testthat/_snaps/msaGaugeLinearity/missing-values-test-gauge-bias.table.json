@@ -1,0 +1,97 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "bias": 0.4750000000000001,
+      "observedMean": 2.475,
+      "part": "1",
+      "percentBias": 47.50000000000001,
+      "pvalue": 4.178470832464205e-05,
+      "referenceValue": 2
+    },
+    {
+      "bias": 0.22499999999999964,
+      "observedMean": 4.225,
+      "part": "2",
+      "percentBias": 22.499999999999964,
+      "pvalue": 0.26764082056227856,
+      "referenceValue": 4
+    },
+    {
+      "bias": -0.022222222222222143,
+      "observedMean": 5.977777777777778,
+      "part": "3",
+      "percentBias": 2.2222222222222143,
+      "pvalue": 0.7188362990751402,
+      "referenceValue": 6
+    },
+    {
+      "bias": -0.2818181818181822,
+      "observedMean": 7.718181818181818,
+      "part": "4",
+      "percentBias": 28.18181818181822,
+      "pvalue": 2.4866232310253493e-06,
+      "referenceValue": 8
+    },
+    {
+      "bias": -0.5999999999999996,
+      "observedMean": 9.4,
+      "part": "5",
+      "percentBias": 59.999999999999964,
+      "pvalue": 4.65540714815082e-07,
+      "referenceValue": 10
+    },
+    {
+      "bias": -0.08043478260869566,
+      "observedMean": null,
+      "part": "Total",
+      "percentBias": 8.043478260869566,
+      "pvalue": 0.0382677422161326,
+      "referenceValue": null
+    }
+  ],
+  "footnotes": [],
+  "name": "LB_tableGaugeBias",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "part",
+        "title": "Part",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "referenceValue",
+        "title": "Reference value",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "observedMean",
+        "title": "Observed mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "bias",
+        "title": "Mean bias",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "<i>p<\/i>-value",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "percentBias",
+        "title": "Percent bias",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Gauge bias"
+}

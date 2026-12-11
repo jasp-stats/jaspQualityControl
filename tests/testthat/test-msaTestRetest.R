@@ -35,10 +35,8 @@ test_that("LF1.2 Default Settings - Scatterplot of 1st measurement vs 2nd measur
 })
 
 test_that("LF1.3 Default Settings - Short gauge study table results match", {
-  table <- results[["results"]][["rAndR2"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.0434914974122558, 0.0217457487061279, 0.52189796894707, 2, 0.0499999999999999,
-                                      1.14965, 15, 0.5))
+  table <- results[["results"]][["rAndR2"]]
+  jaspTools::expect_snapshot_table(table, "lf1-3-default-settings-short-gauge-study")
 })
 
 test_that("LF1.4 Default Settings - Range chart by part plot matches", {
@@ -48,9 +46,8 @@ test_that("LF1.4 Default Settings - Range chart by part plot matches", {
 })
 
 test_that("LF1.5 Default Settings - Test results for range chart table results match", {
-  table <- results[["results"]][["rChart"]][["collection"]][["rChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["rChart"]][["collection"]][["rChart_table"]]
+  jaspTools::expect_snapshot_table(table, "lf1-5-default-settings-test-results-for-range-chart")
 })
 
 test_that("LF1.6 Default Settings - Traffic chart matches", {
@@ -94,10 +91,8 @@ test_that("WF1.2 Default Settings - Scatterplot of 1st measurement vs 2nd measur
 })
 
 test_that("WF1.3 Default Settings - Short gauge study table results match", {
-  table <- results[["results"]][["rAndR2"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.0434914974122558, 0.0217457487061279, 0.52189796894707, 2, 0.0499999999999999,
-                                      1.14965, 15, 0.5))
+  table <- results[["results"]][["rAndR2"]]
+  jaspTools::expect_snapshot_table(table, "wf1-3-default-settings-short-gauge-study")
 })
 
 test_that("WF1.4 Default Settings - Range chart by part plot matches", {
@@ -107,9 +102,8 @@ test_that("WF1.4 Default Settings - Range chart by part plot matches", {
 })
 
 test_that("WF1.5 Default Settings - Test results for range chart table results match", {
-  table <- results[["results"]][["rChart"]][["collection"]][["rChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["rChart"]][["collection"]][["rChart_table"]]
+  jaspTools::expect_snapshot_table(table, "wf1-5-default-settings-test-results-for-range-chart")
 })
 
 test_that("WF1.6 Default Settings - Traffic chart matches", {
