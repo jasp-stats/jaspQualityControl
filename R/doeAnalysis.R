@@ -2899,17 +2899,20 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   return("discrete")
 }
 
-.doeAnalysisPlotXAxis <- function(emm, factorName, factorType) {
+.doeAnalysisPlotXAxis <- function(emm, factorName, factorType, trace = NULL) {
+  values <- emm[[factorName]]
+  if (!is.null(trace))
+    emm[["trace"]] <- trace
+
   # Continuous x: numeric axis, breaks and points at outer limits only.
   if (factorType == "continuous") {
-    emm[["x"]] <- as.numeric(emm[[factorName]])
+    emm[["x"]] <- as.numeric(values)
     xBreaks    <- unique(range(emm[["x"]], na.rm = TRUE))
     xScale     <- ggplot2::scale_x_continuous(name = factorName, breaks = xBreaks, expand = ggplot2::expansion(mult = c(0.15, 0.15)))
     return(list(emm = emm, emmForPoints = emm[emm[["x"]] %in% xBreaks, ], xScale = xScale))
   }
 
   # Discrete x: all levels, numeric-looking levels sorted numerically.
-  values   <- emm[[factorName]]
   labels   <- unique(as.character(values))
   numericX <- suppressWarnings(as.numeric(labels))
   if (!anyNA(numericX)) {
@@ -3179,24 +3182,8 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     }
 
     xFactorType <- .doeAnalysisPlotFactorType(factorA, options)
-    traceFactorType <- .doeAnalysisPlotFactorType(factorB, options)
-
-    if (traceFactorType == "continuous") {
-      traceValues <- as.character(emm[[factorB]])
-      traceNumeric <- suppressWarnings(as.numeric(traceValues))
-      if (!anyNA(traceNumeric)) {
-        emm[["trace"]] <- factor(traceValues, levels = as.character(sort(unique(traceNumeric))))
-      } else {
-        emm[["trace"]] <- factor(traceValues)
-      }
-    } else {
-      emm[["trace"]] <- as.character(emm[[factorB]])
-      if (is.factor(emm[[factorB]])) {
-        emm[["trace"]] <- factor(emm[["trace"]], levels = levels(emm[[factorB]]))
-      }
-    }
-
-    xAxis <- .doeAnalysisPlotXAxis(emm, factorA, xFactorType)
+    traces <- factor(emm[[factorB]])
+    xAxis <- .doeAnalysisPlotXAxis(emm, factorA, xFactorType, trace = traces)
     emm   <- xAxis[["emm"]]
 
     pairTitle <- gettextf("Interaction: %1$s x %2$s", factorA, factorB)

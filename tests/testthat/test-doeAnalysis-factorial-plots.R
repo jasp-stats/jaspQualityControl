@@ -54,3 +54,12 @@ test_that("Dropping the design factor leaves no factorial plot candidates", {
   expect_length(jaspQualityControl:::.doeAnalysisPlotFactorCandidates(options, nuisanceOnly), 0)
   expect_equal(jaspQualityControl:::.doeAnalysisPlotFactorCandidates(options, update(nuisanceOnly, . ~ . + A)), "A")
 })
+
+test_that("An x predictor named trace keeps its coordinates and point groups", {
+  emm <- expand.grid(trace = c(10, 20, 30), batch = factor(c("blue", "red")))
+  axis <- jaspQualityControl:::.doeAnalysisPlotXAxis(emm, "trace", "continuous", trace = emm$batch)
+  expect_equal(axis$emm$x, emm$trace)
+  expect_equal(axis$emm$trace, emm$batch)
+  expect_equal(axis$emmForPoints$x, c(10, 30, 10, 30))
+  expect_equal(as.character(axis$emmForPoints$trace), c("blue", "blue", "red", "red"))
+})
