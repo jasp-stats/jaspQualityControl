@@ -2904,12 +2904,24 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   if (!is.null(trace))
     emm[["trace"]] <- trace
 
-  # Continuous x: numeric axis, breaks and points at outer limits only.
+  # Mark the endpoints and any estimable settings that have no line segment.
   if (factorType == "continuous") {
     emm[["x"]] <- as.numeric(values)
     xBreaks    <- unique(range(emm[["x"]], na.rm = TRUE))
     xScale     <- ggplot2::scale_x_continuous(name = factorName, breaks = xBreaks, expand = ggplot2::expansion(mult = c(0.15, 0.15)))
-    return(list(emm = emm, emmForPoints = emm[emm[["x"]] %in% xBreaks, ], xScale = xScale))
+    isolated <- rep(FALSE, nrow(emm))
+    estimable <- is.finite(emm[["emmean"]])
+    if (any(!estimable)) {
+      groups <- if (is.null(trace)) list(seq_len(nrow(emm))) else split(seq_len(nrow(emm)), trace)
+      for (rows in groups) {
+        rows <- rows[order(emm[["x"]][rows])]
+        ok <- estimable[rows]
+        if (length(ok))
+          isolated[rows] <- ok & !c(FALSE, head(ok, -1)) & !c(tail(ok, -1), FALSE)
+      }
+    }
+    points <- emm[["x"]] %in% xBreaks | isolated
+    return(list(emm = emm, emmForPoints = emm[points, ], isolated = emm[isolated, ], xScale = xScale))
   }
 
   # Discrete x: all levels, numeric-looking levels sorted numerically.
@@ -2944,7 +2956,11 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       return(unique(numericValues))
     }
 
-    return(seq(min(numericValues), max(numericValues), length.out = gridResolution))
+    grid <- seq(min(numericValues), max(numericValues), length.out = gridResolution)
+    # A rank-deficient fit can be estimable only at an observed setting between grid points.
+    if (model$rank < length(stats::coef(model)))
+      grid <- sort(unique(c(grid, numericValues)))
+    return(grid)
   }
 
   if (is.factor(values)) {
@@ -3114,8 +3130,11 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
     hasCi <- includeCi && all(c("lower.CL", "upper.CL") %in% names(emm))
     p <- ggplot2::ggplot(emm, ggplot2::aes(x = x, y = emmean, group = 1))
-    if (hasCi && factorType == "continuous")
+    if (hasCi && factorType == "continuous") {
       p <- p + ggplot2::geom_ribbon(ggplot2::aes(ymin = lower.CL, ymax = upper.CL), alpha = 0.2)
+      if (nrow(xAxis[["isolated"]]) > 0)
+        p <- p + ggplot2::geom_linerange(data = xAxis[["isolated"]], ggplot2::aes(ymin = lower.CL, ymax = upper.CL))
+    }
 
     p <- p +
       ggplot2::geom_line(color = "black", linewidth = 0.9) +
@@ -3221,6 +3240,8 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     if (hasCi && xFactorType == "continuous") {
       p <- p + ggplot2::geom_ribbon(ggplot2::aes(ymin = lower.CL, ymax = upper.CL, fill = trace),
                                      alpha = 0.3, color = NA, show.legend = FALSE)
+      if (nrow(xAxis[["isolated"]]) > 0)
+        p <- p + ggplot2::geom_linerange(data = xAxis[["isolated"]], ggplot2::aes(ymin = lower.CL, ymax = upper.CL), show.legend = FALSE)
     }
 
     p <- p +
