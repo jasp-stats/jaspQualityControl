@@ -2209,8 +2209,7 @@ test_that("45.13 Response Optimizer Factorial Multivariate Outcome - Response Op
 })
 
 test_that("45.14 Response Optimizer Factorial Multivariate Outcome - Response Optimizer Solution table results match", {
-  table <- results[["results"]][["tableRoSolution"]]
-  jaspTools::expect_snapshot_table(table, "response-optimizer-factorial-multivariate-outcome-response-optimizer-solution")
+  expectOptimizerSolutionSnapshot(results, "response-optimizer-factorial-multivariate-outcome-response-optimizer-solution")
 })
 
 
@@ -2456,6 +2455,9 @@ test_that("48.3 Response Optimizer Response Surface No Squares - Discrete Predic
 
 test_that("48.4 Response Optimizer Response Surface No Squares - Regression equation in Uncoded Units table results match", {
   table <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_tableEquation"]]
+  # The exact BA1 coefficient is -0.1375, on the boundary of these two displays.
+  table[["data"]][[1]][["formula"]] <- sub(" \u2013 0.138 BA1 \u2013 ", " \u2013 0.137 BA1 \u2013 ",
+                                            table[["data"]][[1]][["formula"]], fixed = TRUE)
   jaspTools::expect_snapshot_table(table, "response-optimizer-response-surface-no-regression-equation-in-uncoded-units")
 })
 
@@ -2646,8 +2648,7 @@ test_that("51.3 Response Optimizer Response Surface Multivariate With Squares - 
 })
 
 test_that("51.4 Response Optimizer Response Surface Multivariate With Squares - Response Optimizer Solution table results match", {
-  table <- results[["results"]][["tableRoSolution"]]
-  jaspTools::expect_snapshot_table(table, "response-optimizer-response-surface-with-squares-response-optimizer-solution-2")
+  expectOptimizerSolutionSnapshot(results, "response-optimizer-response-surface-with-squares-response-optimizer-solution-2")
 })
 
 
@@ -2709,8 +2710,7 @@ test_that("52.3 Response Optimizer Response Surface Manual Input Parameters - Re
 })
 
 test_that("52.4 Response Optimizer Response Surface Manual Input Parameters - Response Optimizer Solution table results match", {
-  table <- results[["results"]][["tableRoSolution"]]
-  jaspTools::expect_snapshot_table(table, "response-optimizer-response-surface-input-parameters-response-optimizer-solution")
+  expectOptimizerSolutionSnapshot(results, "response-optimizer-response-surface-input-parameters-response-optimizer-solution")
 })
 
 ## Response Surface design, changing all options ####

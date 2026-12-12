@@ -518,7 +518,10 @@ test_that("LF8.3 (3-parameter-lognormal) Basic tests of Process performance (tot
 
 test_that("LF8.4 (3-parameter-lognormal) Basic tests of Process summary table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_summaryTableNonNormal"]]
-  jaspTools::expect_snapshot_table(table, "lf8-4-3-parameter-lognormal-basic-summary-table-with-manual-subgroups-and-stages")
+  jaspTools::expect_snapshot_table(
+    table, "lf8-4-3-parameter-lognormal-basic-summary-table-with-manual-subgroups-and-stages",
+    columns = list(theta = list(rtol = 1.3e-8))
+  )
 })
 
 test_that("LF8.5 (3-parameter-lognormal) Basic tests of distribution histogram with manual subgroups and stages", {

@@ -17,13 +17,6 @@
       "rows": null,
       "symbol": "<em>Note.<\/em>",
       "text": "Search bounds use each factor's observed range; combinations may lie outside the sampled design region."
-    },
-    {
-      "cols": null,
-      "myOrder": 0,
-      "rows": null,
-      "symbol": "<em>Note.<\/em>",
-      "text": "Some optimization runs failed; the best solution found is shown."
     }
   ],
   "name": "tableRoSolution",
