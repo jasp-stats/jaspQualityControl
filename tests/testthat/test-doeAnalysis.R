@@ -4894,7 +4894,6 @@ test_that("48.9 Response Optimizer Response Surface No Squares - Response Optimi
 
 options("jaspRoundToPrecision" = NULL) # reset default
 
-
 ## Response Surface design, basic example, squared terms ####
 options <- doeOptions("responseSurface",
                       response = c("Syruploss"),
@@ -5630,6 +5629,578 @@ test_that("Response optimizer optimum on the design boundary is not flagged as e
   expect_length(table[["footnotes"]], 0)
 })
 
+### Factorial plots ####
+
+#### Data example 1 (factorial plots, two outcomes) ####
+options <- analysisOptions("doeAnalysis")
+options$designType <- "factorialDesign"
+options$dependentFactorial <- c("Density", "Strength")
+options$fixedFactorsFactorial <- c("Material")
+options$continuousFactorsFactorial <- c("InjPress", "InjTemp")
+options$codeFactors <- TRUE
+options$codeFactorsMethod <- "automatic"
+options$tableEquation <- TRUE
+options$tableAlias <- TRUE
+options$highestOrder <- FALSE
+options$modelTerms <- list(
+  list(components = "Material"),
+  list(components = "InjTemp"),
+  list(components = "InjPress"),
+  list(components = c("Material", "InjTemp")),
+  list(components = c("Material", "InjPress")),
+  list(components = c("InjPress", "InjTemp"))
+)
+options$mainEffectsPlot <- TRUE
+options$mainEffectsPlotCi <- TRUE
+options$interactionPlot <- TRUE
+options$interactionPlotCi <- TRUE
+set.seed(123)
+results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample1.csv", options)
+
+test_that("54.1 Data example 1 (factorial plots, two outcomes) - Density ANOVA table results match", {
+  table <- results[["results"]][["Density"]][["collection"]][["Density_tableAnova"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(0.282635417212939, 1.69581250327764, 6, 29.2340255777469, 2.06537456883309e-05,
+                                      "Model", 0.549142488647137, 1.64742746594141, 3, 56.7998367552183,
+                                      3.59393889660403e-06, "<unicode> Linear terms", 0.669433085778748,
+                                      0.669433085778748, 1, 69.2419377062769, 1.61404212637588e-05,
+                                      "<unicode> <unicode> Material", 0.0216428384881839, 0.0216428384881839,
+                                      1, 2.23859875799617, 0.168820796228592, "<unicode> <unicode> InjTemp",
+                                      0.956351541674477, 0.956351541674477, 1, 98.9189738013817, 3.74374736566881e-06,
+                                      "<unicode> <unicode> InjPress", 0.0161283457787417, 0.0483850373362251,
+                                      3, 1.66821440027543, 0.242389251650904, "<unicode> Interaction terms",
+                                      0.0438625219544171, 0.0438625219544171, 1, 4.53686272359078,
+                                      0.0620223667487927, "<unicode> <unicode> Material<unicode><unicode><unicode>InjTemp",
+                                      0.0018167435738568, 0.0018167435738568, 1, 0.187912500952855,
+                                      0.674864178734996, "<unicode> <unicode> Material<unicode><unicode><unicode>InjPress",
+                                      0.0027057718079512, 0.0027057718079512, 1, 0.279867976282664,
+                                      0.609585425025631, "<unicode> <unicode> InjTemp<unicode><unicode><unicode>InjPress",
+                                      0.0096680293468746, 0.0870122641218714, 9, "", "", "Error",
+                                      0.0011443711925881, 0.0011443711925881, 1, 0.106616911495015,
+                                      0.752407691342653, "<unicode> Lack of fit", 0.0107334866161604,
+                                      0.0858678929292833, 8, "", "", "<unicode> Pure error", "", 1.78282476739951,
+                                      15, "", "", "Total"))
+})
+
+test_that("54.2 Data example 1 (factorial plots, two outcomes) - Density Coded Coefficients table results match", {
+  table <- results[["results"]][["Density"]][["collection"]][["Density_tableCoefficients"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list("(Intercept)", 1.03348149084375, "", 1.21507749788964e-11, 0.0245815344146712,
+                                      "(Intercept)", 42.0430016047709, "", "A", -0.20454722648125,
+                                      -0.4090944529625, 1.61404212637588e-05, 0.0245815344146712,
+                                      "Material", -8.32117405816492, 1, "C", -0.03677876296875, -0.0735575259375,
+                                      0.168820796228592, 0.0245815344146712, "InjTemp", -1.49619475938,
+                                      1, "B", 0.24448306966875, 0.4889661393375, 3.74374736566881e-06,
+                                      0.0245815344146712, "InjPress", 9.94580181792206, 1, "AC", 0.05235845320625,
+                                      0.1047169064125, 0.0620223667487927, 0.0245815344146712, "Material<unicode>InjTemp",
+                                      2.12999124965122, 1, "AB", -0.01065581875625, -0.0213116375125001,
+                                      0.674864178734996, 0.0245815344146712, "Material<unicode>InjPress",
+                                      -0.433488755278444, 1, "CB", 0.01300425845625, 0.0260085169125,
+                                      0.609585425025631, 0.0245815344146712, "InjTemp<unicode>InjPress",
+                                      0.52902549681718, 1))
+})
+
+test_that("54.3 Data example 1 (factorial plots, two outcomes) - Density Regression equation in Coded Units table results match", {
+  table <- results[["results"]][["Density"]][["collection"]][["Density_tableEquation"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list("Density = 1.03 <unicode> 0.2 A <unicode> 0.037 C + 0.24 B + 0.052 AC <unicode> 0.011 AB + 0.013 CB"
+                                 ))
+})
+
+test_that("54.4 Data example 1 (factorial plots, two outcomes) - Density Model Summary table results match", {
+  table <- results[["results"]][["Density"]][["collection"]][["Density_tableSummary"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(0.91865692980323, 0.845749437256495, 0.951194157881938, 0.0983261376586846
+                                 ))
+})
+
+test_that("54.11 Data example 1 (factorial plots, two outcomes) - Strength ANOVA table results match", {
+  table <- results[["results"]][["Strength"]][["collection"]][["Strength_tableAnova"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(61.4412169760555, 368.647301856333, 6, 6.02163462145317, 0.00885308674084683,
+                                      "Model", 122.50830510662, 367.52491531986, 3, 12.0066022086292,
+                                      0.00168927803159425, "<unicode> Linear terms", 181.151435260225,
+                                      181.151435260225, 1, 17.7540063165417, 0.00226090333532432,
+                                      "<unicode> <unicode> Material", 73.7250318293204, 73.7250318293204,
+                                      1, 7.22552752013659, 0.024876494295309, "<unicode> <unicode> InjTemp",
+                                      112.648448230315, 112.648448230315, 1, 11.0402727892092, 0.00890208646409138,
+                                      "<unicode> <unicode> InjPress", 0.374128845490906, 1.12238653647272,
+                                      3, 0.0366670342771745, 0.98996111449631, "<unicode> Interaction terms",
+                                      0.778094866011372, 0.778094866011372, 1, 0.0762583037014878,
+                                      0.788670012907783, "<unicode> <unicode> Material<unicode><unicode><unicode>InjTemp",
+                                      0.342200526962543, 0.342200526962543, 1, 0.033537853611204,
+                                      0.858752480786647, "<unicode> <unicode> Material<unicode><unicode><unicode>InjPress",
+                                      0.00209114349880224, 0.00209114349880224, 1, 0.00020494551883179,
+                                      0.988890269483188, "<unicode> <unicode> InjTemp<unicode><unicode><unicode>InjPress",
+                                      10.2034116711698, 91.8307050405283, 9, "", "", "Error", 1.76791075799488,
+                                      1.76791075799488, 1, 0.157038055243884, 0.702258218866735, "<unicode> Lack of fit",
+                                      11.2578492853167, 90.0627942825334, 8, "", "", "<unicode> Pure error",
+                                      "", 460.478006896861, 15, "", "", "Total"))
+})
+
+test_that("54.12 Data example 1 (factorial plots, two outcomes) - Strength Coded Coefficients table results match", {
+  table <- results[["results"]][["Strength"]][["collection"]][["Strength_tableCoefficients"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list("(Intercept)", 29.633570586875, "", 3.71582056009637e-11, 0.798569489429763,
+                                      "(Intercept)", 37.1083180350849, "", "A", 3.364812729375, 6.72962545875,
+                                      0.00226090333532432, 0.798569489429763, "Material", 4.21355032206116,
+                                      1, "C", 2.146582048125, 4.29316409625, 0.024876494295309, 0.798569489429763,
+                                      "InjTemp", 2.68803413671341, 1, "B", 2.653399331875, 5.30679866375,
+                                      0.00890208646409137, 0.798569489429763, "InjPress", 3.32269059486573,
+                                      1, "AC", -0.220524214375001, -0.441048428750001, 0.788670012907782,
+                                      0.798569489429764, "Material<unicode>InjTemp", -0.276149060656538,
+                                      1, "AB", -0.146244770625, -0.29248954125, 0.858752480786647,
+                                      0.798569489429763, "Material<unicode>InjPress", -0.183133431167561,
+                                      1, "CB", 0.0114322556249987, 0.0228645112499974, 0.98889026948318,
+                                      0.798569489429763, "InjTemp<unicode>InjPress", 0.0143159183719405,
+                                      1))
+})
+
+test_that("54.13 Data example 1 (factorial plots, two outcomes) - Strength Regression equation in Coded Units table results match", {
+  table <- results[["results"]][["Strength"]][["collection"]][["Strength_tableEquation"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list("Strength = 29.63 + 3.36 A + 2.15 C + 2.65 B <unicode> 0.22 AC <unicode> 0.15 AB + 0.011 CB"
+                                 ))
+})
+
+test_that("54.14 Data example 1 (factorial plots, two outcomes) - Strength Model Summary table results match", {
+  table <- results[["results"]][["Strength"]][["collection"]][["Strength_tableSummary"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(0.667625439705684, 0.369719352330779, 0.80057526382341, 3.19427795771905
+                                 ))
+})
+
+test_that("54.5 Data example 1 (factorial plots, two outcomes) - Density Interaction: InjPress x InjTemp plot matches", {
+  plotName <- results[["results"]][["Density"]][["collection"]][["Density_factorialPlots"]][["collection"]][["Density_factorialPlots_interactionEffect"]][["collection"]][["Density_factorialPlots_interactionEffect_interaction_InjPress_x_InjTemp"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-injpress-x-injtemp-54-05")
+})
+
+test_that("54.6 Data example 1 (factorial plots, two outcomes) - Density Interaction: Material x InjPress plot matches", {
+  plotName <- results[["results"]][["Density"]][["collection"]][["Density_factorialPlots"]][["collection"]][["Density_factorialPlots_interactionEffect"]][["collection"]][["Density_factorialPlots_interactionEffect_interaction_InjPress_x_Material"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-material-x-injpress-54-06")
+})
+
+test_that("54.7 Data example 1 (factorial plots, two outcomes) - Density Interaction: Material x InjTemp plot matches", {
+  plotName <- results[["results"]][["Density"]][["collection"]][["Density_factorialPlots"]][["collection"]][["Density_factorialPlots_interactionEffect"]][["collection"]][["Density_factorialPlots_interactionEffect_interaction_InjTemp_x_Material"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-material-x-injtemp-54-07")
+})
+
+test_that("54.8 Data example 1 (factorial plots, two outcomes) - Density Main Effect: InjPress plot matches", {
+  plotName <- results[["results"]][["Density"]][["collection"]][["Density_factorialPlots"]][["collection"]][["Density_factorialPlots_mainEffect"]][["collection"]][["Density_factorialPlots_mainEffect_mainEffect_InjPress"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-injpress-54-08")
+})
+
+test_that("54.9 Data example 1 (factorial plots, two outcomes) - Density Main Effect: InjTemp plot matches", {
+  plotName <- results[["results"]][["Density"]][["collection"]][["Density_factorialPlots"]][["collection"]][["Density_factorialPlots_mainEffect"]][["collection"]][["Density_factorialPlots_mainEffect_mainEffect_InjTemp"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-injtemp-54-09")
+})
+
+test_that("54.10 Data example 1 (factorial plots, two outcomes) - Density Main Effect: Material plot matches", {
+  plotName <- results[["results"]][["Density"]][["collection"]][["Density_factorialPlots"]][["collection"]][["Density_factorialPlots_mainEffect"]][["collection"]][["Density_factorialPlots_mainEffect_mainEffect_Material"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-material-54-10")
+})
+
+test_that("54.15 Data example 1 (factorial plots, two outcomes) - Strength Interaction: InjPress x InjTemp plot matches", {
+  plotName <- results[["results"]][["Strength"]][["collection"]][["Strength_factorialPlots"]][["collection"]][["Strength_factorialPlots_interactionEffect"]][["collection"]][["Strength_factorialPlots_interactionEffect_interaction_InjPress_x_InjTemp"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-injpress-x-injtemp-54-15")
+})
+
+test_that("54.16 Data example 1 (factorial plots, two outcomes) - Strength Interaction: Material x InjPress plot matches", {
+  plotName <- results[["results"]][["Strength"]][["collection"]][["Strength_factorialPlots"]][["collection"]][["Strength_factorialPlots_interactionEffect"]][["collection"]][["Strength_factorialPlots_interactionEffect_interaction_InjPress_x_Material"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-material-x-injpress-54-16")
+})
+
+test_that("54.17 Data example 1 (factorial plots, two outcomes) - Strength Interaction: Material x InjTemp plot matches", {
+  plotName <- results[["results"]][["Strength"]][["collection"]][["Strength_factorialPlots"]][["collection"]][["Strength_factorialPlots_interactionEffect"]][["collection"]][["Strength_factorialPlots_interactionEffect_interaction_InjTemp_x_Material"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-material-x-injtemp-54-17")
+})
+
+test_that("54.18 Data example 1 (factorial plots, two outcomes) - Strength Main Effect: InjPress plot matches", {
+  plotName <- results[["results"]][["Strength"]][["collection"]][["Strength_factorialPlots"]][["collection"]][["Strength_factorialPlots_mainEffect"]][["collection"]][["Strength_factorialPlots_mainEffect_mainEffect_InjPress"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-injpress-54-18")
+})
+
+test_that("54.19 Data example 1 (factorial plots, two outcomes) - Strength Main Effect: InjTemp plot matches", {
+  plotName <- results[["results"]][["Strength"]][["collection"]][["Strength_factorialPlots"]][["collection"]][["Strength_factorialPlots_mainEffect"]][["collection"]][["Strength_factorialPlots_mainEffect_mainEffect_InjTemp"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-injtemp-54-19")
+})
+
+test_that("54.20 Data example 1 (factorial plots, two outcomes) - Strength Main Effect: Material plot matches", {
+  plotName <- results[["results"]][["Strength"]][["collection"]][["Strength_factorialPlots"]][["collection"]][["Strength_factorialPlots_mainEffect"]][["collection"]][["Strength_factorialPlots_mainEffect_mainEffect_Material"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-material-54-20")
+})
+
+#### Data example 2 (factorial plots, one outcome) ####
+options <- analysisOptions("doeAnalysis")
+options$designType <- "factorialDesign"
+options$dependentFactorial <- c("Distance")
+options$fixedFactorsFactorial <- c("Ball")
+options$continuousFactorsFactorial <- c("Angle", "Vertical")
+options$codeFactors <- TRUE
+options$codeFactorsMethod <- "automatic"
+options$tableEquation <- TRUE
+options$tableAlias <- TRUE
+options$highestOrder <- FALSE
+options$modelTerms <- list(
+  list(components = "Ball"),
+  list(components = "Angle"),
+  list(components = "Vertical"),
+  list(components = c("Ball", "Angle")),
+  list(components = c("Angle", "Vertical")),
+  list(components = c("Ball", "Vertical"))
+)
+options$mainEffectsPlot <- TRUE
+options$mainEffectsPlotCi <- TRUE
+options$interactionPlot <- TRUE
+options$interactionPlotCi <- TRUE
+set.seed(123)
+results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample2.csv", options)
+
+test_that("55.1 Data example 2 (factorial plots, one outcome) - ANOVA table results match", {
+  table <- results[["results"]][["Distance"]][["collection"]][["Distance_tableAnova"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(3442.47916666667, 20654.875, 6, 28.3445022585625, 2.35137006826626e-05,
+                                      "Model", 6758.22916666667, 20274.6875, 3, 55.6455486305678,
+                                      3.9217489127851e-06, "<unicode> Linear terms", 826.5625, 826.5625,
+                                      1, 6.80570644405055, 0.0283276128893302, "<unicode> <unicode> Ball",
+                                      4257.5625, 4257.5625, 1, 35.055692149351, 0.000223251267369552,
+                                      "<unicode> <unicode> Angle", 15190.5625, 15190.5625, 1, 125.075247298302,
+                                      1.39986713911565e-06, "<unicode> <unicode> Vertical", 126.729166666667,
+                                      380.1875, 3, 1.04345588655727, 0.419334533008106, "<unicode> Interaction terms",
+                                      85.5624999999998, 85.5624999999998, 1, 0.704499971410599, 0.423009692024339,
+                                      "<unicode> <unicode> Ball<unicode><unicode><unicode>Angle",
+                                      280.5625, 280.5625, 1, 2.31008062210533, 0.162858010109754,
+                                      "<unicode> <unicode> Angle<unicode><unicode><unicode>Vertical",
+                                      14.0625, 14.0625, 1, 0.115787066155869, 0.741456839635441, "<unicode> <unicode> Ball<unicode><unicode><unicode>Vertical",
+                                      121.451388888889, 1093.0625, 9, "", "", "Error", 162.5625, 162.5625,
+                                      1, 1.39763567974207, 0.271064359803789, "<unicode> Lack of fit",
+                                      116.3125, 930.5, 8, "", "", "<unicode> Pure error", "", 21747.9375,
+                                      15, "", "", "Total"))
+})
+
+test_that("55.2 Data example 2 (factorial plots, one outcome) - Coded Coefficients table results match", {
+  table <- results[["results"]][["Distance"]][["collection"]][["Distance_tableCoefficients"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list("(Intercept)", 260.4375, "", 8.41437497943459e-15, 2.75512464428663,
+                                      "(Intercept)", 94.5283911347079, "", "A", -7.1875, -14.375,
+                                      0.0283276128893302, 2.75512464428663, "Ball", -2.60877489332647,
+                                      1, "B", 16.3125, 32.625, 0.000223251267369552, 2.75512464428663,
+                                      "Angle", 5.92078475789747, 1, "C", 30.8125, 61.625, 1.39986713911565e-06,
+                                      2.75512464428663, "Vertical", 11.1837045426952, 1, "AB", -2.3125,
+                                      -4.62499999999999, 0.42300969202434, 2.75512464428663, "Ball<unicode>Angle",
+                                      -0.839344965678951, 1, "BC", 4.1875, 8.37500000000001, 0.162858010109754,
+                                      2.75512464428664, "Angle<unicode>Vertical", 1.51989493785108,
+                                      1, "AC", 0.937500000000003, 1.87500000000001, 0.74145683963544,
+                                      2.75512464428663, "Ball<unicode>Vertical", 0.340274986086063,
+                                      1))
+})
+
+test_that("55.3 Data example 2 (factorial plots, one outcome) - Regression equation in Coded Units table results match", {
+  table <- results[["results"]][["Distance"]][["collection"]][["Distance_tableEquation"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list("Distance = 260.44 <unicode> 7.19 A + 16.31 B + 30.81 C <unicode> 2.31 AB + 4.19 BC + 0.94 AC"
+                                 ))
+})
+
+test_that("55.4 Data example 2 (factorial plots, one outcome) - Model Summary table results match", {
+  table <- results[["results"]][["Distance"]][["collection"]][["Distance_tableSummary"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(0.916232477984023, 0.841151958251185, 0.949739486790414, 11.0204985771465
+                                 ))
+})
+
+test_that("55.5 Data example 2 (factorial plots, one outcome) - Interaction: Angle x Vertical plot matches", {
+  plotName <- results[["results"]][["Distance"]][["collection"]][["Distance_factorialPlots"]][["collection"]][["Distance_factorialPlots_interactionEffect"]][["collection"]][["Distance_factorialPlots_interactionEffect_interaction_Angle_x_Vertical"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-angle-x-vertical-55-05")
+})
+
+test_that("55.6 Data example 2 (factorial plots, one outcome) - Interaction: Ball x Angle plot matches", {
+  plotName <- results[["results"]][["Distance"]][["collection"]][["Distance_factorialPlots"]][["collection"]][["Distance_factorialPlots_interactionEffect"]][["collection"]][["Distance_factorialPlots_interactionEffect_interaction_Angle_x_Ball"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-angle-x-ball-55-06")
+})
+
+test_that("55.7 Data example 2 (factorial plots, one outcome) - Interaction: Ball x Vertical plot matches", {
+  plotName <- results[["results"]][["Distance"]][["collection"]][["Distance_factorialPlots"]][["collection"]][["Distance_factorialPlots_interactionEffect"]][["collection"]][["Distance_factorialPlots_interactionEffect_interaction_Vertical_x_Ball"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-vertical-x-ball-55-07")
+})
+
+test_that("55.8 Data example 2 (factorial plots, one outcome) - Main Effect: Angle plot matches", {
+  plotName <- results[["results"]][["Distance"]][["collection"]][["Distance_factorialPlots"]][["collection"]][["Distance_factorialPlots_mainEffect"]][["collection"]][["Distance_factorialPlots_mainEffect_mainEffect_Angle"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-angle-55-08")
+})
+
+test_that("55.9 Data example 2 (factorial plots, one outcome) - Main Effect: Ball plot matches", {
+  plotName <- results[["results"]][["Distance"]][["collection"]][["Distance_factorialPlots"]][["collection"]][["Distance_factorialPlots_mainEffect"]][["collection"]][["Distance_factorialPlots_mainEffect_mainEffect_Ball"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-ball-55-09")
+})
+
+test_that("55.10 Data example 2 (factorial plots, one outcome) - Main Effect: Vertical plot matches", {
+  plotName <- results[["results"]][["Distance"]][["collection"]][["Distance_factorialPlots"]][["collection"]][["Distance_factorialPlots_mainEffect"]][["collection"]][["Distance_factorialPlots_mainEffect_mainEffect_Vertical"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-vertical-55-10")
+})
+
+#### Data example 3 (response surface, two outcomes, factorial plots) ####
+options <- analysisOptions("doeAnalysis")
+options$designType <- "responseSurfaceDesign"
+options$dependentResponseSurface <- c("Syruploss", "Cost")
+options$fixedFactorsResponseSurface <- c("Nozzle")
+options$continuousFactorsResponseSurface <- c("Speed", "Pressure")
+options$codeFactors <- FALSE
+options$squaredTermsCoded <- TRUE
+options$codeFactorsMethod <- "automatic"
+options$tableEquation <- TRUE
+options$tableAlias <- TRUE
+options$rsmPredefinedModel <- TRUE
+options$rsmPredefinedTerms <- "fullQuadratic"
+options$mainEffectsPlot <- TRUE
+options$mainEffectsPlotCi <- TRUE
+options$interactionPlot <- TRUE
+options$interactionPlotCi <- TRUE
+set.seed(123)
+results <- runAnalysis("doeAnalysis", "datasets/doeAnalysis/doe_realDataExample3.csv", options)
+
+test_that("56.1 Data example 3 (response surface, two outcomes) - Cost ANOVA table results match", {
+  table <- results[["results"]][["Cost"]][["collection"]][["Cost_tableAnova"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(3125.91414141414, 34385.0555555555, 11, 6.11326630415483, 7.23467695403443e-06,
+                                      "Model", 2325.06481481481, 9300.25925925924, 4, 4.54706679210107,
+                                      0.00384181340693249, "<unicode> Linear terms", 6833.77777777778,
+                                      6833.77777777778, 1, 13.3646356006667, 0.000707563847967094,
+                                      "<unicode> <unicode> Speed", 2116, 2116, 1, 4.13820435059667,
+                                      0.0482724014451911, "<unicode> <unicode> Pressure", 175.240740740741,
+                                      350.481481481482, 2, 0.34271360857047, 0.711807922788335, "<unicode> <unicode> Nozzle",
+                                      12021.8703703704, 24043.7407407407, 2, 23.5108488983817, 1.40871056018262e-07,
+                                      "<unicode> Squared terms", 4306.7037037037, 4306.7037037037,
+                                      1, 8.4225047275035, 0.00587968269999727, "<unicode> <unicode> Speed^2",
+                                      19737.037037037, 19737.037037037, 1, 38.59919306926, 1.96212230408649e-07,
+                                      "<unicode> <unicode> Pressure^2", 208.211111111111, 1041.05555555555,
+                                      5, 0.407192876107072, 0.84107276526268, "<unicode> Interaction terms",
+                                      0.166666666667879, 0.166666666667879, 1, 0.000325945522261088,
+                                      0.985681300491247, "<unicode> <unicode> Speed<unicode><unicode><unicode>Pressure",
+                                      130.361111111111, 260.722222222223, 2, 0.254943722660026, 0.776150679069542,
+                                      "<unicode> <unicode> Speed<unicode><unicode><unicode>Nozzle",
+                                      390.083333333334, 780.166666666668, 2, 0.762875494846526, 0.472675794131356,
+                                      "<unicode> <unicode> Pressure<unicode><unicode><unicode>Nozzle",
+                                      511.332892416226, 21475.9814814815, 42, "", "", "Error", 784.998765432099,
+                                      11774.9814814815, 15, 2.18482287049445, 0.0373729716277226,
+                                      "<unicode> Lack of fit", 359.296296296296, 9701, 27, "", "",
+                                      "<unicode> Pure error", "", 55861.037037037, 53, "", "", "Total"
+                                 ))
+})
+
+test_that("56.2 Data example 3 (response surface, two outcomes) - Cost Uncoded Coefficients table results match", {
+  table <- results[["results"]][["Cost"]][["collection"]][["Cost_tableCoefficients"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list("", 325.648148148162, "", 0.204046185282406, 252.405013309973,
+                                      "(Intercept)", 1.29018098284855, "", "B", -10.690277777778,
+                                      27.5555555555556, 0.0103445869391715, 3.98181749804874, "Speed",
+                                      -2.68477341892657, 446.499999999983, "C", 50.0999999999997,
+                                      15.3333333333333, 5.43884056833538e-06, 9.62330859388601, "Pressure",
+                                      5.20610967747931, 162.999999999999, "A1", -45.0462962962947,
+                                      "", 0.217976561749922, 36.0176413208199, "Nozzle1", -1.25067313250898,
+                                      91.3333333333335, "A2", 28.5092592592587, "", 0.433078949880629,
+                                      36.0176413208199, "Nozzle2", 0.791535986638275, 91.3333333333334,
+                                      "B^2", 0.0473611111111117, "", 0.00587968269999673, 0.016319289653662,
+                                      "Speed^2", 2.90215518666795, 432.999999999985, "C^2", -1.62222222222222,
+                                      "", 1.96212230408646e-07, 0.26110863445859, "Pressure^2", -6.2128248864152,
+                                      109.000000000001, "BC", 0.000833333333334677, 0.166666666666667,
+                                      0.985681300491276, 0.0461579215130072, "Speed<unicode>Pressure",
+                                      0.0180539614007499, 68.499999999998, "BA1", 0.19027777777777,
+                                      "", 0.479172295252194, 0.266492884107683, "Speed<unicode>Nozzle1",
+                                      0.714006974013173, 73.3333333333335, "BA2", -0.0930555555555526,
+                                      "", 0.728694435426281, 0.266492884107683, "Speed<unicode>Nozzle2",
+                                      -0.349185892400606, 73.3333333333335, "CA1", 1.24999999999997,
+                                      "", 0.247548766895022, 1.06597153643073, "Pressure<unicode>Nozzle1",
+                                      1.17263919089756, 19.3333333333334, "CA2", -0.983333333333321,
+                                      "", 0.361549407955619, 1.06597153643073, "Pressure<unicode>Nozzle2",
+                                      -0.922476163506097, 19.3333333333334))
+})
+
+test_that("56.3 Data example 3 (response surface, two outcomes) - Cost Discrete Predictor Levels table results match", {
+  table <- results[["results"]][["Cost"]][["collection"]][["Cost_tableCoefficientsLegend"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(1, "A1", 2, "A2"))
+})
+
+test_that("56.4 Data example 3 (response surface, two outcomes) - Cost Regression equation in Uncoded Units table results match", {
+  table <- results[["results"]][["Cost"]][["collection"]][["Cost_tableEquation"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list("Cost = 325.65 <unicode> 10.69 B + 50.1 C <unicode> 45.05 A1 + 28.51 A2 + 0.047 B^2 <unicode> 1.62 C^2 + 0.00083 BC + 0.19 BA1 <unicode> 0.093 BA2 + 1.25 CA1 <unicode> 0.98 CA2"
+                                 ))
+})
+
+test_that("56.5 Data example 3 (response surface, two outcomes) - Cost Model Summary table results match", {
+  table <- results[["results"]][["Cost"]][["collection"]][["Cost_tableSummary"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(0.514856065416552, 0.376163467067314, 0.615546315990475, 22.6126710588604
+                                 ))
+})
+
+test_that("56.6 Data example 3 (response surface, two outcomes) - Syruploss ANOVA table results match", {
+  table <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_tableAnova"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(12795.3472222222, 140748.819444444, 11, 16.1121412590272, 1.00856773498586e-11,
+                                      "Model", 700.00694444444, 2800.02777777776, 4, 0.881461876360868,
+                                      0.483254093111331, "<unicode> Linear terms", 1406.25, 1406.25,
+                                      1, 1.7707763808204, 0.190465743220121, "<unicode> <unicode> Speed",
+                                      400, 400, 1, 0.503687503877802, 0.481806138664332, "<unicode> <unicode> Pressure",
+                                      496.888888888887, 993.777777777774, 2, 0.625691810372645, 0.539802621440337,
+                                      "<unicode> <unicode> Nozzle", 64244.7083333333, 128489.416666667,
+                                      2, 80.8981419444353, 3.93653054109426e-15, "<unicode> Squared terms",
+                                      59784.0833333333, 59784.0833333333, 1, 75.281239264473, 6.50260075783081e-11,
+                                      "<unicode> <unicode> Speed^2", 68705.3333333333, 68705.3333333333,
+                                      1, 86.5150446243976, 9.31517935208926e-12, "<unicode> <unicode> Pressure^2",
+                                      1891.875, 9459.375, 5, 2.38228449099704, 0.054479280277804,
+                                      "<unicode> Interaction terms", 425.041666666664, 425.041666666664,
+                                      1, 0.535220440318483, 0.468482798511171, "<unicode> <unicode> Speed<unicode><unicode><unicode>Pressure",
+                                      2006.08333333333, 4012.16666666666, 2, 2.52609776684382, 0.0920571112118067,
+                                      "<unicode> <unicode> Speed<unicode><unicode><unicode>Nozzle",
+                                      2511.08333333333, 5022.16666666666, 2, 3.16200324048954, 0.0525791409765416,
+                                      "<unicode> <unicode> Pressure<unicode><unicode><unicode>Nozzle",
+                                      794.143187830688, 33354.0138888889, 42, "", "", "Error", 1455.90092592593,
+                                      21838.5138888889, 15, 3.41360123312058, 0.00268930379712531,
+                                      "<unicode> Lack of fit", 426.5, 11515.5, 27, "", "", "<unicode> Pure error",
+                                      "", 174102.833333333, 53, "", "", "Total"))
+})
+
+test_that("56.7 Data example 3 (response surface, two outcomes) - Syruploss Uncoded Coefficients table results match", {
+  table <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_tableCoefficients"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list("", 1894.69444444448, "", 3.67539211300177e-07, 314.554222132801,
+                                      "(Intercept)", 6.02342715859196, "", "B", -42.6687500000005,
+                                      12.5, 8.30873548420183e-11, 4.96225288613952, "Speed", -8.59866495703636,
+                                      446.499999999983, "C", 86.4166666666658, 6.66666666666668, 7.39436893500888e-09,
+                                      11.9928376595922, "Pressure", 7.205689689091, 162.999999999999,
+                                      "A1", -16.9444444444391, "", 0.707704590783008, 44.8861969901336,
+                                      "Nozzle1", -0.377497885333517, 91.3333333333335, "A2", 109.861111111109,
+                                      "", 0.0186453946980925, 44.8861969901337, "Nozzle2", 2.44754776474508,
+                                      91.3333333333334, "B^2", 0.176458333333335, "", 6.50260075782852e-11,
+                                      0.0203375574654827, "Speed^2", 8.67647620088218, 432.999999999985,
+                                      "C^2", -3.02666666666666, "", 9.31517935208782e-12, 0.325400919447723,
+                                      "Pressure^2", -9.30134638772251, 109.000000000001, "BC", 0.0420833333333381,
+                                      8.41666666666667, 0.468482798511116, 0.0575232991864556, "Speed<unicode>Pressure",
+                                      0.731587616296651, 68.499999999998, "BA1", -0.137500000000027,
+                                      "", 0.680967457018566, 0.332110922699755, "Speed<unicode>Nozzle1",
+                                      -0.414018301121443, 73.3333333333335, "BA2", -0.566666666666656,
+                                      "", 0.0953454884663746, 0.332110922699755, "Speed<unicode>Nozzle2",
+                                      -1.70625724098497, 73.3333333333335, "CA1", 2.59999999999989,
+                                      "", 0.0569946813000773, 1.32844369079902, "Pressure<unicode>Nozzle1",
+                                      1.95717742348271, 19.3333333333334, "CA2", -3.11666666666663,
+                                      "", 0.0237654640924297, 1.32844369079902, "Pressure<unicode>Nozzle2",
+                                      -2.34610370635434, 19.3333333333334))
+})
+
+test_that("56.8 Data example 3 (response surface, two outcomes) - Syruploss Discrete Predictor Levels table results match", {
+  table <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_tableCoefficientsLegend"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(1, "A1", 2, "A2"))
+})
+
+test_that("56.9 Data example 3 (response surface, two outcomes) - Syruploss Regression equation in Uncoded Units table results match", {
+  table <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_tableEquation"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list("Syruploss = 1894.69 <unicode> 42.67 B + 86.42 C <unicode> 16.94 A1 + 109.86 A2 + 0.18 B^2 <unicode> 3.03 C^2 + 0.042 BC <unicode> 0.14 BA1 <unicode> 0.57 BA2 + 2.6 CA1 <unicode> 3.12 CA2"
+                                 ))
+})
+
+test_that("56.10 Data example 3 (response surface, two outcomes) - Syruploss Model Summary table results match", {
+  table <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_tableSummary"]][["data"]]
+  jaspTools::expect_equal_tables(table,
+                                 list(0.75824868470439, 0.698777409935859, 0.808423485992158, 28.1805462656542
+                                 ))
+})
+
+test_that("56.11 Data example 3 (response surface, two outcomes) - Cost Interaction: Pressure x Nozzle plot matches", {
+  plotName <- results[["results"]][["Cost"]][["collection"]][["Cost_factorialPlots"]][["collection"]][["Cost_factorialPlots_interactionEffect"]][["collection"]][["Cost_factorialPlots_interactionEffect_interaction_Pressure_x_Nozzle"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-pressure-x-nozzle-56-11")
+})
+
+test_that("56.12 Data example 3 (response surface, two outcomes) - Cost Interaction: Speed x Nozzle plot matches", {
+  plotName <- results[["results"]][["Cost"]][["collection"]][["Cost_factorialPlots"]][["collection"]][["Cost_factorialPlots_interactionEffect"]][["collection"]][["Cost_factorialPlots_interactionEffect_interaction_Speed_x_Nozzle"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-speed-x-nozzle-56-12")
+})
+
+test_that("56.13 Data example 3 (response surface, two outcomes) - Cost Interaction: Speed x Pressure plot matches", {
+  plotName <- results[["results"]][["Cost"]][["collection"]][["Cost_factorialPlots"]][["collection"]][["Cost_factorialPlots_interactionEffect"]][["collection"]][["Cost_factorialPlots_interactionEffect_interaction_Speed_x_Pressure"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-speed-x-pressure-56-13")
+})
+
+test_that("56.14 Data example 3 (response surface, two outcomes) - Cost Main Effect: Nozzle plot matches", {
+  plotName <- results[["results"]][["Cost"]][["collection"]][["Cost_factorialPlots"]][["collection"]][["Cost_factorialPlots_mainEffect"]][["collection"]][["Cost_factorialPlots_mainEffect_mainEffect_Nozzle"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-nozzle-56-14")
+})
+
+test_that("56.15 Data example 3 (response surface, two outcomes) - Cost Main Effect: Pressure plot matches", {
+  plotName <- results[["results"]][["Cost"]][["collection"]][["Cost_factorialPlots"]][["collection"]][["Cost_factorialPlots_mainEffect"]][["collection"]][["Cost_factorialPlots_mainEffect_mainEffect_Pressure"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-pressure-56-15")
+})
+
+test_that("56.16 Data example 3 (response surface, two outcomes) - Cost Main Effect: Speed plot matches", {
+  plotName <- results[["results"]][["Cost"]][["collection"]][["Cost_factorialPlots"]][["collection"]][["Cost_factorialPlots_mainEffect"]][["collection"]][["Cost_factorialPlots_mainEffect_mainEffect_Speed"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-speed-56-16")
+})
+
+test_that("56.17 Data example 3 (response surface, two outcomes) - Syruploss Interaction: Pressure x Nozzle plot matches", {
+  plotName <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_factorialPlots"]][["collection"]][["Syruploss_factorialPlots_interactionEffect"]][["collection"]][["Syruploss_factorialPlots_interactionEffect_interaction_Pressure_x_Nozzle"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-pressure-x-nozzle-56-17")
+})
+
+test_that("56.18 Data example 3 (response surface, two outcomes) - Syruploss Interaction: Speed x Nozzle plot matches", {
+  plotName <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_factorialPlots"]][["collection"]][["Syruploss_factorialPlots_interactionEffect"]][["collection"]][["Syruploss_factorialPlots_interactionEffect_interaction_Speed_x_Nozzle"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-speed-x-nozzle-56-18")
+})
+
+test_that("56.19 Data example 3 (response surface, two outcomes) - Syruploss Interaction: Speed x Pressure plot matches", {
+  plotName <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_factorialPlots"]][["collection"]][["Syruploss_factorialPlots_interactionEffect"]][["collection"]][["Syruploss_factorialPlots_interactionEffect_interaction_Speed_x_Pressure"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "interaction-speed-x-pressure-56-19")
+})
+
+test_that("56.20 Data example 3 (response surface, two outcomes) - Syruploss Main Effect: Nozzle plot matches", {
+  plotName <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_factorialPlots"]][["collection"]][["Syruploss_factorialPlots_mainEffect"]][["collection"]][["Syruploss_factorialPlots_mainEffect_mainEffect_Nozzle"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-nozzle-56-20")
+})
+
+test_that("56.21 Data example 3 (response surface, two outcomes) - Syruploss Main Effect: Pressure plot matches", {
+  plotName <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_factorialPlots"]][["collection"]][["Syruploss_factorialPlots_mainEffect"]][["collection"]][["Syruploss_factorialPlots_mainEffect_mainEffect_Pressure"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-pressure-56-21")
+})
+
+test_that("56.22 Data example 3 (response surface, two outcomes) - Syruploss Main Effect: Speed plot matches", {
+  plotName <- results[["results"]][["Syruploss"]][["collection"]][["Syruploss_factorialPlots"]][["collection"]][["Syruploss_factorialPlots_mainEffect"]][["collection"]][["Syruploss_factorialPlots_mainEffect_mainEffect_Speed"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "main-effect-speed-56-22")
+})
+
+
 ## Contour plot ####
 
 options <- doeOptions("responseSurface", response = "Result", continuous = c("A", "B", "C"))
@@ -5651,10 +6222,10 @@ options$contourSurfacePlotResponseDivision <- 5
 set.seed(123)
 results <- doeRun("datasets/doeAnalysis/RSM3contCCD.csv", options)
 
-test_that("54.1 Contour plot matches", {
+test_that("57.1 Contour plot matches", {
   plotName <- results[["results"]][["Result"]][["collection"]][["Result_contourSurfacePlot"]][["collection"]][["Result_contourSurfacePlot_Contour plot of Result vs A and B"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "contour-plot54")
+  jaspTools::expect_equal_plots(testPlot, "contour-plot57")
 })
 
 ## Effects: 2 x coefficient for main effects and interactions of every order ####

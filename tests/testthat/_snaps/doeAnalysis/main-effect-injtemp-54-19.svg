@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' data-engine-version='2.0' width='720.00pt' height='576.00pt' viewBox='0 0 720.00 576.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='576.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<rect x='-0.000000000000064' y='0.00' width='720.00' height='576.00' style='stroke-width: 10.67; stroke: none;' />
+</g>
+<defs>
+  <clipPath id='cpNzQuNTJ8NzEwLjA0fDMwLjY3fDUwMC4xOA=='>
+    <rect x='74.52' y='30.67' width='635.51' height='469.51' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNzQuNTJ8NzEwLjA0fDMwLjY3fDUwMC4xOA==)'>
+<rect x='74.52' y='30.67' width='635.51' height='469.51' style='stroke-width: 10.67; stroke: none;' />
+<polygon points='147.85,249.75 157.63,248.39 167.41,246.99 177.18,245.55 186.96,244.06 196.74,242.52 206.52,240.93 216.29,239.29 226.07,237.58 235.85,235.81 245.62,233.98 255.40,232.07 265.18,230.09 274.95,228.03 284.73,225.89 294.51,223.67 304.29,221.36 314.06,218.95 323.84,216.45 333.62,213.85 343.39,211.15 353.17,208.35 362.95,205.43 372.73,202.41 382.50,199.28 392.28,196.04 402.06,192.68 411.83,189.22 421.61,185.64 431.39,181.96 441.17,178.17 450.94,174.28 460.72,170.28 470.50,166.19 480.27,161.99 490.05,157.71 499.83,153.34 509.61,148.88 519.38,144.34 529.16,139.72 538.94,135.03 548.71,130.27 558.49,125.45 568.27,120.56 578.05,115.61 587.82,110.60 597.60,105.55 607.38,100.44 617.15,95.28 626.93,90.09 636.71,84.84 636.71,281.10 626.93,282.46 617.15,283.85 607.38,285.30 597.60,286.78 587.82,288.32 578.05,289.91 568.27,291.56 558.49,293.27 548.71,295.04 538.94,296.87 529.16,298.78 519.38,300.76 509.61,302.81 499.83,304.95 490.05,307.18 480.27,309.49 470.50,311.89 460.72,314.39 450.94,316.99 441.17,319.70 431.39,322.50 421.61,325.42 411.83,328.44 402.06,331.57 392.28,334.81 382.50,338.16 372.73,341.63 362.95,345.20 353.17,348.89 343.39,352.68 333.62,356.57 323.84,360.57 314.06,364.66 304.29,368.85 294.51,373.14 284.73,377.51 274.95,381.97 265.18,386.51 255.40,391.12 245.62,395.81 235.85,400.57 226.07,405.40 216.29,410.29 206.52,415.24 196.74,420.24 186.96,425.30 177.18,430.41 167.41,435.56 157.63,440.76 147.85,446.00 ' style='stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #333333; fill-opacity: 0.20;' />
+<polyline points='147.85,249.75 157.63,248.39 167.41,246.99 177.18,245.55 186.96,244.06 196.74,242.52 206.52,240.93 216.29,239.29 226.07,237.58 235.85,235.81 245.62,233.98 255.40,232.07 265.18,230.09 274.95,228.03 284.73,225.89 294.51,223.67 304.29,221.36 314.06,218.95 323.84,216.45 333.62,213.85 343.39,211.15 353.17,208.35 362.95,205.43 372.73,202.41 382.50,199.28 392.28,196.04 402.06,192.68 411.83,189.22 421.61,185.64 431.39,181.96 441.17,178.17 450.94,174.28 460.72,170.28 470.50,166.19 480.27,161.99 490.05,157.71 499.83,153.34 509.61,148.88 519.38,144.34 529.16,139.72 538.94,135.03 548.71,130.27 558.49,125.45 568.27,120.56 578.05,115.61 587.82,110.60 597.60,105.55 607.38,100.44 617.15,95.28 626.93,90.09 636.71,84.84 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt;' />
+<polyline points='636.71,281.10 626.93,282.46 617.15,283.85 607.38,285.30 597.60,286.78 587.82,288.32 578.05,289.91 568.27,291.56 558.49,293.27 548.71,295.04 538.94,296.87 529.16,298.78 519.38,300.76 509.61,302.81 499.83,304.95 490.05,307.18 480.27,309.49 470.50,311.89 460.72,314.39 450.94,316.99 441.17,319.70 431.39,322.50 421.61,325.42 411.83,328.44 402.06,331.57 392.28,334.81 382.50,338.16 372.73,341.63 362.95,345.20 353.17,348.89 343.39,352.68 333.62,356.57 323.84,360.57 314.06,364.66 304.29,368.85 294.51,373.14 284.73,377.51 274.95,381.97 265.18,386.51 255.40,391.12 245.62,395.81 235.85,400.57 226.07,405.40 216.29,410.29 206.52,415.24 196.74,420.24 186.96,425.30 177.18,430.41 167.41,435.56 157.63,440.76 147.85,446.00 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt;' />
+<polyline points='147.85,347.87 157.63,344.58 167.41,341.28 177.18,337.98 186.96,334.68 196.74,331.38 206.52,328.09 216.29,324.79 226.07,321.49 235.85,318.19 245.62,314.89 255.40,311.60 265.18,308.30 274.95,305.00 284.73,301.70 294.51,298.40 304.29,295.11 314.06,291.81 323.84,288.51 333.62,285.21 343.39,281.91 353.17,278.62 362.95,275.32 372.73,272.02 382.50,268.72 392.28,265.42 402.06,262.13 411.83,258.83 421.61,255.53 431.39,252.23 441.17,248.93 450.94,245.64 460.72,242.34 470.50,239.04 480.27,235.74 490.05,232.44 499.83,229.15 509.61,225.85 519.38,222.55 529.16,219.25 538.94,215.95 548.71,212.66 558.49,209.36 568.27,206.06 578.05,202.76 587.82,199.46 597.60,196.17 607.38,192.87 617.15,189.57 626.93,186.27 636.71,182.97 ' style='stroke-width: 1.92; stroke-linecap: butt;' />
+<circle cx='147.85' cy='347.87' r='3.56' style='stroke-width: 0.28; fill: #000000;' />
+<circle cx='636.71' cy='182.97' r='3.56' style='stroke-width: 0.28; fill: #000000;' />
+<line x1='147.53' y1='500.18' x2='637.03' y2='500.18' style='stroke-width: 0.64; stroke-linecap: butt;' />
+<line x1='74.52' y1='482.13' x2='74.52' y2='135.80' style='stroke-width: 0.64; stroke-linecap: butt;' />
+<rect x='74.52' y='30.67' width='635.51' height='469.51' style='stroke-width: 0.00; stroke: none;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<polyline points='74.52,500.18 74.52,30.67 ' style='stroke-width: 0.00; stroke: none; stroke-linecap: butt;' />
+<text x='59.05' y='487.66' text-anchor='end' style='font-size: 17.00px; font-family: sans;' textLength='18.91px' lengthAdjust='spacingAndGlyphs'>24</text>
+<text x='59.05' y='372.43' text-anchor='end' style='font-size: 17.00px; font-family: sans;' textLength='18.91px' lengthAdjust='spacingAndGlyphs'>27</text>
+<text x='59.05' y='257.20' text-anchor='end' style='font-size: 17.00px; font-family: sans;' textLength='18.91px' lengthAdjust='spacingAndGlyphs'>30</text>
+<text x='59.05' y='141.97' text-anchor='end' style='font-size: 17.00px; font-family: sans;' textLength='18.91px' lengthAdjust='spacingAndGlyphs'>33</text>
+<polyline points='66.02,481.81 74.52,481.81 ' style='stroke-width: 0.64; stroke-linecap: butt;' />
+<polyline points='66.02,366.58 74.52,366.58 ' style='stroke-width: 0.64; stroke-linecap: butt;' />
+<polyline points='66.02,251.35 74.52,251.35 ' style='stroke-width: 0.64; stroke-linecap: butt;' />
+<polyline points='66.02,136.12 74.52,136.12 ' style='stroke-width: 0.64; stroke-linecap: butt;' />
+<polyline points='74.52,500.18 710.04,500.18 ' style='stroke-width: 0.00; stroke: none; stroke-linecap: butt;' />
+<polyline points='147.85,508.68 147.85,500.18 ' style='stroke-width: 0.64; stroke-linecap: butt;' />
+<polyline points='636.71,508.68 636.71,500.18 ' style='stroke-width: 0.64; stroke-linecap: butt;' />
+<text x='147.85' y='527.35' text-anchor='middle' style='font-size: 17.00px; font-family: sans;' textLength='18.91px' lengthAdjust='spacingAndGlyphs'>85</text>
+<text x='636.71' y='527.35' text-anchor='middle' style='font-size: 17.00px; font-family: sans;' textLength='28.37px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='392.28' y='557.53' text-anchor='middle' style='font-size: 17.00px; font-family: sans;' textLength='61.41px' lengthAdjust='spacingAndGlyphs'>InjTemp</text>
+<text transform='translate(26.64,265.42) rotate(-90)' text-anchor='middle' style='font-size: 17.00px; font-family: sans;' textLength='64.27px' lengthAdjust='spacingAndGlyphs'>Strength</text>
+<text x='392.28' y='21.66' text-anchor='middle' style='font-size: 17.00px; font-family: sans;' textLength='193.71px' lengthAdjust='spacingAndGlyphs'>main-effect-injtemp-54-19</text>
+</g>
+</svg>

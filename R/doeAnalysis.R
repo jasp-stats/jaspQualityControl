@@ -120,9 +120,17 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   .doeAnalysisCheckErrors(dataset, options, continuousPredictors, discretePredictors, blocks, covariates, dependent, ready)
 
-  # Create containers for response variable(s)
-  for (dep in dependent) {
-    jaspResults[[dep]] <- createJaspContainer(title = dep)
+  # Create containers for response variable(s). Persist across invocations so
+  # display-only option changes (e.g. plot CI width) do not wipe the cached
+  # model fit. Low position keeps model output above the factorial plots (12).
+  for (depIdx in seq_along(dependent)) {
+    dep <- dependent[[depIdx]]
+    if (is.null(jaspResults[[dep]])) {
+      modelContainer <- createJaspContainer(title = dep)
+      modelContainer$dependOn(options = .doeAnalysisBaseDependencies())
+      modelContainer$position <- depIdx
+      jaspResults[[dep]] <- modelContainer
+    }
   }
 
   p <- try(.doeAnalysisMakeState(jaspResults, dataset, options, continuousPredictors, discretePredictors, blocks, covariates, dependent, stepwiseMethod, ready))
@@ -145,6 +153,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   .doeAnalysisStepwiseTable(jaspResults, dependent, options, ready, coded, stepwiseMethod)
   .doeAnalysisPlotPareto(jaspResults, dependent, options, blocks, covariates, ready)
   .doeAnalysisPlotEffectNormalDistribution(jaspResults, dependent, options, blocks, covariates, ready)
+  .doeAnalysisPlotFactorialPlots(jaspResults, dependent, options, ready)
   .doeAnalysisPlotQQResiduals(jaspResults, dependent, options, ready)
   .doeAnalysisPlotHistResiduals(jaspResults, dependent, options, ready)
   .doeAnalysisPlotFittedVsResiduals(jaspResults, dependent, options, ready)
@@ -279,6 +288,10 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   allRuns <- dataset
   for (dep in dependent) {
+    # Skip refit when the cached fit survived (base deps unchanged)
+    if (!is.null(jaspResults[[dep]][["doeResult"]]))
+      next
+
     currentDependent <- dep
     dataset <- allRuns
 
@@ -2296,7 +2309,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
 .doeAnalysisAnovaTable <- function(jaspResults, dependent, options, ready, coded) {
   for (dep in dependent) {
-    if (!is.null(jaspResults[["tableAnova"]])) {
+    if (!is.null(jaspResults[[dep]][["tableAnova"]])) {
       return()
     }
 
@@ -2467,7 +2480,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     codedString <- ifelse(options[["codeFactors"]], gettext("Coded"), gettext("Uncoded"))
     tb <- createJaspTable(gettextf("Regression equation in %s Units", codedString))
     tb$addColumnInfo(name = "formula", title = "", type = "string")
-    tb$dependOn(options = c("tableAlias", .doeAnalysisBaseDependencies()))
+    tb$dependOn(options = c("tableEquation", "tableAlias", .doeAnalysisBaseDependencies()))
     tb$position <- 4
     jaspResults[[dep]][["tableEquation"]] <- tb
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
@@ -2882,6 +2895,416 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = 0.1), name = gettext("Theoretical quantiles")) +
       ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.1), name = gettext("Observed quantiles"))
     plot$plotObject <- jaspGraphs::ggMatrixPlot(plotMat)
+  }
+}
+
+.doeAnalysisPlotFactorCandidates <- function(options, model = NULL) {
+  # Collect candidate factors from the active design mode.
+  if (options[["designType"]] == "factorialDesign") {
+    factors <- c(unlist(options[["fixedFactorsFactorial"]]), unlist(options[["continuousFactorsFactorial"]]))
+  } else {
+    factors <- c(unlist(options[["fixedFactorsResponseSurface"]]), unlist(options[["continuousFactorsResponseSurface"]]))
+  }
+
+  factors <- factors[factors != ""]
+  factors <- unique(factors)
+
+  if (!is.null(model)) {
+    modelVars <- colnames(model$model)
+    responseVars <- all.vars(stats::formula(model)[[2]])
+    predictorVars <- setdiff(modelVars, responseVars)
+    factors <- factors[factors %in% predictorVars]
+
+  }
+
+  return(factors)
+}
+
+.doeAnalysisPlotFactorType <- function(factorName, options) {
+  continuousFactors <- if (options[["designType"]] == "factorialDesign") {
+    options[["continuousFactorsFactorial"]]
+  } else {
+    options[["continuousFactorsResponseSurface"]]
+  }
+
+  if (factorName %in% continuousFactors) {
+    return("continuous")
+  }
+
+  return("discrete")
+}
+
+.doeAnalysisPlotXAxis <- function(emm, factorName, factorType, trace = NULL) {
+  values <- emm[[factorName]]
+  if (!is.null(trace))
+    emm[["trace"]] <- trace
+
+  # Mark the endpoints and any estimable settings that have no line segment.
+  if (factorType == "continuous") {
+    emm[["x"]] <- as.numeric(values)
+    xBreaks    <- unique(range(emm[["x"]], na.rm = TRUE))
+    xScale     <- ggplot2::scale_x_continuous(name = factorName, breaks = xBreaks, expand = ggplot2::expansion(mult = c(0.15, 0.15)))
+    isolated <- rep(FALSE, nrow(emm))
+    estimable <- is.finite(emm[["emmean"]])
+    if (any(!estimable)) {
+      groups <- if (is.null(trace)) list(seq_len(nrow(emm))) else split(seq_len(nrow(emm)), trace)
+      for (rows in groups) {
+        rows <- rows[order(emm[["x"]][rows])]
+        ok <- estimable[rows]
+        if (length(ok))
+          isolated[rows] <- ok & !c(FALSE, head(ok, -1)) & !c(tail(ok, -1), FALSE)
+      }
+    }
+    points <- emm[["x"]] %in% xBreaks | isolated
+    return(list(emm = emm, emmForPoints = emm[points, ], isolated = emm[isolated, ], xScale = xScale))
+  }
+
+  # Discrete x: all levels, numeric-looking levels sorted numerically.
+  labels   <- unique(as.character(values))
+  numericX <- suppressWarnings(as.numeric(labels))
+  if (!anyNA(numericX)) {
+    emm[["x"]] <- factor(values, levels = labels[order(numericX)])
+  } else {
+    emm[["x"]] <- values
+  }
+  xScale <- ggplot2::scale_x_discrete(name = factorName, expand = ggplot2::expansion(add = c(0.5, 0.5)))
+
+  return(list(emm = emm, emmForPoints = emm, xScale = xScale))
+}
+
+.doeAnalysisPlotFactorValues <- function(model, factorName, factorType, gridResolution = 51, outerLimitsOnly = FALSE) {
+  values <- model.frame(model)[[factorName]]
+
+  if (factorType == "continuous") {
+    numericValues <- suppressWarnings(as.numeric(values))
+    numericValues <- numericValues[is.finite(numericValues)]
+
+    if (length(numericValues) == 0) {
+      return(numeric())
+    }
+
+    if (outerLimitsOnly) {
+      return(sort(unique(range(numericValues))))
+    }
+
+    if (length(unique(numericValues)) == 1) {
+      return(unique(numericValues))
+    }
+
+    grid <- seq(min(numericValues), max(numericValues), length.out = gridResolution)
+    # A rank-deficient fit can be estimable only at an observed setting between grid points.
+    if (model$rank < length(stats::coef(model)))
+      grid <- sort(unique(c(grid, numericValues)))
+    return(grid)
+  }
+
+  if (is.factor(values)) {
+    return(levels(values))
+  }
+
+  return(unique(values))
+}
+
+.doeAnalysisInteractionPlotOrder <- function(factorA, factorB, options) {
+  typeA <- .doeAnalysisPlotFactorType(factorA, options)
+  typeB <- .doeAnalysisPlotFactorType(factorB, options)
+
+  if (typeA == "continuous" && typeB != "continuous") {
+    return(c(factorA, factorB))
+  }
+
+  if (typeA != "continuous" && typeB == "continuous") {
+    return(c(factorB, factorA))
+  }
+
+  return(c(factorA, factorB))
+}
+
+.doeAnalysisEmmeansByTerms <- function(model, termNames, level, includeCi = TRUE, options = NULL, gridResolution = 51) {
+  # Use emmeans on the already fitted model; never refit here.
+
+  specs <- if (length(termNames) == 1) {
+    as.formula(paste0("~", termNames))
+  } else {
+    as.formula(paste0("~", termNames[1], "*", termNames[2]))
+  }
+
+  # Continuous factors are evaluated on a prediction grid; discrete factors keep their levels.
+  modelData <- model.frame(model)
+  atList <- list()
+
+  for (termIdx in seq_along(termNames)) {
+    termName <- termNames[[termIdx]]
+    if (!termName %in% names(modelData)) {
+      next
+    }
+
+    factorType <- if (is.null(options)) {
+      if (is.numeric(modelData[[termName]]) && !is.factor(modelData[[termName]])) "continuous" else "discrete"
+    } else {
+      .doeAnalysisPlotFactorType(termName, options)
+    }
+
+    if (factorType == "continuous") {
+      outerLimitsOnly <- length(termNames) > 1 && termIdx == 2
+      atList[[termName]] <- .doeAnalysisPlotFactorValues(
+        model = model,
+        factorName = termName,
+        factorType = factorType,
+        gridResolution = gridResolution,
+        outerLimitsOnly = outerLimitsOnly
+      )
+    } else {
+      atList[[termName]] <- .doeAnalysisPlotFactorValues(
+        model = model,
+        factorName = termName,
+        factorType = factorType
+      )
+    }
+  }
+
+  # The cached fit has display labels such as A^2. emmeans matches coefficients
+  # to the original model-matrix columns, including I(A^2).
+  names(model$coefficients) <- colnames(stats::model.matrix(model))
+  emmArgs <- list(specs = specs, level = level, data = modelData)
+  if (length(atList) > 0) {
+    emmArgs[["at"]] <- atList
+  }
+
+  emm <- do.call(emmeans::emmeans, c(list(model), emmArgs))
+  as.data.frame(emm, infer = c(includeCi && stats::df.residual(model) > 0, FALSE))
+}
+
+.doeAnalysisPlotFactorialPlots <- function(jaspResults, dependent, options, ready) {
+  if (!options[["mainEffectsPlot"]] && !options[["interactionPlot"]]) {
+    return()
+  }
+
+  # Nest a Factorial Plots container inside each response container.
+  for (dep in dependent) {
+    if (!is.null(jaspResults[[dep]][["factorialPlots"]])) {
+      next
+    }
+
+    container <- createJaspContainer(title = gettext("Factorial Plots"))
+    # Parent response container already carries the base (model) dependencies;
+    # only the plot-specific options need to invalidate this sub-container.
+    container$dependOn(options = c("mainEffectsPlot", "mainEffectsPlotCi", "mainEffectsPlotCiLevel",
+                                    "interactionPlot", "interactionPlotCi", "interactionPlotCiLevel"))
+    container$position <- 13
+    jaspResults[[dep]][["factorialPlots"]] <- container
+
+    if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
+      next
+    }
+
+    ciRequested <- (options[["mainEffectsPlot"]] && options[["mainEffectsPlotCi"]]) ||
+                   (options[["interactionPlot"]] && options[["interactionPlotCi"]])
+    if (ciRequested && jaspResults[[dep]][["doeResult"]]$object[["regression"]][["saturated"]]) {
+      note <- createJaspHtml(text = gettext("Confidence intervals cannot be calculated: the model has no degrees of freedom for error."), elementType = "p")
+      note$position <- 0
+      container[["ciNote"]] <- note
+    }
+
+    if (options[["mainEffectsPlot"]]) {
+      .doeAnalysisPlotMainEffectsSubplots(container, dep, options, jaspResults, ready)
+    }
+
+    if (options[["interactionPlot"]]) {
+      .doeAnalysisPlotInteractionEffectsSubplots(container, dep, options, jaspResults, ready)
+    }
+  }
+}
+
+.doeFactorialPlotKeys <- function(labels) {
+  make.unique(gsub("[^[:alnum:]_]", "_", labels), sep = "_")
+}
+
+.doeAnalysisPlotMainEffectsSubplots <- function(depContainer, dep, options, jaspResults, ready) {
+  mainEffectContainer <- createJaspContainer(title = gettext("Main Effects"))
+  mainEffectContainer$position <- 1
+  depContainer[["mainEffect"]] <- mainEffectContainer
+
+  includeCi <- options[["mainEffectsPlotCi"]]
+  ciLevel   <- options[["mainEffectsPlotCiLevel"]]
+
+  result <- jaspResults[[dep]][["doeResult"]]$object[["regression"]]
+  model <- result[["object"]]
+  factors <- .doeAnalysisPlotFactorCandidates(options, model)
+
+  # Build one plot per factor inside the main effects container.
+  plotCount <- 0
+  plotKeys <- .doeFactorialPlotKeys(paste0("mainEffect_", factors))
+  for (i in seq_along(factors)) {
+    factorName <- factors[[i]]
+    if (!factorName %in% names(model$model)) {
+      next
+    }
+
+    predictor <- model$model[[factorName]]
+    predictor <- predictor[!is.na(predictor)]
+    if (length(unique(predictor)) < 2) {
+      next
+    }
+
+    factorPlot <- createJaspPlot(title = gettextf("Main Effect: %s", factorName), width = 500, height = 500)
+    mainEffectContainer[[plotKeys[[i]]]] <- factorPlot
+    plotCount <- plotCount + 1
+
+    emm <- try(.doeAnalysisEmmeansByTerms(model, factorName, ciLevel, includeCi = includeCi, options = options))
+    if (isTryError(emm)) {
+      factorPlot$setError(.extractErrorMessage(emm))
+      next
+    }
+
+    if (!factorName %in% names(emm)) {
+      factorPlot$setError(gettextf("Estimated means output did not contain factor '%s'.", factorName))
+      next
+    }
+
+    if (!any(is.finite(emm[["emmean"]]))) {
+      factorPlot$setError(gettext("No marginal means are estimable for this factor in the fitted design."))
+      next
+    }
+
+    factorType <- .doeAnalysisPlotFactorType(factorName, options)
+    xAxis <- .doeAnalysisPlotXAxis(emm, factorName, factorType)
+    emm   <- xAxis[["emm"]]
+
+    hasCi <- includeCi && all(c("lower.CL", "upper.CL") %in% names(emm))
+    p <- ggplot2::ggplot(emm, ggplot2::aes(x = x, y = emmean, group = 1))
+    if (hasCi && factorType == "continuous") {
+      p <- p + ggplot2::geom_ribbon(ggplot2::aes(ymin = lower.CL, ymax = upper.CL), alpha = 0.2)
+      if (nrow(xAxis[["isolated"]]) > 0)
+        p <- p + ggplot2::geom_linerange(data = xAxis[["isolated"]], ggplot2::aes(ymin = lower.CL, ymax = upper.CL))
+    }
+
+    p <- p +
+      ggplot2::geom_line(color = "black", linewidth = 0.9) +
+      ggplot2::geom_point(data = xAxis[["emmForPoints"]], color = "black", fill = "black", shape = 21, size = 3.2, stroke = 0.2) +
+      ggplot2::scale_y_continuous(name = dep, expand = ggplot2::expansion(mult = c(0.15, 0.15))) +
+      jaspGraphs::geom_rangeframe() +
+      jaspGraphs::themeJaspRaw() +
+      ggplot2::theme(plot.margin = ggplot2::margin(10, 10, 10, 10, unit = "pt")) +
+      xAxis[["xScale"]]
+
+    if (hasCi && factorType == "discrete") {
+      p <- p + ggplot2::geom_errorbar(ggplot2::aes(ymin = lower.CL, ymax = upper.CL), width = 0.25, linewidth = 0.6)
+    }
+
+    factorPlot$plotObject <- p
+  }
+
+  if (plotCount == 0) {
+    errorPlot <- createJaspPlot(title = gettext("Main Effects"), width = 900, height = 500)
+    errorPlot$setError(gettext("Main effects plot requires at least one design factor with two or more levels in the fitted model."))
+    mainEffectContainer[["plot"]] <- errorPlot
+  }
+}
+
+.doeAnalysisPlotInteractionEffectsSubplots <- function(depContainer, dep, options, jaspResults, ready) {
+  interactionEffectContainer <- createJaspContainer(title = gettext("Interaction Effects"))
+  interactionEffectContainer$position <- 2
+  depContainer[["interactionEffect"]] <- interactionEffectContainer
+
+  includeCi <- options[["interactionPlotCi"]]
+  ciLevel   <- options[["interactionPlotCiLevel"]]
+
+  result <- jaspResults[[dep]][["doeResult"]]$object[["regression"]]
+  model <- result[["object"]]
+  factors <- .doeAnalysisPlotFactorCandidates(options, model)
+  # Pairwise interactions for all available factors.
+  factorPairs <- if (length(factors) > 1) utils::combn(factors, 2, simplify = FALSE) else list()
+
+  if (length(factorPairs) == 0) {
+    errorPlot <- createJaspPlot(title = gettext("Interaction Effects"), width = 1000, height = 600)
+    errorPlot$setError(gettext("Interaction plot requires at least two design factors with two or more levels in the fitted model."))
+    interactionEffectContainer[["plot"]] <- errorPlot
+    return()
+  }
+
+  # Each pair contributes one separate interaction plot.
+  plotCount <- 0
+  factorPairs <- lapply(factorPairs, function(pair) .doeAnalysisInteractionPlotOrder(pair[[1]], pair[[2]], options))
+  pairLabels <- vapply(factorPairs, paste, character(1), collapse = "_x_")
+  plotKeys <- .doeFactorialPlotKeys(paste0("interaction_", pairLabels))
+  for (i in seq_along(factorPairs)) {
+    orderedPair <- factorPairs[[i]]
+    factorA <- orderedPair[[1]]
+    factorB <- orderedPair[[2]]
+
+    if (!all(c(factorA, factorB) %in% names(model$model))) {
+      next
+    }
+
+    predictorA <- model$model[[factorA]]
+    predictorB <- model$model[[factorB]]
+    predictorA <- predictorA[!is.na(predictorA)]
+    predictorB <- predictorB[!is.na(predictorB)]
+    if (length(unique(predictorA)) < 2 || length(unique(predictorB)) < 2) {
+      next
+    }
+
+    pairTitle <- gettextf("Interaction: %1$s x %2$s", factorA, factorB)
+    pairPlot <- createJaspPlot(title = pairTitle, width = 600, height = 500)
+    interactionEffectContainer[[plotKeys[[i]]]] <- pairPlot
+    plotCount <- plotCount + 1
+
+    emm <- try(.doeAnalysisEmmeansByTerms(model, c(factorA, factorB), ciLevel, includeCi = includeCi, options = options))
+    if (isTryError(emm)) {
+      pairPlot$setError(.extractErrorMessage(emm))
+      next
+    }
+
+    if (!all(c(factorA, factorB) %in% names(emm))) {
+      pairPlot$setError(gettextf("Estimated means output did not contain factors '%1$s' and '%2$s'.", factorA, factorB))
+      next
+    }
+
+    if (!any(is.finite(emm[["emmean"]]))) {
+      pairPlot$setError(gettext("No marginal means are estimable for this factor pair in the fitted design."))
+      next
+    }
+
+    xFactorType <- .doeAnalysisPlotFactorType(factorA, options)
+    traces <- factor(emm[[factorB]])
+    xAxis <- .doeAnalysisPlotXAxis(emm, factorA, xFactorType, trace = traces)
+    emm   <- xAxis[["emm"]]
+
+    hasCi <- includeCi && all(c("lower.CL", "upper.CL") %in% names(emm))
+
+    p <- ggplot2::ggplot(emm, ggplot2::aes(x = x, y = emmean, color = trace, group = trace))
+
+    # Continuous x: faded confidence bands drawn underneath the traces
+    if (hasCi && xFactorType == "continuous") {
+      p <- p + ggplot2::geom_ribbon(ggplot2::aes(ymin = lower.CL, ymax = upper.CL, fill = trace),
+                                     alpha = 0.3, color = NA, show.legend = FALSE)
+      if (nrow(xAxis[["isolated"]]) > 0)
+        p <- p + ggplot2::geom_linerange(data = xAxis[["isolated"]], ggplot2::aes(ymin = lower.CL, ymax = upper.CL), show.legend = FALSE)
+    }
+
+    p <- p +
+      ggplot2::geom_line(linewidth = 0.95) +
+      ggplot2::geom_point(data = xAxis[["emmForPoints"]], shape = 21, ggplot2::aes(fill = trace), size = 3.2, stroke = 0.2) +
+      ggplot2::scale_y_continuous(name = dep, expand = ggplot2::expansion(mult = c(0.15, 0.15))) +
+      ggplot2::labs(color = factorB, fill = factorB) +
+      jaspGraphs::geom_rangeframe() +
+      jaspGraphs::themeJaspRaw() +
+      ggplot2::theme(legend.position = "right", plot.margin = ggplot2::margin(10, 10, 10, 10, unit = "pt")) +
+      xAxis[["xScale"]]
+
+    # Discrete x: error bars at each level
+    if (hasCi && xFactorType != "continuous") {
+      p <- p + ggplot2::geom_errorbar(ggplot2::aes(ymin = lower.CL, ymax = upper.CL), width = 0.25, linewidth = 0.6)
+    }
+
+    pairPlot$plotObject <- p
+  }
+
+  if (plotCount == 0) {
+    errorPlot <- createJaspPlot(title = gettext("Interaction Effects"), width = 1000, height = 600)
+    errorPlot$setError(gettext("Interaction plot requires at least two factors with two or more levels."))
+    interactionEffectContainer[["plot"]] <- errorPlot
   }
 }
 
