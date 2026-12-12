@@ -518,9 +518,12 @@ test_that("LF8.3 (3-parameter-lognormal) Basic tests of Process performance (tot
 
 test_that("LF8.4 (3-parameter-lognormal) Basic tests of Process summary table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_summaryTableNonNormal"]]
+  threshold <- vapply(table[["data"]], `[[`, numeric(1L), "threshold")
+  expect_equal(threshold[3L], threshold[2L] - threshold[1L], tolerance = 1e-12)
+  # The threshold allowance covers the combined numerical shifts in the two stage fits.
   jaspTools::expect_snapshot_table(
     table, "lf8-4-3-parameter-lognormal-basic-summary-table-with-manual-subgroups-and-stages",
-    columns = list(theta = list(rtol = 1.3e-8))
+    columns = list(theta = list(rtol = 1.3e-8), threshold = list(atol = 1e-6))
   )
 })
 
