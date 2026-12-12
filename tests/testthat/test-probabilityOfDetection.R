@@ -104,3 +104,29 @@ test_that("Detection plot confidence band is a two-sided interval on the link sc
   set.seed(1)
   checkBand(runAnalysis("probabilityOfDetection", "EXAMPLE 3 hm.csv", options), 0.8, "probit")
 })
+
+test_that("Detection plot rugs show misses only at the bottom and hits only at the top", {
+  options <- analysisOptions("probabilityOfDetection")
+  options$covariate <- "depth.inch"
+  options$horizontalAsymptotes <- list()
+  options$logTransformedCovariate <- TRUE
+  options$outcome <- "hit.miss"
+  options$detectionPlotDataDisplayType <- "rug"
+  options$verticalAsymptotes <- list()
+  options$xAxisTicksType <- "dataAndModelBased"
+  set.seed(1)
+  results  <- runAnalysis("probabilityOfDetection", "EXAMPLE 3 hm.csv", options)
+  plotName <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_detectionPlot"]][["data"]]
+  plot     <- results[["state"]][["figures"]][[plotName]][["obj"]]
+
+  rugLayers <- which(vapply(plot[["layers"]], function(l) inherits(l[["geom"]], "GeomRug"), logical(1)))
+  expect_length(rugLayers, 2)
+  for (i in rugLayers) {
+    outcomes <- unique(ggplot2::layer_data(plot, i)[["y"]])
+    expect_length(outcomes, 1)
+    # ggplot2 draws a rug on every side whose letter occurs in `sides`, so "bottom" would also draw at the top
+    sides   <- plot[["layers"]][[i]][["geom_params"]][["sides"]]
+    drawnOn <- c("b", "t", "l", "r")[vapply(c("b", "t", "l", "r"), grepl, logical(1), x = sides)]
+    expect_identical(drawnOn, if (outcomes == 0) "b" else "t")
+  }
+})
