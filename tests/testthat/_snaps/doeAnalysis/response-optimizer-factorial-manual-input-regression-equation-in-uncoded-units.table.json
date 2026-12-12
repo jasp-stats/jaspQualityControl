@@ -1,0 +1,22 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "formula": "Strength = –4.378 – 6.523 Material1 + 0.282 InjTemp + 0.067 InjPress + 0.0294 Material1✻InjTemp + 0.0039 Material1✻InjPress + 4.06e-05 InjTemp✻InjPress"
+    }
+  ],
+  "footnotes": [],
+  "name": "Strength_tableEquation",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "formula",
+        "title": "",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression equation in Uncoded Units"
+}

@@ -21,10 +21,8 @@ test_that("LF1.1 Basic test of Cumulative sum chart", {
 })
 
 test_that("LF1.2 Basic test of Cumulative sum chart table", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 4 - upper", "Point 5 - upper", "Point 6 - upper", "Point 7 - upper",
-                                      "Point 8 - upper", "Point 9 - upper", "Point 10 - upper"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "lf1-2-basic-test-of-cumulative-sum-chart-table")
 })
 
 ### EWMA (verified with Minitab) ####
@@ -45,9 +43,8 @@ test_that("LF1.3 Basic test of Exponentially weighted moving average chart", {
 })
 
 test_that("LF1.4 Basic test of Exponentially weighted moving average chart table", {
-  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 5"))
+  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]]
+  jaspTools::expect_snapshot_table(table, "lf1-4-basic-test-of-exponentially-weighted-moving-average-chart-table")
 })
 
 ## With Stages ####
@@ -70,10 +67,8 @@ test_that("LF2.1 Basic test of Cumulative sum chart with stages", {
 })
 
 test_that("LF2.2 Basic test of Cumulative sum chart with stages table", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, "Point 5 - upper", "", "Point 6 - upper", "", "Point 7 - upper",
-                                      "", "Point 8 - upper"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "lf2-2-basic-test-of-cumulative-sum-chart-with-stages-table")
 })
 
 ### CUSUM with a single-subgroup stage: lower points stay lower (jasp-issues#4672) ####
@@ -88,12 +83,8 @@ singleSubgroupStageDataset <- data.frame(Measurement = c(rep(-10, 10), 0), Stage
 results <- runAnalysis("timeWeightedCharts", singleSubgroupStageDataset, options)
 
 test_that("LF2.3 Cumulative sum chart with a single-subgroup stage table", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("A", "Point 1 - lower", "", "Point 2 - lower", "", "Point 3 - lower",
-                                      "", "Point 4 - lower", "", "Point 5 - lower", "", "Point 6 - lower",
-                                      "", "Point 7 - lower", "", "Point 8 - lower", "", "Point 9 - lower",
-                                      "", "Point 10 - lower"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "lf2-3-cumulative-sum-chart-with-a-single-subgroup-stage-table")
 })
 
 ### EWMA (verified with Minitab) ####
@@ -114,9 +105,8 @@ test_that("LF2.3 Basic test of Exponentially weighted moving average chart with 
 })
 
 test_that("LF2.4 Basic test of Exponentially weighted moving average chart with stages table", {
-  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]]
+  jaspTools::expect_snapshot_table(table, "lf2-4-basic-test-of-exponentially-moving-average-chart-with-stages-table")
 })
 
 ## Subgrouping Mechanisms ####
@@ -140,11 +130,8 @@ test_that("LF3.1 Test of Cumulative sum chart with subgroup variable", {
 })
 
 test_that("LF3.2 Test of Cumulative sum chart with subgroup variable table", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 4 - upper (10/Apr)", "Point 5 - upper (10/May)", "Point 6 - upper (10/Jun)",
-                                      "Point 7 - upper (10/Jul)", "Point 8 - upper (10/Aug)", "Point 9 - upper (10/Nov)",
-                                      "Point 10 - upper (10/Dec)"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "lf3-2-test-of-cumulative-sum-chart-with-subgroup-variable-table")
 })
 
 #### EWMA (verified with Minitab) ####
@@ -165,9 +152,8 @@ test_that("LF3.3 Test of Exponentially weighted moving average chart with subgro
 })
 
 test_that("LF3.4 Test of Exponentially weighted moving average chart with subgroup variable table", {
-  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 30 (30)"))
+  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]]
+  jaspTools::expect_snapshot_table(table, "lf3-4-test-of-exponentially-weighted-average-chart-with-subgroup-variable-table")
 })
 
 ### No Subgroups ####
@@ -188,22 +174,8 @@ test_that("LF4.1 Test of Cumulative sum chart without subgroups", {
 })
 
 test_that("LF4.2 Test of Cumulative sum chart without subgroups table", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 8 - upper", "Point 9 - upper", "Point 10 - upper", "Point 11 - upper",
-                                      "Point 13 - upper", "Point 14 - upper", "Point 16 - upper",
-                                      "Point 17 - upper", "Point 18 - upper", "Point 19 - upper",
-                                      "Point 20 - upper", "Point 21 - upper", "Point 22 - upper",
-                                      "Point 23 - upper", "Point 24 - upper", "Point 25 - upper",
-                                      "Point 26 - upper", "Point 27 - upper", "Point 28 - upper",
-                                      "Point 29 - upper", "Point 30 - upper", "Point 31 - upper",
-                                      "Point 32 - upper", "Point 33 - upper", "Point 34 - upper",
-                                      "Point 35 - upper", "Point 36 - upper", "Point 37 - upper",
-                                      "Point 38 - upper", "Point 40 - upper", "Point 41 - upper",
-                                      "Point 42 - upper", "Point 43 - upper", "Point 46 - lower",
-                                      "Point 47 - lower", "Point 88 - lower", "Point 89 - lower",
-                                      "Point 90 - lower", "Point 91 - lower", "Point 92 - lower",
-                                      "Point 93 - lower", "Point 97 - lower"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "lf4-2-test-of-cumulative-sum-chart-without-subgroups-table")
 })
 
 #### EWMA (verified with Minitab) ####
@@ -223,9 +195,8 @@ test_that("LF4.3 Test of Exponentially weighted moving average chart without sub
 })
 
 test_that("LF4.4 Test of Exponentially weighted moving average chart without subgroups table", {
-  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 30"))
+  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]]
+  jaspTools::expect_snapshot_table(table, "lf4-4-test-of-exponentially-moving-average-chart-without-subgroups-table")
 })
 
 ## Plotting Options ####
@@ -249,10 +220,8 @@ test_that("LF5.1 Test of Cumulative sum chart with historical std. dev.", {
 })
 
 test_that("LF5.2 Test of Cumulative sum chart with historical std. dev. table", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 4 - upper", "Point 5 - upper", "Point 6 - upper", "Point 7 - upper",
-                                      "Point 8 - upper", "Point 9 - upper", "Point 10 - upper"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "lf5-2-test-of-cumulative-sum-chart-with-historical-std-dev-table")
 })
 
 #### EWMA (verified with Minitab) ####
@@ -273,9 +242,8 @@ test_that("LF5.3 Test of Exponentially weighted moving average chart with histor
 })
 
 test_that("LF5.4 Test of Exponentially weighted moving average chart with historical std. dev. table", {
-  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]]
+  jaspTools::expect_snapshot_table(table, "lf5-4-test-of-exponentially-weighted-average-chart-with-historical-std-dev-table")
 })
 
 ### Alternative SD Estimation ####
@@ -297,10 +265,8 @@ test_that("LF6.1 Test of Cumulative sum chart with r-bar std. dev.", {
 })
 
 test_that("LF6.2 Test of Cumulative sum chart with r-bar std. dev. table", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 4 - upper", "Point 5 - upper", "Point 6 - upper", "Point 7 - upper",
-                                      "Point 8 - upper", "Point 9 - upper", "Point 10 - upper"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "lf6-2-test-of-cumulative-sum-chart-with-r-bar-std-dev-table")
 })
 
 #### EWMA (verified with Minitab) ####
@@ -321,9 +287,8 @@ test_that("LF6.3 Test of Exponentially weighted moving average chart with r-bar 
 })
 
 test_that("LF6.4 Test of Exponentially weighted moving average chart with r-bar std. dev. table", {
-  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 5"))
+  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]]
+  jaspTools::expect_snapshot_table(table, "lf6-4-test-of-exponentially-weighted-moving-chart-with-r-bar-std-dev-table")
 })
 
 ## Report ####
@@ -388,10 +353,8 @@ test_that("WF1.1 Basic test of Cumulative sum chart", {
 })
 
 test_that("WF1.2 Basic test of Cumulative sum chart table", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 4 - upper", "Point 5 - upper", "Point 6 - upper", "Point 7 - upper",
-                                      "Point 8 - upper", "Point 9 - upper", "Point 10 - upper"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "wf1-2-basic-test-of-cumulative-sum-chart-table")
 })
 
 test_that("WF1.3 Basic test of Exponentially weighted moving average chart", {
@@ -401,9 +364,8 @@ test_that("WF1.3 Basic test of Exponentially weighted moving average chart", {
 })
 
 test_that("WF1.3 Basic test of Exponentially weighted moving average chart table", {
-  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 5"))
+  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]]
+  jaspTools::expect_snapshot_table(table, "wf1-3-basic-test-of-exponentially-weighted-moving-average-chart-table")
 })
 
 ## With Stages (verified with Minitab) ####
@@ -426,10 +388,8 @@ test_that("WF2.1 Basic test of Cumulative sum chart with stages", {
 })
 
 test_that("WF2.2 Basic test of Cumulative sum chart with stages table", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, "Point 5 - upper", "", "Point 6 - upper", "", "Point 7 - upper",
-                                      "", "Point 8 - upper"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "wf2-2-basic-test-of-cumulative-sum-chart-with-stages-table")
 })
 
 test_that("WF2.3 Basic test of Exponentially weighted moving average chart with stages", {
@@ -439,9 +399,8 @@ test_that("WF2.3 Basic test of Exponentially weighted moving average chart with 
 })
 
 test_that("WF2.4 Basic test of Exponentially weighted moving average chart with stages table", {
-  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]]
+  jaspTools::expect_snapshot_table(table, "wf2-4-basic-test-of-exponentially-moving-average-chart-with-stages-table")
 })
 
 ## Plotting Options (verified with Minitab) ####
@@ -465,10 +424,8 @@ test_that("WF3.1 Test of Cumulative sum chart with historical std. dev.", {
 })
 
 test_that("WF3.1 Test of Cumulative sum chart with historical std. dev. table", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 4 - upper", "Point 5 - upper", "Point 6 - upper", "Point 7 - upper",
-                                      "Point 8 - upper", "Point 9 - upper", "Point 10 - upper"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "wf3-1-test-of-cumulative-sum-chart-with-historical-std-dev-table")
 })
 
 test_that("WF3.3 Test of Exponentially weighted moving average chart with historical std. dev.", {
@@ -478,9 +435,8 @@ test_that("WF3.3 Test of Exponentially weighted moving average chart with histor
 })
 
 test_that("WF3.4 Test of Exponentially weighted moving average chart with historical std. dev. table", {
-  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 2", "Point 5", "Point 6"))
+  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]]
+  jaspTools::expect_snapshot_table(table, "wf3-4-test-of-exponentially-weighted-average-chart-with-historical-std-dev-table")
 })
 
 ### Alternative SD Estimation (verified with Minitab) ####
@@ -502,10 +458,8 @@ test_that("WF4.1 Test of Cumulative sum chart with r-bar std. dev.", {
 })
 
 test_that("WF4.2 Test of Cumulative sum chart with r-bar std. dev. table", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 4 - upper", "Point 5 - upper", "Point 6 - upper", "Point 7 - upper",
-                                      "Point 8 - upper", "Point 9 - upper", "Point 10 - upper"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "wf4-2-test-of-cumulative-sum-chart-with-r-bar-std-dev-table")
 })
 
 test_that("WF4.3 Test of Exponentially weighted moving average chart with historical std. dev.", {
@@ -515,9 +469,8 @@ test_that("WF4.3 Test of Exponentially weighted moving average chart with histor
 })
 
 test_that("WF4.4 Test of Exponentially weighted moving average chart with historical std. dev. table", {
-  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 5"))
+  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]]
+  jaspTools::expect_snapshot_table(table, "wf4-4-test-of-exponentially-weighted-average-chart-with-historical-std-dev-table")
 })
 
 ## Report (verified with Minitab) ####
@@ -822,11 +775,8 @@ interleavedStagesDataset <- data.frame(
 results <- runAnalysis("timeWeightedCharts", interleavedStagesDataset, options)
 
 test_that("LF recurring stage - Cumulative sum chart test results use each flagged row's timestamp", {
-  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("B", "Point 8 - upper (D8)", "", "Point 9 - upper (D9)", "A",
-                                      "Point 10 - upper (D10)", "", "Point 11 - upper (D11)", "",
-                                      "Point 12 - upper (D12)"))
+  table <- results[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "lf-recurring-stage-cumulative-sum-chart-results-use-each-flagged-row-s-timestamp")
 })
 
 test_that("LF recurring stage - Cumulative sum chart accepts a negative target", {
@@ -836,9 +786,6 @@ test_that("LF recurring stage - Cumulative sum chart accepts a negative target",
   shifted <- interleavedStagesDataset
   shifted$Measurement <- shifted$Measurement - 17
   shiftedResults <- runAnalysis("timeWeightedCharts", shifted, negativeTargetOptions)
-  table <- shiftedResults[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                list("B", "Point 8 - upper (D8)", "", "Point 9 - upper (D9)", "A",
-                                     "Point 10 - upper (D10)", "", "Point 11 - upper (D11)", "",
-                                     "Point 12 - upper (D12)"))
+  table <- shiftedResults[["results"]][["CusumChart"]][["collection"]][["CusumChart_table"]]
+  jaspTools::expect_snapshot_table(table, "lf-recurring-stage-cumulative-sum-chart-accepts-a-negative-target")
 })

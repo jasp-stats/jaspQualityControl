@@ -1,0 +1,44 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjrsq": 0.7729068144188211,
+      "predrsq": 0.5155345374268183,
+      "rsq": 0.8788836343567046,
+      "s": 9.350802104632523
+    }
+  ],
+  "footnotes": [],
+  "name": "Yield_tableSummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "s",
+        "title": "S",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rsq",
+        "title": "R²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjrsq",
+        "title": "Adjusted R²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "predrsq",
+        "title": "Predictive R²",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Model Summary"
+}

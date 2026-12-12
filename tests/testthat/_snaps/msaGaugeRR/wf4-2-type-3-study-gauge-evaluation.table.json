@@ -1,0 +1,84 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "SD": 0.9208960904441456,
+      "percentStudyVar": 47.49,
+      "percentTolerance": 55.25,
+      "source": "Total gauge r&amp;R",
+      "studyVar": 5.5253765426648735
+    },
+    {
+      "SD": 0.9208960904441456,
+      "percentStudyVar": 47.49,
+      "percentTolerance": 55.25,
+      "source": "Repeatability",
+      "studyVar": 5.5253765426648735
+    },
+    {
+      "SD": 1.706413471281885,
+      "percentStudyVar": 88,
+      "percentTolerance": 102.38,
+      "source": "Part-to-part",
+      "studyVar": 10.23848082769131
+    },
+    {
+      "SD": 1.9390452661987045,
+      "percentStudyVar": 100,
+      "percentTolerance": 116.34,
+      "source": "Total variation",
+      "studyVar": 11.634271597192228
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Number of distinct categories = 2"
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Study Variation is calculated as std. dev. <span>&#215;<\/span> 6"
+    }
+  ],
+  "name": "gaugeANOVA_RRtable2",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "source",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SD",
+        "title": "Std. dev.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "studyVar",
+        "title": "Study variation",
+        "type": "number"
+      },
+      {
+        "name": "percentStudyVar",
+        "title": "% Study variation",
+        "type": "integer"
+      },
+      {
+        "name": "percentTolerance",
+        "title": "% Tolerance",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Gauge evaluation"
+}

@@ -1,0 +1,88 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "cpm": 0.955,
+      "cpmlci": 0.846,
+      "cpmuci": 1.063,
+      "pp": 1.096,
+      "ppk": 0.906,
+      "ppklci": 0.786,
+      "ppkuci": 1.025,
+      "ppl": 1.286,
+      "pplci": 0.966,
+      "ppu": 0.906,
+      "ppuci": 1.223
+    }
+  ],
+  "footnotes": [],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "pp",
+        "title": "Pp",
+        "type": "integer"
+      },
+      {
+        "name": "pplci",
+        "overTitle": "90 % CI for Pp",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "ppuci",
+        "overTitle": "90 % CI for Pp",
+        "title": "Upper",
+        "type": "integer"
+      },
+      {
+        "name": "ppl",
+        "title": "PpL",
+        "type": "integer"
+      },
+      {
+        "name": "ppu",
+        "title": "PpU",
+        "type": "integer"
+      },
+      {
+        "name": "ppk",
+        "title": "Ppk",
+        "type": "integer"
+      },
+      {
+        "name": "ppklci",
+        "overTitle": "90 % CI for Ppk",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "ppkuci",
+        "overTitle": "90 % CI for Ppk",
+        "title": "Upper",
+        "type": "integer"
+      },
+      {
+        "name": "cpm",
+        "title": "Cpm",
+        "type": "integer"
+      },
+      {
+        "name": "cpmlci",
+        "overTitle": "90 % CI for Cpm",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "cpmuci",
+        "overTitle": "90 % CI for Cpm",
+        "title": "Upper",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process performance (total)"
+}

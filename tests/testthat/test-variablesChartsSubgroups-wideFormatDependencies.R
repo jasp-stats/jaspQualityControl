@@ -57,6 +57,7 @@ test_that("Swapping a measurement column (dm3 -> dm6) gives the test 1 signal at
   results <- .wideFormatResults(c("dm1", "dm2", "dm6"))
   limits  <- .wideFormatLimits(results)
   expect_equal(limits[[2]][2], 9.370259, tolerance = 1e-6)
-  rTable <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]][["data"]]
-  jaspTools::expect_equal_tables(rTable, list("Point 10"))
+  snapshotTableNode <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_secondTable"]]
+  rTable <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "swapping-a-measurement-column-dm3-dm6-gives-signal-at-point-10-in-the-r-chart")
 })

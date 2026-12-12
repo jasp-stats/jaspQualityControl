@@ -1,0 +1,22 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "noViolations": "No test violations occurred."
+    }
+  ],
+  "footnotes": [],
+  "name": "controlCharts_secondTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "noViolations",
+        "title": "Tests",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for range chart"
+}

@@ -1,0 +1,44 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "S": 0.23953978864653686,
+      "linearity": 0.7899999999999996,
+      "percentLin": 13.16666666666666,
+      "rsq": 0.7143184159322424
+    }
+  ],
+  "footnotes": [],
+  "name": "LB_tableGaugeLinearity",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "S",
+        "title": "Std. error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rsq",
+        "title": "R²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "linearity",
+        "title": "Linearity",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "percentLin",
+        "title": "% Linearity",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Gauge linearity"
+}

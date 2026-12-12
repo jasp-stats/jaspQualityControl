@@ -1,0 +1,117 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "ro": 1,
+      "sro": 1
+    },
+    {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "ro": 10,
+      "sro": 1
+    },
+    {
+      "A": -1,
+      "B": -1,
+      "C": -1,
+      "ro": 2,
+      "sro": 2
+    },
+    {
+      "A": 1,
+      "B": -1,
+      "C": -1,
+      "ro": 5,
+      "sro": 3
+    },
+    {
+      "A": -1,
+      "B": 1,
+      "C": -1,
+      "ro": 7,
+      "sro": 4
+    },
+    {
+      "A": 1,
+      "B": 1,
+      "C": -1,
+      "ro": 3,
+      "sro": 5
+    },
+    {
+      "A": -1,
+      "B": -1,
+      "C": 1,
+      "ro": 9,
+      "sro": 6
+    },
+    {
+      "A": 1,
+      "B": -1,
+      "C": 1,
+      "ro": 6,
+      "sro": 7
+    },
+    {
+      "A": -1,
+      "B": 1,
+      "C": 1,
+      "ro": 8,
+      "sro": 8
+    },
+    {
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "ro": 4,
+      "sro": 9
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Run order randomized with seed 1."
+    }
+  ],
+  "name": "displayDesign",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "ro",
+        "title": "Run Order",
+        "type": "integer"
+      },
+      {
+        "name": "sro",
+        "title": "Standard Order",
+        "type": "integer"
+      },
+      {
+        "name": "A",
+        "title": "A",
+        "type": "string"
+      },
+      {
+        "name": "B",
+        "title": "B",
+        "type": "string"
+      },
+      {
+        "name": "C",
+        "title": "C",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factorial Design"
+}

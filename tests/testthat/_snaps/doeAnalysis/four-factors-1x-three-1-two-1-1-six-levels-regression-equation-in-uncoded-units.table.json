@@ -1,0 +1,22 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "formula": "Result = 100.623 + 1.839 A1 – 0.835 A2 – 3.863 A3 + 0.0556 A4 + 1.813 A5 + 0.0523 B1 + 0.382 B2 – 0.579 B3 – 0.43 B4 – 1.167 C1 – 0.624 C2 + 0.584 C3 – 0.333 D1 + 2.162 A1B1 + 2.48 A2B1 – 0.619 A3B1 – 0.0905 A4B1 + 1.742 A5B1 + 0.291 A1B2 – 5.959 A2B2 + 3.297 A3B2 + 1.484 A4B2 – 1.884 A5B2 + 0.755 A1B3 + 5.567 A2B3 – 2.98 A3B3 – 2.993 A4B3 – 0.335 A5B3 + 1.238 A1B4 + 1.784 A2B4 – 4.621 A3B4 + 1.229 A4B4 – 0.935 A5B4 – 0.996 A1C1 – 0.823 A2C1 – 1.144 A3C1 + 1.148 A4C1 + 1.388 A5C1 + 3.485 A1C2 + 0.572 A2C2 – 1.822 A3C2 – 4.033 A4C2 + 1.54 A5C2 – 2.365 A1C3 – 0.355 A2C3 + 1.869 A3C3 + 0.386 A4C3 + 0.53 A5C3 – 0.457 A1D1 – 3.803 A2D1 + 0.623 A3D1 + 1.344 A4D1 + 0.922 A5D1 + 0.612 B1C1 – 0.959 B2C1 + 0.235 B3C1 + 0.96 B4C1 + 0.258 B1C2 – 2.566 B2C2 + 5.106 B3C2 – 3.137 B4C2 – 1.66 B1C3 – 0.782 B2C3 + 0.273 B3C3 + 2.82 B4C3 + 2.188 B1D1 + 1.763 B2D1 – 1.565 B3D1 – 1.282 B4D1 + 1.233 C1D1 + 0.374 C2D1 – 0.613 C3D1"
+    }
+  ],
+  "footnotes": [],
+  "name": "Result_tableEquation",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "formula",
+        "title": "",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression equation in Uncoded Units"
+}

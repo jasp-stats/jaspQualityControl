@@ -1,0 +1,22 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "formula": "Result = 102.66 + 0.608 A1 – 2.108 A2 + 3.457 A3 + 1.054 B1 + 0.299 B2 – 1.741 C1 + 1.053 C2 – 2.441 A1B1 – 3.179 A2B1 + 0.814 A3B1 + 0.0215 A1B2 + 4.014 A2B2 – 2.662 A3B2 + 1.229 B1C1 + 0.807 B2C1 – 5.469 B1C2 + 5.013 B2C2 – 0.264 A1C1 – 3.919 A2C1 + 2.955 A3C1 + 7.548 A1C2 – 2.351 A2C2 – 5.738 A3C2 + 12.715 A1B1C1 – 13.879 A2B1C1 – 2.953 A3B1C1 – 17.555 A1B2C1 + 6.875 A2B2C1 + 14.556 A3B2C1 – 20.537 A1B1C2 + 8.933 A2B1C2 + 11.586 A3B1C2 + 13.101 A1B2C2 – 8.365 A2B2C2 – 6.312 A3B2C2"
+    }
+  ],
+  "footnotes": [],
+  "name": "Result_tableEquation",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "formula",
+        "title": "",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression equation in Uncoded Units"
+}

@@ -19,17 +19,13 @@ set.seed(1)
 results <- runAnalysis("probabilityOfDetection", "EXAMPLE 8 hit miss repeated measures 24.csv", options)
 
 test_that("Vertical asymptotes table results match", {
-  table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_asymptoteContainer"]][["collection"]][["mainContainer_asymptoteContainer_xAsymptotesTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Asymptote 1", 0.1, 0.663466358381688, "Asymptote 2", 0.2, 0.908621215337589,
-                                      "Asymptote 3", 0.3, 0.980450259512257))
+  table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_asymptoteContainer"]][["collection"]][["mainContainer_asymptoteContainer_xAsymptotesTable"]]
+  jaspTools::expect_snapshot_table(table, "vertical-asymptotes")
 })
 
 test_that("Horizontal asymptotes table results match", {
-  table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_asymptoteContainer"]][["collection"]][["mainContainer_asymptoteContainer_yAsymptotesTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Asymptote 1", 0.0580637232550454, 0.5, "Asymptote 2", -0.00981973596020396,
-                                      0.25, "Asymptote 3", 0.125953355588338, 0.75))
+  table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_asymptoteContainer"]][["collection"]][["mainContainer_asymptoteContainer_yAsymptotesTable"]]
+  jaspTools::expect_snapshot_table(table, "horizontal-asymptotes")
 })
 
 test_that("Detection plot matches", {
@@ -39,16 +35,13 @@ test_that("Detection plot matches", {
 })
 
 test_that("Fit table results match", {
-  table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_fitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(290.470583966239))
+  table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_fitTable"]]
+  jaspTools::expect_snapshot_table(table, "fit")
 })
 
 test_that("Parameter estimates table results match", {
-  table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_mainTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(-0.939354906227213, "Intercept", 16.1813493626685, "target.size"
-                                 ))
+  table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_mainTable"]]
+  jaspTools::expect_snapshot_table(table, "parameter-estimates")
 })
 
 options <- analysisOptions("probabilityOfDetection")
@@ -71,8 +64,8 @@ test_that("Detection plot matches for example 3", {
 })
 
 test_that("Parameter estimates table results matches for example 3", {
-  table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_mainTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(17.6573206618451, "Intercept", 4.39007841700679, "log(depth.inch)"))
+  table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_mainTable"]]
+  jaspTools::expect_snapshot_table(table, "parameter-estimates-table-results-matches-for-example-3")
 })
 
 test_that("Detection plot confidence band is a two-sided interval on the link scale", {

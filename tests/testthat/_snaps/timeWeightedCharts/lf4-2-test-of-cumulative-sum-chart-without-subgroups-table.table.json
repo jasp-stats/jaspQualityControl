@@ -1,0 +1,153 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "test1": "Point 8 - upper"
+    },
+    {
+      "test1": "Point 9 - upper"
+    },
+    {
+      "test1": "Point 10 - upper"
+    },
+    {
+      "test1": "Point 11 - upper"
+    },
+    {
+      "test1": "Point 13 - upper"
+    },
+    {
+      "test1": "Point 14 - upper"
+    },
+    {
+      "test1": "Point 16 - upper"
+    },
+    {
+      "test1": "Point 17 - upper"
+    },
+    {
+      "test1": "Point 18 - upper"
+    },
+    {
+      "test1": "Point 19 - upper"
+    },
+    {
+      "test1": "Point 20 - upper"
+    },
+    {
+      "test1": "Point 21 - upper"
+    },
+    {
+      "test1": "Point 22 - upper"
+    },
+    {
+      "test1": "Point 23 - upper"
+    },
+    {
+      "test1": "Point 24 - upper"
+    },
+    {
+      "test1": "Point 25 - upper"
+    },
+    {
+      "test1": "Point 26 - upper"
+    },
+    {
+      "test1": "Point 27 - upper"
+    },
+    {
+      "test1": "Point 28 - upper"
+    },
+    {
+      "test1": "Point 29 - upper"
+    },
+    {
+      "test1": "Point 30 - upper"
+    },
+    {
+      "test1": "Point 31 - upper"
+    },
+    {
+      "test1": "Point 32 - upper"
+    },
+    {
+      "test1": "Point 33 - upper"
+    },
+    {
+      "test1": "Point 34 - upper"
+    },
+    {
+      "test1": "Point 35 - upper"
+    },
+    {
+      "test1": "Point 36 - upper"
+    },
+    {
+      "test1": "Point 37 - upper"
+    },
+    {
+      "test1": "Point 38 - upper"
+    },
+    {
+      "test1": "Point 40 - upper"
+    },
+    {
+      "test1": "Point 41 - upper"
+    },
+    {
+      "test1": "Point 42 - upper"
+    },
+    {
+      "test1": "Point 43 - upper"
+    },
+    {
+      "test1": "Point 46 - lower"
+    },
+    {
+      "test1": "Point 47 - lower"
+    },
+    {
+      "test1": "Point 88 - lower"
+    },
+    {
+      "test1": "Point 89 - lower"
+    },
+    {
+      "test1": "Point 90 - lower"
+    },
+    {
+      "test1": "Point 91 - lower"
+    },
+    {
+      "test1": "Point 92 - lower"
+    },
+    {
+      "test1": "Point 93 - lower"
+    },
+    {
+      "test1": "Point 97 - lower"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "CusumChart_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for cumulative sum chart"
+}

@@ -1,0 +1,72 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Df": 9,
+      "F value": 643.3282597666158,
+      "Mean Sq": 97.8395061728395,
+      "Pr(>F)": 9.598741879071344e-71,
+      "Sum Sq": 880.5555555555555,
+      "source": "Parts"
+    },
+    {
+      "Df": 80,
+      "F value": null,
+      "Mean Sq": 0.15208333333333335,
+      "Pr(>F)": null,
+      "Sum Sq": 12.166666666666668,
+      "source": "Repeatability"
+    },
+    {
+      "Df": 89,
+      "F value": null,
+      "Mean Sq": null,
+      "Pr(>F)": null,
+      "Sum Sq": 892.7222222222222,
+      "source": "Total"
+    }
+  ],
+  "footnotes": [],
+  "name": "gaugeANOVA_anovaTable1",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "source",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "name": "Df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Sum Sq",
+        "title": "Sum of squares",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Mean Sq",
+        "title": "Mean squares",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "F value",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "Pr(>F)",
+        "title": "<i>p<\/i>-value",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "One-way Analysis of Variance table"
+}

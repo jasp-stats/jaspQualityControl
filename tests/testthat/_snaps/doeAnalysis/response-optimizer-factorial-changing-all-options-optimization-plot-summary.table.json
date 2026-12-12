@@ -1,0 +1,57 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Density fit": 0.598,
+      "InjPress": 75,
+      "InjTemp": 100,
+      "Material": "Formula2",
+      "Strength fit": 32.406,
+      "desi": 0.8773280170398797
+    }
+  ],
+  "footnotes": [],
+  "name": "plotRo_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "desi",
+        "title": "Composite desirability",
+        "type": "number"
+      },
+      {
+        "name": "Material",
+        "title": "Material",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "InjPress",
+        "title": "InjPress",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "InjTemp",
+        "title": "InjTemp",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Strength fit",
+        "title": "Strength fit",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Density fit",
+        "title": "Density fit",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Optimization Plot Summary"
+}

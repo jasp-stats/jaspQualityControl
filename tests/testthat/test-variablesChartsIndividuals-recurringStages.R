@@ -67,12 +67,14 @@ test_that("Moving range chart has no moving range across a stage change", {
 })
 
 test_that("Test table numbers points by data row", {
-  table <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]][["data"]]
-  jaspTools::expect_equal_tables(table, list("B", "Point 30"))
+  snapshotTableNode <- results[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "test-table-numbers-points-by-data-row-ichart-table-i")
 
   resultsWithTime <- .recurringStagesIndividuals(axisLabels = "time")
-  tableWithTime <- resultsWithTime[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]][["data"]]
-  jaspTools::expect_equal_tables(tableWithTime, list("B", "Point 30 (t30)"))
+  snapshotTableNode <- resultsWithTime[["results"]][["Ichart"]][["collection"]][["Ichart_tableI"]]
+  tableWithTime <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "test-table-numbers-points-by-data-row-ichart-table-i-2")
 })
 
 test_that("Process capability reports each stage period separately", {

@@ -1,0 +1,128 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjms": 4.266279770833334,
+      "adjss": 17.065119083333336,
+      "df": 4,
+      "fval": 565.6369882390563,
+      "pval": 1.8318195394955834e-19,
+      "terms": "Model"
+    },
+    {
+      "adjms": 4.266279770833334,
+      "adjss": 17.065119083333336,
+      "df": 4,
+      "fval": 565.6369882390563,
+      "pval": 1.8318195394955834e-19,
+      "terms": "  Linear terms"
+    },
+    {
+      "adjms": 6.309901500000004,
+      "adjss": 6.309901500000004,
+      "df": 1,
+      "fval": 836.5868794975793,
+      "pval": 3.571984588132905e-17,
+      "terms": "    Filtration"
+    },
+    {
+      "adjms": 0.08930399999999983,
+      "adjss": 0.08930399999999983,
+      "df": 1,
+      "fval": 11.840209341881426,
+      "pval": 0.002738433124057684,
+      "terms": "    Concentration"
+    },
+    {
+      "adjms": 5.332956791666668,
+      "adjss": 10.665913583333335,
+      "df": 2,
+      "fval": 707.0604320583826,
+      "pval": 1.4570432090235127e-18,
+      "terms": "    Membrane"
+    },
+    {
+      "adjms": 0.007542434210526323,
+      "adjss": 0.14330625000000013,
+      "df": 19,
+      "fval": "",
+      "pval": "",
+      "terms": "Error"
+    },
+    {
+      "adjms": 0.008385892857142871,
+      "adjss": 0.058701250000000094,
+      "df": 7,
+      "fval": 1.1894180519557285,
+      "pval": 0.3772927631657021,
+      "terms": "  Lack of fit"
+    },
+    {
+      "adjms": 0.00705041666666667,
+      "adjss": 0.08460500000000004,
+      "df": 12,
+      "fval": "",
+      "pval": "",
+      "terms": "  Pure error"
+    },
+    {
+      "adjms": "",
+      "adjss": 17.208425333333334,
+      "df": 23,
+      "fval": "",
+      "pval": "",
+      "terms": "Total"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Type III sums of squares. ANOVA tests use coded units."
+    }
+  ],
+  "name": "Result_tableAnova",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "terms",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjss",
+        "title": "Sum of squares",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjms",
+        "title": "Mean square",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fval",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Analysis of Variance"
+}

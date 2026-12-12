@@ -1,0 +1,145 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "(Intercept)",
+      "coef": 29.633570586874995,
+      "effects": "",
+      "pval": 3.715820560096369e-11,
+      "se": 0.7985694894297635,
+      "terms": "(Intercept)",
+      "tval": 37.10831803508486,
+      "vif": ""
+    },
+    {
+      "alias": "A",
+      "coef": 3.364812729375,
+      "effects": 6.72962545875,
+      "pval": 0.00226090333532432,
+      "se": 0.7985694894297635,
+      "terms": "Material",
+      "tval": 4.213550322061165,
+      "vif": 1
+    },
+    {
+      "alias": "C",
+      "coef": 2.1465820481250004,
+      "effects": 4.293164096250001,
+      "pval": 0.024876494295309033,
+      "se": 0.7985694894297635,
+      "terms": "InjTemp",
+      "tval": 2.688034136713407,
+      "vif": 1
+    },
+    {
+      "alias": "B",
+      "coef": 2.653399331875001,
+      "effects": 5.306798663750002,
+      "pval": 0.008902086464091371,
+      "se": 0.7985694894297635,
+      "terms": "InjPress",
+      "tval": 3.3226905948657275,
+      "vif": 1
+    },
+    {
+      "alias": "AC",
+      "coef": -0.2205242143750006,
+      "effects": -0.4410484287500012,
+      "pval": 0.7886700129077824,
+      "se": 0.7985694894297637,
+      "terms": "Material✻InjTemp",
+      "tval": -0.27614906065653827,
+      "vif": 1
+    },
+    {
+      "alias": "AB",
+      "coef": -0.14624477062500008,
+      "effects": -0.29248954125000015,
+      "pval": 0.8587524807866473,
+      "se": 0.7985694894297635,
+      "terms": "Material✻InjPress",
+      "tval": -0.1831334311675612,
+      "vif": 1
+    },
+    {
+      "alias": "CB",
+      "coef": 0.011432255624998692,
+      "effects": 0.022864511249997384,
+      "pval": 0.9888902694831803,
+      "se": 0.7985694894297632,
+      "terms": "InjTemp✻InjPress",
+      "tval": 0.0143159183719405,
+      "vif": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Aliases: A = Material, B = InjPress, C = InjTemp."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient: the change in the response when a term goes from its −1 to its +1 setting. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. "
+    }
+  ],
+  "name": "Strength_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Coded Coefficients"
+}

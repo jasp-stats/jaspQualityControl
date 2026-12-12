@@ -1,0 +1,108 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coef": 2.019333333333333,
+      "effects": "",
+      "pval": 2.1118425749737e-28,
+      "se": 0.017727608189072302,
+      "terms": "(Intercept)",
+      "tval": 113.90895555657055,
+      "vif": ""
+    },
+    {
+      "coef": 0.06100000000000021,
+      "effects": 0.12200000000000041,
+      "pval": 0.0027384331240575825,
+      "se": 0.0177276081890723,
+      "terms": "Concentration",
+      "tval": 3.440960526056865,
+      "vif": 1
+    },
+    {
+      "coef": 0.6242916666666666,
+      "effects": "",
+      "pval": 5.730404093591988e-16,
+      "se": 0.02507062392942239,
+      "terms": "Membrane1",
+      "tval": 24.90132149978167,
+      "vif": 1.3333333333333333
+    },
+    {
+      "coef": 0.2996666666666667,
+      "effects": "",
+      "pval": 2.768750598530889e-10,
+      "se": 0.025070623929422393,
+      "terms": "Membrane2",
+      "tval": 11.952900235362064,
+      "vif": 1.3333333333333333
+    },
+    {
+      "coef": 0.5127500000000003,
+      "effects": 1.0255000000000005,
+      "pval": 3.5719845881328797e-17,
+      "se": 0.0177276081890723,
+      "terms": "Filtration",
+      "tval": 28.923811635010697,
+      "vif": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient: the change in the response when a term goes from its −1 to its +1 setting. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. "
+    }
+  ],
+  "name": "Result_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Coded Coefficients"
+}

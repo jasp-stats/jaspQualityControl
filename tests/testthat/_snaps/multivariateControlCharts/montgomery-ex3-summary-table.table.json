@@ -1,0 +1,56 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "confidenceLevel": 0.9892436613211439,
+      "detS": 156.12266234629823,
+      "lcl": 0,
+      "numObservations": 30,
+      "numVariables": 4,
+      "ucl": 11.121368452380322
+    }
+  ],
+  "footnotes": [],
+  "name": "summaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "numVariables",
+        "title": "Number of Variables",
+        "type": "integer"
+      },
+      {
+        "name": "numObservations",
+        "title": "Number of Observations",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "confidenceLevel",
+        "title": "Confidence Level",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lcl",
+        "title": "LCL",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ucl",
+        "title": "UCL",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "detS",
+        "title": "|S|",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Hotelling T² Control Chart Summary"
+}

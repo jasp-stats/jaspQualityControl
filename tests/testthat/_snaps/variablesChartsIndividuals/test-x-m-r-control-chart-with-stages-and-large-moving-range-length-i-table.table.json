@@ -1,0 +1,67 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "stage": "Zero",
+      "test2": "Point 11",
+      "test5": "Point 4"
+    },
+    {
+      "stage": "",
+      "test2": "Point 12",
+      "test5": ""
+    },
+    {
+      "stage": "One",
+      "test2": "Point 19",
+      "test5": "Point 24"
+    },
+    {
+      "stage": "",
+      "test2": "Point 20",
+      "test5": ""
+    },
+    {
+      "stage": "",
+      "test2": "Point 21",
+      "test5": ""
+    },
+    {
+      "stage": "",
+      "test2": "Point 22",
+      "test5": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "Ichart_tableI",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "test2",
+        "title": "Test 2: Shift",
+        "type": "string"
+      },
+      {
+        "name": "test5",
+        "title": "Test 5: Beyond 2 sigma, same side",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for individuals chart"
+}

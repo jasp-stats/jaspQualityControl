@@ -1,0 +1,63 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "expOverall1": "*",
+      "expWithin1": "*",
+      "observed1": "0",
+      "rowNames": "ppm &lt; LB"
+    },
+    {
+      "expOverall1": "*",
+      "expWithin1": "*",
+      "observed1": "10000",
+      "rowNames": "ppm &gt; UB"
+    },
+    {
+      "expOverall1": "*",
+      "expWithin1": "*",
+      "observed1": "10000",
+      "rowNames": "ppm total"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Statistics displayed as * were not calculated because the relevant specification limit is not set or set as boundary."
+    }
+  ],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "rowNames",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "observed1",
+        "overTitle": "",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverall1",
+        "overTitle": "",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "expWithin1",
+        "overTitle": "",
+        "title": "Expected within",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Non-conformance statistics"
+}

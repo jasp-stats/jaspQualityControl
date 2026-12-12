@@ -1,0 +1,68 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "pp": 0.852,
+      "ppk": 0.519,
+      "ppl": 1.677,
+      "ppu": 0.519,
+      "stage": "1 (BL)"
+    },
+    {
+      "pp": 1.043,
+      "ppk": 0.655,
+      "ppl": 1.875,
+      "ppu": 0.655,
+      "stage": "2"
+    },
+    {
+      "pp": 0.191,
+      "ppk": 0.136,
+      "ppl": 0.198,
+      "ppu": 0.136,
+      "stage": "Change (2 vs. BL)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+    }
+  ],
+  "name": "capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "pp",
+        "title": "Pp",
+        "type": "integer"
+      },
+      {
+        "name": "ppl",
+        "title": "PpL",
+        "type": "integer"
+      },
+      {
+        "name": "ppu",
+        "title": "PpU",
+        "type": "integer"
+      },
+      {
+        "name": "ppk",
+        "title": "Ppk",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process performance (total)"
+}

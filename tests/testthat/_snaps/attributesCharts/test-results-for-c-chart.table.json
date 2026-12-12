@@ -1,0 +1,72 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "test1": 1
+    },
+    {
+      "test1": 3
+    },
+    {
+      "test1": 6
+    },
+    {
+      "test1": 7
+    },
+    {
+      "test1": 8
+    },
+    {
+      "test1": 9
+    },
+    {
+      "test1": 10
+    },
+    {
+      "test1": 11
+    },
+    {
+      "test1": 13
+    },
+    {
+      "test1": 14
+    },
+    {
+      "test1": 15
+    },
+    {
+      "test1": 16
+    },
+    {
+      "test1": 18
+    },
+    {
+      "test1": 19
+    },
+    {
+      "test1": 20
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "NelsonTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for c chart"
+}

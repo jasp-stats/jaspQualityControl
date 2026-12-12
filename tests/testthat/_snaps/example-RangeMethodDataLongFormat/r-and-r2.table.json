@@ -1,0 +1,71 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "GRR": 0.5877167205406995,
+      "GRRpercent.PSD": 0.1959055735135665,
+      "GRRpercent.Tol": 3.5263003232441967,
+      "PSD": 3,
+      "Rbar": 0.7000000000000001,
+      "d2": 1.19105,
+      "n": 5,
+      "tolerance": 1
+    }
+  ],
+  "footnotes": [],
+  "name": "rAndR2",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "n",
+        "title": "Sample size (n)",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Rbar",
+        "title": "R-bar",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "d2",
+        "title": "d2",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "GRR",
+        "title": "GRR",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "PSD",
+        "title": "Process std. dev.",
+        "type": "number"
+      },
+      {
+        "format": "pc",
+        "name": "GRRpercent.PSD",
+        "title": "%GRR of process std. dev.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tolerance",
+        "title": "Tolerance",
+        "type": "number"
+      },
+      {
+        "format": "pc",
+        "name": "GRRpercent.Tol",
+        "title": "%GRR of tolerance",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Short gauge study"
+}

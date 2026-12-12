@@ -1,0 +1,78 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "baseBlocks": 2,
+      "baseRuns": 8,
+      "catFactors": 3,
+      "centerpoints": 0,
+      "repetitions": 0,
+      "replications": 1,
+      "title": "Value",
+      "totalBlocks": 2,
+      "totalRuns": 8
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "This design uses the legacy block assignment."
+    }
+  ],
+  "name": "doeFactorialDesignSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "title",
+        "title": "Variable",
+        "type": "string"
+      },
+      {
+        "name": "catFactors",
+        "title": "Factors",
+        "type": "integer"
+      },
+      {
+        "name": "baseRuns",
+        "title": "Base runs",
+        "type": "integer"
+      },
+      {
+        "name": "baseBlocks",
+        "title": "Base blocks",
+        "type": "integer"
+      },
+      {
+        "name": "centerpoints",
+        "title": "Centre points per block",
+        "type": "integer"
+      },
+      {
+        "name": "replications",
+        "title": "Replications",
+        "type": "integer"
+      },
+      {
+        "name": "repetitions",
+        "title": "Repetitions",
+        "type": "integer"
+      },
+      {
+        "name": "totalRuns",
+        "title": "Total runs",
+        "type": "integer"
+      },
+      {
+        "name": "totalBlocks",
+        "title": "Total blocks",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Design Summary"
+}

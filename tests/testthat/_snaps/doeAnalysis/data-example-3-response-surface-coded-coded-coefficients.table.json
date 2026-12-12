@@ -1,0 +1,145 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "(Intercept)",
+      "coef": 6.444444444444452,
+      "effects": "",
+      "pval": 0.48632159622245097,
+      "se": 9.183939120212447,
+      "terms": "(Intercept)",
+      "tval": 0.7017080971563949,
+      "vif": ""
+    },
+    {
+      "alias": "B",
+      "coef": 6.2500000000000036,
+      "effects": 12.500000000000007,
+      "pval": 0.22022208829238257,
+      "se": 5.0302506228945045,
+      "terms": "Speed",
+      "tval": 1.2424828241268884,
+      "vif": 1
+    },
+    {
+      "alias": "C",
+      "coef": 3.3333333333333366,
+      "effects": 6.666666666666673,
+      "pval": 0.5107866682062925,
+      "se": 5.0302506228945045,
+      "terms": "Pressure",
+      "tval": 0.6626575062010074,
+      "vif": 1
+    },
+    {
+      "alias": "B^2",
+      "coef": 70.58333333333336,
+      "effects": "",
+      "pval": 1.7993944619189862e-10,
+      "se": 8.712649653658275,
+      "terms": "Speed^2",
+      "tval": 8.10124774197672,
+      "vif": 1
+    },
+    {
+      "alias": "C^2",
+      "coef": -75.6666666666667,
+      "effects": "",
+      "pval": 2.4708311835211937e-11,
+      "se": 8.712649653658275,
+      "terms": "Pressure^2",
+      "tval": -8.68469061359488,
+      "vif": 1
+    },
+    {
+      "alias": "A1",
+      "coef": 5.5555555555555545,
+      "effects": "",
+      "pval": 0.3437321114953964,
+      "se": 5.808433102438849,
+      "terms": "Nozzle1",
+      "tval": 0.9564637239641933,
+      "vif": 1.3333333333333333
+    },
+    {
+      "alias": "A2",
+      "coef": -4.88888888888889,
+      "effects": "",
+      "pval": 0.4042249603989432,
+      "se": 5.808433102438849,
+      "terms": "Nozzle2",
+      "tval": -0.8416880770884905,
+      "vif": 1.3333333333333333
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Aliases: A = Nozzle, B = Speed, C = Pressure."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient: the change in the response when a term goes from its −1 to its +1 setting. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. "
+    }
+  ],
+  "name": "Syruploss_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Coded Coefficients"
+}
