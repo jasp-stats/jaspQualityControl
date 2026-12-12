@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.95.0\n"
-"POT-Creation-Date: 2026-11-28 03:40\n"
+"POT-Creation-Date: 2026-12-12 03:43\n"
 "PO-Revision-Date: 2025-10-20 06:17+0000\n"
 "Last-Translator: Gabija Vaitkevičiūtė <gabija.vaitkev@gmail.com>\n"
 "Language-Team: Lithuanian <https://hosted.weblate.org/projects/jasp/"
@@ -61,6 +61,18 @@ msgstr ""
 msgid "Exponentially weighted moving average chart"
 msgstr ""
 
+msgid ""
+"CUSUM statistics are cumulative deviations from the target, or nominal. The "
+"graphical display of the tabular CUSUM (sometimes called a CUSUM status "
+"chart) is constructed by plotting the upper and lower CUSUM statistics (C+ "
+"and C−) versus the sample number."
+msgstr ""
+
+msgid ""
+"Plots the exponentially weighted moving average of the process mean over "
+"time."
+msgstr ""
+
 msgid "Attributes Control Charts"
 msgstr ""
 
@@ -93,22 +105,57 @@ msgstr ""
 msgid "p Chart"
 msgstr ""
 
+msgid ""
+"Charts the proportion of non-conforming (defective) products, rejects or "
+"unacceptable outcomes, or conforming/accepted items in each subgroup."
+msgstr ""
+
 msgid "np Chart"
+msgstr ""
+
+msgid ""
+"Charts the number of non-conforming (defective) products or only the "
+"conforming items in each subgroup. The subgroup size is constant."
 msgstr ""
 
 msgid "Laney p' Chart"
 msgstr ""
 
+msgid ""
+"Charts the proportion of non-conforming (defective) products in each "
+"subgroup with control limits adjusted for overdispersion."
+msgstr ""
+
 msgid "c Chart"
+msgstr ""
+
+msgid ""
+"Charts the number of defects or non-conformities in each subgroup. The "
+"subgroup size is constant."
 msgstr ""
 
 msgid "u Chart"
 msgstr ""
 
+msgid ""
+"Charts the proportion of defects or non-conformities in each subgroup. The "
+"subgroup size is variable."
+msgstr ""
+
 msgid "Laney u' Chart"
 msgstr ""
 
+msgid ""
+"Charts the proportion of defects or non-conformities in each subgroup with "
+"control limits adjusted for overdispersion."
+msgstr ""
+
 msgid "Individuals and Moving Range Chart"
+msgstr ""
+
+msgid ""
+"Charts the process values (individuals) and the moving range (mR) over time, "
+"using empirical control limits."
 msgstr ""
 
 msgid "Report for Attribute Control Charts"
@@ -338,6 +385,27 @@ msgid ""
 "maximum of the response."
 msgstr ""
 
+msgid "Response"
+msgstr ""
+
+msgid "Goal"
+msgstr ""
+
+msgid "Lower"
+msgstr ""
+
+msgid "Target"
+msgstr ""
+
+msgid "Upper"
+msgstr ""
+
+msgid "Weight"
+msgstr ""
+
+msgid "Importance"
+msgstr ""
+
 msgid ""
 "The lower and upper bounds, and the targets of the goals maximize and "
 "minimize, are estimated from data."
@@ -350,6 +418,9 @@ msgid "The targets of the goals maximize and minimize are estimated from data."
 msgstr ""
 
 msgid "Response Optimizer: Best Solution Found"
+msgstr ""
+
+msgid "Composite desirability"
 msgstr ""
 
 msgid "%s fit"
@@ -380,9 +451,8 @@ msgid "Summary Plot"
 msgstr ""
 
 msgid ""
-"Enter plausible values for all discrete predictors.\n"
-"                                   Value %1$s is not a possible for the "
-"discrete predictor %2$s. Allowed values:"
+"Enter plausible values for all discrete predictors. Value %1$s is not a "
+"level of the discrete predictor %2$s. Allowed values: %3$s."
 msgstr ""
 
 msgid ""
@@ -402,9 +472,6 @@ msgstr ""
 msgid "Optimization Plot Summary"
 msgstr ""
 
-msgid "Composite desirability"
-msgstr ""
-
 msgid ""
 "One or more settings are outside the observed factor ranges. Predictions "
 "involve extrapolation."
@@ -416,22 +483,13 @@ msgstr ""
 msgid "Predicted Responses (Best Solution Found)"
 msgstr ""
 
-msgid "Response"
-msgstr ""
-
 msgid "Fit"
 msgstr ""
 
 msgid "Standard error"
 msgstr ""
 
-msgid "Lower"
-msgstr ""
-
 msgid "%s%% CI"
-msgstr ""
-
-msgid "Upper"
 msgstr ""
 
 msgid "%s%% PI"
@@ -1017,10 +1075,30 @@ msgid ""
 "the data."
 msgstr ""
 
+msgid ""
+"The agreement between the inspected items and operators, with a 95%% "
+"confidence interval."
+msgstr ""
+
+msgid ""
+"The agreement between the different operators, with a 95%% confidence "
+"interval."
+msgstr ""
+
 msgid "Each appraiser vs standard"
 msgstr ""
 
+msgid ""
+"The agreement between the known standard and the inspected items per "
+"operator, with a 95%% confidence interval."
+msgstr ""
+
 msgid "All appraisers vs standard"
+msgstr ""
+
+msgid ""
+"The agreement between all operators and the known standard, with a 95%% "
+"confidence interval."
 msgstr ""
 
 msgid "Inspected"
@@ -1039,6 +1117,15 @@ msgid "More than 1 measurement per operator required."
 msgstr ""
 
 msgid "Study effectiveness summary"
+msgstr ""
+
+msgid ""
+"The effectiveness, miss rate, and false alarm rate per operator, with an "
+"acceptance evaluation. Miss rate: percentage of ratings of bad parts "
+"(standard = reject category) rated as the accept category (bad part "
+"accepted). False alarm rate: percentage of ratings of good parts (standard = "
+"accept category) rated as the reject category (good part rejected). A "
+"footnote names the accept category used."
 msgstr ""
 
 msgid "Effectiveness"
@@ -1081,6 +1168,15 @@ msgid ""
 "parts with standard %1$s that are %2$s."
 msgstr ""
 
+msgid ""
+"The agreement percentages within appraisers and their confidence intervals."
+msgstr ""
+
+msgid ""
+"The agreement percentages of each appraiser versus the standard and their "
+"confidence intervals."
+msgstr ""
+
 msgid "More than one measurement per operator required."
 msgstr ""
 
@@ -1092,6 +1188,16 @@ msgid "Each appraiser must have exactly one row per part."
 msgstr ""
 
 msgid "Each part must have a single reference value."
+msgstr ""
+
+msgid ""
+"Kendall's tau-b between each pair of operators and, if a standard is given, "
+"between each operator and the standard. With more than one trial, operator "
+"vs standard is the tau-b of each trial with the standard, averaged over "
+"trials (in the \"Single column\" format, an operator's k-th rating of a "
+"part, in data order, is trial k); between two operators, tau-b is computed "
+"over all combinations of the two operators' ratings of the same part, so it "
+"does not depend on the order of the trials."
 msgstr ""
 
 msgid ""
@@ -1141,6 +1247,15 @@ msgstr ""
 msgid "Gauge bias"
 msgstr ""
 
+msgid ""
+"Per part: the reference values, the mean per reference value, the bias per "
+"reference value, and a t-test of the bias against zero, using the standard "
+"deviation of that part's measurements. The Total row tests the average bias "
+"against zero using the pooled within-part standard deviation "
+"(repeatability), with degrees of freedom equal to the number of measurements "
+"minus the number of parts."
+msgstr ""
+
 msgid "Part"
 msgstr ""
 
@@ -1162,6 +1277,11 @@ msgstr ""
 msgid "Regression model"
 msgstr ""
 
+msgid ""
+"The regression coefficients (intercept and slope), with their t-statistics, "
+"standard errors, and p-values."
+msgstr ""
+
 msgid "Predictor"
 msgstr ""
 
@@ -1177,6 +1297,12 @@ msgstr ""
 msgid "Gauge linearity"
 msgstr ""
 
+msgid ""
+"The regression sigma (S), the absolute coefficient values multiplied by the "
+"process variation (linearity), R-squared, and the linearity as a percentage "
+"of the process variation."
+msgstr ""
+
 msgid "R%1$s"
 msgstr ""
 
@@ -1189,7 +1315,16 @@ msgstr ""
 msgid "Bias and linearity"
 msgstr ""
 
+msgid ""
+"The linear relationship between the bias and the reference values, the "
+"reference values' means (red dots), and the values (black axes) given the "
+"linear equation."
+msgstr ""
+
 msgid "Percentage process variation graph"
+msgstr ""
+
+msgid "The percentage of linearity and bias relative to the process variation."
 msgstr ""
 
 msgid ""
@@ -1302,6 +1437,11 @@ msgstr ""
 msgid "Two-way Analysis of Variance table with interaction"
 msgstr ""
 
+msgid ""
+"The analysis of variance table for the input variables, repeatability, "
+"reproducibility, and total Gauge r&R."
+msgstr ""
+
 msgid "Mean squares"
 msgstr ""
 
@@ -1311,6 +1451,11 @@ msgstr ""
 msgid "Variance components"
 msgstr ""
 
+msgid ""
+"The variance and percentage contribution of the input variables, "
+"repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+
 msgid "Variance"
 msgstr ""
 
@@ -1318,6 +1463,12 @@ msgid "%% Contribution"
 msgstr ""
 
 msgid "Gauge evaluation"
+msgstr ""
+
+msgid ""
+"The standard deviations, study variations, and percentage of study variation "
+"and tolerance for the input variables, repeatability, reproducibility, and "
+"total Gauge r&R."
 msgstr ""
 
 msgid "Std. dev."
@@ -1370,6 +1521,11 @@ msgid ""
 msgstr ""
 
 msgid "Two-way Analysis of Variance table without interaction"
+msgstr ""
+
+msgid ""
+"The analysis of variance table, without the interaction, for the input "
+"variables, repeatability, reproducibility, and total Gauge r&R."
 msgstr ""
 
 msgid "Study variation is calculated as std. dev. <span>&#215;</span> %i"
@@ -1455,6 +1611,11 @@ msgstr ""
 msgid "Gauge r&R (nested)"
 msgstr ""
 
+msgid ""
+"The nested analysis of variance table for the input variables, "
+"repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+
 msgid "p"
 msgstr "p"
 
@@ -1507,15 +1668,36 @@ msgstr ""
 msgid "Range chart by part"
 msgstr ""
 
+msgid "A range chart for the measurements, using the parts as subgroups."
+msgstr ""
+
 msgid ""
 "Enter a process std. dev. or a tolerance greater than zero to draw the "
 "traffic light chart."
 msgstr ""
 
+msgid ""
+"GRR as a percentage of each selected reference: one panel for the process "
+"standard deviation and one for the tolerance, for each that is greater than "
+"zero."
+msgstr ""
+
 msgid "Run chart of parts"
 msgstr ""
 
+msgid "All measurement values per part."
+msgstr ""
+
 msgid "Short gauge study"
+msgstr ""
+
+msgid ""
+"The sample size, R-bar, historical standard deviation, tolerance, GRR, and "
+"GRR as a percentage of the standard deviation and of the tolerance. Each "
+"selected reference must be greater than zero to calculate its percentage; "
+"enter a positive value and refresh if a saved study contains a missing or "
+"zero reference. The table still reports the gauge estimate and any "
+"percentage with a valid reference."
 msgstr ""
 
 msgid "Sample size (n)"
@@ -1553,6 +1735,9 @@ msgstr ""
 msgid "Scatterplot of 1st measurement vs 2nd measurement"
 msgstr ""
 
+msgid "A scatter plot of the first versus the second measurement."
+msgstr ""
+
 msgid "Run chart"
 msgstr ""
 
@@ -1569,6 +1754,12 @@ msgid "Bias and instrument capability table"
 msgstr ""
 
 msgid "Basic statistics"
+msgstr ""
+
+msgid ""
+"The reference value, mean, bias, standard deviation, study variation "
+"(measurement standard deviation times the study variance multiplier), "
+"tolerance, and the bias as a percentage of the tolerance."
 msgstr ""
 
 msgid "Mean"
@@ -1595,6 +1786,11 @@ msgstr ""
 msgid "Capability"
 msgstr ""
 
+msgid ""
+"Cg, CgK, and the percentage of variation due to repeatability and due to "
+"repeatability plus bias."
+msgstr ""
+
 msgid "Cg"
 msgstr ""
 
@@ -1610,6 +1806,11 @@ msgstr ""
 msgid "t-test of observed bias against 0"
 msgstr ""
 
+msgid ""
+"The degrees of freedom, bias, confidence interval limits, t-statistic, and p-"
+"value for the test of the observed bias against zero."
+msgstr ""
+
 msgid "%s CI for bias"
 msgstr ""
 
@@ -1617,6 +1818,9 @@ msgid "<i>t</i>"
 msgstr ""
 
 msgid "Bias histogram"
+msgstr ""
+
+msgid "A histogram of the measurements."
 msgstr ""
 
 msgid ""
@@ -1640,6 +1844,9 @@ msgid "Ref. + %.2f * tol."
 msgstr ""
 
 msgid "Run chart of %s"
+msgstr ""
+
+msgid "Plots the measurement values across the observations."
 msgstr ""
 
 msgid "No valid measurements in %s."
@@ -1889,6 +2096,20 @@ msgid "X-bar & %s control chart"
 msgstr ""
 
 msgid ""
+"Charts the process average (X-bar) and process range (R = maximum - minimum) "
+"over time."
+msgstr ""
+
+msgid ""
+"Charts the process average (X-bar) and standard deviation (s) over time."
+msgstr ""
+
+msgid ""
+"Charts the process average (X-bar) and the moving range (mR) of two "
+"consecutive subgroup means over time."
+msgstr ""
+
+msgid ""
 "Subgroup size is >50, R chart calculation is not possible. Use S-chart "
 "instead."
 msgstr ""
@@ -1899,6 +2120,14 @@ msgid ""
 msgstr ""
 
 msgid "X-mR control chart"
+msgstr ""
+
+msgid ""
+"Charts the individual measurement and the moving range (mR) of consecutive "
+"measurements over time. Moving range length sets the number of measurements "
+"per moving range (2 by default); the limits of both charts use the standard "
+"deviation estimated from these moving ranges. Display specification limits "
+"adds the specification limits to the individuals chart."
 msgstr ""
 
 msgid "Stage %1$s: %2$s"
@@ -1958,9 +2187,6 @@ msgstr ""
 msgid "LSL"
 msgstr ""
 
-msgid "Target"
-msgstr ""
-
 msgid "UB"
 msgstr ""
 
@@ -1994,6 +2220,17 @@ msgid "The within std. dev. is based on a historical value."
 msgstr ""
 
 msgid "The mean is based on a historical value."
+msgstr ""
+
+msgid ""
+"Plots the frequency distribution with the fitted distribution based on the "
+"overall (total) process variation and the inherent (within) process "
+"variation. It compares the process spread to the customer requirements (the "
+"upper and lower specification limits displayed as red vertical lines). The "
+"two curved lines indicate how well the selected distribution fits the data. "
+"The two distributions are based on the within (red curve) and overall (blue "
+"curve) process variation. With the Yeo-Johnson (auto) or Johnson "
+"transformation only the overall (blue) curve is shown."
 msgstr ""
 
 msgid "No valid measurements detected."
@@ -2200,6 +2437,12 @@ msgstr ""
 msgid "Summary of test against the %1$s distribution"
 msgstr ""
 
+msgid ""
+"The number of observations, the process's mean, the process's standard "
+"deviation, the Anderson-Darling statistic, and the p-value associated with "
+"the former."
+msgstr ""
+
 msgid "N"
 msgstr ""
 
@@ -2226,6 +2469,11 @@ msgid "Probability plot against %1$s distribution"
 msgstr ""
 
 msgid ""
+"Plots the data against a theoretical distribution in such a way that the "
+"plotted points should form approximately a straight line."
+msgstr ""
+
+msgid ""
 "Could not compute variance-covariance matrix: parameter vector has "
 "unexpected length."
 msgstr ""
@@ -2248,6 +2496,14 @@ msgid ""
 msgstr ""
 
 msgid "Histogram"
+msgstr ""
+
+msgid ""
+"Plots the frequency of the values in classes. A histogram is a graphical "
+"representation of data points organized into user-specified ranges. Similar "
+"in appearance to a bar graph, the histogram condenses a data series into an "
+"easily interpreted visual by taking many data points and grouping them into "
+"logical classes or bins."
 msgstr ""
 
 msgid ""
@@ -2300,6 +2556,170 @@ msgstr ""
 msgid "All values estimated from data"
 msgstr ""
 
+msgid ""
+"Only displayed if one or both specification limits are filled in. Produces a "
+"table of statistics consisting of the lower specification limit, target, "
+"upper specification limit, sample size, overall average, overall (total) "
+"standard deviation, and the within (subgroup) standard deviation. The within "
+"standard deviation is estimated according to the selected method (R-bar, S-"
+"bar, or Pooled). The pooled standard deviation is a common default for "
+"capability analysis and is the most efficient estimate of the within-"
+"subgroup variation, especially for larger or unequal subgroups."
+msgstr ""
+
+msgid ""
+"The Cp and its confidence interval, CpL, CpU, and Cpk and its confidence "
+"interval."
+msgstr ""
+
+msgid ""
+"Process capability is determined by the variation that comes from common "
+"causes. It generally represents the best (potential) performance of the "
+"process. This is demonstrated when the process is being operated in a state "
+"of statistical control regardless of the specifications [1]."
+msgstr ""
+
+msgid ""
+"The capability index Cp compares the process capability to the maximum "
+"allowable variation as indicated by the tolerance. Cp is not impacted by the "
+"process location. This index can be calculated only for bilateral (two-"
+"sided) tolerances; it has no meaning for the one-sided situation (unilateral "
+"tolerance, with only one specification limit)."
+msgstr ""
+
+msgid ""
+"The capability index Cpk takes the process location as well as the "
+"capability into account. Cpk will always be less than or equal to Cp. Z (ST) "
+"is equal to 3 * Cpk and corresponds to the distance of the process mean to "
+"the nearest bound in standard deviation units. Z.bench (ST) is the short-"
+"term sigma level computed from the total expected defect probability across "
+"both specification limits (based on the within standard deviation), i.e., "
+"the standard normal quantile of one minus that probability. It equals Z (ST) "
+"only for one-sided tolerances; for two-sided tolerances it is smaller "
+"because both tails contribute."
+msgstr ""
+
+msgid ""
+"Note: capability study reports contain meaningless numbers if processes are "
+"not in a state of statistical control."
+msgstr ""
+
+msgid ""
+"The Pp and its confidence interval, PpL, PpU, Ppk and its confidence "
+"interval, and Cpm and its confidence interval."
+msgstr ""
+
+msgid ""
+"Process performance is the overall output of the process and how it relates "
+"to the requirements (defined by specifications)."
+msgstr ""
+
+msgid ""
+"The performance index Pp compares the process performance to the maximum "
+"allowable variation as indicated by the tolerance [1]. Pp is not impacted by "
+"the process location. This index can be calculated only for bilateral (two-"
+"sided) tolerances; it has no meaning for the one-sided situation (unilateral "
+"tolerance, with only one specification limit)."
+msgstr ""
+
+msgid ""
+"The performance index Ppk takes the process location as well as the "
+"performance into account. Ppk will always be less than or equal to Pp. Z "
+"(LT) is equal to 3 * Ppk and corresponds to the distance of the process mean "
+"to the nearest bound in standard deviation units. Z.bench (LT) is the long-"
+"term sigma level computed from the total expected defect probability across "
+"both specification limits (based on the overall standard deviation), i.e., "
+"the standard normal quantile of one minus that probability. It equals Z (LT) "
+"only for one-sided tolerances; for two-sided tolerances it is smaller "
+"because both tails contribute."
+msgstr ""
+
+msgid ""
+"The Cpm index indicates how well the process can produce within "
+"specifications. Its calculation is similar to Cp, except that the standard "
+"deviation is calculated using the target value instead of the mean. The "
+"larger the Cpm, the more likely the process will produce output that meets "
+"specifications and is close to the target value."
+msgstr ""
+
+msgid ""
+"The observed ppm outside the specification limits, and the expected ppm "
+"outside the specification limits based on the overall standard deviation and "
+"on the within standard deviation."
+msgstr ""
+
+msgid ""
+"ppm < LSL for observed performance is the actual number of parts per million "
+"(ppm) that have measurements that are less than the lower specification "
+"limit (LSL)."
+msgstr ""
+
+msgid ""
+"ppm > USL for observed performance is the actual number of parts per million "
+"(ppm) that have measurements that are greater than the upper specification "
+"limit (USL)."
+msgstr ""
+
+msgid ""
+"ppm total for observed performance is the actual number of parts per million "
+"(ppm) that have measurements that are outside the specification limits. ppm "
+"total equals the sum of ppm < LSL and ppm > USL."
+msgstr ""
+
+msgid ""
+"ppm < LSL for expected overall performance is the expected number of parts "
+"per million (ppm) that have measurements that are less than the lower "
+"specification limit (LSL). Expected overall performance values are "
+"calculated using the overall standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the "
+"overall process distribution is less than LSL."
+msgstr ""
+
+msgid ""
+"ppm > USL for expected overall performance is the expected number of parts "
+"per million (ppm) that have measurements that are greater than the upper "
+"specification limit (USL). Expected overall performance values are "
+"calculated using the overall standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the "
+"overall process distribution is greater than USL."
+msgstr ""
+
+msgid ""
+"ppm total for expected overall performance is the expected number of parts "
+"per million (ppm) that are outside the specification limits. Expected "
+"overall performance values are calculated using the overall standard "
+"deviation. It is 1,000,000 times the probability that the measurement of a "
+"randomly selected part from the overall process distribution is outside the "
+"specification limits."
+msgstr ""
+
+msgid ""
+"ppm < LSL for expected within performance is the expected number of parts "
+"per million (ppm) that have measurements that are less than the lower "
+"specification limit (LSL). Expected within performance values are calculated "
+"using the within-subgroup standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the within-"
+"subgroup process distribution is less than LSL."
+msgstr ""
+
+msgid ""
+"ppm > USL for expected within performance is the expected number of parts "
+"per million (ppm) that have measurements that are greater than the upper "
+"specification limit (USL). Expected within performance values are calculated "
+"using the within-subgroup standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the within-"
+"subgroup process distribution is greater than USL."
+msgstr ""
+
+msgid ""
+"ppm total for expected within performance is the expected number of parts "
+"per million (ppm) that are outside the specification limits. Expected within "
+"performance values are calculated using the within-subgroup standard "
+"deviation. It is 1,000,000 times the probability that the measurement of a "
+"randomly selected part from the within-subgroup process distribution is "
+"outside the specification limits."
+msgstr ""
+
 msgid "Rare event charts"
 msgstr ""
 
@@ -2318,7 +2738,19 @@ msgstr ""
 msgid "G chart"
 msgstr ""
 
+msgid ""
+"A graphical representation showing the number of time units or opportunities "
+"between rare events, highlighting any deviations from expected intervals "
+"that might indicate a process shift."
+msgstr ""
+
 msgid "T chart"
+msgstr ""
+
+msgid ""
+"A graphical representation showing the time intervals between rare events, "
+"allowing for easy identification of shifts in the process that could signify "
+"increased risk or process degradation."
 msgstr ""
 
 msgid ""
@@ -2326,6 +2758,9 @@ msgid ""
 msgstr ""
 
 msgid "Variables Charts for Individuals"
+msgstr ""
+
+msgid "Plots the process value and the moving range (MR) over time."
 msgstr ""
 
 msgid "Variables Chart for Individuals Report"
@@ -2337,6 +2772,9 @@ msgid ""
 msgstr ""
 
 msgid "Autocorrelation plot"
+msgstr ""
+
+msgid "Plots the autocorrelation of the measurements across the lags."
 msgstr ""
 
 msgid "Autocorrelation"
@@ -2354,6 +2792,13 @@ msgid ""
 msgstr ""
 
 msgid "X-bar & %1$s control chart"
+msgstr ""
+
+msgid "Plots the process mean (X-bar) and process range (R) over time."
+msgstr ""
+
+msgid ""
+"Plots the process mean (X-bar) and process standard deviation (s) over time."
 msgstr ""
 
 msgid "Variables Chart for Subgroups Report"

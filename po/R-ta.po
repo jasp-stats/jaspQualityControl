@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.19.2\n"
-"POT-Creation-Date: 2026-11-28 03:40\n"
+"POT-Creation-Date: 2026-12-12 03:43\n"
 "PO-Revision-Date: 2026-03-22 14:09+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/jasp/"
@@ -62,6 +62,19 @@ msgstr "ஒட்டுமொத்த தொகை விளக்கப்ப�
 msgid "Exponentially weighted moving average chart"
 msgstr "அதிவேக எடையுள்ள நகரும் சராசரி விளக்கப்படம்"
 
+msgid ""
+"CUSUM statistics are cumulative deviations from the target, or nominal. The "
+"graphical display of the tabular CUSUM (sometimes called a CUSUM status "
+"chart) is constructed by plotting the upper and lower CUSUM statistics (C+ "
+"and C−) versus the sample number."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Plots the exponentially weighted moving average of the process mean over "
+"time."
+msgstr "அதிவேக எடையுள்ள நகரும் சராசரி விளக்கப்படம்"
+
 msgid "Attributes Control Charts"
 msgstr "பண்புக்கூறுகள் கட்டுப்பாட்டு விளக்கப்படங்கள்"
 
@@ -97,23 +110,58 @@ msgstr "குறைபாடுகள்/குறைபாடுகளின�
 msgid "p Chart"
 msgstr "ப விளக்கப்படம்"
 
+msgid ""
+"Charts the proportion of non-conforming (defective) products, rejects or "
+"unacceptable outcomes, or conforming/accepted items in each subgroup."
+msgstr ""
+
 msgid "np Chart"
 msgstr "np விளக்கப்படம்"
+
+msgid ""
+"Charts the number of non-conforming (defective) products or only the "
+"conforming items in each subgroup. The subgroup size is constant."
+msgstr ""
 
 msgid "Laney p' Chart"
 msgstr "லேனி ப' விளக்கப்படம்"
 
+msgid ""
+"Charts the proportion of non-conforming (defective) products in each "
+"subgroup with control limits adjusted for overdispersion."
+msgstr ""
+
 msgid "c Chart"
 msgstr "c விளக்கப்படம்"
+
+msgid ""
+"Charts the number of defects or non-conformities in each subgroup. The "
+"subgroup size is constant."
+msgstr ""
 
 msgid "u Chart"
 msgstr "உ விளக்கப்படம்"
 
+msgid ""
+"Charts the proportion of defects or non-conformities in each subgroup. The "
+"subgroup size is variable."
+msgstr ""
+
 msgid "Laney u' Chart"
 msgstr "லேனி யு' விளக்கப்படம்"
 
+msgid ""
+"Charts the proportion of defects or non-conformities in each subgroup with "
+"control limits adjusted for overdispersion."
+msgstr ""
+
 msgid "Individuals and Moving Range Chart"
 msgstr "தனிநபர்கள் மற்றும் நகரும் வரம்பு விளக்கப்படம்"
+
+msgid ""
+"Charts the process values (individuals) and the moving range (mR) over time, "
+"using empirical control limits."
+msgstr ""
 
 msgid "Report for Attribute Control Charts"
 msgstr "பண்புக் கட்டுப்பாட்டு விளக்கப்படங்களுக்கான அறிக்கை"
@@ -356,6 +404,28 @@ msgid ""
 "maximum of the response."
 msgstr ""
 
+msgid "Response"
+msgstr ""
+
+msgid "Goal"
+msgstr ""
+
+msgid "Lower"
+msgstr "கீழ்"
+
+msgid "Target"
+msgstr "இலக்கு"
+
+msgid "Upper"
+msgstr "மேல்"
+
+msgid "Weight"
+msgstr ""
+
+#, fuzzy
+msgid "Importance"
+msgstr "பொறுமை"
+
 msgid ""
 "The lower and upper bounds, and the targets of the goals maximize and "
 "minimize, are estimated from data."
@@ -371,6 +441,10 @@ msgstr ""
 #, fuzzy
 msgid "Response Optimizer: Best Solution Found"
 msgstr "ரெச்பான்ச் ஆப்டிமைசர் தீர்வு"
+
+#, fuzzy
+msgid "Composite desirability"
+msgstr "Comp. விரும்பத்தக்க தன்மை"
 
 msgid "%s fit"
 msgstr "%s பொருத்தம்"
@@ -399,10 +473,10 @@ msgstr ""
 msgid "Summary Plot"
 msgstr "சுருக்கமான சூழ்ச்சி"
 
+#, fuzzy
 msgid ""
-"Enter plausible values for all discrete predictors.\n"
-"                                   Value %1$s is not a possible for the "
-"discrete predictor %2$s. Allowed values:"
+"Enter plausible values for all discrete predictors. Value %1$s is not a "
+"level of the discrete predictor %2$s. Allowed values: %3$s."
 msgstr ""
 "அனைத்து தனித்துவமான முன்கணிப்பாளர்களுக்கும் நம்பத்தகுந்த மதிப்புகளை உள்ளிடவும். \n"
 "%1$s மதிப்பு என்பது தனித்த கணிப்பான் %2$sக்கு சாத்தியமில்லை. அனுமதிக்கப்பட்ட மதிப்புகள்:"
@@ -426,10 +500,6 @@ msgstr "உகப்பாக்கம் ப்ளாட் சுருக்�
 msgid "Optimization Plot Summary"
 msgstr "உகப்பாக்கம் சூழ்ச்சி சுருக்கம்"
 
-#, fuzzy
-msgid "Composite desirability"
-msgstr "Comp. விரும்பத்தக்க தன்மை"
-
 msgid ""
 "One or more settings are outside the observed factor ranges. Predictions "
 "involve extrapolation."
@@ -443,23 +513,14 @@ msgstr "உகப்பாக்கம் ப்ளாட் சுருக்�
 msgid "Predicted Responses (Best Solution Found)"
 msgstr "ரெச்பான்ச் ஆப்டிமைசர் தீர்வு"
 
-msgid "Response"
-msgstr ""
-
 msgid "Fit"
 msgstr ""
 
 msgid "Standard error"
 msgstr "நிலையான பிழை"
 
-msgid "Lower"
-msgstr "கீழ்"
-
 msgid "%s%% CI"
 msgstr ""
-
-msgid "Upper"
-msgstr "மேல்"
 
 msgid "%s%% PI"
 msgstr ""
@@ -1062,11 +1123,34 @@ msgid ""
 "the data."
 msgstr ""
 
+msgid ""
+"The agreement between the inspected items and operators, with a 95%% "
+"confidence interval."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The agreement between the different operators, with a 95%% confidence "
+"interval."
+msgstr ""
+"கீழே உள்ள நிகழ்தகவு திட்டத்தில் சிவப்பு புள்ளியிடப்பட்ட கோடுகள் 95%% நம்பிக்கை இடைவெளியைக் "
+"குறிக்கின்றன."
+
 msgid "Each appraiser vs standard"
 msgstr "ஒவ்வொரு மதிப்பீட்டாளர் vs தரநிலை"
 
+msgid ""
+"The agreement between the known standard and the inspected items per "
+"operator, with a 95%% confidence interval."
+msgstr ""
+
 msgid "All appraisers vs standard"
 msgstr "அனைத்து மதிப்பீட்டாளர்கள் vs தரநிலை"
+
+msgid ""
+"The agreement between all operators and the known standard, with a 95%% "
+"confidence interval."
+msgstr ""
 
 msgid "Inspected"
 msgstr "ஆய்வு செய்யப்பட்டது"
@@ -1085,6 +1169,15 @@ msgstr "ஒரு ஆபரேட்டருக்கு 1க்கும் �
 
 msgid "Study effectiveness summary"
 msgstr "ஆய்வு செயல்திறன் சுருக்கம்"
+
+msgid ""
+"The effectiveness, miss rate, and false alarm rate per operator, with an "
+"acceptance evaluation. Miss rate: percentage of ratings of bad parts "
+"(standard = reject category) rated as the accept category (bad part "
+"accepted). False alarm rate: percentage of ratings of good parts (standard = "
+"accept category) rated as the reject category (good part rejected). A "
+"footnote names the accept category used."
+msgstr ""
 
 msgid "Effectiveness"
 msgstr "செயல்திறன்"
@@ -1132,6 +1225,15 @@ msgid ""
 "parts with standard %1$s that are %2$s."
 msgstr ""
 
+msgid ""
+"The agreement percentages within appraisers and their confidence intervals."
+msgstr ""
+
+msgid ""
+"The agreement percentages of each appraiser versus the standard and their "
+"confidence intervals."
+msgstr ""
+
 msgid "More than one measurement per operator required."
 msgstr "ஒரு ஆபரேட்டருக்கு ஒன்றுக்கும் மேற்பட்ட அளவீடுகள் தேவை."
 
@@ -1145,6 +1247,16 @@ msgid "Each appraiser must have exactly one row per part."
 msgstr ""
 
 msgid "Each part must have a single reference value."
+msgstr ""
+
+msgid ""
+"Kendall's tau-b between each pair of operators and, if a standard is given, "
+"between each operator and the standard. With more than one trial, operator "
+"vs standard is the tau-b of each trial with the standard, averaged over "
+"trials (in the \"Single column\" format, an operator's k-th rating of a "
+"part, in data order, is trial k); between two operators, tau-b is computed "
+"over all combinations of the two operators' ratings of the same part, so it "
+"does not depend on the order of the trials."
 msgstr ""
 
 #, fuzzy
@@ -1195,6 +1307,15 @@ msgstr "நேரியல் மற்றும் சார்பு"
 msgid "Gauge bias"
 msgstr "அளவீட்டு சார்பு"
 
+msgid ""
+"Per part: the reference values, the mean per reference value, the bias per "
+"reference value, and a t-test of the bias against zero, using the standard "
+"deviation of that part's measurements. The Total row tests the average bias "
+"against zero using the pooled within-part standard deviation "
+"(repeatability), with degrees of freedom equal to the number of measurements "
+"minus the number of parts."
+msgstr ""
+
 msgid "Part"
 msgstr "பகுதி"
 
@@ -1216,6 +1337,11 @@ msgstr "விழுக்காடு சார்பு"
 msgid "Regression model"
 msgstr "பின்னடைவு மாதிரி"
 
+msgid ""
+"The regression coefficients (intercept and slope), with their t-statistics, "
+"standard errors, and p-values."
+msgstr ""
+
 msgid "Predictor"
 msgstr "கணிப்பவர்"
 
@@ -1231,6 +1357,12 @@ msgstr "பின்னடைவு சமன்பாடு"
 msgid "Gauge linearity"
 msgstr "அளவீட்டு நேரியல்"
 
+msgid ""
+"The regression sigma (S), the absolute coefficient values multiplied by the "
+"process variation (linearity), R-squared, and the linearity as a percentage "
+"of the process variation."
+msgstr ""
+
 msgid "R%1$s"
 msgstr "ஆர்%1$s"
 
@@ -1243,8 +1375,17 @@ msgstr "%% நேரியல்"
 msgid "Bias and linearity"
 msgstr "சார்பு மற்றும் நேரியல்"
 
+msgid ""
+"The linear relationship between the bias and the reference values, the "
+"reference values' means (red dots), and the values (black axes) given the "
+"linear equation."
+msgstr ""
+
 msgid "Percentage process variation graph"
 msgstr "சதவீத செயல்முறை மாறுபாடு வரைபடம்"
+
+msgid "The percentage of linearity and bias relative to the process variation."
+msgstr ""
 
 msgid ""
 "t-test requires more than 1 measurement. %1$i valid measurement(s) detected "
@@ -1371,6 +1512,11 @@ msgstr "ஒரு வழி ANOVA அட்டவணை"
 msgid "Two-way Analysis of Variance table with interaction"
 msgstr "தொடர்பு கொண்ட இருவழி ANOVA அட்டவணை"
 
+msgid ""
+"The analysis of variance table for the input variables, repeatability, "
+"reproducibility, and total Gauge r&R."
+msgstr ""
+
 msgid "Mean squares"
 msgstr "சதுரங்கள் என்று பொருள்"
 
@@ -1380,6 +1526,11 @@ msgstr "எஃப்"
 msgid "Variance components"
 msgstr "மாறுபாடு கூறுகள்"
 
+msgid ""
+"The variance and percentage contribution of the input variables, "
+"repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+
 msgid "Variance"
 msgstr "மாறுபாட்டெண்"
 
@@ -1388,6 +1539,12 @@ msgstr "%% பங்களிப்பு"
 
 msgid "Gauge evaluation"
 msgstr "அளவீட்டு மதிப்பீடு"
+
+msgid ""
+"The standard deviations, study variations, and percentage of study variation "
+"and tolerance for the input variables, repeatability, reproducibility, and "
+"total Gauge r&R."
+msgstr ""
 
 msgid "Std. dev."
 msgstr "படிப்பு dev."
@@ -1445,6 +1602,11 @@ msgstr ""
 #, fuzzy
 msgid "Two-way Analysis of Variance table without interaction"
 msgstr "தொடர்பு இல்லாமல் இருவழி ANOVA அட்டவணை"
+
+msgid ""
+"The analysis of variance table, without the interaction, for the input "
+"variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
 
 msgid "Study variation is calculated as std. dev. <span>&#215;</span> %i"
 msgstr "படிப்பு மாறுபாடு std என கணக்கிடப்படுகிறது. dev. <span>&#215;</span> %i"
@@ -1533,6 +1695,11 @@ msgstr "அளவீடு ஆர்&ஆர் ஆய்வு - உள்ளம
 msgid "Gauge r&R (nested)"
 msgstr "அளவீடு ஆர்&ஆர் (உள்ளமை)"
 
+msgid ""
+"The nested analysis of variance table for the input variables, "
+"repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+
 msgid "p"
 msgstr "ப"
 
@@ -1586,16 +1753,38 @@ msgstr "வரம்பு முறை வரம்பு விளக்கப
 msgid "Range chart by part"
 msgstr "பகுதி வாரியாக வரம்பு விளக்கப்படம்"
 
+msgid "A range chart for the measurements, using the parts as subgroups."
+msgstr ""
+
 msgid ""
 "Enter a process std. dev. or a tolerance greater than zero to draw the "
 "traffic light chart."
 msgstr ""
 
+msgid ""
+"GRR as a percentage of each selected reference: one panel for the process "
+"standard deviation and one for the tolerance, for each that is greater than "
+"zero."
+msgstr ""
+
 msgid "Run chart of parts"
 msgstr "பகுதிகளின் விளக்கப்படத்தை இயக்கவும்"
 
+#, fuzzy
+msgid "All measurement values per part."
+msgstr "பகுதி வாரியாக அளவீடுகள்"
+
 msgid "Short gauge study"
 msgstr "சார்ட் கேச் படிப்பு"
+
+msgid ""
+"The sample size, R-bar, historical standard deviation, tolerance, GRR, and "
+"GRR as a percentage of the standard deviation and of the tolerance. Each "
+"selected reference must be greater than zero to calculate its percentage; "
+"enter a positive value and refresh if a saved study contains a missing or "
+"zero reference. The table still reports the gauge estimate and any "
+"percentage with a valid reference."
+msgstr ""
 
 msgid "Sample size (n)"
 msgstr "மாதிரி அளவு (n)"
@@ -1632,6 +1821,10 @@ msgstr ""
 msgid "Scatterplot of 1st measurement vs 2nd measurement"
 msgstr "1வது அளவீடு மற்றும் 2வது அளவீடு ஆகியவற்றின் சிதறல்"
 
+#, fuzzy
+msgid "A scatter plot of the first versus the second measurement."
+msgstr "1வது அளவீடு மற்றும் 2வது அளவீடு ஆகியவற்றின் சிதறல்"
+
 msgid "Run chart"
 msgstr "விளக்கப்படத்தை இயக்கவும்"
 
@@ -1649,6 +1842,12 @@ msgstr "சார்பு மற்றும் கருவி திறன்
 
 msgid "Basic statistics"
 msgstr "அடிப்படை புள்ளிவிவரங்கள்"
+
+msgid ""
+"The reference value, mean, bias, standard deviation, study variation "
+"(measurement standard deviation times the study variance multiplier), "
+"tolerance, and the bias as a percentage of the tolerance."
+msgstr ""
 
 msgid "Mean"
 msgstr "இடை, சராசரி"
@@ -1674,6 +1873,11 @@ msgstr "கருவி மாறுபாடு %i * <i>s</i> என கணக�
 msgid "Capability"
 msgstr "திறன்"
 
+msgid ""
+"Cg, CgK, and the percentage of variation due to repeatability and due to "
+"repeatability plus bias."
+msgstr ""
+
 msgid "Cg"
 msgstr "Cg"
 
@@ -1689,6 +1893,11 @@ msgstr "%% Var(மீண்டும் திரும்பும் தன்
 msgid "t-test of observed bias against 0"
 msgstr "0 க்கு எதிராக கவனிக்கப்பட்ட சார்பின் t-சோதனை"
 
+msgid ""
+"The degrees of freedom, bias, confidence interval limits, t-statistic, and p-"
+"value for the test of the observed bias against zero."
+msgstr ""
+
 msgid "%s CI for bias"
 msgstr "சார்புக்கான %s தொஒ"
 
@@ -1697,6 +1906,9 @@ msgstr "<i>t</i>"
 
 msgid "Bias histogram"
 msgstr "பயாச் இச்டோகிராம்"
+
+msgid "A histogram of the measurements."
+msgstr ""
 
 msgid ""
 "Histogram requires more than 1 measurement. %1$i valid measurement(s) "
@@ -1722,6 +1934,9 @@ msgstr "Ref. + %.2f * டோல்."
 
 msgid "Run chart of %s"
 msgstr "%s இன் விளக்கப்படத்தை இயக்கவும்"
+
+msgid "Plots the measurement values across the observations."
+msgstr ""
 
 msgid "No valid measurements in %s."
 msgstr "%s இல் சரியான அளவீடுகள் இல்லை."
@@ -1987,6 +2202,20 @@ msgid "X-bar & %s control chart"
 msgstr "X-bar & %s கட்டுப்பாட்டு விளக்கப்படம்"
 
 msgid ""
+"Charts the process average (X-bar) and process range (R = maximum - minimum) "
+"over time."
+msgstr ""
+
+msgid ""
+"Charts the process average (X-bar) and standard deviation (s) over time."
+msgstr ""
+
+msgid ""
+"Charts the process average (X-bar) and the moving range (mR) of two "
+"consecutive subgroup means over time."
+msgstr ""
+
+msgid ""
 "Subgroup size is >50, R chart calculation is not possible. Use S-chart "
 "instead."
 msgstr ""
@@ -2002,6 +2231,14 @@ msgstr ""
 
 msgid "X-mR control chart"
 msgstr "X-mR கட்டுப்பாட்டு விளக்கப்படம்"
+
+msgid ""
+"Charts the individual measurement and the moving range (mR) of consecutive "
+"measurements over time. Moving range length sets the number of measurements "
+"per moving range (2 by default); the limits of both charts use the standard "
+"deviation estimated from these moving ranges. Display specification limits "
+"adds the specification limits to the individuals chart."
+msgstr ""
 
 msgid "Stage %1$s: %2$s"
 msgstr ""
@@ -2062,9 +2299,6 @@ msgstr "எல்.பி"
 msgid "LSL"
 msgstr "LSL"
 
-msgid "Target"
-msgstr "இலக்கு"
-
 msgid "UB"
 msgstr "UB"
 
@@ -2101,6 +2335,17 @@ msgid "The within std. dev. is based on a historical value."
 msgstr ""
 
 msgid "The mean is based on a historical value."
+msgstr ""
+
+msgid ""
+"Plots the frequency distribution with the fitted distribution based on the "
+"overall (total) process variation and the inherent (within) process "
+"variation. It compares the process spread to the customer requirements (the "
+"upper and lower specification limits displayed as red vertical lines). The "
+"two curved lines indicate how well the selected distribution fits the data. "
+"The two distributions are based on the within (red curve) and overall (blue "
+"curve) process variation. With the Yeo-Johnson (auto) or Johnson "
+"transformation only the overall (blue) curve is shown."
 msgstr ""
 
 msgid "No valid measurements detected."
@@ -2333,6 +2578,12 @@ msgstr ""
 msgid "Summary of test against the %1$s distribution"
 msgstr "%1$s விநியோகத்திற்கு எதிரான சோதனையின் சுருக்கம்"
 
+msgid ""
+"The number of observations, the process's mean, the process's standard "
+"deviation, the Anderson-Darling statistic, and the p-value associated with "
+"the former."
+msgstr ""
+
 msgid "N"
 msgstr "என்"
 
@@ -2363,6 +2614,11 @@ msgid "Probability plot against %1$s distribution"
 msgstr "%1$s விநியோகத்திற்கு எதிரான நிகழ்தகவு திட்டம்"
 
 msgid ""
+"Plots the data against a theoretical distribution in such a way that the "
+"plotted points should form approximately a straight line."
+msgstr ""
+
+msgid ""
 "Could not compute variance-covariance matrix: parameter vector has "
 "unexpected length."
 msgstr ""
@@ -2386,6 +2642,14 @@ msgstr ""
 
 msgid "Histogram"
 msgstr "செவ்வகப்படம்"
+
+msgid ""
+"Plots the frequency of the values in classes. A histogram is a graphical "
+"representation of data points organized into user-specified ranges. Similar "
+"in appearance to a bar graph, the histogram condenses a data series into an "
+"easily interpreted visual by taking many data points and grouping them into "
+"logical classes or bins."
+msgstr ""
 
 msgid ""
 "Dataset contains negative numbers. Could not overlay the selected "
@@ -2445,6 +2709,170 @@ msgstr "தரவுகளிலிருந்து %s மதிப்பி�
 msgid "All values estimated from data"
 msgstr "தரவுகளிலிருந்து %s மதிப்பிடப்பட்டது."
 
+msgid ""
+"Only displayed if one or both specification limits are filled in. Produces a "
+"table of statistics consisting of the lower specification limit, target, "
+"upper specification limit, sample size, overall average, overall (total) "
+"standard deviation, and the within (subgroup) standard deviation. The within "
+"standard deviation is estimated according to the selected method (R-bar, S-"
+"bar, or Pooled). The pooled standard deviation is a common default for "
+"capability analysis and is the most efficient estimate of the within-"
+"subgroup variation, especially for larger or unequal subgroups."
+msgstr ""
+
+msgid ""
+"The Cp and its confidence interval, CpL, CpU, and Cpk and its confidence "
+"interval."
+msgstr ""
+
+msgid ""
+"Process capability is determined by the variation that comes from common "
+"causes. It generally represents the best (potential) performance of the "
+"process. This is demonstrated when the process is being operated in a state "
+"of statistical control regardless of the specifications [1]."
+msgstr ""
+
+msgid ""
+"The capability index Cp compares the process capability to the maximum "
+"allowable variation as indicated by the tolerance. Cp is not impacted by the "
+"process location. This index can be calculated only for bilateral (two-"
+"sided) tolerances; it has no meaning for the one-sided situation (unilateral "
+"tolerance, with only one specification limit)."
+msgstr ""
+
+msgid ""
+"The capability index Cpk takes the process location as well as the "
+"capability into account. Cpk will always be less than or equal to Cp. Z (ST) "
+"is equal to 3 * Cpk and corresponds to the distance of the process mean to "
+"the nearest bound in standard deviation units. Z.bench (ST) is the short-"
+"term sigma level computed from the total expected defect probability across "
+"both specification limits (based on the within standard deviation), i.e., "
+"the standard normal quantile of one minus that probability. It equals Z (ST) "
+"only for one-sided tolerances; for two-sided tolerances it is smaller "
+"because both tails contribute."
+msgstr ""
+
+msgid ""
+"Note: capability study reports contain meaningless numbers if processes are "
+"not in a state of statistical control."
+msgstr ""
+
+msgid ""
+"The Pp and its confidence interval, PpL, PpU, Ppk and its confidence "
+"interval, and Cpm and its confidence interval."
+msgstr ""
+
+msgid ""
+"Process performance is the overall output of the process and how it relates "
+"to the requirements (defined by specifications)."
+msgstr ""
+
+msgid ""
+"The performance index Pp compares the process performance to the maximum "
+"allowable variation as indicated by the tolerance [1]. Pp is not impacted by "
+"the process location. This index can be calculated only for bilateral (two-"
+"sided) tolerances; it has no meaning for the one-sided situation (unilateral "
+"tolerance, with only one specification limit)."
+msgstr ""
+
+msgid ""
+"The performance index Ppk takes the process location as well as the "
+"performance into account. Ppk will always be less than or equal to Pp. Z "
+"(LT) is equal to 3 * Ppk and corresponds to the distance of the process mean "
+"to the nearest bound in standard deviation units. Z.bench (LT) is the long-"
+"term sigma level computed from the total expected defect probability across "
+"both specification limits (based on the overall standard deviation), i.e., "
+"the standard normal quantile of one minus that probability. It equals Z (LT) "
+"only for one-sided tolerances; for two-sided tolerances it is smaller "
+"because both tails contribute."
+msgstr ""
+
+msgid ""
+"The Cpm index indicates how well the process can produce within "
+"specifications. Its calculation is similar to Cp, except that the standard "
+"deviation is calculated using the target value instead of the mean. The "
+"larger the Cpm, the more likely the process will produce output that meets "
+"specifications and is close to the target value."
+msgstr ""
+
+msgid ""
+"The observed ppm outside the specification limits, and the expected ppm "
+"outside the specification limits based on the overall standard deviation and "
+"on the within standard deviation."
+msgstr ""
+
+msgid ""
+"ppm < LSL for observed performance is the actual number of parts per million "
+"(ppm) that have measurements that are less than the lower specification "
+"limit (LSL)."
+msgstr ""
+
+msgid ""
+"ppm > USL for observed performance is the actual number of parts per million "
+"(ppm) that have measurements that are greater than the upper specification "
+"limit (USL)."
+msgstr ""
+
+msgid ""
+"ppm total for observed performance is the actual number of parts per million "
+"(ppm) that have measurements that are outside the specification limits. ppm "
+"total equals the sum of ppm < LSL and ppm > USL."
+msgstr ""
+
+msgid ""
+"ppm < LSL for expected overall performance is the expected number of parts "
+"per million (ppm) that have measurements that are less than the lower "
+"specification limit (LSL). Expected overall performance values are "
+"calculated using the overall standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the "
+"overall process distribution is less than LSL."
+msgstr ""
+
+msgid ""
+"ppm > USL for expected overall performance is the expected number of parts "
+"per million (ppm) that have measurements that are greater than the upper "
+"specification limit (USL). Expected overall performance values are "
+"calculated using the overall standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the "
+"overall process distribution is greater than USL."
+msgstr ""
+
+msgid ""
+"ppm total for expected overall performance is the expected number of parts "
+"per million (ppm) that are outside the specification limits. Expected "
+"overall performance values are calculated using the overall standard "
+"deviation. It is 1,000,000 times the probability that the measurement of a "
+"randomly selected part from the overall process distribution is outside the "
+"specification limits."
+msgstr ""
+
+msgid ""
+"ppm < LSL for expected within performance is the expected number of parts "
+"per million (ppm) that have measurements that are less than the lower "
+"specification limit (LSL). Expected within performance values are calculated "
+"using the within-subgroup standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the within-"
+"subgroup process distribution is less than LSL."
+msgstr ""
+
+msgid ""
+"ppm > USL for expected within performance is the expected number of parts "
+"per million (ppm) that have measurements that are greater than the upper "
+"specification limit (USL). Expected within performance values are calculated "
+"using the within-subgroup standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the within-"
+"subgroup process distribution is greater than USL."
+msgstr ""
+
+msgid ""
+"ppm total for expected within performance is the expected number of parts "
+"per million (ppm) that are outside the specification limits. Expected within "
+"performance values are calculated using the within-subgroup standard "
+"deviation. It is 1,000,000 times the probability that the measurement of a "
+"randomly selected part from the within-subgroup process distribution is "
+"outside the specification limits."
+msgstr ""
+
 msgid "Rare event charts"
 msgstr "அரிய நிகழ்வு விளக்கப்படங்கள்"
 
@@ -2465,8 +2893,20 @@ msgstr "அரிய நிகழ்வு விளக்கப்பட அற
 msgid "G chart"
 msgstr "ஐயா விளக்கப்படம்"
 
+msgid ""
+"A graphical representation showing the number of time units or opportunities "
+"between rare events, highlighting any deviations from expected intervals "
+"that might indicate a process shift."
+msgstr ""
+
 msgid "T chart"
 msgstr "டி விளக்கப்படம்"
+
+msgid ""
+"A graphical representation showing the time intervals between rare events, "
+"allowing for easy identification of shifts in the process that could signify "
+"increased risk or process degradation."
+msgstr ""
 
 msgid ""
 "<i>Note.</i> Removed %i observation(s) that were not assigned to any Stage."
@@ -2474,6 +2914,9 @@ msgstr "<i>குறிப்பு.</i> எந்த நிலையிலு�
 
 msgid "Variables Charts for Individuals"
 msgstr "தனிநபர்களுக்கான மாறிகள் விளக்கப்படங்கள்"
+
+msgid "Plots the process value and the moving range (MR) over time."
+msgstr ""
 
 msgid "Variables Chart for Individuals Report"
 msgstr "தனிநபர்கள் அறிக்கைக்கான மாறிகள் விளக்கப்படம்"
@@ -2487,6 +2930,9 @@ msgstr ""
 
 msgid "Autocorrelation plot"
 msgstr "தன்னியக்க தொடர்பு சூழ்ச்சி"
+
+msgid "Plots the autocorrelation of the measurements across the lags."
+msgstr ""
 
 msgid "Autocorrelation"
 msgstr "தன்னொட்டுறவு"
@@ -2506,6 +2952,13 @@ msgstr ""
 
 msgid "X-bar & %1$s control chart"
 msgstr "ஃச் பார் & %1$s கட்டுப்பாட்டு விளக்கப்படம்"
+
+msgid "Plots the process mean (X-bar) and process range (R) over time."
+msgstr ""
+
+msgid ""
+"Plots the process mean (X-bar) and process standard deviation (s) over time."
+msgstr ""
 
 msgid "Variables Chart for Subgroups Report"
 msgstr "துணைக்குழு அறிக்கைக்கான மாறிகள் விளக்கப்படம்"

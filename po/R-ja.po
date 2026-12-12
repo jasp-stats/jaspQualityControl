@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.95.0\n"
-"POT-Creation-Date: 2026-11-28 03:40\n"
+"POT-Creation-Date: 2026-12-12 03:43\n"
 "PO-Revision-Date: 2026-11-28 18:19+0000\n"
 "Last-Translator: Koji Kosugi <kosugitti@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/jasp/"
@@ -62,6 +62,19 @@ msgstr "累積和管理図"
 msgid "Exponentially weighted moving average chart"
 msgstr "指数重み付き移動平均管理図"
 
+msgid ""
+"CUSUM statistics are cumulative deviations from the target, or nominal. The "
+"graphical display of the tabular CUSUM (sometimes called a CUSUM status "
+"chart) is constructed by plotting the upper and lower CUSUM statistics (C+ "
+"and C−) versus the sample number."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Plots the exponentially weighted moving average of the process mean over "
+"time."
+msgstr "指数重み付き移動平均管理図"
+
 msgid "Attributes Control Charts"
 msgstr "計数値の管理図"
 
@@ -77,7 +90,8 @@ msgstr "欠測値のある行を除くと、観測値が残りません。"
 msgid ""
 "At least two consecutive samples with complete data are required to estimate "
 "moving ranges."
-msgstr "移動範囲を推定するには、欠測のない連続する標本が少なくとも2つ必要です。"
+msgstr ""
+"移動範囲を推定するには、欠測のない連続する標本が少なくとも2つ必要です。"
 
 msgid "Defective item and defect counts must be nonnegative integers."
 msgstr "不適合品数と不適合数は、0以上の整数でなければなりません。"
@@ -94,23 +108,58 @@ msgstr "不適合品の数は、サンプルサイズを超えられません。
 msgid "p Chart"
 msgstr "p管理図"
 
+msgid ""
+"Charts the proportion of non-conforming (defective) products, rejects or "
+"unacceptable outcomes, or conforming/accepted items in each subgroup."
+msgstr ""
+
 msgid "np Chart"
 msgstr "np管理図"
+
+msgid ""
+"Charts the number of non-conforming (defective) products or only the "
+"conforming items in each subgroup. The subgroup size is constant."
+msgstr ""
 
 msgid "Laney p' Chart"
 msgstr "Laney p' 管理図"
 
+msgid ""
+"Charts the proportion of non-conforming (defective) products in each "
+"subgroup with control limits adjusted for overdispersion."
+msgstr ""
+
 msgid "c Chart"
 msgstr "c管理図"
+
+msgid ""
+"Charts the number of defects or non-conformities in each subgroup. The "
+"subgroup size is constant."
+msgstr ""
 
 msgid "u Chart"
 msgstr "u管理図"
 
+msgid ""
+"Charts the proportion of defects or non-conformities in each subgroup. The "
+"subgroup size is variable."
+msgstr ""
+
 msgid "Laney u' Chart"
 msgstr "Laney u' 管理図"
 
+msgid ""
+"Charts the proportion of defects or non-conformities in each subgroup with "
+"control limits adjusted for overdispersion."
+msgstr ""
+
 msgid "Individuals and Moving Range Chart"
 msgstr "個々の値と移動範囲の管理図"
+
+msgid ""
+"Charts the process values (individuals) and the moving range (mR) over time, "
+"using empirical control limits."
+msgstr ""
 
 msgid "Report for Attribute Control Charts"
 msgstr "計数値管理図のレポート"
@@ -363,6 +412,28 @@ msgstr ""
 "手動で設定していない下限・上限と目標値には、応答の観測値の最小値または最大値"
 "を使っています。"
 
+msgid "Response"
+msgstr "応答"
+
+msgid "Goal"
+msgstr ""
+
+msgid "Lower"
+msgstr "下限"
+
+msgid "Target"
+msgstr "ターゲット"
+
+msgid "Upper"
+msgstr "上限"
+
+msgid "Weight"
+msgstr ""
+
+#, fuzzy
+msgid "Importance"
+msgstr "公差"
+
 msgid ""
 "The lower and upper bounds, and the targets of the goals maximize and "
 "minimize, are estimated from data."
@@ -378,6 +449,9 @@ msgstr "目標が最大化・最小化の場合の目標値は、データから
 
 msgid "Response Optimizer: Best Solution Found"
 msgstr "応答の最適化: 見つかった最良の解"
+
+msgid "Composite desirability"
+msgstr "総合的な望ましさ"
 
 msgid "%s fit"
 msgstr "%s のあてはめ"
@@ -412,10 +486,10 @@ msgstr ""
 msgid "Summary Plot"
 msgstr "要約プロット"
 
+#, fuzzy
 msgid ""
-"Enter plausible values for all discrete predictors.\n"
-"                                   Value %1$s is not a possible for the "
-"discrete predictor %2$s. Allowed values:"
+"Enter plausible values for all discrete predictors. Value %1$s is not a "
+"level of the discrete predictor %2$s. Allowed values: %3$s."
 msgstr ""
 "すべての離散予測変数にありうる値を入力してください。\n"
 "                                   値 %1$s は離散予測変数 %2$s では使えませ"
@@ -438,9 +512,6 @@ msgstr "最適化のプロットの要約(予測変数の値を手動で指定)"
 msgid "Optimization Plot Summary"
 msgstr "最適化のプロットの要約"
 
-msgid "Composite desirability"
-msgstr "総合的な望ましさ"
-
 msgid ""
 "One or more settings are outside the observed factor ranges. Predictions "
 "involve extrapolation."
@@ -453,23 +524,14 @@ msgstr "予測された応答 (予測変数の値を手動で指定)"
 msgid "Predicted Responses (Best Solution Found)"
 msgstr "予測された応答 (見つかった最良の解)"
 
-msgid "Response"
-msgstr "応答"
-
 msgid "Fit"
 msgstr "あてはめ値"
 
 msgid "Standard error"
 msgstr "標準誤差"
 
-msgid "Lower"
-msgstr "下限"
-
 msgid "%s%% CI"
 msgstr "%s%% 信頼区間"
-
-msgid "Upper"
-msgstr "上限"
 
 msgid "%s%% PI"
 msgstr "%s%% 予測区間"
@@ -1113,11 +1175,32 @@ msgstr ""
 "試行にわたって平均しています。試行 k は、データ中のある測定者と部品の組の k "
 "行目です。"
 
+msgid ""
+"The agreement between the inspected items and operators, with a 95%% "
+"confidence interval."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The agreement between the different operators, with a 95%% confidence "
+"interval."
+msgstr "下の確率プロットの赤い点線は 95%% 信頼区間を表します。"
+
 msgid "Each appraiser vs standard"
 msgstr "各測定者と基準"
 
+msgid ""
+"The agreement between the known standard and the inspected items per "
+"operator, with a 95%% confidence interval."
+msgstr ""
+
 msgid "All appraisers vs standard"
 msgstr "全測定者と基準"
+
+msgid ""
+"The agreement between all operators and the known standard, with a 95%% "
+"confidence interval."
+msgstr ""
 
 msgid "Inspected"
 msgstr "検査済み"
@@ -1136,6 +1219,15 @@ msgstr "測定者1名につき2回以上の測定が必要です。"
 
 msgid "Study effectiveness summary"
 msgstr "調査の有効性の要約"
+
+msgid ""
+"The effectiveness, miss rate, and false alarm rate per operator, with an "
+"acceptance evaluation. Miss rate: percentage of ratings of bad parts "
+"(standard = reject category) rated as the accept category (bad part "
+"accepted). False alarm rate: percentage of ratings of good parts (standard = "
+"accept category) rated as the reject category (good part rejected). A "
+"footnote names the accept category used."
+msgstr ""
 
 msgid "Effectiveness"
 msgstr "有効性"
@@ -1186,6 +1278,15 @@ msgstr ""
 "%1$s とされたものの割合。誤警報率: 基準が %1$s である部品の評定のうち、%2$s "
 "とされたものの割合。"
 
+msgid ""
+"The agreement percentages within appraisers and their confidence intervals."
+msgstr ""
+
+msgid ""
+"The agreement percentages of each appraiser versus the standard and their "
+"confidence intervals."
+msgstr ""
+
 msgid "More than one measurement per operator required."
 msgstr "測定者1名につき2回以上の測定が必要です。"
 
@@ -1198,6 +1299,16 @@ msgstr "各測定者は、部品ごとにちょうど1行をもつ必要があ�
 
 msgid "Each part must have a single reference value."
 msgstr "各部品の参照値は1つでなければなりません。"
+
+msgid ""
+"Kendall's tau-b between each pair of operators and, if a standard is given, "
+"between each operator and the standard. With more than one trial, operator "
+"vs standard is the tau-b of each trial with the standard, averaged over "
+"trials (in the \"Single column\" format, an operator's k-th rating of a "
+"part, in data order, is trial k); between two operators, tau-b is computed "
+"over all combinations of the two operators' ratings of the same part, so it "
+"does not depend on the order of the trials."
+msgstr ""
 
 msgid ""
 "Kendall's tau is only available for numeric or ordinal measurements, with "
@@ -1254,6 +1365,15 @@ msgstr "直線性と偏り"
 msgid "Gauge bias"
 msgstr "測定器の偏り"
 
+msgid ""
+"Per part: the reference values, the mean per reference value, the bias per "
+"reference value, and a t-test of the bias against zero, using the standard "
+"deviation of that part's measurements. The Total row tests the average bias "
+"against zero using the pooled within-part standard deviation "
+"(repeatability), with degrees of freedom equal to the number of measurements "
+"minus the number of parts."
+msgstr ""
+
 msgid "Part"
 msgstr "部品"
 
@@ -1275,6 +1395,11 @@ msgstr "偏りの割合"
 msgid "Regression model"
 msgstr "回帰モデル"
 
+msgid ""
+"The regression coefficients (intercept and slope), with their t-statistics, "
+"standard errors, and p-values."
+msgstr ""
+
 msgid "Predictor"
 msgstr "予測変数"
 
@@ -1290,6 +1415,12 @@ msgstr "回帰式"
 msgid "Gauge linearity"
 msgstr "測定器の直線性"
 
+msgid ""
+"The regression sigma (S), the absolute coefficient values multiplied by the "
+"process variation (linearity), R-squared, and the linearity as a percentage "
+"of the process variation."
+msgstr ""
+
 msgid "R%1$s"
 msgstr "R%1$s"
 
@@ -1302,8 +1433,17 @@ msgstr "%% 直線性"
 msgid "Bias and linearity"
 msgstr "偏りと直線性"
 
+msgid ""
+"The linear relationship between the bias and the reference values, the "
+"reference values' means (red dots), and the values (black axes) given the "
+"linear equation."
+msgstr ""
+
 msgid "Percentage process variation graph"
 msgstr "工程変動に対する割合のグラフ"
+
+msgid "The percentage of linearity and bias relative to the process variation."
+msgstr ""
 
 msgid ""
 "t-test requires more than 1 measurement. %1$i valid measurement(s) detected "
@@ -1425,6 +1565,11 @@ msgstr "一元配置分散分析表"
 msgid "Two-way Analysis of Variance table with interaction"
 msgstr "交互作用ありの二元配置分散分析表"
 
+msgid ""
+"The analysis of variance table for the input variables, repeatability, "
+"reproducibility, and total Gauge r&R."
+msgstr ""
+
 msgid "Mean squares"
 msgstr "平均平方"
 
@@ -1434,6 +1579,11 @@ msgstr "F"
 msgid "Variance components"
 msgstr "分散成分"
 
+msgid ""
+"The variance and percentage contribution of the input variables, "
+"repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+
 msgid "Variance"
 msgstr "分散"
 
@@ -1442,6 +1592,12 @@ msgstr "%% 寄与率"
 
 msgid "Gauge evaluation"
 msgstr "測定器の評価"
+
+msgid ""
+"The standard deviations, study variations, and percentage of study variation "
+"and tolerance for the input variables, repeatability, reproducibility, and "
+"total Gauge r&R."
+msgstr ""
 
 msgid "Std. dev."
 msgstr "標準偏差"
@@ -1496,6 +1652,11 @@ msgstr "%% 工程変動の値は %% 調査変動の値と同じであるため�
 
 msgid "Two-way Analysis of Variance table without interaction"
 msgstr "交互作用なしの二元配置分散分析表"
+
+msgid ""
+"The analysis of variance table, without the interaction, for the input "
+"variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
 
 msgid "Study variation is calculated as std. dev. <span>&#215;</span> %i"
 msgstr "調査変動は 標準偏差 <span>&#215;</span> %i として計算されます"
@@ -1583,6 +1744,11 @@ msgstr "ゲージR&R調査 - 入れ子型の分散分析"
 msgid "Gauge r&R (nested)"
 msgstr "ゲージR&R(入れ子型)"
 
+msgid ""
+"The nested analysis of variance table for the input variables, "
+"repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+
 msgid "p"
 msgstr "p"
 
@@ -1636,6 +1802,9 @@ msgstr "範囲法による範囲管理図"
 msgid "Range chart by part"
 msgstr "部品別の範囲管理図"
 
+msgid "A range chart for the measurements, using the parts as subgroups."
+msgstr ""
+
 msgid ""
 "Enter a process std. dev. or a tolerance greater than zero to draw the "
 "traffic light chart."
@@ -1643,11 +1812,30 @@ msgstr ""
 "信号灯チャートを描くには、工程の標準偏差または公差に0より大きい値を入力してく"
 "ださい。"
 
+msgid ""
+"GRR as a percentage of each selected reference: one panel for the process "
+"standard deviation and one for the tolerance, for each that is greater than "
+"zero."
+msgstr ""
+
 msgid "Run chart of parts"
 msgstr "部品の推移図"
 
+#, fuzzy
+msgid "All measurement values per part."
+msgstr "部品別の測定値"
+
 msgid "Short gauge study"
 msgstr "簡易ゲージ調査"
+
+msgid ""
+"The sample size, R-bar, historical standard deviation, tolerance, GRR, and "
+"GRR as a percentage of the standard deviation and of the tolerance. Each "
+"selected reference must be greater than zero to calculate its percentage; "
+"enter a positive value and refresh if a saved study contains a missing or "
+"zero reference. The table still reports the gauge estimate and any "
+"percentage with a valid reference."
+msgstr ""
 
 msgid "Sample size (n)"
 msgstr "サンプルサイズ (n)"
@@ -1684,6 +1872,10 @@ msgstr "割合を計算するには、公差に0より大きい値を入力し�
 msgid "Scatterplot of 1st measurement vs 2nd measurement"
 msgstr "1回目と2回目の測定値の散布図"
 
+#, fuzzy
+msgid "A scatter plot of the first versus the second measurement."
+msgstr "1回目と2回目の測定値の散布図"
+
 msgid "Run chart"
 msgstr "推移図"
 
@@ -1701,6 +1893,12 @@ msgstr "偏りと測定器能力の表"
 
 msgid "Basic statistics"
 msgstr "基本統計量"
+
+msgid ""
+"The reference value, mean, bias, standard deviation, study variation "
+"(measurement standard deviation times the study variance multiplier), "
+"tolerance, and the bias as a percentage of the tolerance."
+msgstr ""
 
 msgid "Mean"
 msgstr "平均値"
@@ -1726,6 +1924,11 @@ msgstr "測定器の変動は %i * <i>s</i>として計算されます。"
 msgid "Capability"
 msgstr "能力"
 
+msgid ""
+"Cg, CgK, and the percentage of variation due to repeatability and due to "
+"repeatability plus bias."
+msgstr ""
+
 msgid "Cg"
 msgstr "Cg"
 
@@ -1741,6 +1944,11 @@ msgstr "%% Var(繰り返し性と偏り)"
 msgid "t-test of observed bias against 0"
 msgstr "観測された偏りが 0 と異なるかのt検定"
 
+msgid ""
+"The degrees of freedom, bias, confidence interval limits, t-statistic, and p-"
+"value for the test of the observed bias against zero."
+msgstr ""
+
 msgid "%s CI for bias"
 msgstr "偏りの %s 信頼区間"
 
@@ -1749,6 +1957,9 @@ msgstr "<i>t</i>"
 
 msgid "Bias histogram"
 msgstr "偏りのヒストグラム"
+
+msgid "A histogram of the measurements."
+msgstr ""
 
 msgid ""
 "Histogram requires more than 1 measurement. %1$i valid measurement(s) "
@@ -1774,6 +1985,9 @@ msgstr "参照 + %.2f × 公差"
 
 msgid "Run chart of %s"
 msgstr "%s の推移図"
+
+msgid "Plots the measurement values across the observations."
+msgstr ""
 
 msgid "No valid measurements in %s."
 msgstr "%s に有効な測定値がありません。"
@@ -2044,6 +2258,20 @@ msgid "X-bar & %s control chart"
 msgstr "X-bar & %s 管理図"
 
 msgid ""
+"Charts the process average (X-bar) and process range (R = maximum - minimum) "
+"over time."
+msgstr ""
+
+msgid ""
+"Charts the process average (X-bar) and standard deviation (s) over time."
+msgstr ""
+
+msgid ""
+"Charts the process average (X-bar) and the moving range (mR) of two "
+"consecutive subgroup means over time."
+msgstr ""
+
+msgid ""
 "Subgroup size is >50, R chart calculation is not possible. Use S-chart "
 "instead."
 msgstr ""
@@ -2059,6 +2287,14 @@ msgstr ""
 
 msgid "X-mR control chart"
 msgstr "X-mR 管理図"
+
+msgid ""
+"Charts the individual measurement and the moving range (mR) of consecutive "
+"measurements over time. Moving range length sets the number of measurements "
+"per moving range (2 by default); the limits of both charts use the standard "
+"deviation estimated from these moving ranges. Display specification limits "
+"adds the specification limits to the individuals chart."
+msgstr ""
 
 msgid "Stage %1$s: %2$s"
 msgstr "ステージ %1$s: %2$s"
@@ -2119,9 +2355,6 @@ msgstr "LB"
 msgid "LSL"
 msgstr "LSL"
 
-msgid "Target"
-msgstr "ターゲット"
-
 msgid "UB"
 msgstr "UB"
 
@@ -2158,6 +2391,17 @@ msgstr "群内標準偏差は過去の値にもとづいています。"
 
 msgid "The mean is based on a historical value."
 msgstr "平均は過去の値にもとづいています。"
+
+msgid ""
+"Plots the frequency distribution with the fitted distribution based on the "
+"overall (total) process variation and the inherent (within) process "
+"variation. It compares the process spread to the customer requirements (the "
+"upper and lower specification limits displayed as red vertical lines). The "
+"two curved lines indicate how well the selected distribution fits the data. "
+"The two distributions are based on the within (red curve) and overall (blue "
+"curve) process variation. With the Yeo-Johnson (auto) or Johnson "
+"transformation only the overall (blue) curve is shown."
+msgstr ""
 
 msgid "No valid measurements detected."
 msgstr "有効な測定値が検出されませんでした。"
@@ -2379,6 +2623,12 @@ msgstr ""
 msgid "Summary of test against the %1$s distribution"
 msgstr "%1$s 分布に対する検定の要約"
 
+msgid ""
+"The number of observations, the process's mean, the process's standard "
+"deviation, the Anderson-Darling statistic, and the p-value associated with "
+"the former."
+msgstr ""
+
 msgid "N"
 msgstr "N"
 
@@ -2404,6 +2654,11 @@ msgstr "下の確率プロットの赤い点線は 95%% 信頼区間を表しま
 
 msgid "Probability plot against %1$s distribution"
 msgstr "%1$s 分布に対する確率プロット"
+
+msgid ""
+"Plots the data against a theoretical distribution in such a way that the "
+"plotted points should form approximately a straight line."
+msgstr ""
 
 msgid ""
 "Could not compute variance-covariance matrix: parameter vector has "
@@ -2436,6 +2691,14 @@ msgstr ""
 
 msgid "Histogram"
 msgstr "ヒストグラム"
+
+msgid ""
+"Plots the frequency of the values in classes. A histogram is a graphical "
+"representation of data points organized into user-specified ranges. Similar "
+"in appearance to a bar graph, the histogram condenses a data series into an "
+"easily interpreted visual by taking many data points and grouping them into "
+"logical classes or bins."
+msgstr ""
 
 msgid ""
 "Dataset contains negative numbers. Could not overlay the selected "
@@ -2496,6 +2759,170 @@ msgstr "データから推定"
 msgid "All values estimated from data"
 msgstr "すべての値をデータから推定"
 
+msgid ""
+"Only displayed if one or both specification limits are filled in. Produces a "
+"table of statistics consisting of the lower specification limit, target, "
+"upper specification limit, sample size, overall average, overall (total) "
+"standard deviation, and the within (subgroup) standard deviation. The within "
+"standard deviation is estimated according to the selected method (R-bar, S-"
+"bar, or Pooled). The pooled standard deviation is a common default for "
+"capability analysis and is the most efficient estimate of the within-"
+"subgroup variation, especially for larger or unequal subgroups."
+msgstr ""
+
+msgid ""
+"The Cp and its confidence interval, CpL, CpU, and Cpk and its confidence "
+"interval."
+msgstr ""
+
+msgid ""
+"Process capability is determined by the variation that comes from common "
+"causes. It generally represents the best (potential) performance of the "
+"process. This is demonstrated when the process is being operated in a state "
+"of statistical control regardless of the specifications [1]."
+msgstr ""
+
+msgid ""
+"The capability index Cp compares the process capability to the maximum "
+"allowable variation as indicated by the tolerance. Cp is not impacted by the "
+"process location. This index can be calculated only for bilateral (two-"
+"sided) tolerances; it has no meaning for the one-sided situation (unilateral "
+"tolerance, with only one specification limit)."
+msgstr ""
+
+msgid ""
+"The capability index Cpk takes the process location as well as the "
+"capability into account. Cpk will always be less than or equal to Cp. Z (ST) "
+"is equal to 3 * Cpk and corresponds to the distance of the process mean to "
+"the nearest bound in standard deviation units. Z.bench (ST) is the short-"
+"term sigma level computed from the total expected defect probability across "
+"both specification limits (based on the within standard deviation), i.e., "
+"the standard normal quantile of one minus that probability. It equals Z (ST) "
+"only for one-sided tolerances; for two-sided tolerances it is smaller "
+"because both tails contribute."
+msgstr ""
+
+msgid ""
+"Note: capability study reports contain meaningless numbers if processes are "
+"not in a state of statistical control."
+msgstr ""
+
+msgid ""
+"The Pp and its confidence interval, PpL, PpU, Ppk and its confidence "
+"interval, and Cpm and its confidence interval."
+msgstr ""
+
+msgid ""
+"Process performance is the overall output of the process and how it relates "
+"to the requirements (defined by specifications)."
+msgstr ""
+
+msgid ""
+"The performance index Pp compares the process performance to the maximum "
+"allowable variation as indicated by the tolerance [1]. Pp is not impacted by "
+"the process location. This index can be calculated only for bilateral (two-"
+"sided) tolerances; it has no meaning for the one-sided situation (unilateral "
+"tolerance, with only one specification limit)."
+msgstr ""
+
+msgid ""
+"The performance index Ppk takes the process location as well as the "
+"performance into account. Ppk will always be less than or equal to Pp. Z "
+"(LT) is equal to 3 * Ppk and corresponds to the distance of the process mean "
+"to the nearest bound in standard deviation units. Z.bench (LT) is the long-"
+"term sigma level computed from the total expected defect probability across "
+"both specification limits (based on the overall standard deviation), i.e., "
+"the standard normal quantile of one minus that probability. It equals Z (LT) "
+"only for one-sided tolerances; for two-sided tolerances it is smaller "
+"because both tails contribute."
+msgstr ""
+
+msgid ""
+"The Cpm index indicates how well the process can produce within "
+"specifications. Its calculation is similar to Cp, except that the standard "
+"deviation is calculated using the target value instead of the mean. The "
+"larger the Cpm, the more likely the process will produce output that meets "
+"specifications and is close to the target value."
+msgstr ""
+
+msgid ""
+"The observed ppm outside the specification limits, and the expected ppm "
+"outside the specification limits based on the overall standard deviation and "
+"on the within standard deviation."
+msgstr ""
+
+msgid ""
+"ppm < LSL for observed performance is the actual number of parts per million "
+"(ppm) that have measurements that are less than the lower specification "
+"limit (LSL)."
+msgstr ""
+
+msgid ""
+"ppm > USL for observed performance is the actual number of parts per million "
+"(ppm) that have measurements that are greater than the upper specification "
+"limit (USL)."
+msgstr ""
+
+msgid ""
+"ppm total for observed performance is the actual number of parts per million "
+"(ppm) that have measurements that are outside the specification limits. ppm "
+"total equals the sum of ppm < LSL and ppm > USL."
+msgstr ""
+
+msgid ""
+"ppm < LSL for expected overall performance is the expected number of parts "
+"per million (ppm) that have measurements that are less than the lower "
+"specification limit (LSL). Expected overall performance values are "
+"calculated using the overall standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the "
+"overall process distribution is less than LSL."
+msgstr ""
+
+msgid ""
+"ppm > USL for expected overall performance is the expected number of parts "
+"per million (ppm) that have measurements that are greater than the upper "
+"specification limit (USL). Expected overall performance values are "
+"calculated using the overall standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the "
+"overall process distribution is greater than USL."
+msgstr ""
+
+msgid ""
+"ppm total for expected overall performance is the expected number of parts "
+"per million (ppm) that are outside the specification limits. Expected "
+"overall performance values are calculated using the overall standard "
+"deviation. It is 1,000,000 times the probability that the measurement of a "
+"randomly selected part from the overall process distribution is outside the "
+"specification limits."
+msgstr ""
+
+msgid ""
+"ppm < LSL for expected within performance is the expected number of parts "
+"per million (ppm) that have measurements that are less than the lower "
+"specification limit (LSL). Expected within performance values are calculated "
+"using the within-subgroup standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the within-"
+"subgroup process distribution is less than LSL."
+msgstr ""
+
+msgid ""
+"ppm > USL for expected within performance is the expected number of parts "
+"per million (ppm) that have measurements that are greater than the upper "
+"specification limit (USL). Expected within performance values are calculated "
+"using the within-subgroup standard deviation. It is 1,000,000 times the "
+"probability that the measurement of a randomly selected part from the within-"
+"subgroup process distribution is greater than USL."
+msgstr ""
+
+msgid ""
+"ppm total for expected within performance is the expected number of parts "
+"per million (ppm) that are outside the specification limits. Expected within "
+"performance values are calculated using the within-subgroup standard "
+"deviation. It is 1,000,000 times the probability that the measurement of a "
+"randomly selected part from the within-subgroup process distribution is "
+"outside the specification limits."
+msgstr ""
+
 msgid "Rare event charts"
 msgstr "まれな事象の管理図"
 
@@ -2516,8 +2943,20 @@ msgstr "まれな事象の管理図のレポート"
 msgid "G chart"
 msgstr "G管理図"
 
+msgid ""
+"A graphical representation showing the number of time units or opportunities "
+"between rare events, highlighting any deviations from expected intervals "
+"that might indicate a process shift."
+msgstr ""
+
 msgid "T chart"
 msgstr "T管理図"
+
+msgid ""
+"A graphical representation showing the time intervals between rare events, "
+"allowing for easy identification of shifts in the process that could signify "
+"increased risk or process degradation."
+msgstr ""
 
 msgid ""
 "<i>Note.</i> Removed %i observation(s) that were not assigned to any Stage."
@@ -2526,6 +2965,9 @@ msgstr ""
 
 msgid "Variables Charts for Individuals"
 msgstr "個々の値の計量値管理図"
+
+msgid "Plots the process value and the moving range (MR) over time."
+msgstr ""
 
 msgid "Variables Chart for Individuals Report"
 msgstr "個々の値の計量値管理図レポート"
@@ -2538,6 +2980,9 @@ msgstr ""
 
 msgid "Autocorrelation plot"
 msgstr "自己相関プロット"
+
+msgid "Plots the autocorrelation of the measurements across the lags."
+msgstr ""
 
 msgid "Autocorrelation"
 msgstr "自己相関"
@@ -2557,6 +3002,13 @@ msgstr ""
 
 msgid "X-bar & %1$s control chart"
 msgstr "X-bar & %1$s 管理図"
+
+msgid "Plots the process mean (X-bar) and process range (R) over time."
+msgstr ""
+
+msgid ""
+"Plots the process mean (X-bar) and process standard deviation (s) over time."
+msgstr ""
 
 msgid "Variables Chart for Subgroups Report"
 msgstr "群の計量値管理図レポート"
