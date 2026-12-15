@@ -1,0 +1,88 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Df": 9,
+      "F value": 622.7897838899792,
+      "Mean Sq": 97.8395061728395,
+      "Pr(>F)": 1.4158128073746395e-20,
+      "Sum Sq": 880.5555555555555,
+      "source": "Parts"
+    },
+    {
+      "Df": 2,
+      "F value": 5.322200392927314,
+      "Mean Sq": 0.8361111111111136,
+      "Pr(>F)": 0.015278997897119333,
+      "Sum Sq": 1.6722222222222272,
+      "source": "Operators"
+    },
+    {
+      "Df": 18,
+      "F value": 1.2294685990338186,
+      "Mean Sq": 0.15709876543209905,
+      "Pr(>F)": 0.2683554632325989,
+      "Sum Sq": 2.827777777777783,
+      "source": "Parts  *  Operators"
+    },
+    {
+      "Df": 60,
+      "F value": null,
+      "Mean Sq": 0.1277777777777778,
+      "Pr(>F)": null,
+      "Sum Sq": 7.666666666666668,
+      "source": "Repeatability"
+    },
+    {
+      "Df": 89,
+      "F value": null,
+      "Mean Sq": null,
+      "Pr(>F)": null,
+      "Sum Sq": 892.7222222222222,
+      "source": "Total"
+    }
+  ],
+  "footnotes": [],
+  "name": "gaugeANOVA_anovaTable1",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "source",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "name": "Df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Sum Sq",
+        "title": "Sum of squares",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Mean Sq",
+        "title": "Mean squares",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "F value",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "Pr(>F)",
+        "title": "<i>p<\/i>-value",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Two-way Analysis of Variance table with interaction"
+}

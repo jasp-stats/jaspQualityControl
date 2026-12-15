@@ -1,0 +1,22 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "formula": "Density = 1.235 + 0.818 Material1 – 0.0101 InjTemp + 0.00224 InjPress – 0.00698 Material1✻InjTemp + 0.000284 Material1✻InjPress + 4.62e-05 InjTemp✻InjPress"
+    }
+  ],
+  "footnotes": [],
+  "name": "Density_tableEquation",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "formula",
+        "title": "",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression equation in Uncoded Units"
+}

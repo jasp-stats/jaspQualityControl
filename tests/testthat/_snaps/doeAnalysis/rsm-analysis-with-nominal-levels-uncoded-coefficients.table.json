@@ -1,0 +1,198 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "",
+      "coef": 102.92426134545234,
+      "effects": "",
+      "pval": 2.8311272686375113e-42,
+      "se": 1.7932321634103334,
+      "terms": "(Intercept)",
+      "tval": 57.39594874860655,
+      "vif": ""
+    },
+    {
+      "alias": "A",
+      "coef": 0.2699500441764392,
+      "effects": 0.5399000883528784,
+      "pval": 0.8628175033074504,
+      "se": 1.5529846086015289,
+      "terms": "A",
+      "tval": 0.17382660631745134,
+      "vif": 1
+    },
+    {
+      "alias": "B",
+      "coef": 0.7222842780014491,
+      "effects": 1.4445685560028982,
+      "pval": 0.644210743273365,
+      "se": 1.5529846086015289,
+      "terms": "B",
+      "tval": 0.4650942926291266,
+      "vif": 1
+    },
+    {
+      "alias": "C1",
+      "coef": 0.9603112157142921,
+      "effects": 1.9206224314285842,
+      "pval": 0.41785585820655036,
+      "se": 1.1739460182081818,
+      "terms": "C1",
+      "tval": 0.8180199096207466,
+      "vif": 1
+    },
+    {
+      "alias": "D1",
+      "coef": -0.4240087564285651,
+      "effects": -0.8480175128571302,
+      "pval": 0.7197316120870391,
+      "se": 1.1739460182081818,
+      "terms": "D1",
+      "tval": -0.3611824988986619,
+      "vif": 1
+    },
+    {
+      "alias": "A^2",
+      "coef": 0.2996405165750097,
+      "effects": "",
+      "pval": 0.8538061784239954,
+      "se": 1.6163976291200448,
+      "terms": "A^2",
+      "tval": 0.18537549868724554,
+      "vif": 1.005952380911552
+    },
+    {
+      "alias": "B^2",
+      "coef": -2.196157956616864,
+      "effects": "",
+      "pval": 0.18133481959472186,
+      "se": 1.6163976291200448,
+      "terms": "B^2",
+      "tval": -1.3586743243445838,
+      "vif": 1.005952380911552
+    },
+    {
+      "alias": "AB",
+      "coef": -2.0304233393750017,
+      "effects": -4.0608466787500035,
+      "pval": 0.3603880606631419,
+      "se": 2.1962518953512493,
+      "terms": "A✻B",
+      "tval": -0.9244947465601497,
+      "vif": 1
+    },
+    {
+      "alias": "AC1",
+      "coef": 2.4153156172022547,
+      "effects": 4.8306312344045095,
+      "pval": 0.1272111749490516,
+      "se": 1.5529846086015289,
+      "terms": "A✻C1",
+      "tval": 1.555273377356431,
+      "vif": 1
+    },
+    {
+      "alias": "AD1",
+      "coef": -1.041824792410945,
+      "effects": -2.08364958482189,
+      "pval": 0.505901667886649,
+      "se": 1.552984608601529,
+      "terms": "A✻D1",
+      "tval": -0.6708532632201125,
+      "vif": 1
+    },
+    {
+      "alias": "BC1",
+      "coef": -1.8768756832682663,
+      "effects": -3.7537513665365325,
+      "pval": 0.2334360209165541,
+      "se": 1.5529846086015289,
+      "terms": "B✻C1",
+      "tval": -1.2085603893772026,
+      "vif": 1
+    },
+    {
+      "alias": "BD1",
+      "coef": 3.0585277303302694,
+      "effects": 6.117055460660539,
+      "pval": 0.0553656265712982,
+      "se": 1.5529846086015289,
+      "terms": "B✻D1",
+      "tval": 1.969451412068076,
+      "vif": 1
+    },
+    {
+      "alias": "C1D1",
+      "coef": 0.6047992450000051,
+      "effects": 1.2095984900000103,
+      "pval": 0.6090623303725567,
+      "se": 1.1739460182081818,
+      "terms": "C1✻D1",
+      "tval": 0.5151848855223538,
+      "vif": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient with continuous predictors in coded (−1/+1) units. For discrete predictors the sign follows the level shown in the Discrete Predictor Levels table, which has contrast +1; the other level has contrast −1. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. SE, t and p refer to the uncoded coefficients."
+    }
+  ],
+  "name": "Result_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Uncoded Coefficients"
+}

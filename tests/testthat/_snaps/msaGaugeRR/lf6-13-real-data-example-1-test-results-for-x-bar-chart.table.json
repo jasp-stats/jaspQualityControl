@@ -1,0 +1,72 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "stage": "Carolyn",
+      "test1": "Point 1"
+    },
+    {
+      "stage": "",
+      "test1": "Point 2"
+    },
+    {
+      "stage": "",
+      "test1": "Point 3"
+    },
+    {
+      "stage": "Ernie",
+      "test1": "Point 5"
+    },
+    {
+      "stage": "",
+      "test1": "Point 6"
+    },
+    {
+      "stage": "",
+      "test1": "Point 7"
+    },
+    {
+      "stage": "",
+      "test1": "Point 8"
+    },
+    {
+      "stage": "Yves",
+      "test1": "Point 9"
+    },
+    {
+      "stage": "",
+      "test1": "Point 10"
+    },
+    {
+      "stage": "",
+      "test1": "Point 11"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "xBarChart_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Appraiser",
+        "type": "string"
+      },
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for x-bar chart"
+}

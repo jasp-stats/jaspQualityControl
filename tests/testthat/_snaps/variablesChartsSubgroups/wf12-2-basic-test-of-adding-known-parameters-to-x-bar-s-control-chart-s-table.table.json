@@ -1,0 +1,69 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "test2": "Point 7"
+    },
+    {
+      "test2": "Point 8"
+    },
+    {
+      "test2": "Point 9"
+    },
+    {
+      "test2": "Point 10"
+    },
+    {
+      "test2": "Point 11"
+    },
+    {
+      "test2": "Point 12"
+    },
+    {
+      "test2": "Point 13"
+    },
+    {
+      "test2": "Point 14"
+    },
+    {
+      "test2": "Point 15"
+    },
+    {
+      "test2": "Point 16"
+    },
+    {
+      "test2": "Point 17"
+    },
+    {
+      "test2": "Point 18"
+    },
+    {
+      "test2": "Point 19"
+    },
+    {
+      "test2": "Point 20"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "controlCharts_secondTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test2",
+        "title": "Test 2: Shift",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for s chart"
+}

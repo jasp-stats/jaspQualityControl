@@ -1,0 +1,65 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Percent": 8.67,
+      "Source": "Total gauge r&amp;R",
+      "Variation": 0.026458333333333306
+    },
+    {
+      "Percent": 4.1,
+      "Source": "Repeatability",
+      "Variation": 0.012499999999999989
+    },
+    {
+      "Percent": 4.58,
+      "Source": "Reproducibility",
+      "Variation": 0.013958333333333316
+    },
+    {
+      "Percent": 0,
+      "Source": "Appraiser",
+      "Variation": 0
+    },
+    {
+      "Percent": 4.58,
+      "Source": "Part  *  Appraiser",
+      "Variation": 0.013958333333333316
+    },
+    {
+      "Percent": 91.33,
+      "Source": "Part-to-part",
+      "Variation": 0.27854166666666647
+    },
+    {
+      "Percent": 100,
+      "Source": "Total variation",
+      "Variation": 0.30499999999999977
+    }
+  ],
+  "footnotes": [],
+  "name": "gaugeANOVA_RRtable1",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Source",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Variation",
+        "title": "Variance",
+        "type": "number"
+      },
+      {
+        "name": "Percent",
+        "title": "% Contribution",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Variance components"
+}

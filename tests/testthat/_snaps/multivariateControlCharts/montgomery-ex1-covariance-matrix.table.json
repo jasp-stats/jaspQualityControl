@@ -1,0 +1,41 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Diameter": -0.0014684210526315564,
+      "Strength": 0.14718815789473627,
+      "variable": "Strength"
+    },
+    {
+      "Diameter": 0.0007115789473684225,
+      "Strength": -0.0014684210526315564,
+      "variable": "Diameter"
+    }
+  ],
+  "footnotes": [],
+  "name": "covarianceTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Strength",
+        "title": "Strength",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Diameter",
+        "title": "Diameter",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Covariance Matrix"
+}

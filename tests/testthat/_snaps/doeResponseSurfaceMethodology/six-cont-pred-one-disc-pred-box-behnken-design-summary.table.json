@@ -1,0 +1,70 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "baseBlocks": 1,
+      "baseRuns": 54,
+      "catFactors": 1,
+      "centerpoints": 6,
+      "contFactors": 6,
+      "replicates": 1,
+      "title": "Value",
+      "totalBlocks": 1,
+      "totalRuns": 108
+    }
+  ],
+  "footnotes": [],
+  "name": "doeRsmDesignSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "title",
+        "title": "Variable",
+        "type": "string"
+      },
+      {
+        "name": "contFactors",
+        "title": "Continuous factors",
+        "type": "integer"
+      },
+      {
+        "name": "catFactors",
+        "title": "Discrete factors",
+        "type": "integer"
+      },
+      {
+        "name": "baseRuns",
+        "title": "Base runs",
+        "type": "integer"
+      },
+      {
+        "name": "baseBlocks",
+        "title": "Base blocks",
+        "type": "integer"
+      },
+      {
+        "name": "replicates",
+        "title": "Replicates",
+        "type": "integer"
+      },
+      {
+        "name": "totalRuns",
+        "title": "Total runs",
+        "type": "integer"
+      },
+      {
+        "name": "totalBlocks",
+        "title": "Total blocks",
+        "type": "integer"
+      },
+      {
+        "name": "centerpoints",
+        "title": "Centre points",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Design Summary"
+}

@@ -22,19 +22,17 @@ test_that("msaType1Gauge results match", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-1_figure-2_run-chart-of-jaspcolumn1")
 
-  table <- results[["results"]][["biasTable"]][["collection"]][["biasTable_Basic"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(2.52008746203907, 0.0540000000000003, 0.360000000000002, -3.946,
-     -4, 0.420014577006512, 15, -5.5, -2.5))
+  snapshotTableNode <- results[["results"]][["biasTable"]][["collection"]][["biasTable_Basic"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "bias-table-basic")
 
-  table <- results[["results"]][["biasTable"]][["collection"]][["biasTable_Capability"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(1.19, 1.15, 16.8, 17.43))
+  snapshotTableNode <- results[["results"]][["biasTable"]][["collection"]][["biasTable_Capability"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "bias-table-capability")
 
-  table <- results[["results"]][["biasTtest"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.0540000000000001, 49, -0.0653668220476197, 0.367744349288335,
-     0.909105737620188, 0.17336682204762))
+  snapshotTableNode <- results[["results"]][["biasTtest"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "bias-t-test")
 
 })
 

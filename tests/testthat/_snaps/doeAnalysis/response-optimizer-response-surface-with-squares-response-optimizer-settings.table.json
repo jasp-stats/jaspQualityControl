@@ -1,0 +1,71 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "goal": "Minimize",
+      "importance": 1,
+      "lb": "",
+      "response": "Syruploss",
+      "target": -67,
+      "ub": 135,
+      "weight": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The lower and upper bounds, and the targets of the goals maximize and minimize, are estimated from data."
+    }
+  ],
+  "name": "tableRoSettings",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "response",
+        "title": "Response",
+        "type": "string"
+      },
+      {
+        "name": "goal",
+        "title": "Goal",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lb",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "target",
+        "title": "Target",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ub",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "weight",
+        "title": "Weight",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "importance",
+        "title": "Importance",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Response Optimizer Settings"
+}

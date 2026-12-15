@@ -1,0 +1,80 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "DF": 1,
+      "F.value": 43.64890282131677,
+      "MS": 11.603333333333303,
+      "SS": 11.603333333333303,
+      "p.value": 0.0027203341824209846,
+      "sources": "Operator"
+    },
+    {
+      "DF": 4,
+      "F.value": 11.392857142857197,
+      "MS": 0.2658333333333317,
+      "SS": 1.0633333333333268,
+      "p.value": 0.00574955819130926,
+      "sources": "Batch(Operator)"
+    },
+    {
+      "DF": 6,
+      "F.value": "",
+      "MS": 0.023333333333333078,
+      "SS": 0.13999999999999846,
+      "p.value": "",
+      "sources": "Repeatability"
+    },
+    {
+      "DF": 11,
+      "F.value": "",
+      "MS": "",
+      "SS": 12.80666666666663,
+      "p.value": "",
+      "sources": "Total"
+    }
+  ],
+  "footnotes": [],
+  "name": "gaugeRRNonRep_Table1",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "sources",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "name": "DF",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SS",
+        "title": "Sum of squares",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "MS",
+        "title": "Mean square",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "F.value",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p.value",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Gauge r&R (nested)"
+}

@@ -1,0 +1,82 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "SD": 0.35746017649212036,
+      "percentStudyVar": 10.782166979462545,
+      "source": "Total gauge r&amp;R",
+      "studyVar": 2.144761058952722
+    },
+    {
+      "SD": 0.35746017649212036,
+      "percentStudyVar": 10.782166979462545,
+      "source": "Repeatability",
+      "studyVar": 2.144761058952722
+    },
+    {
+      "SD": 0,
+      "percentStudyVar": 0,
+      "source": "Reproducibility",
+      "studyVar": 0
+    },
+    {
+      "SD": 3.295963362295871,
+      "percentStudyVar": 99.41702507733264,
+      "source": "Part-To-part",
+      "studyVar": 19.775780173775225
+    },
+    {
+      "SD": 3.315290675547844,
+      "percentStudyVar": 100,
+      "source": "Total variation",
+      "studyVar": 19.891744053287063
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Number of distinct categories = 13"
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Study variation is calculated as std. dev. * 6"
+    }
+  ],
+  "name": "gaugeRRNonRep_Table3",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "source",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SD",
+        "title": "Std. dev.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "studyVar",
+        "title": "Study variation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "percentStudyVar",
+        "title": "% Study variation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Gauge evaluation"
+}

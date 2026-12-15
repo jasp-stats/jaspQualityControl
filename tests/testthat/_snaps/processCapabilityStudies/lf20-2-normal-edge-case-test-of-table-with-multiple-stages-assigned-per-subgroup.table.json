@@ -1,0 +1,158 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "cpm": 0.731,
+      "cpmlci": "0.544",
+      "cpmuci": "0.91",
+      "pp": 0.825,
+      "ppk": 0.635,
+      "ppklci": "0.426",
+      "ppkuci": "0.844",
+      "ppl": 1.015,
+      "pplci": "0.602",
+      "ppu": 0.635,
+      "ppuci": "1.039",
+      "stage": "1 (BL)"
+    },
+    {
+      "cpm": 1.158,
+      "cpmlci": "0.934",
+      "cpmuci": "1.375",
+      "pp": 1.304,
+      "ppk": 1.122,
+      "ppklci": "0.88",
+      "ppkuci": "1.364",
+      "ppl": 1.486,
+      "pplci": "1.041",
+      "ppu": 1.122,
+      "ppuci": "1.559",
+      "stage": "2"
+    },
+    {
+      "cpm": 0.427,
+      "cpmlci": "-",
+      "cpmuci": "-",
+      "pp": 0.479,
+      "ppk": 0.487,
+      "ppklci": "-",
+      "ppkuci": "-",
+      "ppl": 0.472,
+      "pplci": "-",
+      "ppu": 0.487,
+      "ppuci": "-",
+      "stage": "Change (2 vs. BL)"
+    },
+    {
+      "cpm": 0.94,
+      "cpmlci": "0.782",
+      "cpmuci": "1.095",
+      "pp": 1.1,
+      "ppk": 0.892,
+      "ppklci": "0.715",
+      "ppkuci": "1.068",
+      "ppl": 1.308,
+      "pplci": "0.905",
+      "ppu": 0.892,
+      "ppuci": "1.29",
+      "stage": "3"
+    },
+    {
+      "cpm": 0.21,
+      "cpmlci": "-",
+      "cpmuci": "-",
+      "pp": 0.275,
+      "ppk": 0.257,
+      "ppklci": "-",
+      "ppkuci": "-",
+      "ppl": 0.294,
+      "pplci": "-",
+      "ppu": 0.257,
+      "ppuci": "-",
+      "stage": "Change (3 vs. BL)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+    }
+  ],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "pp",
+        "title": "Pp",
+        "type": "integer"
+      },
+      {
+        "name": "pplci",
+        "overTitle": "90 % CI for Pp",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "ppuci",
+        "overTitle": "90 % CI for Pp",
+        "title": "Upper",
+        "type": "integer"
+      },
+      {
+        "name": "ppl",
+        "title": "PpL",
+        "type": "integer"
+      },
+      {
+        "name": "ppu",
+        "title": "PpU",
+        "type": "integer"
+      },
+      {
+        "name": "ppk",
+        "title": "Ppk",
+        "type": "integer"
+      },
+      {
+        "name": "ppklci",
+        "overTitle": "90 % CI for Ppk",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "ppkuci",
+        "overTitle": "90 % CI for Ppk",
+        "title": "Upper",
+        "type": "integer"
+      },
+      {
+        "name": "cpm",
+        "title": "Cpm",
+        "type": "integer"
+      },
+      {
+        "name": "cpmlci",
+        "overTitle": "90 % CI for Cpm",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "cpmuci",
+        "overTitle": "90 % CI for Cpm",
+        "title": "Upper",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process performance (total)"
+}

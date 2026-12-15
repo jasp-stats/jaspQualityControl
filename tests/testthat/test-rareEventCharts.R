@@ -19,10 +19,9 @@ test_that("1.1 Test of G chart with MD date format", {
 })
 
 test_that("1.2 Test of G chart with MD date format table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
   # gaps of 0 are not below the LCL of 0
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-md-date-format-table")
 })
 
 
@@ -33,9 +32,8 @@ test_that("1.3 Test of T chart with MD date format", {
 })
 
 test_that("1.4 Test of T chart with MD date format table", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-md-date-format-table")
 })
 
 ## MDHM (t chart verified with Minitab, g chart not possible with this format in Minitab) ####
@@ -56,9 +54,8 @@ test_that("2.1 Test of G chart with MDHM date format", {
 })
 
 test_that("2.2 Test of G chart with MDHM date format table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-mdhm-date-format-table")
 })
 
 test_that("2.3 Test of T chart with MDHM date format", {
@@ -68,9 +65,8 @@ test_that("2.3 Test of T chart with MDHM date format", {
 })
 
 test_that("2.4 Test of T chart with MDHM date format table", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-mdhm-date-format-table")
 })
 
 
@@ -91,9 +87,8 @@ test_that("3.1 Test of G chart with DM date format", {
 })
 
 test_that("3.2 Test of G chart with DM date format table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-dm-date-format-table")
 })
 
 test_that("3.3 Test of T chart with DM date format", {
@@ -103,9 +98,8 @@ test_that("3.3 Test of T chart with DM date format", {
 })
 
 test_that("3.4 Test of T chart with DM date format table", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-dm-date-format-table")
 })
 
 ## DMY (verified with Minitab) ####
@@ -125,9 +119,8 @@ test_that("4.1 Test of G chart with DMY date format", {
 })
 
 test_that("4.2 Test of G chart with DMY date format table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-dmy-date-format-table")
 })
 
 test_that("4.3 Test of T chart with DMY date format", {
@@ -137,9 +130,8 @@ test_that("4.3 Test of T chart with DMY date format", {
 })
 
 test_that("4.4 Test of T chart with DMY date format table", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-dmy-date-format-table")
 })
 
 ## MDY (verified with Minitab) ####
@@ -159,9 +151,8 @@ test_that("5.1 Test of G chart with MDY date format", {
 })
 
 test_that("5.2 Test of G chart with MDY date format table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-mdy-date-format-table")
 })
 
 test_that("5.3 Test of T chart with MDY date format", {
@@ -171,9 +162,8 @@ test_that("5.3 Test of T chart with MDY date format", {
 })
 
 test_that("5.4 Test of T chart with MDY date format table", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-mdy-date-format-table")
 })
 
 ## YMD (verified with Minitab) ####
@@ -193,9 +183,8 @@ test_that("6.1 Test of G chart with YMD date format", {
 })
 
 test_that("6.2 Test of G chart with YMD date format table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-ymd-date-format-table")
 })
 
 test_that("6.3 Test of T chart with YMD date format", {
@@ -205,9 +194,8 @@ test_that("6.3 Test of T chart with YMD date format", {
 })
 
 test_that("6.4 Test of T chart with YMD date format table", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-ymd-date-format-table")
 })
 
 # Time input ####
@@ -228,9 +216,8 @@ test_that("7.1 Test of G chart with decimal hour format", {
 })
 
 test_that("7.2 Test of G chart with decimal hour format table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-decimal-hour-format-table")
 })
 
 test_that("7.3 Test of T chart with decimal hour format", {
@@ -240,9 +227,8 @@ test_that("7.3 Test of T chart with decimal hour format", {
 })
 
 test_that("7.4 Test of T chart with decimal hour format", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-decimal-hour-format")
 })
 
 ## Decimal Days (t chart verified with Minitab, g chart not possible with this format in Minitab) ####
@@ -261,9 +247,8 @@ test_that("8.1 Test of G chart with decimal day format", {
 })
 
 test_that("8.2 Test of G chart with decimal day format table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-decimal-day-format-table")
 })
 
 test_that("8.3 Test of T chart with decimal day format", {
@@ -273,9 +258,8 @@ test_that("8.3 Test of T chart with decimal day format", {
 })
 
 test_that("8.4 Test of T chart with decimal day format table", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-decimal-day-format-table")
 })
 
 # Opportunities input (verified with Minitab) ####
@@ -294,9 +278,8 @@ test_that("9.1 Test of G chart with opportunities format", {
 })
 
 test_that("9.2 Test of G chart with opportunities format table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-opportunities-format-table")
 })
 
 test_that("9.3 Test of T chart with opportunities format", {
@@ -306,9 +289,8 @@ test_that("9.3 Test of T chart with opportunities format", {
 })
 
 test_that("9.4 Test of T chart with opportunities format table", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-opportunities-format-table")
 })
 
 # Stages ####
@@ -331,9 +313,8 @@ test_that("10.1 Test of G chart with DM format and stages", {
 })
 
 test_that("10.2 Test of G chart with DM format and stages table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-dm-format-and-stages-table")
 })
 
 test_that("10.3 Test of T chart with DM format and stages", {
@@ -343,9 +324,8 @@ test_that("10.3 Test of T chart with DM format and stages", {
 })
 
 test_that("10.4 Test of T chart with DM format and stages table", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-dm-format-and-stages-table")
 })
 
 ## Interval format (verified with Minitab) ####
@@ -365,9 +345,8 @@ test_that("11.1 Test of G chart with interval format and stages", {
 })
 
 test_that("11.2 Test of G chart with interval format and stages", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-interval-format-and-stages")
 })
 
 test_that("11.3 Test of T chart with interval format and stages", {
@@ -407,12 +386,8 @@ test_that("12.1 Test of G chart with DM date format and historical parameters", 
 })
 
 test_that("12.2 Test of G chart with DM date format and historical parameters table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 3", "Point 6", "Point 7", "Point 9", "Point 11", "Point 12",
-                                      "Point 13", "Point 16", "Point 17", "Point 18", "Point 20",
-                                      "Point 21", "Point 23", "Point 24", "Point 27", "Point 30",
-                                      "Point 34", "Point 37"))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-g-chart-with-dm-date-format-and-historical-parameters-table")
 })
 
 test_that("12.3 Test of T chart with DM date format and historical parameters", {
@@ -422,13 +397,8 @@ test_that("12.3 Test of T chart with DM date format and historical parameters", 
 })
 
 test_that("12.4 Test of T chart with DM date format and historical parameters", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 2", "Point 3", "Point 5", "Point 6", "Point 7", "Point 9",
-                                      "Point 11", "Point 12", "Point 13", "Point 15", "Point 16",
-                                      "Point 17", "Point 18", "Point 20", "Point 21", "Point 23",
-                                      "Point 24", "Point 26", "Point 27", "Point 28", "Point 30",
-                                      "Point 34", "Point 37"))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-dm-date-format-and-historical-parameters")
 })
 
 # Distribution options (verified with Minitab) ####
@@ -449,9 +419,8 @@ test_that("13.1 Test of T chart with DM date format and exponential distribution
 })
 
 test_that("13.2 Test of T chart with DM date format and exponential distribution table", {
-  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+  table <- results[["results"]][["tChart"]][["collection"]][["tChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-t-chart-with-dm-date-format-and-exponential-distribution-table")
 })
 
 # Report (verified with Minitab) ####
@@ -495,17 +464,8 @@ test_that("15.1 Test of all rules for G chart", {
 })
 
 test_that("15.2 Test of all rules for G chart table", {
-  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Point 32", "Point 9", "Point 10", "Point 25", "Point 4", "",
-                                      "Point 18", "Point 11", "Point 26", "Point 5", "", "Point 19",
-                                      "Point 12", "Point 27", "", "", "Point 20", "Point 13", "Point 28",
-                                      "", "", "Point 21", "", "Point 29", "", "", "Point 22", "",
-                                      "Point 30", "", "", "Point 23", "", "Point 31", "", "", "Point 24",
-                                      "", "", "", "", "Point 25", "", "", "", "", "Point 26", "",
-                                      "", "", "", "Point 27", "", "", "", "", "Point 28", "", "",
-                                      "", "", "Point 29", "", "", "", "", "Point 30", "", "", "",
-                                      "", "Point 31", "", "", "", "", "Point 32", "", "", ""))
+  table <- results[["results"]][["gChart"]][["collection"]][["gChart_table"]]
+  jaspTools::expect_snapshot_table(table, "test-of-all-rules-for-g-chart-table")
 })
 
 # Time input in H:MM format (equals the same intervals in decimal hours) ####

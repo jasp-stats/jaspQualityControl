@@ -1,0 +1,44 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjrsq": 0.9657933507411829,
+      "predrsq": 0.9379246762286484,
+      "rsq": 0.9811863429076506,
+      "s": 0.7093147692287746
+    }
+  ],
+  "footnotes": [],
+  "name": "Vdk_tableSummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "s",
+        "title": "S",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rsq",
+        "title": "R²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjrsq",
+        "title": "Adjusted R²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "predrsq",
+        "title": "Predictive R²",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Model Summary"
+}

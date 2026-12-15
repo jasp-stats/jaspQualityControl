@@ -1,0 +1,79 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "beta": 1.3701913876401806,
+      "lsl": 0,
+      "mean": 2.0552941176470587,
+      "n": 170,
+      "sd": 0.7892031607636122,
+      "theta": 1.1616392911670843,
+      "threshold": 0.9942238215269513,
+      "usl": 4
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Calculations based on 3-parameter-Weibull distribution. "
+    }
+  ],
+  "name": "capabilityAnalysis_nonNormalCapabilityAnalysis_summaryTableNonNormal",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "lsl",
+        "title": "LSL",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "usl",
+        "title": "USL",
+        "type": "number"
+      },
+      {
+        "name": "n",
+        "title": "Sample size",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. dev.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "beta",
+        "title": "Shape (β)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "theta",
+        "title": "Scale (θ)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "threshold",
+        "title": "Threshold",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process summary"
+}

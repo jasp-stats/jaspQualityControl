@@ -1,0 +1,81 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "A": 1,
+      "Agreed": 0.7908975394500366,
+      "B": 0.5440772767652831,
+      "C": 0.603570260407359,
+      "D": 0.7845793198879817,
+      "Operator": "A"
+    },
+    {
+      "A": 0.5440772767652831,
+      "Agreed": 0.8183291739121561,
+      "B": 1,
+      "C": 0.4858714459817835,
+      "D": 0.6045876615729439,
+      "Operator": "B"
+    },
+    {
+      "A": 0.603570260407359,
+      "Agreed": 0.5733588776439656,
+      "B": 0.4858714459817835,
+      "C": 1,
+      "D": 0.47462571924711283,
+      "Operator": "C"
+    },
+    {
+      "A": 0.7845793198879817,
+      "Agreed": 0.7636234842799012,
+      "B": 0.6045876615729439,
+      "C": 0.47462571924711283,
+      "D": 1,
+      "Operator": "D"
+    }
+  ],
+  "footnotes": [],
+  "name": "KendallTau",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Operator",
+        "title": "Operator",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "A",
+        "title": "A",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "B",
+        "title": "B",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "C",
+        "title": "C",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "D",
+        "title": "D",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Agreed",
+        "title": "Agreed",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Kendall's tau"
+}

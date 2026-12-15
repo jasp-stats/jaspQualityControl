@@ -1,0 +1,46 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "label": "Asymptote 1",
+      "x": 0.1,
+      "y": 0.6634663583816877
+    },
+    {
+      "label": "Asymptote 2",
+      "x": 0.2,
+      "y": 0.9086212153375889
+    },
+    {
+      "label": "Asymptote 3",
+      "x": 0.3,
+      "y": 0.9804502595122572
+    }
+  ],
+  "footnotes": [],
+  "name": "mainContainer_asymptoteContainer_xAsymptotesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "label",
+        "title": "Label",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "x",
+        "title": "target.size",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "y",
+        "title": "Probability of detecting 1",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Vertical asymptotes"
+}

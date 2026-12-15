@@ -1,0 +1,46 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "expOverall1": "0",
+      "observed1": "0",
+      "rowNames": "ppm &lt; LSL"
+    },
+    {
+      "expOverall1": "8929.309",
+      "observed1": "10000",
+      "rowNames": "ppm &gt; USL"
+    },
+    {
+      "expOverall1": "8929.309",
+      "observed1": "10000",
+      "rowNames": "Total ppm"
+    }
+  ],
+  "footnotes": [],
+  "name": "capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "rowNames",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "observed1",
+        "overTitle": "",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverall1",
+        "overTitle": "",
+        "title": "Expected total",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Non-conformance statistics"
+}

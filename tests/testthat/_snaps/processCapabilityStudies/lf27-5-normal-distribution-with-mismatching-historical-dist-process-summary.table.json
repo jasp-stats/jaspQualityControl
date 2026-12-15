@@ -1,0 +1,72 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lsl": 0,
+      "mean": 40,
+      "n": 100,
+      "sd": 1.8563568100073342,
+      "sdw": 15,
+      "target": 6,
+      "usl": 12
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The within std. dev. is based on a historical value. The mean is based on a historical value. "
+    }
+  ],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_processSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "lsl",
+        "title": "LSL",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "target",
+        "title": "Target",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "usl",
+        "title": "USL",
+        "type": "number"
+      },
+      {
+        "name": "n",
+        "title": "Sample size",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. dev. (total)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sdw",
+        "title": "Std. dev. (within)",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process summary"
+}

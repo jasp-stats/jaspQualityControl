@@ -1,0 +1,118 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "lsl": "0",
+      "mean": 7.648,
+      "n": 25,
+      "sd": 2.0404492969278443,
+      "sdw": 1.9776440240756668,
+      "stage": "1 (BL)",
+      "target": "6",
+      "usl": "12"
+    },
+    {
+      "lsl": "0",
+      "mean": 7.16,
+      "n": 20,
+      "sd": 2.0515462717821302,
+      "sdw": 1.999140154772141,
+      "stage": "2",
+      "target": "6",
+      "usl": "12"
+    },
+    {
+      "lsl": "-",
+      "mean": -0.48799999999999955,
+      "n": -5,
+      "sd": 0.011096974854285957,
+      "sdw": 0.02149613069647427,
+      "stage": "Change (2 vs. BL)",
+      "target": "-",
+      "usl": "-"
+    },
+    {
+      "lsl": "0",
+      "mean": 6.77,
+      "n": 20,
+      "sd": 1.5413937643710982,
+      "sdw": 1.3435081685296648,
+      "stage": "3",
+      "target": "6",
+      "usl": "12"
+    },
+    {
+      "lsl": "-",
+      "mean": -0.8780000000000001,
+      "n": -5,
+      "sd": -0.49905553255674606,
+      "sdw": -0.6341358555460019,
+      "stage": "Change (3 vs. BL)",
+      "target": "-",
+      "usl": "-"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL). "
+    }
+  ],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_processSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lsl",
+        "title": "LSL",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "target",
+        "title": "Target",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "usl",
+        "title": "USL",
+        "type": "number"
+      },
+      {
+        "name": "n",
+        "title": "Sample size",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. dev. (total)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sdw",
+        "title": "Std. dev. (within)",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process summary"
+}

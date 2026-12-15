@@ -1,0 +1,93 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "ad": "0.318",
+      "mean": 4.040497301440126,
+      "n": 40,
+      "p": "0.567",
+      "sd": 7.821523560336284,
+      "stage": "1 (BL)"
+    },
+    {
+      "ad": "0.792",
+      "mean": 4.18657793939529,
+      "n": 60,
+      "p": "0.04",
+      "sd": 7.763064957233315,
+      "stage": "2"
+    },
+    {
+      "ad": "-",
+      "mean": 0.1460806379551638,
+      "n": 20,
+      "p": "-",
+      "sd": -0.05845860310296924,
+      "stage": "Change (2 vs. BL)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Red dotted lines in the probability plot below represent a 95% confidence interval."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The Anderson-Darling statistic (AD) is calculated against the Weibull distribution."
+    }
+  ],
+  "name": "probabilityContainer_probabilityTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Shape (β)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Scale (θ)",
+        "type": "number"
+      },
+      {
+        "name": "ad",
+        "title": "AD",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "<i>p<\/i>-value",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Summary of test against the Weibull distribution"
+}

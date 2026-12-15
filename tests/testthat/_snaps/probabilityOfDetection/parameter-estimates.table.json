@@ -1,0 +1,33 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "estimates": -0.9393549062272143,
+      "parameters": "Intercept"
+    },
+    {
+      "estimates": 16.181349362668577,
+      "parameters": "target.size"
+    }
+  ],
+  "footnotes": [],
+  "name": "mainContainer_mainTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "parameters",
+        "title": "Parameter",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimates",
+        "title": "Estimate",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Parameter Estimates"
+}

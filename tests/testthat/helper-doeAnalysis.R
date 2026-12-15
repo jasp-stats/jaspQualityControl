@@ -56,3 +56,19 @@ doeGet <- function(options, name) {
 doeRun <- function(dataset, options, ...) {
   runAnalysis("doeAnalysis", dataset, options, ...)
 }
+
+expectOptimizerSolutionSnapshot <- function(results, name) {
+  table <- results[["results"]][["tableRoSolution"]]
+  outcome <- Filter(function(state) is.list(state) && "searchFailed" %in% names(state),
+                    results[["state"]][["other"]])
+  expect_length(outcome, 1L)
+
+  # A discarded optimizer start can vary across platforms with the same best solution.
+  warningText <- "Some optimization runs failed; the best solution found is shown."
+  isWarning <- vapply(table[["footnotes"]], function(note) identical(note[["text"]], warningText), logical(1))
+  warningNote <- list(cols = NULL, myOrder = 0L, rows = NULL, symbol = "<em>Note.</em>", text = warningText)
+  expected <- if (outcome[[1L]][["searchFailed"]]) list(warningNote) else list()
+  expect_equal(table[["footnotes"]][isWarning], expected)
+  table[["footnotes"]] <- table[["footnotes"]][!isWarning]
+  jaspTools::expect_snapshot_table(table, name)
+}

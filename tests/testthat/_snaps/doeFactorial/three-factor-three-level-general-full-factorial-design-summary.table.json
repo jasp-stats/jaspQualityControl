@@ -1,0 +1,58 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "baseRuns": 27,
+      "catFactors": 3,
+      "repetitions": 0,
+      "replications": 1,
+      "title": "Value",
+      "totalBlocks": 1,
+      "totalRuns": 27
+    }
+  ],
+  "footnotes": [],
+  "name": "doeFactorialDesignSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "title",
+        "title": "Variable",
+        "type": "string"
+      },
+      {
+        "name": "catFactors",
+        "title": "Factors",
+        "type": "integer"
+      },
+      {
+        "name": "baseRuns",
+        "title": "Base runs",
+        "type": "integer"
+      },
+      {
+        "name": "replications",
+        "title": "Replications",
+        "type": "integer"
+      },
+      {
+        "name": "repetitions",
+        "title": "Repetitions",
+        "type": "integer"
+      },
+      {
+        "name": "totalRuns",
+        "title": "Total runs",
+        "type": "integer"
+      },
+      {
+        "name": "totalBlocks",
+        "title": "Total blocks",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Design Summary"
+}

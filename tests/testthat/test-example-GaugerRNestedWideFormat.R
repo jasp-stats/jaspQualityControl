@@ -18,28 +18,17 @@ test_that("msaGaugeRRnonrep results match", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-1_figure-1_components-of-variation")
 
-  table <- results[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table1"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(2, 0.0255551572552495, 0.836111111111103, 1.67222222222221,
-     0.9747921598386, "Operators", 27, 256.053140096618, 32.7179012345679,
-     883.383333333333, 2.00494441020682e-52, "Parts(Operators)", 60, "",
-     0.127777777777778, 7.66666666666667, "", "Repeatability", 89, "", "",
-     892.722222222222, "", "Total"))
+  snapshotTableNode <- results[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table1"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "gauge-rr-non-rep-table1")
 
-  table <- results[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table2"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.127777777777778, 1.16255124773012, "Total gauge r&amp;R", 0.127777777777778,
-     1.16255124773012, "Repeatability", 0, 0, "Reproducibility",
-     10.8633744855967, 98.8374487522699, "Part-To-part", 10.9911522633745,
-     100, "Total variation"))
+  snapshotTableNode <- results[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table2"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "gauge-rr-non-rep-table2")
 
-  table <- results[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table3"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.35746017649212, 10.7821669794625, "Total gauge r&amp;R", 2.14476105895272,
-     0.35746017649212, 10.7821669794625, "Repeatability", 2.14476105895272,
-     0, 0, "Reproducibility", 0, 3.29596336229587, 99.4170250773326,
-     "Part-To-part", 19.7757801737752, 3.31529067554784, 100, "Total variation",
-     19.8917440532871))
+  snapshotTableNode <- results[["results"]][["gaugeRRNonRep"]][["collection"]][["gaugeRRNonRep_Table3"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "gauge-rr-non-rep-table3")
 
   plotName <- results[["results"]][["rChart"]][["collection"]][["rChart_plot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]

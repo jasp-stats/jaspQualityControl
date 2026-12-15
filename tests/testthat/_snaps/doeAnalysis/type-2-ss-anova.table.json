@@ -1,0 +1,192 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjms": 45.09543047684201,
+      "adjss": 450.9543047684201,
+      "df": 10,
+      "fval": 0.42053927262376006,
+      "pval": 0.9288691905563609,
+      "terms": "Model"
+    },
+    {
+      "adjms": 68.23715959923757,
+      "adjss": 341.18579799618783,
+      "df": 5,
+      "fval": 0.6363484095913298,
+      "pval": 0.6730934233035101,
+      "terms": "  Linear terms"
+    },
+    {
+      "adjms": 43.51599786098359,
+      "adjss": 43.51599786098359,
+      "df": 1,
+      "fval": 0.4058102094701787,
+      "pval": 0.5274809978824047,
+      "terms": "    A"
+    },
+    {
+      "adjms": 167.72567415227968,
+      "adjss": 167.72567415227968,
+      "df": 1,
+      "fval": 1.564132601961781,
+      "pval": 0.21782390366873533,
+      "terms": "    B"
+    },
+    {
+      "adjms": 17.743152619048487,
+      "adjss": 17.743152619048487,
+      "df": 1,
+      "fval": 0.16546449202428257,
+      "pval": 0.6861922016895131,
+      "terms": "    C"
+    },
+    {
+      "adjms": 54.162260272681124,
+      "adjss": 54.162260272681124,
+      "df": 1,
+      "fval": 0.5050923629707674,
+      "pval": 0.48110831708675517,
+      "terms": "    D"
+    },
+    {
+      "adjms": 58.03871309119495,
+      "adjss": 58.03871309119495,
+      "df": 1,
+      "fval": 0.5412423815296388,
+      "pval": 0.46591254772049984,
+      "terms": "    E"
+    },
+    {
+      "adjms": 21.95370135444664,
+      "adjss": 109.7685067722332,
+      "df": 5,
+      "fval": 0.20473013565619214,
+      "pval": 0.9587359136964123,
+      "terms": "  Squared terms"
+    },
+    {
+      "adjms": 27.2974186686115,
+      "adjss": 27.2974186686115,
+      "df": 1,
+      "fval": 0.25456318899759256,
+      "pval": 0.6164560314690588,
+      "terms": "    A^2"
+    },
+    {
+      "adjms": 8.809380687976045,
+      "adjss": 8.809380687976045,
+      "df": 1,
+      "fval": 0.08215223821157945,
+      "pval": 0.7757782215070996,
+      "terms": "    B^2"
+    },
+    {
+      "adjms": 13.875918325393286,
+      "adjss": 13.875918325393286,
+      "df": 1,
+      "fval": 0.12940044119424138,
+      "pval": 0.7208152251757761,
+      "terms": "    C^2"
+    },
+    {
+      "adjms": 19.78790882960766,
+      "adjss": 19.78790882960766,
+      "df": 1,
+      "fval": 0.18453294930230005,
+      "pval": 0.669651253139693,
+      "terms": "    D^2"
+    },
+    {
+      "adjms": 42.63963331478044,
+      "adjss": 42.63963331478044,
+      "df": 1,
+      "fval": 0.39763763622015097,
+      "pval": 0.5316491180109735,
+      "terms": "    E^2"
+    },
+    {
+      "adjms": 107.23238806090559,
+      "adjss": 4610.992686618941,
+      "df": 43,
+      "fval": "",
+      "pval": "",
+      "terms": "Error"
+    },
+    {
+      "adjms": 126.4913711086333,
+      "adjss": 4047.7238754762657,
+      "df": 32,
+      "fval": 2.470232781702035,
+      "pval": 0.05653856787436263,
+      "terms": "  Lack of fit"
+    },
+    {
+      "adjms": 51.206255558424935,
+      "adjss": 563.2688111426743,
+      "df": 11,
+      "fval": "",
+      "pval": "",
+      "terms": "  Pure error"
+    },
+    {
+      "adjms": "",
+      "adjss": 5061.94699138736,
+      "df": 53,
+      "fval": "",
+      "pval": "",
+      "terms": "Total"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Type II sums of squares. ANOVA tests use coded units."
+    }
+  ],
+  "name": "Result_tableAnova",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "terms",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjss",
+        "title": "Sum of squares",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjms",
+        "title": "Mean square",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fval",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Analysis of Variance"
+}

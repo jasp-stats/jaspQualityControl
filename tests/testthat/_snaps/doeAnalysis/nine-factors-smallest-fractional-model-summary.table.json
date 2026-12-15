@@ -1,0 +1,52 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjrsq": "",
+      "predrsq": "",
+      "rsq": 1,
+      "s": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The following aliased terms were removed; their effects are assumed to be zero: A ✻ F (aliased with J), A ✻ J (aliased with F), B ✻ C (aliased with A ✻ E), B ✻ D (aliased with A ✻ H), B ✻ E (aliased with A ✻ C), B ✻ F (aliased with A ✻ G), B ✻ G (aliased with J), B ✻ H (aliased with A ✻ D), B ✻ J (aliased with G), C ✻ D (aliased with A ✻ G), C ✻ E (aliased with A ✻ B), C ✻ F (aliased with A ✻ H), C ✻ G (aliased with A ✻ D), C ✻ H (aliased with J), C ✻ J (aliased with H), D ✻ E (aliased with J), D ✻ F (aliased with A ✻ E), D ✻ G (aliased with A ✻ C), D ✻ H (aliased with A ✻ B), D ✻ J (aliased with E), E ✻ F (aliased with A ✻ D), E ✻ G (aliased with A ✻ H), E ✻ H (aliased with A ✻ G), E ✻ J (aliased with D), F ✻ G (aliased with A ✻ B), F ✻ H (aliased with A ✻ C), F ✻ J (aliased with A), G ✻ H (aliased with A ✻ E), G ✻ J (aliased with B), H ✻ J (aliased with C)."
+    }
+  ],
+  "name": "Result_tableSummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "s",
+        "title": "S",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rsq",
+        "title": "R²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjrsq",
+        "title": "Adjusted R²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "predrsq",
+        "title": "Predictive R²",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Model Summary"
+}

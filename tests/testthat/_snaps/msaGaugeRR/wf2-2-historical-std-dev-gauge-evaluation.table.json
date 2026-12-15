@@ -1,0 +1,112 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "SD": 0.9209915442018916,
+      "percentStudyVar": 30.7,
+      "percentTolerance": 55.26,
+      "source": "Total gauge r&amp;R",
+      "studyVar": 5.5259492652113495
+    },
+    {
+      "SD": 0.9206096697879587,
+      "percentStudyVar": 30.69,
+      "percentTolerance": 55.24,
+      "source": "Repeatability",
+      "studyVar": 5.523658018727752
+    },
+    {
+      "SD": 0.026519057002287322,
+      "percentStudyVar": 0.88,
+      "percentTolerance": 1.59,
+      "source": "Reproducibility",
+      "studyVar": 0.15911434201372393
+    },
+    {
+      "SD": 0.026519057002287322,
+      "percentStudyVar": 0.88,
+      "percentTolerance": 1.59,
+      "source": "Operator",
+      "studyVar": 0.15911434201372393
+    },
+    {
+      "SD": 2.8551312711517514,
+      "percentStudyVar": 95.17,
+      "percentTolerance": 171.31,
+      "source": "Part-to-part",
+      "studyVar": 17.130787626910507
+    },
+    {
+      "SD": 3,
+      "percentStudyVar": 100,
+      "percentTolerance": 180,
+      "source": "Total variation",
+      "studyVar": 18
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Historical standard deviation is used to calculate some values for std. dev., study variation, and %study variation."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Number of distinct categories = 4"
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Study variation is calculated as std. dev. <span>&#215;<\/span> 6"
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Values for %process variation are not displayed because they are identical to values for %study variation."
+    }
+  ],
+  "name": "gaugeANOVA_RRtable2",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "source",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SD",
+        "title": "Std. dev.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "studyVar",
+        "title": "Study variation",
+        "type": "number"
+      },
+      {
+        "name": "percentStudyVar",
+        "title": "% Study variation",
+        "type": "integer"
+      },
+      {
+        "name": "percentTolerance",
+        "title": "% Tolerance",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Gauge evaluation"
+}

@@ -1,0 +1,116 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "beta": 4.113171298730606,
+      "lsl": "0",
+      "mean": 7.0825,
+      "n": 40,
+      "sd": 1.9949792750032036,
+      "stage": "1 (BL)",
+      "target": "6",
+      "theta": 0.032206830333723235,
+      "threshold": -54.08951730711678,
+      "usl": "12"
+    },
+    {
+      "beta": 2.2972972334294295,
+      "lsl": "0",
+      "mean": 7.078333333333333,
+      "n": 60,
+      "sd": 1.775262374178854,
+      "stage": "2",
+      "target": "6",
+      "theta": 0.17304015329265504,
+      "threshold": -3.018961876030782,
+      "usl": "12"
+    },
+    {
+      "beta": -1.8158740653011765,
+      "lsl": "-",
+      "mean": -0.00416666666666643,
+      "n": 20,
+      "sd": -0.21971690082434958,
+      "stage": "Change (2 vs. BL)",
+      "target": "-",
+      "theta": 0.1408333229589318,
+      "threshold": 51.070555431086,
+      "usl": "-"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL). Calculations based on 3-parameter-lognormal distribution. "
+    }
+  ],
+  "name": "capabilityAnalysis_nonNormalCapabilityAnalysis_summaryTableNonNormal",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lsl",
+        "title": "LSL",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "target",
+        "title": "Target",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "usl",
+        "title": "USL",
+        "type": "number"
+      },
+      {
+        "name": "n",
+        "title": "Sample size",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. dev.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "beta",
+        "title": "Log mean (μ)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "theta",
+        "title": "Log std.dev (σ)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "threshold",
+        "title": "Threshold",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process summary"
+}

@@ -1,0 +1,80 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "stage": "A",
+      "test1": "Point 1"
+    },
+    {
+      "stage": "",
+      "test1": "Point 5"
+    },
+    {
+      "stage": "",
+      "test1": "Point 8"
+    },
+    {
+      "stage": "",
+      "test1": "Point 10"
+    },
+    {
+      "stage": "B",
+      "test1": "Point 11"
+    },
+    {
+      "stage": "",
+      "test1": "Point 15"
+    },
+    {
+      "stage": "",
+      "test1": "Point 18"
+    },
+    {
+      "stage": "",
+      "test1": "Point 20"
+    },
+    {
+      "stage": "C",
+      "test1": "Point 21"
+    },
+    {
+      "stage": "",
+      "test1": "Point 23"
+    },
+    {
+      "stage": "",
+      "test1": "Point 25"
+    },
+    {
+      "stage": "",
+      "test1": "Point 30"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "xBarChart_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Operator",
+        "type": "string"
+      },
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for x-bar chart"
+}

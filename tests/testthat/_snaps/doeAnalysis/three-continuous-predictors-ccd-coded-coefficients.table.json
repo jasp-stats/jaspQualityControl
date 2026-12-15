@@ -1,0 +1,168 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "(Intercept)",
+      "coef": 101.1265341222877,
+      "effects": "",
+      "pval": 1.3575482751715341e-11,
+      "se": 3.0255511587538817,
+      "terms": "(Intercept)",
+      "tval": 33.424169288857165,
+      "vif": ""
+    },
+    {
+      "alias": "A",
+      "coef": -0.22038987373642197,
+      "effects": -0.44077974747284393,
+      "pval": 0.916000806791808,
+      "se": 2.0374483919998077,
+      "terms": "A",
+      "tval": -0.10816954903093455,
+      "vif": 1
+    },
+    {
+      "alias": "B",
+      "coef": 2.875259896858845,
+      "effects": 5.75051979371769,
+      "pval": 0.18853012997154708,
+      "se": 2.0374483919998077,
+      "terms": "B",
+      "tval": 1.411206246081504,
+      "vif": 1
+    },
+    {
+      "alias": "C",
+      "coef": -1.3792575012408714,
+      "effects": -2.758515002481743,
+      "pval": 0.5137898234062163,
+      "se": 2.0374483919998077,
+      "terms": "C",
+      "tval": -0.6769533435333275,
+      "vif": 1
+    },
+    {
+      "alias": "A^2",
+      "coef": 1.3202841420042708,
+      "effects": "",
+      "pval": 0.5334953023202205,
+      "se": 2.0472111883592277,
+      "terms": "A^2",
+      "tval": 0.6449183892270709,
+      "vif": 1.0096164624826445
+    },
+    {
+      "alias": "B^2",
+      "coef": -2.3217244499237735,
+      "effects": "",
+      "pval": 0.28321101576978946,
+      "se": 2.0472111883592277,
+      "terms": "B^2",
+      "tval": -1.1340913253725227,
+      "vif": 1.0096164624826443
+    },
+    {
+      "alias": "C^2",
+      "coef": -0.021677414067699366,
+      "effects": "",
+      "pval": 0.991759824072725,
+      "se": 2.0472111883592277,
+      "terms": "C^2",
+      "tval": -0.010588753222413316,
+      "vif": 1.0096164624826443
+    },
+    {
+      "alias": "AB",
+      "coef": -1.7618640950000013,
+      "effects": -3.5237281900000026,
+      "pval": 0.5181371559448811,
+      "se": 2.63033896946415,
+      "terms": "A✻B",
+      "tval": -0.6698239715312915,
+      "vif": 1
+    },
+    {
+      "alias": "AC",
+      "coef": 0.03643435000000109,
+      "effects": 0.07286870000000217,
+      "pval": 0.989220847538727,
+      "se": 2.630338969464149,
+      "terms": "A✻C",
+      "tval": 0.013851579748074626,
+      "vif": 1
+    },
+    {
+      "alias": "BC",
+      "coef": -2.3833508224999993,
+      "effects": -4.766701644999999,
+      "pval": 0.38619470596158634,
+      "se": 2.630338969464149,
+      "terms": "B✻C",
+      "tval": -0.9061002593842625,
+      "vif": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient: the change in the response when a term goes from its −1 to its +1 setting. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. "
+    }
+  ],
+  "name": "Result_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Coded Coefficients"
+}

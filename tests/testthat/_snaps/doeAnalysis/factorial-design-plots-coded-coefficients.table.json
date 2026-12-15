@@ -1,0 +1,228 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alias": "(Intercept)",
+      "coef": 101.69959659218748,
+      "effects": "",
+      "pval": 9.764872224266499e-23,
+      "se": 1.1864264695010387,
+      "terms": "(Intercept)",
+      "tval": 85.71925796206997,
+      "vif": ""
+    },
+    {
+      "alias": "A",
+      "coef": 2.250964800312509,
+      "effects": 4.501929600625018,
+      "pval": 0.07599120260297575,
+      "se": 1.186426469501039,
+      "terms": "A",
+      "tval": 1.8972644813455402,
+      "vif": 1
+    },
+    {
+      "alias": "B",
+      "coef": -2.756227447812493,
+      "effects": -5.512454895624986,
+      "pval": 0.03367613875490813,
+      "se": 1.186426469501039,
+      "terms": "B",
+      "tval": -2.323133812895835,
+      "vif": 1
+    },
+    {
+      "alias": "C",
+      "coef": 0.11693638656250635,
+      "effects": 0.2338727731250127,
+      "pval": 0.9227104109883306,
+      "se": 1.186426469501039,
+      "terms": "C",
+      "tval": 0.09856184902186553,
+      "vif": 1
+    },
+    {
+      "alias": "D",
+      "coef": 1.4190765546875077,
+      "effects": 2.8381531093750154,
+      "pval": 0.24908540017554098,
+      "se": 1.1864264695010387,
+      "terms": "D",
+      "tval": 1.1960931344395174,
+      "vif": 1
+    },
+    {
+      "alias": "E",
+      "coef": -3.691974435937492,
+      "effects": -7.383948871874984,
+      "pval": 0.006711254934036962,
+      "se": 1.1864264695010387,
+      "terms": "E",
+      "tval": -3.1118442911090662,
+      "vif": 1
+    },
+    {
+      "alias": "AB",
+      "coef": 1.4513097765624945,
+      "effects": 2.902619553124989,
+      "pval": 0.2389422858241003,
+      "se": 1.186426469501039,
+      "terms": "A✻B",
+      "tval": 1.2232614610940487,
+      "vif": 1
+    },
+    {
+      "alias": "AC",
+      "coef": 1.2202835334374917,
+      "effects": 2.4405670668749835,
+      "pval": 0.3189960889641463,
+      "se": 1.186426469501039,
+      "terms": "A✻C",
+      "tval": 1.0285370099258588,
+      "vif": 1
+    },
+    {
+      "alias": "AD",
+      "coef": -0.7619255321875061,
+      "effects": -1.5238510643750123,
+      "pval": 0.5298368407726617,
+      "se": 1.1864264695010387,
+      "terms": "A✻D",
+      "tval": -0.6422020679527995,
+      "vif": 1
+    },
+    {
+      "alias": "AE",
+      "coef": -1.3595810103125083,
+      "effects": -2.7191620206250167,
+      "pval": 0.26866808938245235,
+      "se": 1.186426469501039,
+      "terms": "A✻E",
+      "tval": -1.1459462893509877,
+      "vif": 1
+    },
+    {
+      "alias": "BC",
+      "coef": -2.050279592187506,
+      "effects": -4.100559184375012,
+      "pval": 0.10321470935010539,
+      "se": 1.186426469501039,
+      "terms": "B✻C",
+      "tval": -1.728113494509076,
+      "vif": 1
+    },
+    {
+      "alias": "BD",
+      "coef": 1.6258646059374957,
+      "effects": 3.2517292118749914,
+      "pval": 0.18948761102275713,
+      "se": 1.186426469501039,
+      "terms": "B✻D",
+      "tval": 1.3703880077972856,
+      "vif": 1
+    },
+    {
+      "alias": "BE",
+      "coef": -0.23711578718750748,
+      "effects": -0.47423157437501495,
+      "pval": 0.8441103254785424,
+      "se": 1.186426469501039,
+      "terms": "B✻E",
+      "tval": -0.19985712834544933,
+      "vif": 1
+    },
+    {
+      "alias": "CD",
+      "coef": 1.2709308853124939,
+      "effects": 2.5418617706249877,
+      "pval": 0.29996126567416337,
+      "se": 1.186426469501039,
+      "terms": "C✻D",
+      "tval": 1.0712260034513508,
+      "vif": 1
+    },
+    {
+      "alias": "CE",
+      "coef": -2.5652252528125037,
+      "effects": -5.130450505625007,
+      "pval": 0.04610078060657727,
+      "se": 1.1864264695010387,
+      "terms": "C✻E",
+      "tval": -2.16214432057583,
+      "vif": 1
+    },
+    {
+      "alias": "DE",
+      "coef": 2.4741810103124955,
+      "effects": 4.948362020624991,
+      "pval": 0.05340690086451259,
+      "se": 1.186426469501039,
+      "terms": "D✻E",
+      "tval": 2.085406111474428,
+      "vif": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient: the change in the response when a term goes from its −1 to its +1 setting. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. "
+    }
+  ],
+  "name": "Result_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "alias",
+        "title": "Alias",
+        "type": "string"
+      },
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Coded Coefficients"
+}

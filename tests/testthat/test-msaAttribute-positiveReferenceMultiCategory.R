@@ -44,12 +44,10 @@ test_that("A positive reference with three categories keeps the agreement tables
 
   # Hand counts: within A 3/4 (part 3 differs), B 2/4 (parts 1, 4); each vs standard 2/4 for both;
   # between and all vs standard 1/4 (only part 2 is "mid" everywhere).
-  jaspTools::expect_equal_tables(aaaWithout[["AAAtableGraphs_Within"]][["data"]],
-                                 list("A", 19.412, 99.369, 4, 3, 75, "B", 6.759, 93.241, 4, 2, 50))
-  jaspTools::expect_equal_tables(aaaWithout[["AAAtableGraphs_EachVsStandard"]][["data"]],
-                                 list("A", 6.759, 93.241, 4, 2, 50, "B", 6.759, 93.241, 4, 2, 50))
-  jaspTools::expect_equal_tables(aaaWithout[["AAAtableGraphs_Between"]][["data"]], list(0.631, 80.588, 4, 1, 25))
-  jaspTools::expect_equal_tables(aaaWithout[["AAAtableGraphs_AllVsStandard"]][["data"]], list(0.631, 80.588, 4, 1, 25))
+  jaspTools::expect_snapshot_table(aaaWithout[["AAAtableGraphs_Within"]], "a-positive-reference-with-three-categories-and-plots-aa-atable-graphs-within")
+  jaspTools::expect_snapshot_table(aaaWithout[["AAAtableGraphs_EachVsStandard"]], "a-positive-reference-with-three-categories-aa-atable-graphs-each-vs-standard")
+  jaspTools::expect_snapshot_table(aaaWithout[["AAAtableGraphs_Between"]], "a-positive-reference-with-three-categories-and-plots-aa-atable-graphs-between")
+  jaspTools::expect_snapshot_table(aaaWithout[["AAAtableGraphs_AllVsStandard"]], "a-positive-reference-with-three-categories-aa-atable-graphs-all-vs-standard")
 
   for (name in agreementTables) {
     expect_false(is.null(aaa[[name]]), info = name)
@@ -66,7 +64,7 @@ test_that("A positive reference with three categories keeps the agreement tables
   # Cohen's kappa (unweighted) does not need two categories: A 0.4286, B 0.6, all 0.5122.
   cohen <- withReference[["results"]][["cohensKappa"]]
   expect_null(cohen[["error"]])
-  jaspTools::expect_equal_tables(cohen[["data"]], list("A", 0.428571428571429, "B", 0.6, "All", 0.51219512195122))
+  jaspTools::expect_snapshot_table(cohen, "a-positive-reference-with-three-categories-the-agreement-tables-and-plots-cohen")
 })
 
 test_that("Two categories still give the miss and false alarm rates", {
@@ -82,9 +80,7 @@ test_that("Two categories still give the miss and false alarm rates", {
   expect_null(effectiveness[["error"]])
   # A: miss 2/4 Go ratings of NoGo parts, false alarm 3/6 NoGo ratings of Go parts, effectiveness 2/5.
   # B: miss 0/4, false alarm 2/6, effectiveness 3/5.
-  jaspTools::expect_equal_tables(effectiveness[["data"]],
-                                 list("A", "40 (unacceptable)", "50 (unacceptable)", "50 (unacceptable)",
-                                      "B", "60 (unacceptable)", "33.33 (unacceptable)", "0 (acceptable)"))
+  jaspTools::expect_snapshot_table(effectiveness, "two-categories-still-give-the-miss-and-false-alarm-rates")
 })
 
 test_that("Different binary categories do not produce decision rates", {

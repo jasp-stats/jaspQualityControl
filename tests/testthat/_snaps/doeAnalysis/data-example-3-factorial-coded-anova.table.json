@@ -1,0 +1,167 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjms": 821.8240740740681,
+      "adjss": 4930.944444444409,
+      "df": 6,
+      "fval": 0.22832239880498317,
+      "pval": 0.9654378952749878,
+      "terms": "Model"
+    },
+    {
+      "adjms": 718.2314814814696,
+      "adjss": 2154.694444444409,
+      "df": 3,
+      "fval": 0.19954189700985359,
+      "pval": 0.8961778837869505,
+      "terms": "  Linear terms"
+    },
+    {
+      "adjms": 348.444444444438,
+      "adjss": 348.444444444438,
+      "df": 1,
+      "fval": 0.09680620696766486,
+      "pval": 0.7570723437912722,
+      "terms": "    Nozzle"
+    },
+    {
+      "adjms": 1406.25,
+      "adjss": 1406.25,
+      "df": 1,
+      "fval": 0.39068990973677653,
+      "pval": 0.5349600556782135,
+      "terms": "    Speed"
+    },
+    {
+      "adjms": 400,
+      "adjss": 400,
+      "df": 1,
+      "fval": 0.11112957432512754,
+      "pval": 0.7403444323728813,
+      "terms": "    Pressure"
+    },
+    {
+      "adjms": 925.416666666657,
+      "adjss": 2776.249999999971,
+      "df": 3,
+      "fval": 0.2571029006001101,
+      "pval": 0.8558886473212719,
+      "terms": "  Interaction terms"
+    },
+    {
+      "adjms": 1700.166666666657,
+      "adjss": 1700.166666666657,
+      "df": 1,
+      "fval": 0.4723469948710915,
+      "pval": 0.49528697987493053,
+      "terms": "    Nozzle ✻ Speed"
+    },
+    {
+      "adjms": 651.041666666657,
+      "adjss": 651.041666666657,
+      "df": 1,
+      "fval": 0.1808749582114679,
+      "pval": 0.6725634044397222,
+      "terms": "    Nozzle ✻ Pressure"
+    },
+    {
+      "adjms": 425.04166666665697,
+      "adjss": 425.04166666665697,
+      "df": 1,
+      "fval": 0.11808674871777085,
+      "pval": 0.7326514626371347,
+      "terms": "    Speed ✻ Pressure"
+    },
+    {
+      "adjms": 3599.401891252956,
+      "adjss": 169171.88888888893,
+      "df": 47,
+      "fval": "",
+      "pval": "",
+      "terms": "Error"
+    },
+    {
+      "adjms": 7882.819444444447,
+      "adjss": 157656.38888888893,
+      "df": 20,
+      "fval": 18.48257782988147,
+      "pval": 6.242598192378791e-11,
+      "terms": "  Lack of fit"
+    },
+    {
+      "adjms": 426.5,
+      "adjss": 11515.5,
+      "df": 27,
+      "fval": "",
+      "pval": "",
+      "terms": "  Pure error"
+    },
+    {
+      "adjms": "",
+      "adjss": 174102.83333333334,
+      "df": 53,
+      "fval": "",
+      "pval": "",
+      "terms": "Total"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Center-point curvature is not modeled automatically."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Type III sums of squares. ANOVA tests use coded units."
+    }
+  ],
+  "name": "Syruploss_tableAnova",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "terms",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjss",
+        "title": "Sum of squares",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjms",
+        "title": "Mean square",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fval",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Analysis of Variance"
+}

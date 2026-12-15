@@ -1,0 +1,171 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "expOverall1": "89.056",
+      "expOverall2": "241.465",
+      "expOverall3": "5.612",
+      "expOverallComparison2": "152.408",
+      "expOverallComparison3": "-83.444",
+      "expWithin1": "55.04",
+      "expWithin2": "170.788",
+      "expWithin3": "0.234",
+      "expWithinComparison2": "115.748",
+      "expWithinComparison3": "-54.806",
+      "observed1": "0",
+      "observed2": "0",
+      "observed3": "0",
+      "observedComparison2": "0",
+      "observedComparison3": "0",
+      "rowNames": "ppm &lt; LSL"
+    },
+    {
+      "expOverall1": "16467.959",
+      "expOverall2": "9157.287",
+      "expOverall3": "345.616",
+      "expOverallComparison2": "-7310.672",
+      "expOverallComparison3": "-16122.343",
+      "expWithin1": "13882.238",
+      "expWithin2": "7738.069",
+      "expWithin3": "49.548",
+      "expWithinComparison2": "-6144.17",
+      "expWithinComparison3": "-13832.69",
+      "observed1": "0",
+      "observed2": "0",
+      "observed3": "0",
+      "observedComparison2": "0",
+      "observedComparison3": "0",
+      "rowNames": "ppm &gt; USL"
+    },
+    {
+      "expOverall1": "16557.015",
+      "expOverall2": "9398.752",
+      "expOverall3": "351.229",
+      "expOverallComparison2": "-7158.264",
+      "expOverallComparison3": "-16205.787",
+      "expWithin1": "13937.278",
+      "expWithin2": "7908.856",
+      "expWithin3": "49.782",
+      "expWithinComparison2": "-6028.422",
+      "expWithinComparison3": "-13887.496",
+      "observed1": "0",
+      "observed2": "0",
+      "observed3": "0",
+      "observedComparison2": "0",
+      "observedComparison3": "0",
+      "rowNames": "ppm total"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Rows titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+    }
+  ],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "rowNames",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "observed1",
+        "overTitle": "1 (BL)",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverall1",
+        "overTitle": "1 (BL)",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "expWithin1",
+        "overTitle": "1 (BL)",
+        "title": "Expected within",
+        "type": "integer"
+      },
+      {
+        "name": "observed2",
+        "overTitle": "2",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverall2",
+        "overTitle": "2",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "expWithin2",
+        "overTitle": "2",
+        "title": "Expected within",
+        "type": "integer"
+      },
+      {
+        "name": "observedComparison2",
+        "overTitle": "Change (2 vs. BL)",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverallComparison2",
+        "overTitle": "Change (2 vs. BL)",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "expWithinComparison2",
+        "overTitle": "Change (2 vs. BL)",
+        "title": "Expected within",
+        "type": "integer"
+      },
+      {
+        "name": "observed3",
+        "overTitle": "3",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverall3",
+        "overTitle": "3",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "expWithin3",
+        "overTitle": "3",
+        "title": "Expected within",
+        "type": "integer"
+      },
+      {
+        "name": "observedComparison3",
+        "overTitle": "Change (3 vs. BL)",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverallComparison3",
+        "overTitle": "Change (3 vs. BL)",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "expWithinComparison3",
+        "overTitle": "Change (3 vs. BL)",
+        "title": "Expected within",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Non-conformance statistics"
+}

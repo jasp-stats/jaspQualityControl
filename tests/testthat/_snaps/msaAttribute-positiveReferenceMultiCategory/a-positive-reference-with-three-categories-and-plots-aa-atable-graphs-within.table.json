@@ -1,0 +1,63 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Appraiser": "A",
+      "CIL": 19.412,
+      "CIU": 99.369,
+      "Inspected": 4,
+      "Matched": 3,
+      "Percent": 75
+    },
+    {
+      "Appraiser": "B",
+      "CIL": 6.759,
+      "CIU": 93.241,
+      "Inspected": 4,
+      "Matched": 2,
+      "Percent": 50
+    }
+  ],
+  "footnotes": [],
+  "name": "AAAtableGraphs_Within",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Appraiser",
+        "title": "Appraiser",
+        "type": "string"
+      },
+      {
+        "name": "Inspected",
+        "title": "Inspected",
+        "type": "integer"
+      },
+      {
+        "name": "Matched",
+        "title": "Matched",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Percent",
+        "title": "Percent",
+        "type": "number"
+      },
+      {
+        "name": "CIL",
+        "overTitle": "Confidence interval of 95%",
+        "title": "Lower",
+        "type": "integer"
+      },
+      {
+        "name": "CIU",
+        "overTitle": "Confidence interval of 95%",
+        "title": "Upper",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Within appraisers"
+}

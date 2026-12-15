@@ -1,0 +1,98 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "lsl": "0",
+      "mean": 7.114,
+      "n": 50,
+      "sd": 1.9558400251763008,
+      "sdw": 1.8572656921754085,
+      "stage": "1 (BL)",
+      "target": "6",
+      "usl": "12"
+    },
+    {
+      "lsl": "0",
+      "mean": 7.046,
+      "n": 50,
+      "sd": 1.7705308785324063,
+      "sdw": 1.6680997420464319,
+      "stage": "2",
+      "target": "6",
+      "usl": "12"
+    },
+    {
+      "lsl": "-",
+      "mean": -0.06799999999999962,
+      "n": 0,
+      "sd": -0.18530914664389453,
+      "sdw": -0.18916595012897663,
+      "stage": "Change (2 vs. BL)",
+      "target": "-",
+      "usl": "-"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL). "
+    }
+  ],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_processSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lsl",
+        "title": "LSL",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "target",
+        "title": "Target",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "usl",
+        "title": "USL",
+        "type": "number"
+      },
+      {
+        "name": "n",
+        "title": "Sample size",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. dev. (total)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sdw",
+        "title": "Std. dev. (within)",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process summary"
+}

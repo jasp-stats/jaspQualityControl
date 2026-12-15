@@ -1,0 +1,30 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "test5": "Point 58"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "xmr_tableIndividual",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test5",
+        "title": "Test 5: Beyond 2 sigma, same side",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for individuals chart"
+}

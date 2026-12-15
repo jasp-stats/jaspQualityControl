@@ -1,0 +1,36 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Material": "Formula1",
+      "Strength_fit": 26.269,
+      "desi": 0.6282367673178466
+    }
+  ],
+  "footnotes": [],
+  "name": "tableRoSolution",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "desi",
+        "title": "Composite desirability",
+        "type": "number"
+      },
+      {
+        "name": "Material",
+        "title": "Material",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Strength_fit",
+        "title": "Strength fit",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Response Optimizer: Best Solution Found"
+}

@@ -1,0 +1,93 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "ad": "0.308",
+      "mean": 7.0825,
+      "n": 40,
+      "p": "0.545",
+      "sd": 1.9949792750032036,
+      "stage": "1 (BL)"
+    },
+    {
+      "ad": "0.505",
+      "mean": 7.078333333333333,
+      "n": 60,
+      "p": "0.195",
+      "sd": 1.775262374178854,
+      "stage": "2"
+    },
+    {
+      "ad": "-",
+      "mean": -0.00416666666666643,
+      "n": 20,
+      "p": "-",
+      "sd": -0.21971690082434958,
+      "stage": "Change (2 vs. BL)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Red dotted lines in the probability plot below represent a 95% confidence interval."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The Anderson-Darling statistic (AD) is calculated against the normal distribution."
+    }
+  ],
+  "name": "probabilityContainer_probabilityTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean (μ)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. dev. (σ)",
+        "type": "number"
+      },
+      {
+        "name": "ad",
+        "title": "AD",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "<i>p<\/i>-value",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Summary of test against the normal distribution"
+}

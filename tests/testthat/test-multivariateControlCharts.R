@@ -21,23 +21,18 @@ test_that("1.1 Montgomery Ex1 - T² chart is created", {
 })
 
 test_that("1.2 Montgomery Ex1 - Summary table", {
-  table <- results[["results"]][["summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.99460729, 0.000102579734072022, 0, 20, 2, 8.28592787636626))
+  table <- results[["results"]][["summaryTable"]]
+  jaspTools::expect_snapshot_table(table, "montgomery-ex1-summary-table")
 })
 
 test_that("1.3 Montgomery Ex1 - Center table", {
-  table <- results[["results"]][["centerTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(115.5875, "Strength",
-                                      1.058, "Diameter"))
+  table <- results[["results"]][["centerTable"]]
+  jaspTools::expect_snapshot_table(table, "montgomery-ex1-center-table")
 })
 
 test_that("1.4 Montgomery Ex1 - Covariance matrix", {
-  table <- results[["results"]][["covarianceTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(-0.00146842105263156, 0.147188157894736, "Strength",
-                                      0.000711578947368422, -0.00146842105263156, "Diameter"))
+  table <- results[["results"]][["covarianceTable"]]
+  jaspTools::expect_snapshot_table(table, "montgomery-ex1-covariance-matrix")
 })
 
 test_that("1.5 Montgomery Ex1 - T² values table", {
@@ -66,9 +61,8 @@ test_that("2.1 Montgomery Ex3 - T² chart is created", {
 })
 
 test_that("2.2 Montgomery Ex3 - Summary table", {
-  table <- results2[["results"]][["summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.989243661321144, 156.122662346298, 0, 30, 4, 11.1213684523803))
+  table <- results2[["results"]][["summaryTable"]]
+  jaspTools::expect_snapshot_table(table, "montgomery-ex3-summary-table")
 })
 
 test_that("2.3 Montgomery Ex3 - Out of control points detected", {
@@ -134,28 +128,23 @@ test_that("5.1 Phased - T² chart is created", {
 })
 
 test_that("5.2 Phased - Summary table has two rows with per-phase limits", {
-  table <- results5[["results"]][["summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.99460729, 0.000201350315680274, 0, 15, 2, "Training (Training)",
-                                      7.59483590446819, 0.99460729, 0.000201350315680274, 0, 10, 2,
-                                      "Test", 18.4177171929513))
+  table <- results5[["results"]][["summaryTable"]]
+  jaspTools::expect_snapshot_table(table, "phased-summary-table-has-two-rows-with-per-phase-limits")
 })
 
 test_that("5.3 Phased - Center table with training-only footnote", {
-  table <- results5[["results"]][["centerTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(115.784, "Strength",
-                                      1.04853333333333, "Diameter"))
+  snapshotTableNode <- results5[["results"]][["centerTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "phased-center-table-with-training-only-footnote")
   footnotes <- results5[["results"]][["centerTable"]][["footnotes"]]
   footnoteText <- footnotes[[1]]$text
   expect_true(grepl("training phase", footnoteText, ignore.case = TRUE))
 })
 
 test_that("5.4 Phased - Covariance table with training-only footnote", {
-  table <- results5[["results"]][["covarianceTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.00189700000000003, 0.152154285714287, "Strength",
-                                      0.00134698095238095, 0.00189700000000003, "Diameter"))
+  snapshotTableNode <- results5[["results"]][["covarianceTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "phased-covariance-table-with-training-only-footnote")
   footnotes <- results5[["results"]][["covarianceTable"]][["footnotes"]]
   footnoteText <- footnotes[[1]]$text
   expect_true(grepl("training phase", footnoteText, ignore.case = TRUE))

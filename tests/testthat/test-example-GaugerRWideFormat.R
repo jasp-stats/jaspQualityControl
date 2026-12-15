@@ -14,39 +14,25 @@ test_that("msaGaugeRR results match", {
   set.seed(1)
   results <- jaspTools::runAnalysis("msaGaugeRR", dataset, opts)
 
-  table <- results[["results"]][["gaugeANOVA"]][["collection"]][["gaugeANOVA_RRtable1"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(1.43, "Total gauge r&amp;R", 0.157929724596391, 1.22, "Repeatability",
-     0.134544159544159, 0.21, "Reproducibility", 0.0233855650522318, 0.21,
-     "Operators", 0.0233855650522318, 98.57, "Part-to-part", 10.8561068903661,
-     100, "Total variation", 11.0140366149625))
+  snapshotTableNode <- results[["results"]][["gaugeANOVA"]][["collection"]][["gaugeANOVA_RRtable1"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "gauge-anova-r-rtable1")
 
-  table <- results[["results"]][["gaugeANOVA"]][["collection"]][["gaugeANOVA_RRtable2"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.397403729972922, 11.97, 23.84, "Total gauge r&amp;R", 2.38442237983753,
-     0.36680261659939, 11.05, 22.01, "Repeatability", 2.20081569959634,
-     0.15292339602635, 4.61, 9.18, "Reproducibility", 0.917540376158099,
-     0.15292339602635, 4.61, 9.18, "Operators", 0.917540376158099,
-     3.29486067844547, 99.28, 197.69, "Part-to-part", 19.7691640706728,
-     3.31874021504584, 100, 199.12, "Total variation", 19.9124412902751))
+  snapshotTableNode <- results[["results"]][["gaugeANOVA"]][["collection"]][["gaugeANOVA_RRtable2"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "gauge-anova-r-rtable2")
 
   plotName <- results[["results"]][["gaugeANOVA"]][["collection"]][["gaugeANOVA_VarCompGraph"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-1_figure-1_components-of-variation")
 
-  table <- results[["results"]][["gaugeANOVA"]][["collection"]][["gaugeANOVA_anovaTable1"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(9, 765.700483091787, 97.8395061728395, 1.92009425335834e-58, 880.555555555556, "Parts", 2,
-         6.54347826086958, 0.836111111111114, 0.00268745492511035, 1.67222222222223, "Operators", 18,
-         1.22946859903382, 0.157098765432099, 0.268355463232599, 2.82777777777778, "Parts  *  Operators",
-         60, 0.127777777777778, 7.66666666666667, "Repeatability", 89, 892.722222222222, "Total"))
+  snapshotTableNode <- results[["results"]][["gaugeANOVA"]][["collection"]][["gaugeANOVA_anovaTable1"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "gauge-anova-anova-table1")
 
-  table <- results[["results"]][["gaugeANOVA"]][["collection"]][["gaugeANOVA_anovaTable2"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(9, 727.192518087174, 97.8395061728395, 2.19585066080532e-71,
-     880.555555555556, "Parts", 2, 6.21439915299104, 0.836111111111114,
-     0.00313130866789578, 1.67222222222223, "Operators", 78, 0.134544159544159,
-     10.4944444444444, "Repeatability", 89, 892.722222222222, "Total"))
+  snapshotTableNode <- results[["results"]][["gaugeANOVA"]][["collection"]][["gaugeANOVA_anovaTable2"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "gauge-anova-anova-table2")
 
   plotName <- results[["results"]][["rChart"]][["collection"]][["rChart_plot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]

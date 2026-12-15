@@ -1,0 +1,152 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "stage": "Operator A",
+      "test1": "Point 1"
+    },
+    {
+      "stage": "",
+      "test1": "Point 2"
+    },
+    {
+      "stage": "",
+      "test1": "Point 3"
+    },
+    {
+      "stage": "",
+      "test1": "Point 4"
+    },
+    {
+      "stage": "",
+      "test1": "Point 5"
+    },
+    {
+      "stage": "",
+      "test1": "Point 6"
+    },
+    {
+      "stage": "",
+      "test1": "Point 7"
+    },
+    {
+      "stage": "",
+      "test1": "Point 8"
+    },
+    {
+      "stage": "",
+      "test1": "Point 9"
+    },
+    {
+      "stage": "",
+      "test1": "Point 10"
+    },
+    {
+      "stage": "Operator B",
+      "test1": "Point 11"
+    },
+    {
+      "stage": "",
+      "test1": "Point 12"
+    },
+    {
+      "stage": "",
+      "test1": "Point 13"
+    },
+    {
+      "stage": "",
+      "test1": "Point 14"
+    },
+    {
+      "stage": "",
+      "test1": "Point 15"
+    },
+    {
+      "stage": "",
+      "test1": "Point 16"
+    },
+    {
+      "stage": "",
+      "test1": "Point 17"
+    },
+    {
+      "stage": "",
+      "test1": "Point 18"
+    },
+    {
+      "stage": "",
+      "test1": "Point 19"
+    },
+    {
+      "stage": "",
+      "test1": "Point 20"
+    },
+    {
+      "stage": "Operator C",
+      "test1": "Point 21"
+    },
+    {
+      "stage": "",
+      "test1": "Point 22"
+    },
+    {
+      "stage": "",
+      "test1": "Point 23"
+    },
+    {
+      "stage": "",
+      "test1": "Point 24"
+    },
+    {
+      "stage": "",
+      "test1": "Point 25"
+    },
+    {
+      "stage": "",
+      "test1": "Point 26"
+    },
+    {
+      "stage": "",
+      "test1": "Point 27"
+    },
+    {
+      "stage": "",
+      "test1": "Point 28"
+    },
+    {
+      "stage": "",
+      "test1": "Point 29"
+    },
+    {
+      "stage": "",
+      "test1": "Point 30"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "xBarChart_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Operators",
+        "type": "string"
+      },
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for x-bar chart"
+}

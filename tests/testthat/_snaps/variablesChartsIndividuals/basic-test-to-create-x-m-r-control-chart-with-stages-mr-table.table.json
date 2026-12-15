@@ -1,0 +1,62 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "stage": "Zero",
+      "test1": "Point 3",
+      "test2": "Point 12"
+    },
+    {
+      "stage": "",
+      "test1": "Point 5",
+      "test2": ""
+    },
+    {
+      "stage": "One",
+      "test1": "Point 23",
+      "test2": "Point 20"
+    },
+    {
+      "stage": "",
+      "test1": "",
+      "test2": "Point 21"
+    },
+    {
+      "stage": "",
+      "test1": "",
+      "test2": "Point 22"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "Ichart_tableMR",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      },
+      {
+        "name": "test2",
+        "title": "Test 2: Shift",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for moving range chart"
+}

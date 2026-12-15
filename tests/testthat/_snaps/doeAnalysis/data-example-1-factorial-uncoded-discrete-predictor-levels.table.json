@@ -1,0 +1,28 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "factorLevel": "Formula1",
+      "factorName": "A1"
+    }
+  ],
+  "footnotes": [],
+  "name": "Strength_tableCoefficientsLegend",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "factorName",
+        "title": "Name",
+        "type": "string"
+      },
+      {
+        "name": "factorLevel",
+        "title": "Level",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Discrete Predictor Levels"
+}

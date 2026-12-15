@@ -1,0 +1,23 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "AIC": 290.47058396623873
+    }
+  ],
+  "footnotes": [],
+  "name": "mainContainer_fitTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "AIC",
+        "title": "AIC",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fit Table"
+}

@@ -1,0 +1,33 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "center": 115.5875,
+      "variable": "Strength"
+    },
+    {
+      "center": 1.058,
+      "variable": "Diameter"
+    }
+  ],
+  "footnotes": [],
+  "name": "centerTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Variable",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "center",
+        "title": "Center",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Variable Centers"
+}

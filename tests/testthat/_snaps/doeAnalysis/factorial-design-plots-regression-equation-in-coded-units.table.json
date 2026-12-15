@@ -1,0 +1,22 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "formula": "Result = 101.7 + 2.251 A – 2.756 B + 0.117 C + 1.419 D – 3.692 E + 1.451 AB + 1.22 AC – 0.762 AD – 1.36 AE – 2.05 BC + 1.626 BD – 0.237 BE + 1.271 CD – 2.565 CE + 2.474 DE"
+    }
+  ],
+  "footnotes": [],
+  "name": "Result_tableEquation",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "formula",
+        "title": "",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression equation in Coded Units"
+}

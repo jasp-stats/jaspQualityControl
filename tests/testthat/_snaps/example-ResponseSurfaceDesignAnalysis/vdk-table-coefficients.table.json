@@ -1,0 +1,153 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coef": -117.45688145870308,
+      "effects": "",
+      "pval": 1.1161216668295652e-06,
+      "se": 12.241929274257508,
+      "terms": "(Intercept)",
+      "tval": -9.594638134831653,
+      "vif": ""
+    },
+    {
+      "coef": 0.06086182374477685,
+      "effects": -2.7242857142857173,
+      "pval": 0.0005016462676334317,
+      "se": 0.01251972711007988,
+      "terms": "Inlet_feeding",
+      "tval": 4.861273988614,
+      "vif": 448.61543533285334
+    },
+    {
+      "coef": 5.17790423110768,
+      "effects": 2.8170171012054914,
+      "pval": 2.129892649505972e-05,
+      "se": 0.734579666139674,
+      "terms": "Time",
+      "tval": 7.048798748158034,
+      "vif": 610.4092261569255
+    },
+    {
+      "coef": 0.38310092639873256,
+      "effects": -1.4142857142857157,
+      "pval": 0.10509644283907496,
+      "se": 0.216930532872266,
+      "terms": "Oil_temperature",
+      "tval": 1.7660074002782806,
+      "vif": 598.6091275111718
+    },
+    {
+      "coef": -6.7397750989004235e-06,
+      "effects": "",
+      "pval": 0.1920739046812897,
+      "se": 4.849447174713704e-06,
+      "terms": "Inlet_feeding^2",
+      "tval": -1.3898027663943608,
+      "vif": 389.1384249803642
+    },
+    {
+      "coef": -0.03851610441391766,
+      "effects": "",
+      "pval": 0.008808916632403291,
+      "se": 0.01212361793678426,
+      "terms": "Time^2",
+      "tval": -3.176948054182405,
+      "vif": 564.2523188012404
+    },
+    {
+      "coef": -0.0009289493972525875,
+      "effects": "",
+      "pval": 0.41271546708876716,
+      "se": 0.0010911256143105856,
+      "terms": "Oil_temperature^2",
+      "tval": -0.8513679681505166,
+      "vif": 548.1544047953535
+    },
+    {
+      "coef": -0.0016473214285714285,
+      "effects": -5.930357142857139,
+      "pval": 1.9737623917367228e-08,
+      "se": 0.00011571741412169987,
+      "terms": "Inlet_feeding✻Time",
+      "tval": -14.235726239431367,
+      "vif": 56.91806898197832
+    },
+    {
+      "coef": -1.531071862442728e-05,
+      "effects": -0.18372862349312735,
+      "pval": 0.6671803232913778,
+      "se": 3.465384568410279e-05,
+      "terms": "Inlet_feeding✻Oil_temperature",
+      "tval": -0.4418187454286196,
+      "vif": 60.733703125208656
+    },
+    {
+      "coef": -0.007709821428571419,
+      "effects": -1.8503571428571401,
+      "pval": 0.0009921345088710468,
+      "se": 0.0017357612118254985,
+      "terms": "Time✻Oil_temperature",
+      "tval": -4.441752342456718,
+      "vif": 65.86455629400771
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Effect = 2 × coefficient with continuous predictors in coded (−1/+1) units. For discrete predictors the sign follows the level shown in the Discrete Predictor Levels table, which has contrast +1; the other level has contrast −1. Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates. SE, t and p refer to the uncoded coefficients."
+    }
+  ],
+  "name": "Vdk_tableCoefficients",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "terms",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effects",
+        "title": "Effect",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coef",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tval",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vif",
+        "title": "VIF",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Uncoded Coefficients"
+}

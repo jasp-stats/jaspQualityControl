@@ -1,0 +1,57 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "SEcoefficient": 0.07252427259161248,
+      "Tvalues": 10.157518860132104,
+      "coefficient": 0.7366666666666656,
+      "predictor": "Intercept",
+      "pvalue": 1.7337995954622698e-14
+    },
+    {
+      "SEcoefficient": 0.01093344547181067,
+      "Tvalues": -12.042559411499173,
+      "coefficient": -0.1316666666666666,
+      "predictor": "Slope",
+      "pvalue": 2.037715582285727e-17
+    }
+  ],
+  "footnotes": [],
+  "name": "LB_tableRegression",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "predictor",
+        "title": "Predictor",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SEcoefficient",
+        "title": "Std. error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Tvalues",
+        "title": "<i>t<\/i>-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "<i>p<\/i>-value",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression model"
+}

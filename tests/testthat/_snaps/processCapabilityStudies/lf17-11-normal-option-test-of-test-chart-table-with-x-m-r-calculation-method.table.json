@@ -1,0 +1,60 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "test2": "Point 23"
+    },
+    {
+      "test2": "Point 52"
+    },
+    {
+      "test2": "Point 53"
+    },
+    {
+      "test2": "Point 54"
+    },
+    {
+      "test2": "Point 55"
+    },
+    {
+      "test2": "Point 74"
+    },
+    {
+      "test2": "Point 75"
+    },
+    {
+      "test2": "Point 76"
+    },
+    {
+      "test2": "Point 77"
+    },
+    {
+      "test2": "Point 78"
+    },
+    {
+      "test2": "Point 79"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "xmr_tableMR",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test2",
+        "title": "Test 2: Shift",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for moving range chart"
+}

@@ -1,0 +1,48 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "stage": "1",
+      "test1": "Point 5 - upper"
+    },
+    {
+      "stage": "",
+      "test1": "Point 6 - upper"
+    },
+    {
+      "stage": "",
+      "test1": "Point 7 - upper"
+    },
+    {
+      "stage": "",
+      "test1": "Point 8 - upper"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "CusumChart_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for cumulative sum chart"
+}

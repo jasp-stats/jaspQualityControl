@@ -1,0 +1,52 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "A": "-",
+      "B": "0.81",
+      "C": "0.6",
+      "appraiserVector": "A"
+    },
+    {
+      "A": "0.81",
+      "B": "-",
+      "C": "0.52",
+      "appraiserVector": "B"
+    },
+    {
+      "A": "0.6",
+      "B": "0.52",
+      "C": "-",
+      "appraiserVector": "C"
+    }
+  ],
+  "footnotes": [],
+  "name": "cohensKappaCor",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "appraiserVector",
+        "title": "Appraiser",
+        "type": "string"
+      },
+      {
+        "name": "A",
+        "title": "A",
+        "type": "integer"
+      },
+      {
+        "name": "B",
+        "title": "B",
+        "type": "integer"
+      },
+      {
+        "name": "C",
+        "title": "C",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Correlations between appraisers' ratings"
+}

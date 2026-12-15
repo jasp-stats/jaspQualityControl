@@ -1,0 +1,57 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Cost fit": 120.574,
+      "Nozzle": "2",
+      "Pressure": 15,
+      "Speed": 100,
+      "Syruploss fit": 65.889,
+      "desi": 0.3583678401822096
+    }
+  ],
+  "footnotes": [],
+  "name": "plotRo_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "desi",
+        "title": "Composite desirability",
+        "type": "number"
+      },
+      {
+        "name": "Nozzle",
+        "title": "Nozzle",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Speed",
+        "title": "Speed",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Pressure",
+        "title": "Pressure",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Syruploss fit",
+        "title": "Syruploss fit",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Cost fit",
+        "title": "Cost fit",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Optimization Plot Summary (Manual Predictor Values)"
+}

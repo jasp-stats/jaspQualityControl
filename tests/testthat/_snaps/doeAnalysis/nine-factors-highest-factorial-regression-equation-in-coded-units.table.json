@@ -1,0 +1,22 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "formula": "Result = 101.838 + 0.491 A + 0.197 B – 0.659 C – 1.664 D – 0.276 E + 0.892 F – 0.364 G + 0.67 H + 1.798 J – 0.27 AB + 0.838 AC – 0.161 AD + 0.856 AE + 0.137 AF – 0.408 AG + 0.307 AH + 0.309 AJ – 0.286 BC – 0.489 BD + 0.296 BE – 1.71 BF + 1.789 BG + 0.143 BH – 0.756 BJ – 0.592 CD – 0.936 CE + 0.547 CF + 0.348 CG + 0.947 CH – 0.319 CJ – 0.157 DE + 0.639 DF – 0.287 DG – 0.627 DH – 0.025 DJ – 0.69 EF + 0.723 EG + 0.502 EH – 0.244 EJ + 1.04 FG – 0.469 FH + 1.029 FJ – 1.376 GH – 0.49 GJ – 0.0246 HJ"
+    }
+  ],
+  "footnotes": [],
+  "name": "Result_tableEquation",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "formula",
+        "title": "",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Regression equation in Coded Units"
+}

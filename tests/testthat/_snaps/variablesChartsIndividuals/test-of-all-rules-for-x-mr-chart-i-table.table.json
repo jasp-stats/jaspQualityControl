@@ -1,0 +1,232 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "test1": "Point 37",
+      "test2": "Point 22",
+      "test3": "Point 21",
+      "test4": "Point 14",
+      "test5": "Point 38",
+      "test6": "Point 40",
+      "test7": "Point 29",
+      "test8": "Point 44"
+    },
+    {
+      "test1": "Point 38",
+      "test2": "Point 23",
+      "test3": "Point 22",
+      "test4": "Point 15",
+      "test5": "Point 39",
+      "test6": "Point 41",
+      "test7": "Point 30",
+      "test8": "Point 45"
+    },
+    {
+      "test1": "Point 39",
+      "test2": "Point 24",
+      "test3": "",
+      "test4": "Point 16",
+      "test5": "Point 40",
+      "test6": "Point 42",
+      "test7": "Point 31",
+      "test8": ""
+    },
+    {
+      "test1": "Point 40",
+      "test2": "Point 25",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 41",
+      "test6": "Point 43",
+      "test7": "Point 32",
+      "test8": ""
+    },
+    {
+      "test1": "Point 41",
+      "test2": "Point 26",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 42",
+      "test6": "Point 44",
+      "test7": "Point 33",
+      "test8": ""
+    },
+    {
+      "test1": "Point 42",
+      "test2": "Point 27",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 43",
+      "test6": "",
+      "test7": "Point 34",
+      "test8": ""
+    },
+    {
+      "test1": "Point 43",
+      "test2": "Point 28",
+      "test3": "",
+      "test4": "",
+      "test5": "Point 44",
+      "test6": "",
+      "test7": "Point 35",
+      "test8": ""
+    },
+    {
+      "test1": "Point 44",
+      "test2": "Point 29",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "Point 36",
+      "test8": ""
+    },
+    {
+      "test1": "Point 45",
+      "test2": "Point 30",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 31",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 32",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 33",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 34",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 35",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 36",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 43",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 44",
+      "test3": "",
+      "test4": "",
+      "test5": "",
+      "test6": "",
+      "test7": "",
+      "test8": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "Ichart_tableI",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      },
+      {
+        "name": "test2",
+        "title": "Test 2: Shift",
+        "type": "string"
+      },
+      {
+        "name": "test3",
+        "title": "Test 3: Trend",
+        "type": "string"
+      },
+      {
+        "name": "test4",
+        "title": "Test 4: Oscillation",
+        "type": "string"
+      },
+      {
+        "name": "test5",
+        "title": "Test 5: Beyond 2 sigma, same side",
+        "type": "string"
+      },
+      {
+        "name": "test6",
+        "title": "Test 6: Beyond 1 sigma, same side",
+        "type": "string"
+      },
+      {
+        "name": "test7",
+        "title": "Test 7: Reducing variation",
+        "type": "string"
+      },
+      {
+        "name": "test8",
+        "title": "Test 8: Bimodal distribution",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for individuals chart"
+}

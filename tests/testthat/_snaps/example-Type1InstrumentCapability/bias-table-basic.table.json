@@ -1,0 +1,89 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "SV": 2.520087462039071,
+      "bias": 0.05400000000000027,
+      "biasPercent": 0.3600000000000018,
+      "observedMean": -3.9459999999999997,
+      "referenceValue": -4,
+      "sd": 0.4200145770065119,
+      "tolerance": 15,
+      "toleranceLB": -5.5,
+      "toleranceUB": -2.5
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The instrument variation is calculated as 6 * <i>s<\/i>."
+    }
+  ],
+  "name": "biasTable_Basic",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "referenceValue",
+        "title": "Reference value",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "observedMean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "bias",
+        "title": "Bias",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. dev. (<i>s<\/i>)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SV",
+        "title": "Instrument variation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tolerance",
+        "title": "Tolerance",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "toleranceLB",
+        "overTitle": "Tolerance bounds",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "toleranceUB",
+        "overTitle": "Tolerance bounds",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "biasPercent",
+        "title": "% Bias",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Basic statistics"
+}

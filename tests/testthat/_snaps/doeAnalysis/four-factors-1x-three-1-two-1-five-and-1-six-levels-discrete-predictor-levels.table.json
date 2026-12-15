@@ -1,0 +1,76 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "factorLevel": "1",
+      "factorName": "A1"
+    },
+    {
+      "factorLevel": "2",
+      "factorName": "A2"
+    },
+    {
+      "factorLevel": "3",
+      "factorName": "A3"
+    },
+    {
+      "factorLevel": "4",
+      "factorName": "A4"
+    },
+    {
+      "factorLevel": "5",
+      "factorName": "A5"
+    },
+    {
+      "factorLevel": "1",
+      "factorName": "B1"
+    },
+    {
+      "factorLevel": "2",
+      "factorName": "B2"
+    },
+    {
+      "factorLevel": "3",
+      "factorName": "B3"
+    },
+    {
+      "factorLevel": "4",
+      "factorName": "B4"
+    },
+    {
+      "factorLevel": "1",
+      "factorName": "C1"
+    },
+    {
+      "factorLevel": "2",
+      "factorName": "C2"
+    },
+    {
+      "factorLevel": "3",
+      "factorName": "C3"
+    },
+    {
+      "factorLevel": "1",
+      "factorName": "D1"
+    }
+  ],
+  "footnotes": [],
+  "name": "Result_tableCoefficientsLegend",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "factorName",
+        "title": "Name",
+        "type": "string"
+      },
+      {
+        "name": "factorLevel",
+        "title": "Level",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Discrete Predictor Levels"
+}

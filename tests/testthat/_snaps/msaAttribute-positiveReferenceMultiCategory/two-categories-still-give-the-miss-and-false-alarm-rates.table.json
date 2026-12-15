@@ -1,0 +1,75 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Appraiser": "A",
+      "Effectiveness": "40 (unacceptable)",
+      "False": "50 (unacceptable)",
+      "Miss": "50 (unacceptable)"
+    },
+    {
+      "Appraiser": "B",
+      "Effectiveness": "60 (unacceptable)",
+      "False": "33.33 (unacceptable)",
+      "Miss": "0 (acceptable)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Accept (good) category: Go. Miss rate: percentage of ratings of parts with standard NoGo that are Go. False alarm rate: percentage of ratings of parts with standard Go that are NoGo."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Acceptable: x >= 90% (effectiveness), x =< 2% (miss rate), x =< 5% (false alarm rate)"
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Marginally acceptable: x >= 80% (effectiveness), x =< 5% (miss rate), x =< 10% (false alarm rate)"
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Unacceptable: x < 80% (effectiveness), x > 5% (miss rate), x > 10% (false alarm rate)"
+    }
+  ],
+  "name": "AAAtableGraphs_StudyEffectiveness",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Appraiser",
+        "title": "Appraiser",
+        "type": "string"
+      },
+      {
+        "name": "Effectiveness",
+        "title": "Effectiveness",
+        "type": "string"
+      },
+      {
+        "name": "Miss",
+        "title": "Miss rate",
+        "type": "string"
+      },
+      {
+        "name": "False",
+        "title": "False alarm rate",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Study effectiveness summary"
+}

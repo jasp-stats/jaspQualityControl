@@ -1,0 +1,116 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "beta": 2.9164124688885233,
+      "lsl": "0",
+      "mean": 7.0825,
+      "n": 40,
+      "sd": 1.9949792750032036,
+      "stage": "1 (BL)",
+      "target": "6",
+      "theta": 5.841552983006948,
+      "threshold": 1.8800650863113322,
+      "usl": "12"
+    },
+    {
+      "beta": 2.370059719137031,
+      "lsl": "0",
+      "mean": 7.078333333333333,
+      "n": 60,
+      "sd": 1.775262374178854,
+      "stage": "2",
+      "target": "6",
+      "theta": 4.457528570079618,
+      "threshold": 3.122343474719248,
+      "usl": "12"
+    },
+    {
+      "beta": -0.5463527497514922,
+      "lsl": "-",
+      "mean": -0.00416666666666643,
+      "n": 20,
+      "sd": -0.21971690082434958,
+      "stage": "Change (2 vs. BL)",
+      "target": "-",
+      "theta": -1.3840244129273298,
+      "threshold": 1.2422783884079156,
+      "usl": "-"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL). Calculations based on 3-parameter-Weibull distribution. "
+    }
+  ],
+  "name": "capabilityAnalysis_nonNormalCapabilityAnalysis_summaryTableNonNormal",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "stage",
+        "title": "Stage",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lsl",
+        "title": "LSL",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "target",
+        "title": "Target",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "usl",
+        "title": "USL",
+        "type": "number"
+      },
+      {
+        "name": "n",
+        "title": "Sample size",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. dev.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "beta",
+        "title": "Shape (β)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "theta",
+        "title": "Scale (θ)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "threshold",
+        "title": "Threshold",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Process summary"
+}

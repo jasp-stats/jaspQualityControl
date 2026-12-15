@@ -1,0 +1,58 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Nozzle": "3",
+      "Pressure": 10,
+      "Speed": 100,
+      "Syruploss_fit": -19.653,
+      "desi": 0.7656078107810781
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Search bounds use each factor's observed range; combinations may lie outside the sampled design region."
+    }
+  ],
+  "name": "tableRoSolution",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "desi",
+        "title": "Composite desirability",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Speed",
+        "title": "Speed",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Pressure",
+        "title": "Pressure",
+        "type": "number"
+      },
+      {
+        "name": "Nozzle",
+        "title": "Nozzle",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Syruploss_fit",
+        "title": "Syruploss fit",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Response Optimizer: Best Solution Found"
+}

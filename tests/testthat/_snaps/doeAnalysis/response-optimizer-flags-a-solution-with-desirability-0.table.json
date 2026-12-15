@@ -1,0 +1,65 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "InjPress": 75,
+      "InjTemp": 85,
+      "Material": "Formula1",
+      "Strength_fit": 21.469,
+      "desi": 0
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "No acceptable setting was found. Very narrow feasible regions may be missed by the numerical search."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Search bounds use each factor's observed range; combinations may lie outside the sampled design region."
+    }
+  ],
+  "name": "tableRoSolution",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "desi",
+        "title": "Composite desirability",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "InjPress",
+        "title": "InjPress",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "InjTemp",
+        "title": "InjTemp",
+        "type": "number"
+      },
+      {
+        "name": "Material",
+        "title": "Material",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Strength_fit",
+        "title": "Strength fit",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Response Optimizer: Best Solution Found"
+}

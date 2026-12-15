@@ -1,0 +1,67 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "appraiser": "A",
+      "between": "",
+      "vsStandard": 0.532871972318339,
+      "within": "NaN"
+    },
+    {
+      "appraiser": "B",
+      "between": "",
+      "vsStandard": 0.5296167247386759,
+      "within": "NaN"
+    },
+    {
+      "appraiser": "C",
+      "between": "",
+      "vsStandard": 0.5199999999999999,
+      "within": "NaN"
+    },
+    {
+      "appraiser": "D",
+      "between": "",
+      "vsStandard": 0.44082013047530283,
+      "within": "NaN"
+    },
+    {
+      "appraiser": "All",
+      "between": 0.40585009140767814,
+      "vsStandard": 0.5058272068830795,
+      "within": null
+    }
+  ],
+  "footnotes": [],
+  "name": "fleissKappa",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "appraiser",
+        "title": "Appraiser",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "within",
+        "title": "Within appraisers",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vsStandard",
+        "title": "Appraiser vs standard",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "between",
+        "title": "Between appraisers",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fleiss' kappa"
+}

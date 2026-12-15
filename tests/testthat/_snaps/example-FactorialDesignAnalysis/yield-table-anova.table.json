@@ -1,0 +1,152 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjms": 725.1339285714286,
+      "adjss": 5075.9375,
+      "df": 7,
+      "fval": 8.293168589809046,
+      "pval": 0.003916484879871645,
+      "terms": "Model"
+    },
+    {
+      "adjms": 1688.7291666666667,
+      "adjss": 5066.1875,
+      "df": 3,
+      "fval": 19.313557302835356,
+      "pval": 0.0005065839113317815,
+      "terms": "  Linear terms"
+    },
+    {
+      "adjms": 4590.062500000001,
+      "adjss": 4590.062500000001,
+      "df": 1,
+      "fval": 52.49535382416012,
+      "pval": 8.845127016427115e-05,
+      "terms": "    Exposure_time"
+    },
+    {
+      "adjms": 473.0625000000001,
+      "adjss": 473.0625000000001,
+      "df": 1,
+      "fval": 5.410293066476055,
+      "pval": 0.04846308859316579,
+      "terms": "    Develop_time"
+    },
+    {
+      "adjms": 3.0625,
+      "adjss": 3.0625,
+      "df": 1,
+      "fval": 0.03502501786990707,
+      "pval": 0.8562024955023217,
+      "terms": "    Mask_dimension"
+    },
+    {
+      "adjms": 2.4374999999999716,
+      "adjss": 9.749999999999886,
+      "df": 4,
+      "fval": 0.027877055039313467,
+      "pval": 0.9981616465556327,
+      "terms": "  Interaction terms"
+    },
+    {
+      "adjms": 1.5625,
+      "adjss": 1.5625,
+      "df": 1,
+      "fval": 0.0178699070764832,
+      "pval": 0.8969585445829329,
+      "terms": "    Exposure_time ✻ Develop_time"
+    },
+    {
+      "adjms": 0.0625,
+      "adjss": 0.0625,
+      "df": 1,
+      "fval": 0.000714796283059328,
+      "pval": 0.9793254526612911,
+      "terms": "    Exposure_time ✻ Mask_dimension"
+    },
+    {
+      "adjms": 3.0625,
+      "adjss": 3.0625,
+      "df": 1,
+      "fval": 0.03502501786990707,
+      "pval": 0.8562024955023217,
+      "terms": "    Develop_time ✻ Mask_dimension"
+    },
+    {
+      "adjms": 5.0625,
+      "adjss": 5.0625,
+      "df": 1,
+      "fval": 0.05789849892780557,
+      "pval": 0.8159005295365077,
+      "terms": "    Exposure_time ✻ Develop_time ✻ Mask_dimension"
+    },
+    {
+      "adjms": 87.43750000000001,
+      "adjss": 699.5000000000001,
+      "df": 8,
+      "fval": "",
+      "pval": "",
+      "terms": "Error"
+    },
+    {
+      "adjms": "",
+      "adjss": 5775.4375,
+      "df": 15,
+      "fval": "",
+      "pval": "",
+      "terms": "Total"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Type III sums of squares. ANOVA tests use coded units."
+    }
+  ],
+  "name": "Yield_tableAnova",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "terms",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjss",
+        "title": "Sum of squares",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjms",
+        "title": "Mean square",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fval",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Analysis of Variance"
+}

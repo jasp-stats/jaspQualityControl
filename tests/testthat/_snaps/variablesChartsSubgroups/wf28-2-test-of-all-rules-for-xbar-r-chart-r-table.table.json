@@ -1,0 +1,156 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "test2": "Point 7"
+    },
+    {
+      "test2": "Point 8"
+    },
+    {
+      "test2": "Point 9"
+    },
+    {
+      "test2": "Point 10"
+    },
+    {
+      "test2": "Point 11"
+    },
+    {
+      "test2": "Point 12"
+    },
+    {
+      "test2": "Point 13"
+    },
+    {
+      "test2": "Point 14"
+    },
+    {
+      "test2": "Point 15"
+    },
+    {
+      "test2": "Point 16"
+    },
+    {
+      "test2": "Point 17"
+    },
+    {
+      "test2": "Point 18"
+    },
+    {
+      "test2": "Point 19"
+    },
+    {
+      "test2": "Point 20"
+    },
+    {
+      "test2": "Point 21"
+    },
+    {
+      "test2": "Point 22"
+    },
+    {
+      "test2": "Point 23"
+    },
+    {
+      "test2": "Point 24"
+    },
+    {
+      "test2": "Point 25"
+    },
+    {
+      "test2": "Point 26"
+    },
+    {
+      "test2": "Point 27"
+    },
+    {
+      "test2": "Point 28"
+    },
+    {
+      "test2": "Point 29"
+    },
+    {
+      "test2": "Point 30"
+    },
+    {
+      "test2": "Point 31"
+    },
+    {
+      "test2": "Point 32"
+    },
+    {
+      "test2": "Point 33"
+    },
+    {
+      "test2": "Point 34"
+    },
+    {
+      "test2": "Point 35"
+    },
+    {
+      "test2": "Point 36"
+    },
+    {
+      "test2": "Point 37"
+    },
+    {
+      "test2": "Point 38"
+    },
+    {
+      "test2": "Point 39"
+    },
+    {
+      "test2": "Point 40"
+    },
+    {
+      "test2": "Point 47"
+    },
+    {
+      "test2": "Point 48"
+    },
+    {
+      "test2": "Point 49"
+    },
+    {
+      "test2": "Point 50"
+    },
+    {
+      "test2": "Point 51"
+    },
+    {
+      "test2": "Point 52"
+    },
+    {
+      "test2": "Point 53"
+    },
+    {
+      "test2": "Point 54"
+    },
+    {
+      "test2": "Point 55"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "controlCharts_secondTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test2",
+        "title": "Test 2: Shift",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for range chart"
+}

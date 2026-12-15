@@ -1,0 +1,68 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "test1": "Point 3 (Mar Year 1)",
+      "test2": "Point 12 (Dec Year 1)"
+    },
+    {
+      "test1": "Point 5 (May Year 1)",
+      "test2": "Point 13 (Jan Year 2)"
+    },
+    {
+      "test1": "Point 23 (Nov Year 2)",
+      "test2": "Point 14 (Feb Year 2)"
+    },
+    {
+      "test1": "Point 25 (Jan Year 3)",
+      "test2": "Point 15 (Mar Year 2)"
+    },
+    {
+      "test1": "",
+      "test2": "Point 32 (Aug Year 3)"
+    },
+    {
+      "test1": "",
+      "test2": "Point 33 (Sep Year 3)"
+    },
+    {
+      "test1": "",
+      "test2": "Point 34 (Oct Year 3)"
+    },
+    {
+      "test1": "",
+      "test2": "Point 35 (Nov Year 3)"
+    },
+    {
+      "test1": "",
+      "test2": "Point 36 (Dec Year 3)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "Ichart_tableMR",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      },
+      {
+        "name": "test2",
+        "title": "Test 2: Shift",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for moving range chart"
+}

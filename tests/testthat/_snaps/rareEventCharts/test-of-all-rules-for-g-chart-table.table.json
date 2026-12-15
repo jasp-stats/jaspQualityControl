@@ -1,0 +1,159 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "test1": "Point 32",
+      "test2": "Point 9",
+      "test3": "Point 10",
+      "test4": "Point 25",
+      "test9": "Point 4"
+    },
+    {
+      "test1": "",
+      "test2": "Point 18",
+      "test3": "Point 11",
+      "test4": "Point 26",
+      "test9": "Point 5"
+    },
+    {
+      "test1": "",
+      "test2": "Point 19",
+      "test3": "Point 12",
+      "test4": "Point 27",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 20",
+      "test3": "Point 13",
+      "test4": "Point 28",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 21",
+      "test3": "",
+      "test4": "Point 29",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 22",
+      "test3": "",
+      "test4": "Point 30",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 23",
+      "test3": "",
+      "test4": "Point 31",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 24",
+      "test3": "",
+      "test4": "",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 25",
+      "test3": "",
+      "test4": "",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 26",
+      "test3": "",
+      "test4": "",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 27",
+      "test3": "",
+      "test4": "",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 28",
+      "test3": "",
+      "test4": "",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 29",
+      "test3": "",
+      "test4": "",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 30",
+      "test3": "",
+      "test4": "",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 31",
+      "test3": "",
+      "test4": "",
+      "test9": ""
+    },
+    {
+      "test1": "",
+      "test2": "Point 32",
+      "test3": "",
+      "test4": "",
+      "test9": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Points where a test failed."
+    }
+  ],
+  "name": "gChart_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test1",
+        "title": "Test 1: Beyond limit",
+        "type": "string"
+      },
+      {
+        "name": "test2",
+        "title": "Test 2: Shift",
+        "type": "string"
+      },
+      {
+        "name": "test3",
+        "title": "Test 3: Trend",
+        "type": "string"
+      },
+      {
+        "name": "test4",
+        "title": "Test 4: Oscillation",
+        "type": "string"
+      },
+      {
+        "name": "test9",
+        "title": "Test 9: Benneyan test",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test results for g chart"
+}

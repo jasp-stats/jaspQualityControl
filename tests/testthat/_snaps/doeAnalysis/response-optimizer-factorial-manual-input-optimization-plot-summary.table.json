@@ -1,0 +1,50 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "InjPress": 100,
+      "InjTemp": 90,
+      "Material": "Formula1",
+      "Strength fit": 24.548,
+      "desi": 0.28100958252044456
+    }
+  ],
+  "footnotes": [],
+  "name": "plotRo_table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "desi",
+        "title": "Composite desirability",
+        "type": "number"
+      },
+      {
+        "name": "Material",
+        "title": "Material",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "InjPress",
+        "title": "InjPress",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "InjTemp",
+        "title": "InjTemp",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Strength fit",
+        "title": "Strength fit",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Optimization Plot Summary (Manual Predictor Values)"
+}

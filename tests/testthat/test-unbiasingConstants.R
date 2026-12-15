@@ -99,8 +99,9 @@ test_that("EWMA chart with R-bar and subgroups of 250 has correct limits and no 
   i <- seq_len(20)
   expectedHalfWidth <- 3 * sigmaRbar * sqrt(lambda / (2 - lambda) * (1 - (1 - lambda)^(2 * i)) / 250)
   testthat::expect_equal(head(limits$UCL - limits$center, 20), expectedHalfWidth, tolerance = 1e-6) # last row repeats the last step
-  table <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]][["data"]]
-  jaspTools::expect_equal_tables(table, list("No test violations occurred."))
+  snapshotTableNode <- results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_table"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "ewma-chart-with-r-bar-and-subgroups-250-has-correct-limits-and-no-false-alarms")
 })
 
 options <- analysisOptions("processCapabilityStudies")

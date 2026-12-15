@@ -1,0 +1,41 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "center": 115.784,
+      "variable": "Strength"
+    },
+    {
+      "center": 1.0485333333333333,
+      "variable": "Diameter"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Centers estimated from training phase (Training) only."
+    }
+  ],
+  "name": "centerTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Variable",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "center",
+        "title": "Center",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Variable Centers"
+}

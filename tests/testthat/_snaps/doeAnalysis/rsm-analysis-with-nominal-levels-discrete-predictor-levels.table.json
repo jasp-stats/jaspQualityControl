@@ -1,0 +1,32 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "factorLevel": "LevelA",
+      "factorName": "C1"
+    },
+    {
+      "factorLevel": "WhateverHigh",
+      "factorName": "D1"
+    }
+  ],
+  "footnotes": [],
+  "name": "Result_tableCoefficientsLegend",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "factorName",
+        "title": "Name",
+        "type": "string"
+      },
+      {
+        "name": "factorLevel",
+        "title": "Level",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Discrete Predictor Levels"
+}

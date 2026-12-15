@@ -1,0 +1,36 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "factorLevel": "above",
+      "factorName": "Exposure_time1"
+    },
+    {
+      "factorLevel": "30",
+      "factorName": "Develop_time1"
+    },
+    {
+      "factorLevel": "large",
+      "factorName": "Mask_dimension1"
+    }
+  ],
+  "footnotes": [],
+  "name": "Yield_tableCoefficientsLegend",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "factorName",
+        "title": "Name",
+        "type": "string"
+      },
+      {
+        "name": "factorLevel",
+        "title": "Level",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Discrete Predictor Levels"
+}

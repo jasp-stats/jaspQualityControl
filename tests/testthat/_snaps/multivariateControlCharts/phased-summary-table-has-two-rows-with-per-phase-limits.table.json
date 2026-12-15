@@ -1,0 +1,79 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "confidenceLevel": 0.9946072899999999,
+      "detS": 0.00020135031568027393,
+      "lcl": 0,
+      "numObservations": 15,
+      "numVariables": 2,
+      "phase": "Training (Training)",
+      "ucl": 7.59483590446819
+    },
+    {
+      "confidenceLevel": 0.9946072899999999,
+      "detS": 0.00020135031568027393,
+      "lcl": 0,
+      "numObservations": 10,
+      "numVariables": 2,
+      "phase": "Test",
+      "ucl": 18.41771719295133
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Control limits for the training phase use the Beta distribution; test phase limits use the F distribution (prediction limits)."
+    }
+  ],
+  "name": "summaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "phase",
+        "title": "Phase",
+        "type": "string"
+      },
+      {
+        "name": "numVariables",
+        "title": "Number of Variables",
+        "type": "integer"
+      },
+      {
+        "name": "numObservations",
+        "title": "Number of Observations",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "confidenceLevel",
+        "title": "Confidence Level",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lcl",
+        "title": "LCL",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ucl",
+        "title": "UCL",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "detS",
+        "title": "|S|",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Hotelling T² Control Chart Summary"
+}

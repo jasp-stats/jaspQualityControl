@@ -1,0 +1,117 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "expOverall1": "163.559",
+      "expOverall2": "62.174",
+      "expOverallComparison2": "-101.384",
+      "expWithin1": "72.457",
+      "expWithin2": "44.363",
+      "expWithinComparison2": "-28.094",
+      "observed1": "0",
+      "observed2": "0",
+      "observedComparison2": "0",
+      "rowNames": "ppm &lt; LSL"
+    },
+    {
+      "expOverall1": "8085.915",
+      "expOverall2": "4376.109",
+      "expOverallComparison2": "-3709.805",
+      "expWithin1": "5488.204",
+      "expWithin2": "3706.591",
+      "expWithinComparison2": "-1781.614",
+      "observed1": "0",
+      "observed2": "19607.843",
+      "observedComparison2": "19607.843",
+      "rowNames": "ppm &gt; USL"
+    },
+    {
+      "expOverall1": "8249.473",
+      "expOverall2": "4438.283",
+      "expOverallComparison2": "-3811.19",
+      "expWithin1": "5560.661",
+      "expWithin2": "3750.954",
+      "expWithinComparison2": "-1809.707",
+      "observed1": "0",
+      "observed2": "19607.843",
+      "observedComparison2": "19607.843",
+      "rowNames": "ppm total"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Rows titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+    }
+  ],
+  "name": "capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "rowNames",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "observed1",
+        "overTitle": "1 (BL)",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverall1",
+        "overTitle": "1 (BL)",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "expWithin1",
+        "overTitle": "1 (BL)",
+        "title": "Expected within",
+        "type": "integer"
+      },
+      {
+        "name": "observed2",
+        "overTitle": "2",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverall2",
+        "overTitle": "2",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "expWithin2",
+        "overTitle": "2",
+        "title": "Expected within",
+        "type": "integer"
+      },
+      {
+        "name": "observedComparison2",
+        "overTitle": "Change (2 vs. BL)",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "expOverallComparison2",
+        "overTitle": "Change (2 vs. BL)",
+        "title": "Expected total",
+        "type": "integer"
+      },
+      {
+        "name": "expWithinComparison2",
+        "overTitle": "Change (2 vs. BL)",
+        "title": "Expected within",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Non-conformance statistics"
+}

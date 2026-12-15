@@ -1,0 +1,46 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "label": "Asymptote 1",
+      "x": 0.05806372325504543,
+      "y": 0.5
+    },
+    {
+      "label": "Asymptote 2",
+      "x": -0.009819735960203843,
+      "y": 0.25
+    },
+    {
+      "label": "Asymptote 3",
+      "x": 0.1259533555883377,
+      "y": 0.75
+    }
+  ],
+  "footnotes": [],
+  "name": "mainContainer_asymptoteContainer_yAsymptotesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "label",
+        "title": "Label",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "x",
+        "title": "target.size",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "y",
+        "title": "Probability of detecting 1",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Horizontal asymptotes"
+}

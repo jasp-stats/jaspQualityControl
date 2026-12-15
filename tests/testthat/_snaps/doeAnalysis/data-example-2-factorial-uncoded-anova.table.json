@@ -1,0 +1,160 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "adjms": 3442.4791666666665,
+      "adjss": 20654.875,
+      "df": 6,
+      "fval": 28.34450225856253,
+      "pval": 2.3513700682662597e-05,
+      "terms": "Model"
+    },
+    {
+      "adjms": 6758.229166666667,
+      "adjss": 20274.6875,
+      "df": 3,
+      "fval": 55.6455486305678,
+      "pval": 3.921748912785097e-06,
+      "terms": "  Linear terms"
+    },
+    {
+      "adjms": 826.5625000000005,
+      "adjss": 826.5625000000005,
+      "df": 1,
+      "fval": 6.805706444050552,
+      "pval": 0.028327612889330167,
+      "terms": "    Ball"
+    },
+    {
+      "adjms": 4257.562499999997,
+      "adjss": 4257.562499999997,
+      "df": 1,
+      "fval": 35.05569214935101,
+      "pval": 0.0002232512673695525,
+      "terms": "    Angle"
+    },
+    {
+      "adjms": 15190.562500000004,
+      "adjss": 15190.562500000004,
+      "df": 1,
+      "fval": 125.07524729830185,
+      "pval": 1.399867139115645e-06,
+      "terms": "    Vertical"
+    },
+    {
+      "adjms": 126.72916666666674,
+      "adjss": 380.1875000000002,
+      "df": 3,
+      "fval": 1.0434558865572654,
+      "pval": 0.41933453300810625,
+      "terms": "  Interaction terms"
+    },
+    {
+      "adjms": 85.56249999999977,
+      "adjss": 85.56249999999977,
+      "df": 1,
+      "fval": 0.7044999714105993,
+      "pval": 0.42300969202433936,
+      "terms": "    Ball ✻ Angle"
+    },
+    {
+      "adjms": 280.56250000000045,
+      "adjss": 280.56250000000045,
+      "df": 1,
+      "fval": 2.310080622105328,
+      "pval": 0.1628580101097538,
+      "terms": "    Angle ✻ Vertical"
+    },
+    {
+      "adjms": 14.0625,
+      "adjss": 14.0625,
+      "df": 1,
+      "fval": 0.11578706615586944,
+      "pval": 0.7414568396354406,
+      "terms": "    Ball ✻ Vertical"
+    },
+    {
+      "adjms": 121.45138888888886,
+      "adjss": 1093.0624999999998,
+      "df": 9,
+      "fval": "",
+      "pval": "",
+      "terms": "Error"
+    },
+    {
+      "adjms": 162.56249999999977,
+      "adjss": 162.56249999999977,
+      "df": 1,
+      "fval": 1.3976356797420721,
+      "pval": 0.271064359803789,
+      "terms": "  Lack of fit"
+    },
+    {
+      "adjms": 116.3125,
+      "adjss": 930.5,
+      "df": 8,
+      "fval": "",
+      "pval": "",
+      "terms": "  Pure error"
+    },
+    {
+      "adjms": "",
+      "adjss": 21747.9375,
+      "df": 15,
+      "fval": "",
+      "pval": "",
+      "terms": "Total"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Type III sums of squares. ANOVA tests use coded units."
+    }
+  ],
+  "name": "Distance_tableAnova",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "terms",
+        "title": "Source",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjss",
+        "title": "Sum of squares",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "adjms",
+        "title": "Mean square",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fval",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Analysis of Variance"
+}
