@@ -6,7 +6,7 @@ context("Example: NPAttributesChart")
 test_that("saved np example rejects impossible defective-item counts", {
 
   # Load from JASP example file
-  jaspFile <- exampleJaspFile("NPAttributesChart.jasp")
+  jaspFile <- jaspTools::examplePath("NPAttributesChart.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

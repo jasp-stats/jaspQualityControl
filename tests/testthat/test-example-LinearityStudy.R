@@ -6,7 +6,7 @@ context("Example: LinearityStudy")
 test_that("msaGaugeLinearity results match", {
 
   # Load from JASP example file
-  jaspFile <- exampleJaspFile("LinearityStudy.jasp")
+  jaspFile <- jaspTools::examplePath("LinearityStudy.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

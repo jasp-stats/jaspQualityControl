@@ -6,7 +6,7 @@ context("Example: ProcessCapabilityStudyWideFormat")
 test_that("processCapabilityStudies results match", {
 
   # Load from JASP example file
-  jaspFile <- exampleJaspFile("ProcessCapabilityStudyWideFormat.jasp")
+  jaspFile <- jaspTools::examplePath("ProcessCapabilityStudyWideFormat.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

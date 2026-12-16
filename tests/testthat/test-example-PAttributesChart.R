@@ -6,7 +6,7 @@ context("Example: PAttributesChart")
 test_that("attributesCharts results match", {
 
   # Load from JASP example file
-  jaspFile <- exampleJaspFile("PAttributesChart.jasp")
+  jaspFile <- jaspTools::examplePath("PAttributesChart.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

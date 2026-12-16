@@ -6,7 +6,7 @@ context("Example: GaugerRWideFormat")
 test_that("msaGaugeRR results match", {
 
   # Load from JASP example file
-  jaspFile <- exampleJaspFile("GaugerRWideFormat.jasp")
+  jaspFile <- jaspTools::examplePath("GaugerRWideFormat.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
