@@ -124,3 +124,21 @@ test_that("Distinct main effects and factor pairs survive result-key collisions"
   expect_setequal(vapply(main, function(p) p$plotObject$scales$get_scales("x")$name, ""), factors)
   expect_true(all(c("interaction_A_x_B_x_C", "interaction_A_x_B_x_C_1") %in% names(pairs)))
 })
+
+test_that("Marginal-mean failures are reported with a translatable explanation", {
+  runs <- expand.grid(A = factor(c("a", "b")), Z = -1:1, replicate = 1:2)
+  runs$y <- seq_len(nrow(runs)) + runs$Z
+  fit <- lm(y ~ A + Z, runs)
+  old <- options("emmeans")
+  on.exit(options(old), add = TRUE)
+  # The continuous grid exceeds the limit; the two-level factor does not.
+  emmeans::emm_options(rg.limit = 10)
+  main <- factorialTestPlots(fit, "A", "Z")
+  expect_equal(main$mainEffect_Z$error,
+               "The marginal means could not be computed: the fitted model requires too many combinations of factor settings.")
+  expect_null(main$mainEffect_A$error)
+
+  other <- try(stop("unexpected failure"), silent = TRUE)
+  expect_equal(jaspQualityControl:::.doeFactorialPlotEmmeansError(other),
+               "The marginal means could not be computed: unexpected failure")
+})
