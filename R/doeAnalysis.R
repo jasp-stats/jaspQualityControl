@@ -3120,6 +3120,14 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   make.unique(gsub("[^[:alnum:]_]", "_", labels), sep = "_")
 }
 
+# emmeans errors are English and refer to its R arguments; show a translated explanation instead.
+.doeFactorialPlotEmmeansError <- function(emm) {
+  errorMessage <- .extractErrorMessage(emm)
+  if (startsWith(errorMessage, "The rows of your requested reference grid would be"))
+    return(gettext("The marginal means could not be computed: the fitted model requires too many combinations of factor settings."))
+  return(gettextf("The marginal means could not be computed: %s", errorMessage))
+}
+
 .doeAnalysisPlotMainEffectsSubplots <- function(depContainer, dep, options, jaspResults, ready) {
   mainEffectContainer <- createJaspContainer(title = gettext("Main Effects"))
   mainEffectContainer$position <- 1
@@ -3153,7 +3161,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
     emm <- try(.doeAnalysisEmmeansByTerms(model, factorName, ciLevel, includeCi = includeCi, options = options))
     if (isTryError(emm)) {
-      factorPlot$setError(.extractErrorMessage(emm))
+      factorPlot$setError(.doeFactorialPlotEmmeansError(emm))
       next
     }
 
@@ -3252,7 +3260,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
     emm <- try(.doeAnalysisEmmeansByTerms(model, c(factorA, factorB), ciLevel, includeCi = includeCi, options = options))
     if (isTryError(emm)) {
-      pairPlot$setError(.extractErrorMessage(emm))
+      pairPlot$setError(.doeFactorialPlotEmmeansError(emm))
       next
     }
 
