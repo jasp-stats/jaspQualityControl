@@ -93,7 +93,7 @@ Form
 
 		Group
 		{
-			CheckBox		{ name: "logarithmicXAxis";	label: qsTr("Logarithmic x-axis"); checked: false;	info: qsTr("Use a logarithmic scale for the x-axis (covariate).")	}
+			CheckBox		{ name: "logarithmicXAxis";	label: qsTr("Logarithmic x-axis"); checked: false;	info: qsTr("Use a logarithmic scale for the x-axis (covariate). The covariate values must be greater than zero.")	}
 			//			CheckBox		{ name: "logarithmicYAxis";	label: qsTr("Logarithmic y-axis"); checked: false; debug: true	}
 		}
 
@@ -230,6 +230,6 @@ Form
 			RadioButton	{	label: qsTr("Probit");		value: "probit"							}
 		}
 
-		CheckBox	{	name: "logTransformedCovariate"; label: qsTr("Log transform covariate"); checked: false;	info: qsTr("Log-transform the covariate before fitting the model.")	}
+		CheckBox	{	name: "logTransformedCovariate"; label: qsTr("Log transform covariate"); checked: false;	info: qsTr("Log-transform the covariate before fitting the model. The covariate values must be greater than zero.")	}
 	}
 }
