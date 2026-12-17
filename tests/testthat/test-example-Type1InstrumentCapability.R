@@ -6,7 +6,7 @@ context("Example: Type1InstrumentCapability")
 test_that("msaType1Gauge results match", {
 
   # Load from JASP example file
-  jaspFile <- exampleJaspFile("Type1InstrumentCapability.jasp")
+  jaspFile <- jaspTools::examplePath("Type1InstrumentCapability.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

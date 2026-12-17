@@ -6,7 +6,7 @@ context("Example: IndividualChartStages")
 test_that("variablesChartsIndividuals results match", {
 
   # Load from JASP example file
-  jaspFile <- exampleJaspFile("IndividualChartStages.jasp")
+  jaspFile <- jaspTools::examplePath("IndividualChartStages.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

@@ -84,7 +84,7 @@ context("[Quality Control] MSA - Type 1 Instrument Capability - run chart limits
 }
 
 test_that("Run chart of the Type 1 instrument capability example keeps all lines and label boxes inside the plot", {
-  jaspFile <- exampleJaspFile("Type1InstrumentCapability.jasp")
+  jaspFile <- jaspTools::examplePath("Type1InstrumentCapability.jasp", source = "library")
   opts     <- jaspTools::analysisOptions(jaspFile)
   dataset  <- jaspTools::extractDatasetFromJASPFile(jaspFile)
   set.seed(1)
