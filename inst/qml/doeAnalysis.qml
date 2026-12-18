@@ -484,6 +484,7 @@ Form
 				name: 								"mainEffectsPlot"
 				label: 							qsTr("Main effect plots")
 				checked: 							false
+				info:								qsTr("Show, for each design factor in the fitted model, the estimated marginal means of the response across the levels of that factor. The plots average over the levels of the other discrete factors and the blocks, and hold the other continuous factors and the covariates at their mean. A continuous factor is shown over its observed range.")
 
 				CheckBox
 				{
@@ -491,6 +492,7 @@ Form
 					label: 						qsTr("Confidence interval")
 					checked: 					true
 					childrenOnSameRow: 			true
+					info:						qsTr("Add confidence intervals for the marginal means: error bars for a discrete factor and a band for a continuous factor. They cannot be calculated when the model has no degrees of freedom for error.")
 
 					CIField
 					{
@@ -504,6 +506,7 @@ Form
 				name: 								"interactionPlot"
 				label: 							qsTr("Interaction plots")
 				checked: 							false
+				info:								qsTr("Show, for each pair of design factors in the fitted model, the estimated marginal means of the response with one factor on the x-axis and a separate line for each level of the other. A continuous factor is put on the x-axis when the pair has one. When a continuous factor defines the lines, they are drawn at its low and high levels used for coding (set under Factor levels; by default its observed minimum and maximum). The other factors are treated as in the main effect plots.")
 
 				CheckBox
 				{
@@ -511,6 +514,7 @@ Form
 					label: 						qsTr("Confidence interval")
 					checked: 					true
 					childrenOnSameRow: 			true
+					info:						qsTr("Add confidence intervals for the marginal means: error bars when the x-axis factor is discrete and bands when it is continuous. They cannot be calculated when the model has no degrees of freedom for error.")
 
 					CIField
 					{

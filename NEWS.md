@@ -22,6 +22,7 @@
 * DOE Analysis: optional confidence intervals for the effects and coefficients in the coefficients table ([Issue #4640](https://github.com/jasp-stats/jasp-issues/issues/4640)).
 * DOE Analysis: the ANOVA table splits the Error row into Lack of fit (with F-test) and Pure error when the design has replicated runs, e.g. center points ([Issue #4640](https://github.com/jasp-stats/jasp-issues/issues/4640)).
 * DOE Analysis, response optimizer: optional table with the predicted responses at the optimal solution (and at manually set factor levels), with standard error, confidence interval for the mean response and prediction interval for a single new run ([Issue #4640](https://github.com/jasp-stats/jasp-issues/issues/4640)).
+* DOE Analysis: main effect and interaction plots of the estimated marginal means of the fitted model, with optional confidence intervals.
 
 ## Changed
 * Attributes Control Charts: rows with a missing count or sample size (e.g. empty rows below columns that are shorter than the rest of the data) are now left out, and a note says how many were removed. A missing timestamp uses the original sample number as its label.
