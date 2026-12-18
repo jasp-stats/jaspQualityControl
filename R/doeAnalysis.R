@@ -120,9 +120,17 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   .doeAnalysisCheckErrors(dataset, options, continuousPredictors, discretePredictors, blocks, covariates, dependent, ready)
 
-  # Create containers for response variable(s)
-  for (dep in dependent) {
-    jaspResults[[dep]] <- createJaspContainer(title = dep)
+  # Create containers for response variable(s). Persist across invocations so
+  # display-only option changes (e.g. plot CI width) do not wipe the cached
+  # model fit. Low position keeps model output above the factorial plots (12).
+  for (depIdx in seq_along(dependent)) {
+    dep <- dependent[[depIdx]]
+    if (is.null(jaspResults[[dep]])) {
+      modelContainer <- createJaspContainer(title = dep)
+      modelContainer$dependOn(options = .doeAnalysisBaseDependencies())
+      modelContainer$position <- depIdx
+      jaspResults[[dep]] <- modelContainer
+    }
   }
 
   p <- try(.doeAnalysisMakeState(jaspResults, dataset, options, continuousPredictors, discretePredictors, blocks, covariates, dependent, stepwiseMethod, ready))
@@ -145,6 +153,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   .doeAnalysisStepwiseTable(jaspResults, dependent, options, ready, coded, stepwiseMethod)
   .doeAnalysisPlotPareto(jaspResults, dependent, options, blocks, covariates, ready)
   .doeAnalysisPlotEffectNormalDistribution(jaspResults, dependent, options, blocks, covariates, ready)
+  .doeAnalysisPlotFactorialPlots(jaspResults, dependent, options, continuousPredictors, discretePredictors, ready)
   .doeAnalysisPlotQQResiduals(jaspResults, dependent, options, ready)
   .doeAnalysisPlotHistResiduals(jaspResults, dependent, options, ready)
   .doeAnalysisPlotFittedVsResiduals(jaspResults, dependent, options, ready)
@@ -279,6 +288,10 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   allRuns <- dataset
   for (dep in dependent) {
+    # Skip refit when the cached fit survived (base deps unchanged)
+    if (!is.null(jaspResults[[dep]][["doeResult"]]))
+      next
+
     currentDependent <- dep
     dataset <- allRuns
 
@@ -2296,7 +2309,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
 .doeAnalysisAnovaTable <- function(jaspResults, dependent, options, ready, coded) {
   for (dep in dependent) {
-    if (!is.null(jaspResults[["tableAnova"]])) {
+    if (!is.null(jaspResults[[dep]][["tableAnova"]])) {
       return()
     }
 
@@ -2467,7 +2480,7 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
     codedString <- ifelse(options[["codeFactors"]], gettext("Coded"), gettext("Uncoded"))
     tb <- createJaspTable(gettextf("Regression equation in %s Units", codedString))
     tb$addColumnInfo(name = "formula", title = "", type = "string")
-    tb$dependOn(options = c("tableAlias", .doeAnalysisBaseDependencies()))
+    tb$dependOn(options = c("tableEquation", "tableAlias", .doeAnalysisBaseDependencies()))
     tb$position <- 4
     jaspResults[[dep]][["tableEquation"]] <- tb
     if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
@@ -2883,6 +2896,246 @@ doeAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.1), name = gettext("Observed quantiles"))
     plot$plotObject <- jaspGraphs::ggMatrixPlot(plotMat)
   }
+}
+
+# Design factors that the fitted model kept and that vary in its runs. Blocks and covariates are not plotted.
+.doeAnalysisPlotFactors <- function(model, continuousPredictors, discretePredictors) {
+  factors <- intersect(c(discretePredictors, continuousPredictors), colnames(model$model))
+  factors[vapply(factors, function(name) length(unique(model$model[[name]])) > 1, logical(1))]
+}
+
+# Factor pairs for the interaction plots. A continuous factor goes on the x-axis, so a discrete one defines the lines.
+.doeAnalysisPlotPairs <- function(factors, continuousPredictors) {
+  if (length(factors) < 2)
+    return(list())
+  pairs <- utils::combn(factors, 2, simplify = FALSE)
+  lapply(pairs, function(pair) if (!pair[1] %in% continuousPredictors && pair[2] %in% continuousPredictors) rev(pair) else pair)
+}
+
+# x-axis settings of a continuous factor: a grid over its range.
+.doeAnalysisPlotGrid <- function(values, rankDeficient, gridResolution = 51) {
+  grid <- seq(min(values), max(values), length.out = gridResolution)
+  # A rank-deficient fit can be estimable only at an observed setting between grid points.
+  if (rankDeficient)
+    grid <- sort(unique(c(grid, values)))
+  return(grid)
+}
+
+# A continuous factor that defines the lines is drawn at the low and high levels used for coding (so manually set
+# levels are respected), named "Low (value)" and "High (value)".
+.doeAnalysisPlotLowHigh <- function(coding, factorName) {
+  levels <- as.numeric(unlist(coding[coding[["factor"]] == factorName, c("low", "high")]))
+  names(levels) <- c(gettextf("Low (%s)", .formatCoefEquation(levels[[1]])), gettextf("High (%s)", .formatCoefEquation(levels[[2]])))
+  return(levels)
+}
+
+# Discrete x-axis: numeric-looking levels are sorted numerically and keep their spelling.
+.doeAnalysisPlotDiscreteX <- function(values) {
+  labels   <- unique(as.character(values))
+  numericX <- suppressWarnings(as.numeric(labels))
+  if (anyNA(numericX))
+    return(values)
+  return(factor(values, levels = labels[order(numericX)]))
+}
+
+# Marginal means of the fitted model. emmeans averages over the levels of the discrete factors and blocks that are not
+# plotted and holds the other continuous predictors at their mean; `at` only sets the plotted continuous factors.
+.doeAnalysisEmmeansByTerms <- function(model, termNames, at, level, includeCi) {
+  # The cached fit has display labels such as A^2. emmeans matches coefficients
+  # to the original model-matrix columns, including I(A^2).
+  names(model$coefficients) <- colnames(stats::model.matrix(model))
+  # cov.keep: by default emmeans treats a continuous predictor with two settings as a factor and averages over both
+  # settings (their midpoint, not their mean, in unbalanced runs).
+  emm <- emmeans::emmeans(model, specs = termNames, at = at, level = level, data = stats::model.frame(model),
+                          cov.keep = character(0))
+  return(as.data.frame(emm, infer = c(includeCi && stats::df.residual(model) > 0, FALSE)))
+}
+
+.doeAnalysisPlotFactorialPlots <- function(jaspResults, dependent, options, continuousPredictors, discretePredictors, ready) {
+  if (!options[["mainEffectsPlot"]] && !options[["interactionPlot"]]) {
+    return()
+  }
+
+  continuousPredictors <- unlist(continuousPredictors)
+  discretePredictors   <- unlist(discretePredictors)
+
+  # Nest a Factorial Plots container inside each response container.
+  for (dep in dependent) {
+    if (!is.null(jaspResults[[dep]][["factorialPlots"]])) {
+      next
+    }
+
+    container <- createJaspContainer(title = gettext("Factorial Plots"))
+    # Parent response container already carries the base (model) dependencies;
+    # only the plot-specific options need to invalidate this sub-container.
+    container$dependOn(options = c("mainEffectsPlot", "mainEffectsPlotCi", "mainEffectsPlotCiLevel",
+                                    "interactionPlot", "interactionPlotCi", "interactionPlotCiLevel"))
+    container$position <- 13
+    jaspResults[[dep]][["factorialPlots"]] <- container
+
+    if (!ready || is.null(jaspResults[[dep]][["doeResult"]]) || jaspResults[[dep]]$getError()) {
+      next
+    }
+
+    result <- jaspResults[[dep]][["doeResult"]]$object[["regression"]]
+    ciRequested <- (options[["mainEffectsPlot"]] && options[["mainEffectsPlotCi"]]) ||
+                   (options[["interactionPlot"]] && options[["interactionPlotCi"]])
+    if (ciRequested && result[["saturated"]]) {
+      note <- createJaspHtml(text = gettext("Confidence intervals cannot be calculated: the model has no degrees of freedom for error."), elementType = "p")
+      note$position <- 0
+      container[["ciNote"]] <- note
+    }
+
+    factors <- .doeAnalysisPlotFactors(result[["object"]], continuousPredictors, discretePredictors)
+
+    if (options[["mainEffectsPlot"]]) {
+      .doeAnalysisPlotFactorialSubplots(
+        depContainer = container, name = "mainEffect", title = gettext("Main Effects"), position = 1,
+        termSets = as.list(factors), result = result, dep = dep, continuousPredictors = continuousPredictors,
+        includeCi = options[["mainEffectsPlotCi"]], ciLevel = options[["mainEffectsPlotCiLevel"]],
+        emptyMessage = gettext("Main effects plot requires at least one design factor with two or more levels in the fitted model.")
+      )
+    }
+
+    if (options[["interactionPlot"]]) {
+      .doeAnalysisPlotFactorialSubplots(
+        depContainer = container, name = "interactionEffect", title = gettext("Interaction Effects"), position = 2,
+        termSets = .doeAnalysisPlotPairs(factors, continuousPredictors), result = result, dep = dep,
+        continuousPredictors = continuousPredictors,
+        includeCi = options[["interactionPlotCi"]], ciLevel = options[["interactionPlotCiLevel"]],
+        emptyMessage = gettext("Interaction plot requires at least two design factors with two or more levels in the fitted model.")
+      )
+    }
+  }
+}
+
+.doeFactorialPlotKeys <- function(labels) {
+  make.unique(gsub("[^[:alnum:]_]", "_", labels), sep = "_")
+}
+
+# emmeans errors are English and refer to its R arguments; show a translated explanation instead.
+.doeFactorialPlotEmmeansError <- function(emm) {
+  errorMessage <- .extractErrorMessage(emm)
+  if (startsWith(errorMessage, "The rows of your requested reference grid would be"))
+    return(gettext("The marginal means could not be computed: the fitted model requires too many combinations of factor settings."))
+  return(gettextf("The marginal means could not be computed: %s", errorMessage))
+}
+
+# One subplot per entry of termSets: a single factor (main effect) or a pair of factors (interaction; the first on the
+# x-axis, the second defines the lines).
+.doeAnalysisPlotFactorialSubplots <- function(depContainer, name, title, position, termSets, result, dep,
+                                              continuousPredictors, includeCi, ciLevel, emptyMessage) {
+  container <- createJaspContainer(title = title)
+  container$position <- position
+  depContainer[[name]] <- container
+
+  if (length(termSets) == 0) {
+    errorPlot <- createJaspPlot(title = title, width = 600, height = 500)
+    errorPlot$setError(emptyMessage)
+    container[["plot"]] <- errorPlot
+    return()
+  }
+
+  model         <- result[["object"]]
+  rankDeficient <- model$rank < length(stats::coef(model))
+  keyPrefix     <- if (name == "mainEffect") "mainEffect_" else "interaction_"
+  plotKeys      <- .doeFactorialPlotKeys(paste0(keyPrefix, vapply(termSets, paste, character(1), collapse = "_x_")))
+
+  for (i in seq_along(termSets)) {
+    terms <- termSets[[i]]
+    plotTitle <- if (length(terms) == 1) gettextf("Main Effect: %s", terms) else gettextf("Interaction: %1$s x %2$s", terms[[1]], terms[[2]])
+    plot <- createJaspPlot(title = plotTitle, width = if (length(terms) == 1) 500 else 600, height = 500)
+    container[[plotKeys[[i]]]] <- plot
+
+    continuous <- terms %in% continuousPredictors
+    at         <- list()
+    if (continuous[[1]])
+      at[[terms[[1]]]] <- .doeAnalysisPlotGrid(model$model[[terms[[1]]]], rankDeficient)
+    lineLevels <- NULL
+    if (length(terms) == 2 && continuous[[2]]) {
+      lineLevels <- .doeAnalysisPlotLowHigh(result[["coding"]], terms[[2]])
+      at[[terms[[2]]]] <- unname(lineLevels)
+    }
+
+    emm <- try(.doeAnalysisEmmeansByTerms(model, terms, at, ciLevel, includeCi))
+    if (isTryError(emm)) {
+      plot$setError(.doeFactorialPlotEmmeansError(emm))
+      next
+    }
+
+    if (!any(is.finite(emm[["emmean"]]))) {
+      plot$setError(gettext("No marginal means are estimable for this plot in the fitted design."))
+      next
+    }
+
+    plot$plotObject <- .doeAnalysisFactorialPlotObject(emm, terms, continuous[[1]], lineLevels, dep)
+  }
+}
+
+# Discrete x-axis: JASP's descriptives plot (dodged error bars). Continuous x-axis: lines with confidence bands.
+.doeAnalysisFactorialPlotObject <- function(emm, terms, continuousX, lineLevels, yName) {
+  hasCi     <- all(c("lower.CL", "upper.CL") %in% names(emm))
+  groupName <- if (length(terms) == 2) terms[[2]] else NULL
+  group     <- if (length(terms) == 2) factor(emm[[terms[[2]]]]) else NULL
+  if (!is.null(lineLevels))
+    group <- factor(emm[[terms[[2]]]], levels = unname(lineLevels), labels = names(lineLevels))
+
+  if (!continuousX) {
+    y <- emm[["emmean"]]
+    p <- jaspGraphs::descriptivesPlot(
+      x = .doeAnalysisPlotDiscreteX(emm[[terms[[1]]]]), y = y,
+      ciLower = if (hasCi) emm[["lower.CL"]] else y, ciUpper = if (hasCi) emm[["upper.CL"]] else y,
+      xName = terms[[1]], yName = yName, group = group, groupName = groupName, breaksAtExtremaOnly = FALSE
+    )
+    # descriptivesPlot always draws error bars; drop them until it accepts a plot without intervals.
+    if (!hasCi)
+      p$layers <- Filter(function(layer) !inherits(layer$geom, "GeomErrorbar"), p$layers)
+    return(p)
+  }
+
+  grouped <- !is.null(group)
+  df <- data.frame(x = as.numeric(emm[[terms[[1]]]]), y = emm[["emmean"]], group = if (grouped) group else factor(1))
+  if (hasCi) {
+    df[["lower"]] <- emm[["lower.CL"]]
+    df[["upper"]] <- emm[["upper.CL"]]
+  }
+
+  # Points mark the ends of the range and estimable settings without a line segment (rank-deficient fits).
+  isolated <- rep(FALSE, nrow(df))
+  for (rows in split(seq_len(nrow(df)), df[["group"]])) {
+    rows <- rows[order(df[["x"]][rows])]
+    ok   <- is.finite(df[["y"]][rows])
+    isolated[rows] <- ok & !c(FALSE, utils::head(ok, -1)) & !c(utils::tail(ok, -1), FALSE)
+  }
+  points <- df[df[["x"]] %in% range(df[["x"]]) | isolated, ]
+
+  xBreaks <- jaspGraphs::getPrettyAxisBreaks(range(df[["x"]]))
+  yBreaks <- jaspGraphs::getPrettyAxisBreaks(c(df[["y"]], df[["lower"]], df[["upper"]]))
+
+  p <- ggplot2::ggplot(df, ggplot2::aes(x = x, y = y, group = group, color = group, fill = group))
+  if (hasCi) {
+    p <- p + ggplot2::geom_ribbon(ggplot2::aes(ymin = lower, ymax = upper), alpha = 0.2, color = NA, show.legend = FALSE)
+    if (any(isolated))
+      p <- p + ggplot2::geom_linerange(data = df[isolated, ], ggplot2::aes(ymin = lower, ymax = upper), show.legend = FALSE)
+  }
+
+  colorScales <- if (grouped) {
+    list(jaspGraphs::scale_JASPcolor_discrete("colorblind3"), jaspGraphs::scale_JASPfill_discrete("colorblind3"))
+  } else {
+    list(ggplot2::scale_color_manual(values = "black", guide = "none"), ggplot2::scale_fill_manual(values = "black", guide = "none"))
+  }
+
+  p <- p +
+    ggplot2::geom_line(linewidth = 0.7) +
+    ggplot2::geom_point(data = points, shape = 21, size = 3, color = "black") +
+    ggplot2::scale_x_continuous(name = terms[[1]], breaks = xBreaks, limits = range(xBreaks)) +
+    ggplot2::scale_y_continuous(name = yName, breaks = yBreaks, limits = range(yBreaks)) +
+    colorScales +
+    ggplot2::labs(color = groupName, fill = groupName) +
+    jaspGraphs::geom_rangeframe() +
+    jaspGraphs::themeJaspRaw(legend.position = if (grouped) "right" else "none")
+
+  return(p)
 }
 
 .doeAnalysisCheckErrors <- function(dataset, options, continuousPredictors, discretePredictors, blocks, covariates, dependent, ready) {
