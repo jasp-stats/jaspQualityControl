@@ -345,13 +345,13 @@ probabilityOfDetectionInternal <- function(jaspResults, dataset, options) {
     geomRug0 <- ggplot2::geom_rug(
       data    = dataset[idx0, c(xvar, yvar)],
       mapping = ggplot2::aes_string(x = xvar, y = yvar),
-      sides   = "bottom",
+      sides   = "b", # ggplot2 matches letters: "bottom" also contains "t" (top)
       color   = dataColor
     )
     geomRug1 <- ggplot2::geom_rug(
       data    = dataset[!idx0, c(xvar, yvar)],
       mapping = ggplot2::aes_string(x = xvar, y = yvar),
-      sides   = "top",
+      sides   = "t",
       color   = dataColor
     )
     geomRug <- list(geomRug0, geomRug1)
