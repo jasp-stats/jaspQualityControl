@@ -1,7 +1,7 @@
 context("[Quality Control] MSA - Gauge Linearity")
 set.seed(1)
 
-# Basic test  (verified with other software; Total p-value changed to pooled within-part SD, see test-msaGaugeLinearity-totalBias.R) ####
+# Basic test  (verified with other software; Total p-value changed to pooled within-part SD, see test-verified-msaGaugeLinearity-totalBias.R) ####
 
 options <- analysisOptions("msaGaugeLinearity")
 options$part <- "Part"
@@ -46,7 +46,7 @@ test_that("1.6 Basic test - Regression equation table results match", {
   jaspTools::expect_snapshot_table(table, "basic-test-regression-equation")
 })
 
-# Missing values test (verified with other software, except the Total p-value: pooled within-part SD, checked analytically in test-msaGaugeLinearity-totalBias.R) ####
+# Missing values test (verified with other software, except the Total p-value: pooled within-part SD, checked analytically in test-verified-msaGaugeLinearity-totalBias.R) ####
 
 options <- analysisOptions("msaGaugeLinearity")
 options$part <- "PartMissing5"
