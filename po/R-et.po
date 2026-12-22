@@ -1,0 +1,2353 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspQualityControl 0.98.6\n"
+"POT-Creation-Date: 2026-12-12 03:43\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "One or more subgroups are assigned to more than one stage, only first stage is considered.<br>"
+msgstr ""
+
+msgid "Removed %1$i %2$s that were not assigned to any stage.<br>"
+msgstr ""
+
+msgid "Removed %i observation(s) that were not assigned to any subgroups.<br>"
+msgstr ""
+
+msgid "Sample"
+msgstr ""
+
+msgid "Time weighted charts report"
+msgstr ""
+
+msgid "Chart name: %s"
+msgstr ""
+
+msgid "Sub-title: %s"
+msgstr ""
+
+msgid "Measurement name: %s"
+msgstr ""
+
+msgid "Footnote: %s"
+msgstr ""
+
+msgid "Location: %s"
+msgstr ""
+
+msgid "Date: %s"
+msgstr ""
+
+msgid "Performed by: %s"
+msgstr ""
+
+msgid "Print date: %s"
+msgstr ""
+
+msgid "Cumulative sum chart"
+msgstr ""
+
+msgid "Exponentially weighted moving average chart"
+msgstr ""
+
+msgid "CUSUM statistics are cumulative deviations from the target, or nominal. The graphical display of the tabular CUSUM (sometimes called a CUSUM status chart) is constructed by plotting the upper and lower CUSUM statistics (C+ and C−) versus the sample number."
+msgstr ""
+
+msgid "Plots the exponentially weighted moving average of the process mean over time."
+msgstr ""
+
+msgid "Attributes Control Charts"
+msgstr ""
+
+msgid "Removed %i observation(s) with missing values."
+msgstr ""
+
+msgid "Note."
+msgstr ""
+
+msgid "No observations remain after removing rows with missing values."
+msgstr ""
+
+msgid "At least two consecutive samples with complete data are required to estimate moving ranges."
+msgstr ""
+
+msgid "Defective item and defect counts must be nonnegative integers."
+msgstr ""
+
+msgid "Sample sizes or exposures must be positive."
+msgstr ""
+
+msgid "Sample sizes for defective items must be positive integers."
+msgstr ""
+
+msgid "The number of defective items cannot exceed the sample size."
+msgstr ""
+
+msgid "p Chart"
+msgstr ""
+
+msgid "Charts the proportion of non-conforming (defective) products, rejects or unacceptable outcomes, or conforming/accepted items in each subgroup."
+msgstr ""
+
+msgid "np Chart"
+msgstr ""
+
+msgid "Charts the number of non-conforming (defective) products or only the conforming items in each subgroup. The subgroup size is constant."
+msgstr ""
+
+msgid "Laney p' Chart"
+msgstr ""
+
+msgid "Charts the proportion of non-conforming (defective) products in each subgroup with control limits adjusted for overdispersion."
+msgstr ""
+
+msgid "c Chart"
+msgstr ""
+
+msgid "Charts the number of defects or non-conformities in each subgroup. The subgroup size is constant."
+msgstr ""
+
+msgid "u Chart"
+msgstr ""
+
+msgid "Charts the proportion of defects or non-conformities in each subgroup. The subgroup size is variable."
+msgstr ""
+
+msgid "Laney u' Chart"
+msgstr ""
+
+msgid "Charts the proportion of defects or non-conformities in each subgroup with control limits adjusted for overdispersion."
+msgstr ""
+
+msgid "Individuals and Moving Range Chart"
+msgstr ""
+
+msgid "Charts the process values (individuals) and the moving range (mR) over time, using empirical control limits."
+msgstr ""
+
+msgid "Report for Attribute Control Charts"
+msgstr ""
+
+msgid "ID: %s"
+msgstr ""
+
+msgid "Appraiser: %s"
+msgstr ""
+
+msgid "Measurement system: %s"
+msgstr ""
+
+msgid "Subgroup size: %s"
+msgstr ""
+
+msgid "Time: %s"
+msgstr ""
+
+msgid "Frequency: %s"
+msgstr ""
+
+msgid "CL = %g"
+msgstr ""
+
+msgid "Proportion"
+msgstr ""
+
+msgid "UCL = %g"
+msgstr ""
+
+msgid "LCL = %g"
+msgstr ""
+
+msgid "Number of defectives"
+msgstr ""
+
+msgid "D"
+msgstr ""
+
+msgid "Defects per unit"
+msgstr ""
+
+msgid "Moving Range"
+msgstr ""
+
+msgid "Test results for %s chart"
+msgstr ""
+
+msgid "Test 1: Beyond limit"
+msgstr ""
+
+msgid "Test 2: Shift"
+msgstr ""
+
+msgid "Test 3: Trend"
+msgstr ""
+
+msgid "Test 5: Beyond 2 sigma, same side"
+msgstr ""
+
+msgid "Test 7: Reducing variation"
+msgstr ""
+
+msgid "Test 8: Bimodal distribution"
+msgstr ""
+
+msgid "Points where a test failed."
+msgstr ""
+
+msgid "Cannot estimate the standard deviation from moving ranges of length %1$s: the data have fewer than %1$s consecutive non-missing observations."
+msgstr ""
+
+msgid "Cannot estimate the standard deviation from moving ranges of length %1$s: stage '%2$s' has fewer than %1$s consecutive non-missing observations."
+msgstr ""
+
+msgid "%1$s (occurrence %2$d)"
+msgstr ""
+
+msgid "CL = %s"
+msgstr ""
+
+msgid "LCL = %s"
+msgstr ""
+
+msgid "UCL = %s"
+msgstr ""
+
+msgid "Test results for %1$s chart"
+msgstr ""
+
+msgid "Point"
+msgstr ""
+
+msgid "- upper"
+msgstr ""
+
+msgid "- lower"
+msgstr ""
+
+msgid "Test 4: Oscillation"
+msgstr ""
+
+msgid "Test 6: Beyond 1 sigma, same side"
+msgstr ""
+
+msgid "Test 9: Benneyan test"
+msgstr ""
+
+msgid "Tests"
+msgstr ""
+
+msgid "No test violations occurred."
+msgstr ""
+
+msgid "%1$s between events"
+msgstr ""
+
+msgid "Sample average"
+msgstr ""
+
+msgid "Sample range"
+msgstr ""
+
+msgid "Individual value"
+msgstr ""
+
+msgid "Moving range"
+msgstr ""
+
+msgid "Moving range of subgroup mean"
+msgstr ""
+
+msgid "Sample std. dev."
+msgstr ""
+
+msgid "Cumulative sum"
+msgstr ""
+
+msgid "Exponentially weighted moving average"
+msgstr ""
+
+msgid "LSL = %s"
+msgstr ""
+
+msgid "Tar. = %s"
+msgstr ""
+
+msgid "USL = %s"
+msgstr ""
+
+msgid "The parameters could not be estimated. The %s distribution requires all measurements to be greater than zero. Consider a transformation that yields positive measurements."
+msgstr ""
+
+msgid "For capability estimates, consider the 3-parameter Weibull if a lower threshold is appropriate for the process."
+msgstr ""
+
+msgid "The parameters could not be estimated for the selected distribution, most likely because the observed distribution of the data are very far away from the selected distribution, please try one that describes your data more closely."
+msgstr ""
+
+msgid "The parameters could not be estimated: the historical threshold (%1$s) must be smaller than the smallest observation (%2$s)."
+msgstr ""
+
+msgid "It can only equal the smallest observation with a historical shape of 1 (shifted exponential distribution)."
+msgstr ""
+
+msgid "Design of Experiments - Analysis"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Stepwise method failed. Please consider a different method or starting model."
+msgstr ""
+
+msgid "The specified low/high levels for %1$s are not distinct."
+msgstr ""
+
+msgid "The specified low/high level(s) %1$s for %2$s do not match the levels in the dataset."
+msgstr ""
+
+msgid "Model omits lower-order terms: %s. Add these terms to continue."
+msgstr ""
+
+msgid "Removing aliased terms leaves missing lower-order terms: %s. Remove the higher-order terms that require them or revise the design."
+msgstr ""
+
+msgid "This model is not supported in both display units. Check lower-order terms, aliasing and predictor scales."
+msgstr ""
+
+msgid "ANOVA tests use coded units."
+msgstr ""
+
+msgid "Aliases: %s."
+msgstr ""
+
+msgid "Response Optimizer Settings"
+msgstr ""
+
+msgid "Bounds and targets that are not set manually are the observed minimum or maximum of the response."
+msgstr ""
+
+msgid "Response"
+msgstr ""
+
+msgid "Goal"
+msgstr ""
+
+msgid "Lower"
+msgstr ""
+
+msgid "Target"
+msgstr ""
+
+msgid "Upper"
+msgstr ""
+
+msgid "Weight"
+msgstr ""
+
+msgid "Importance"
+msgstr ""
+
+msgid "The lower and upper bounds, and the targets of the goals maximize and minimize, are estimated from data."
+msgstr ""
+
+msgid "The lower and upper bounds are estimated from data."
+msgstr ""
+
+msgid "The targets of the goals maximize and minimize are estimated from data."
+msgstr ""
+
+msgid "Response Optimizer: Best Solution Found"
+msgstr ""
+
+msgid "Composite desirability"
+msgstr ""
+
+msgid "%s fit"
+msgstr ""
+
+msgid "Search bounds use each factor's observed range; combinations may lie outside the sampled design region."
+msgstr ""
+
+msgid "Some optimization runs failed; the best solution found is shown."
+msgstr ""
+
+msgid "No acceptable setting was found. Very narrow feasible regions may be missed by the numerical search."
+msgstr ""
+
+msgid "Optimization Plot"
+msgstr ""
+
+msgid "Enter values for all predictors to create an optimization Plot with manual input parameters."
+msgstr ""
+
+msgid "Summary Plot"
+msgstr ""
+
+msgid "Enter plausible values for all discrete predictors. Value %1$s is not a level of the discrete predictor %2$s. Allowed values: %3$s."
+msgstr ""
+
+msgid "Enter plausible values for all continuous predictors. Only numeric values are allowed."
+msgstr ""
+
+msgid "Comp. desirability"
+msgstr ""
+
+msgid "Ind. desirability ("
+msgstr ""
+
+msgid "Optimization Plot Summary (Manual Predictor Values)"
+msgstr ""
+
+msgid "Optimization Plot Summary"
+msgstr ""
+
+msgid "One or more settings are outside the observed factor ranges. Predictions involve extrapolation."
+msgstr ""
+
+msgid "Predicted Responses (Manual Predictor Values)"
+msgstr ""
+
+msgid "Predicted Responses (Best Solution Found)"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Standard error"
+msgstr ""
+
+msgid "%s%% CI"
+msgstr ""
+
+msgid "%s%% PI"
+msgstr ""
+
+msgid "PI: prediction interval for a single new run."
+msgstr ""
+
+msgid "Intervals cannot be calculated when the model has no degrees of freedom for error."
+msgstr ""
+
+msgid "%1$s: predictions and optimization assume that the removed aliased terms (%2$s) have zero effects."
+msgstr ""
+
+msgid "Predictions are averaged over the blocks; the prediction interval excludes variation between blocks."
+msgstr ""
+
+msgid "Predictions are averaged over the blocks."
+msgstr ""
+
+msgid "Covariates are held at their mean."
+msgstr ""
+
+msgid "Some contrasts of the model are aliased, so the data cannot estimate the response at some settings (e.g., combinations of factor levels without runs). These settings are left out."
+msgstr ""
+
+msgid "Optimization did not converge. Check the response goals and bounds."
+msgstr ""
+
+msgid "The response optimizer cannot be used with this model: some contrasts are aliased, and it found no setting at which the data can estimate the response (e.g., when a factor is held constant within blocks, as the predictions are averaged over the blocks)."
+msgstr ""
+
+msgid "Not shown: the data cannot estimate the response at these settings, because some contrasts of the model are aliased (e.g., a combination of factor levels without runs)."
+msgstr ""
+
+msgid "%1$s: the lower bound (%2$s) is above the target (%3$s)."
+msgstr ""
+
+msgid "%1$s: the target (%2$s) is above the upper bound (%3$s)."
+msgstr ""
+
+msgid "%1$s: the lower bound (%2$s) is above the upper bound (%3$s)."
+msgstr ""
+
+msgid "%1$s: the target (%2$s) is outside the bounds (%3$s to %4$s)."
+msgstr ""
+
+msgid "The target of %1$s is outside its observed range (%2$s to %3$s), so predictions beyond that range have desirability 0. Set the bounds manually to allow them."
+msgstr ""
+
+msgid "the intercept"
+msgstr ""
+
+msgid "Lack of fit"
+msgstr ""
+
+msgid "Pure error"
+msgstr ""
+
+msgid "Model Summary"
+msgstr ""
+
+msgid "Adjusted %s"
+msgstr ""
+
+msgid "Predictive %s"
+msgstr ""
+
+msgid "%1$s (aliased with %2$s)"
+msgstr ""
+
+msgid "The following aliased terms were removed; their effects are assumed to be zero: %s."
+msgstr ""
+
+msgid "The following terms are aliased and were not estimated: %s."
+msgstr ""
+
+msgid "Some contrasts of the following terms are aliased and were not estimated: %s."
+msgstr ""
+
+msgid "Each of these factors has a level that only occurs in the same runs as a level of another of these factors (e.g., center points entered as a factor level): %s. To estimate one effect per factor, enter these factors as continuous predictors."
+msgstr ""
+
+msgid "Analysis of Variance"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Sum of squares"
+msgstr ""
+
+msgid "df"
+msgstr ""
+
+msgid "Mean square"
+msgstr ""
+
+msgid "Type I (sequential) sums of squares, whatever type is selected: the model has no degrees of freedom for error, so there are no F-tests."
+msgstr ""
+
+msgid "Type II sums of squares instead of the selected Type III: Type III sums of squares are not available when some coefficients are aliased."
+msgstr ""
+
+msgid "Type I sums of squares."
+msgstr ""
+
+msgid "Type II sums of squares."
+msgstr ""
+
+msgid "Type III sums of squares."
+msgstr ""
+
+msgid "Center-point curvature is not modeled automatically."
+msgstr ""
+
+msgid "Pure error assumes that omitted predictors (%s) have no effect."
+msgstr ""
+
+msgid "Factor Coding"
+msgstr ""
+
+msgid "Factor"
+msgstr ""
+
+msgid "Low (−1)"
+msgstr ""
+
+msgid "High (+1)"
+msgstr ""
+
+msgid "Coded"
+msgstr ""
+
+msgid "Uncoded"
+msgstr ""
+
+msgid "%s Coefficients"
+msgstr ""
+
+msgid "Alias"
+msgstr ""
+
+msgid "Term"
+msgstr ""
+
+msgid "Effect"
+msgstr ""
+
+msgid "%s%% CI for effect"
+msgstr ""
+
+msgid "Coefficient"
+msgstr ""
+
+msgid "%s%% CI for coefficient"
+msgstr ""
+
+msgid "Effect = 2 × coefficient: the change in the response when a term goes from its −1 to its +1 setting."
+msgstr ""
+
+msgid "Effect = 2 × coefficient with continuous predictors in coded (−1/+1) units. For discrete predictors the sign follows the level shown in the Discrete Predictor Levels table, which has contrast +1; the other level has contrast −1."
+msgstr ""
+
+msgid "Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates."
+msgstr ""
+
+msgid "SE, t and p refer to the uncoded coefficients."
+msgstr ""
+
+msgid "Levels without runs are left out of the model: %s."
+msgstr ""
+
+msgid "Confidence intervals cannot be calculated: the model has no degrees of freedom for error."
+msgstr ""
+
+msgid "Effects are not shown: coding the continuous predictors changes this model (e.g., an interaction or squared term without its main effects)."
+msgstr ""
+
+msgid "VIF is calculated without the aliased coefficients."
+msgstr ""
+
+msgid "Discrete Predictor Levels"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "Regression equation in %s Units"
+msgstr ""
+
+msgid "Not shown: some contrasts of the model are aliased, so the coefficients of the equation are not unique (see the coefficients table)."
+msgstr ""
+
+msgid "Some contrasts of the model are aliased. Values left empty depend on which aliased contrasts are left out (e.g., on the order of the factor levels), so they are not shown."
+msgstr ""
+
+msgid "No effects to plot: some contrasts of the model are aliased, so no effect has a unique estimate."
+msgstr ""
+
+msgid "There are no effects to plot."
+msgstr ""
+
+msgid "Stepwise results"
+msgstr ""
+
+msgid "Step"
+msgstr ""
+
+msgid "Formula"
+msgstr ""
+
+msgid "AIC selection in coded units. Tests and intervals do not account for model selection."
+msgstr ""
+
+msgid "The model is saturated (no error degrees of freedom) and its effects are not available in uncoded units, because coding changes the model."
+msgstr ""
+
+msgid "The model is saturated (no error degrees of freedom). Lenth's method for assessing its effects applies to two-level factorial terms only, but the model has squared terms or terms of discrete factors with more than two levels."
+msgstr ""
+
+msgid "Lenth's method requires orthogonal two-level effects with equal precision."
+msgstr ""
+
+msgid "The model is saturated (no error degrees of freedom) and Lenth's pseudo standard error of its effects is zero, so the effects cannot be assessed."
+msgstr ""
+
+msgid "Pareto Chart of Standardized Effects (α = .05)"
+msgstr ""
+
+msgid "Pareto Chart of Effects (Lenth screening, α = .05)"
+msgstr ""
+
+msgid "ME = %s"
+msgstr ""
+
+msgid "Standardized Effect"
+msgstr ""
+
+msgid "Normal Plot of Standardized Effects (α = .05)"
+msgstr ""
+
+msgid "Normal Plot of Effects (Lenth screening, α = .05)"
+msgstr ""
+
+msgid "Percent"
+msgstr ""
+
+msgid "Significant"
+msgstr ""
+
+msgid "Not Significant"
+msgstr ""
+
+msgid "Normal Probability Plot of Residuals"
+msgstr ""
+
+msgid "Theoretical quantiles"
+msgstr ""
+
+msgid "Observed quantiles"
+msgstr ""
+
+msgid "Histogram of Residuals"
+msgstr ""
+
+msgid "Residuals"
+msgstr ""
+
+msgid "Residuals versus Fitted Values"
+msgstr ""
+
+msgid "Fitted values"
+msgstr ""
+
+msgid "Residuals versus Run Order"
+msgstr ""
+
+msgid "Run order"
+msgstr ""
+
+msgid "Matrix residual plot"
+msgstr ""
+
+msgid "Contour plot"
+msgstr ""
+
+msgid "Surface plot"
+msgstr ""
+
+msgid "Contour plots"
+msgstr ""
+
+msgid "Surface plots"
+msgstr ""
+
+msgid "and"
+msgstr ""
+
+msgid "%1$s of %2$s vs %3$s"
+msgstr ""
+
+msgid "Could not plot because the following selected variable(s) were not included in the final model: %1$s. They might have been removed during model selection."
+msgstr ""
+
+msgid "Could not plot: some contrasts of the model are aliased, so the data cannot estimate the predicted response over this plot (averaged over the levels of the discrete predictors)."
+msgstr ""
+
+msgid "Continuous predictors that are not on the axes of a plot are held at their mean (see \"Slice at\" in the plot)."
+msgstr ""
+
+msgid "The prediction is averaged over the levels of the discrete factors and blocks (%s)."
+msgstr ""
+
+msgid "The analysis failed with the following error message: %s"
+msgstr ""
+
+msgid "Design Summary"
+msgstr ""
+
+msgid "Variable"
+msgstr ""
+
+msgid "Factors"
+msgstr ""
+
+msgid "Base runs"
+msgstr ""
+
+msgid "Base blocks"
+msgstr ""
+
+msgid "Centre points per block"
+msgstr ""
+
+msgid "Replications"
+msgstr ""
+
+msgid "Repetitions"
+msgstr ""
+
+msgid "Total runs"
+msgstr ""
+
+msgid "Total blocks"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "Please select a row in the design table."
+msgstr ""
+
+msgid "This design uses the legacy block assignment."
+msgstr ""
+
+msgid "Cannote create designs with more than 100000 total runs."
+msgstr ""
+
+msgid "Click 'Display design' to show the design."
+msgstr ""
+
+msgid "The design is not exported until 'Export design' is checked."
+msgstr ""
+
+msgid "The design is exported as '%1$s'."
+msgstr ""
+
+msgid "Blocks = %s"
+msgstr ""
+
+msgid "The selected design is a full factorial; no generators can be specified."
+msgstr ""
+
+msgid "All generators must either all include a factor name (e.g., D=ABC) or none should."
+msgstr ""
+
+msgid "Only the final %1$s factor(s) can be defined by a generator: %2$s."
+msgstr ""
+
+msgid "Expected %1$s generator(s) for added factor(s) %2$s, but got %3$s."
+msgstr ""
+
+msgid "Factor(s) defined more than once in generators: %s."
+msgstr ""
+
+msgid "Generator for %1$s references non-base or unknown factor(s): %2$s. Base factors are: %3$s."
+msgstr ""
+
+msgid "Generator %1$s references non-base or unknown factor(s): %2$s. Base factors are: %3$s."
+msgstr ""
+
+msgid "Factor codes in worksheet order: %s."
+msgstr ""
+
+msgid "No aliasing among main effects and 2-factor interactions, except for the 2-factor interactions confounded with blocks."
+msgstr ""
+
+msgid "No aliasing among main effects and 2-factor interactions."
+msgstr ""
+
+msgid "Alias Structure"
+msgstr ""
+
+msgid "Factorial Design"
+msgstr ""
+
+msgid "%s (design)"
+msgstr ""
+
+msgid "Run Order"
+msgstr ""
+
+msgid "Standard Order"
+msgstr ""
+
+msgid "Block"
+msgstr ""
+
+msgid "Replication"
+msgstr ""
+
+msgid "Hard-to-change factors: %1$s"
+msgstr ""
+
+msgid "Run order randomized with seed %1$s."
+msgstr ""
+
+msgid "Continuous factors"
+msgstr ""
+
+msgid "Discrete factors"
+msgstr ""
+
+msgid "Replicates"
+msgstr ""
+
+msgid "Centre points in cube"
+msgstr ""
+
+msgid "Centre points in axial"
+msgstr ""
+
+msgid "Centre points"
+msgstr ""
+
+msgid "Box-BehnkenDesign are not supported for 8 variables."
+msgstr ""
+
+msgid "Response Surface Design - Central Composite Design"
+msgstr ""
+
+msgid "Response Surface Design - Box-Behnken design"
+msgstr ""
+
+msgid "Standard order"
+msgstr ""
+
+msgid "Reference tables and plots"
+msgstr ""
+
+msgid "Please insert a reference value before specifying a positive reference."
+msgstr ""
+
+msgid "Attributes agreement analysis"
+msgstr ""
+
+msgid "Cohen's kappa"
+msgstr ""
+
+msgid "Kendall's tau"
+msgstr ""
+
+msgid "Cohen's kappa for appraiser vs standard"
+msgstr ""
+
+msgid "Appraiser"
+msgstr ""
+
+msgid "Correlations between appraisers' ratings"
+msgstr ""
+
+msgid "Please inseret a vaild positive reference as used in the results variables."
+msgstr ""
+
+msgid "Fleiss' kappa"
+msgstr ""
+
+msgid "Within appraisers"
+msgstr ""
+
+msgid "Appraiser vs standard"
+msgstr ""
+
+msgid "Between appraisers"
+msgstr ""
+
+msgid "Averaged over trials; trial k is the k-th row of an appraiser and part in the data."
+msgstr ""
+
+msgid "The agreement between the inspected items and operators, with a 95%% confidence interval."
+msgstr ""
+
+msgid "The agreement between the different operators, with a 95%% confidence interval."
+msgstr ""
+
+msgid "Each appraiser vs standard"
+msgstr ""
+
+msgid "The agreement between the known standard and the inspected items per operator, with a 95%% confidence interval."
+msgstr ""
+
+msgid "All appraisers vs standard"
+msgstr ""
+
+msgid "The agreement between all operators and the known standard, with a 95%% confidence interval."
+msgstr ""
+
+msgid "Inspected"
+msgstr ""
+
+msgid "Matched"
+msgstr ""
+
+msgid "Confidence interval of 95%%"
+msgstr ""
+
+msgid "Invalid values (NA) found in appraiser %s."
+msgstr ""
+
+msgid "More than 1 measurement per operator required."
+msgstr ""
+
+msgid "Study effectiveness summary"
+msgstr ""
+
+msgid "The effectiveness, miss rate, and false alarm rate per operator, with an acceptance evaluation. Miss rate: percentage of ratings of bad parts (standard = reject category) rated as the accept category (bad part accepted). False alarm rate: percentage of ratings of good parts (standard = accept category) rated as the reject category (good part rejected). A footnote names the accept category used."
+msgstr ""
+
+msgid "Effectiveness"
+msgstr ""
+
+msgid "Miss rate"
+msgstr ""
+
+msgid "False alarm rate"
+msgstr ""
+
+msgid "The miss rate and false alarm rate need exactly two categories in the results and the standard."
+msgstr ""
+
+msgid "The results and the standard must have the same categories to calculate miss and false alarm rates."
+msgstr ""
+
+msgid "Acceptable: x >= 90%% (effectiveness), x =< 2%% (miss rate), x =< 5%% (false alarm rate)"
+msgstr ""
+
+msgid "Marginally acceptable: x >= 80%% (effectiveness), x =< 5%% (miss rate), x =< 10%% (false alarm rate)"
+msgstr ""
+
+msgid "Unacceptable: x < 80%% (effectiveness), x > 5%% (miss rate), x > 10%% (false alarm rate)"
+msgstr ""
+
+msgid "Accept (good) category: %1$s. Miss rate: percentage of ratings of parts with standard %2$s that are %1$s. False alarm rate: percentage of ratings of parts with standard %1$s that are %2$s."
+msgstr ""
+
+msgid "The agreement percentages within appraisers and their confidence intervals."
+msgstr ""
+
+msgid "The agreement percentages of each appraiser versus the standard and their confidence intervals."
+msgstr ""
+
+msgid "More than one measurement per operator required."
+msgstr ""
+
+msgid "Each appraiser must rate each part, and each part the same number of times."
+msgstr ""
+
+msgid "Each appraiser must have exactly one row per part."
+msgstr ""
+
+msgid "Each part must have a single reference value."
+msgstr ""
+
+msgid "Kendall's tau-b between each pair of operators and, if a standard is given, between each operator and the standard. With more than one trial, operator vs standard is the tau-b of each trial with the standard, averaged over trials (in the \"Single column\" format, an operator's k-th rating of a part, in data order, is trial k); between two operators, tau-b is computed over all combinations of the two operators' ratings of the same part, so it does not depend on the order of the trials."
+msgstr ""
+
+msgid "Kendall's tau is only available for numeric or ordinal measurements, with the same order of the levels in every column."
+msgstr ""
+
+msgid "Kendall's tau is only available for a numeric standard or an ordinal standard with the same order of the levels as the ratings."
+msgstr ""
+
+msgid "Kendall's tau is only available for non-binary measurements."
+msgstr ""
+
+msgid "Operator"
+msgstr ""
+
+msgid "Between appraisers: Kendall's tau-b over all combinations of the two appraisers' ratings of each part."
+msgstr ""
+
+msgid "Appraiser vs standard: Kendall's tau-b of each trial with the standard, averaged over trials."
+msgstr ""
+
+msgid "Order of the ordinal levels: %s."
+msgstr ""
+
+msgid "Agreement counts and totals must have compatible lengths."
+msgstr ""
+
+msgid "%g (unacceptable)"
+msgstr ""
+
+msgid "%g (marginally acceptable)"
+msgstr ""
+
+msgid "%g (acceptable)"
+msgstr ""
+
+msgid "Linearity and bias"
+msgstr ""
+
+msgid "Gauge bias"
+msgstr ""
+
+msgid "Per part: the reference values, the mean per reference value, the bias per reference value, and a t-test of the bias against zero, using the standard deviation of that part's measurements. The Total row tests the average bias against zero using the pooled within-part standard deviation (repeatability), with degrees of freedom equal to the number of measurements minus the number of parts."
+msgstr ""
+
+msgid "Part"
+msgstr ""
+
+msgid "Reference value"
+msgstr ""
+
+msgid "Observed mean"
+msgstr ""
+
+msgid "Mean bias"
+msgstr ""
+
+msgid "<i>p</i>-value"
+msgstr ""
+
+msgid "Percent bias"
+msgstr ""
+
+msgid "Regression model"
+msgstr ""
+
+msgid "The regression coefficients (intercept and slope), with their t-statistics, standard errors, and p-values."
+msgstr ""
+
+msgid "Predictor"
+msgstr ""
+
+msgid "Std. error"
+msgstr ""
+
+msgid "<i>t</i>-value"
+msgstr ""
+
+msgid "Regression equation"
+msgstr ""
+
+msgid "Gauge linearity"
+msgstr ""
+
+msgid "The regression sigma (S), the absolute coefficient values multiplied by the process variation (linearity), R-squared, and the linearity as a percentage of the process variation."
+msgstr ""
+
+msgid "R%1$s"
+msgstr ""
+
+msgid "Linearity"
+msgstr ""
+
+msgid "%% Linearity"
+msgstr ""
+
+msgid "Bias and linearity"
+msgstr ""
+
+msgid "The linear relationship between the bias and the reference values, the reference values' means (red dots), and the values (black axes) given the linear equation."
+msgstr ""
+
+msgid "Percentage process variation graph"
+msgstr ""
+
+msgid "The percentage of linearity and bias relative to the process variation."
+msgstr ""
+
+msgid "t-test requires more than 1 measurement. %1$i valid measurement(s) detected in %2$s."
+msgstr ""
+
+msgid "Every unique part must have one corresponding reference value. %1$i reference values were found for %2$s unique parts."
+msgstr ""
+
+msgid "t-test requires more than 1 measurement per part. Less than 2 valid measurement(s) detected in Part(s) %s."
+msgstr ""
+
+msgid "t-test not possible. No variance detected in Part(s) %s."
+msgstr ""
+
+msgid "Linearity requires at least 2 different reference values."
+msgstr ""
+
+msgid "The linearity slope could not be estimated from the reference values."
+msgstr ""
+
+msgid "Bias = %1$.2f %2$s %3$.2f * Reference value"
+msgstr ""
+
+msgid "Reference"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Gauge r&R"
+msgstr ""
+
+msgid "Design is not balanced: not every operator measured every part the same number of times."
+msgstr ""
+
+msgid "Design is not balanced: not every part was measured the same number of times."
+msgstr ""
+
+msgid "The measurements selected seem to be in a 'Single Column' format as every operator's part is measured %d times."
+msgstr ""
+
+msgid "Gauge r&R report"
+msgstr ""
+
+msgid "No report components selected."
+msgstr ""
+
+msgid "Part name: %s"
+msgstr ""
+
+msgid "Gauge name: %s"
+msgstr ""
+
+msgid "Characteristic: %s"
+msgstr ""
+
+msgid "Gauge number: %s"
+msgstr ""
+
+msgid "Tolerance: %s"
+msgstr ""
+
+msgid "Number of distinct categories"
+msgstr ""
+
+msgid "Gauge r&R Analysis of Variance table"
+msgstr ""
+
+msgid "Range chart by operator"
+msgstr ""
+
+msgid "Xbar chart by operator"
+msgstr ""
+
+msgid "Average chart by operator"
+msgstr ""
+
+msgid "Scatterplot operators"
+msgstr ""
+
+msgid "Measurement by part graph"
+msgstr ""
+
+msgid "Measurements by operator graph"
+msgstr ""
+
+msgid "Part by operator interaction graph"
+msgstr ""
+
+msgid "Traffic light chart"
+msgstr ""
+
+msgid "Gauge r&R study - crossed Analysis of Variance"
+msgstr ""
+
+msgid "One-way Analysis of Variance table"
+msgstr ""
+
+msgid "Two-way Analysis of Variance table with interaction"
+msgstr ""
+
+msgid "The analysis of variance table for the input variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+
+msgid "Mean squares"
+msgstr ""
+
+msgid "F"
+msgstr ""
+
+msgid "Variance components"
+msgstr ""
+
+msgid "The variance and percentage contribution of the input variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+
+msgid "Variance"
+msgstr ""
+
+msgid "%% Contribution"
+msgstr ""
+
+msgid "Gauge evaluation"
+msgstr ""
+
+msgid "The standard deviations, study variations, and percentage of study variation and tolerance for the input variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+
+msgid "Std. dev."
+msgstr ""
+
+msgid "Study variation"
+msgstr ""
+
+msgid "%% Study variation"
+msgstr ""
+
+msgid "%% Tolerance"
+msgstr ""
+
+msgid "Total gauge r&R"
+msgstr ""
+
+msgid "Repeatability"
+msgstr ""
+
+msgid "Part-to-part"
+msgstr ""
+
+msgid "Total variation"
+msgstr ""
+
+msgid "Reproducibility"
+msgstr ""
+
+msgid "*"
+msgstr ""
+
+msgid "Number of distinct categories = %i"
+msgstr ""
+
+msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %i"
+msgstr ""
+
+msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %.2f"
+msgstr ""
+
+msgid "Historical standard deviation is used to calculate some values for std. dev., study variation, and %%study variation."
+msgstr ""
+
+msgid "Values for %%process variation are not displayed because they are identical to values for %%study variation."
+msgstr ""
+
+msgid "Two-way Analysis of Variance table without interaction"
+msgstr ""
+
+msgid "The analysis of variance table, without the interaction, for the input variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+
+msgid "Study variation is calculated as std. dev. <span>&#215;</span> %i"
+msgstr ""
+
+msgid "Study variation is calculated as std. dev. <span>&#215;</span> %.2f"
+msgstr ""
+
+msgid "Components of variation"
+msgstr ""
+
+msgid "Number of observations is < 2 in %1$s after grouping on %2$s."
+msgstr ""
+
+msgid "Number of observations is < 2 in %1$s after grouping on %2$s"
+msgstr ""
+
+msgid "Measurements by part"
+msgstr ""
+
+msgid "Measurements by operator"
+msgstr ""
+
+msgid "Part by operator interaction"
+msgstr ""
+
+msgid "Operators measured different number of parts."
+msgstr ""
+
+msgid "Scatterplot of operator vs operator"
+msgstr ""
+
+msgid "Cannot plot scatterplot for less than 2 operators."
+msgstr ""
+
+msgid "Scatterplot of operator  %1$s vs operator %2$s"
+msgstr ""
+
+msgid "Matrix plot for operators"
+msgstr ""
+
+msgid "Repeat"
+msgstr ""
+
+msgid "Reprod"
+msgstr ""
+
+msgid "%% Study Variation"
+msgstr ""
+
+msgid "Error: Gauge study failed. Could not create traffic light chart."
+msgstr ""
+
+msgid "%.2f"
+msgstr ""
+
+msgid "At least 2 operators are required. The operator variable has only one level."
+msgstr ""
+
+msgid "Unbalanced design. Some parts have more repeated measurements than others."
+msgstr ""
+
+msgid "Unbalanced design. Some operators measured more parts than others."
+msgstr ""
+
+msgid "Gauge r&R - nested"
+msgstr ""
+
+msgid "Gauge r&R (non-replicable) report"
+msgstr ""
+
+msgid "Gauge r&R tables"
+msgstr ""
+
+msgid "Measurement by part x operator plot"
+msgstr ""
+
+msgid "Gauge r&R study - nested Analysis of Variance"
+msgstr ""
+
+msgid "Gauge r&R (nested)"
+msgstr ""
+
+msgid "The nested analysis of variance table for the input variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+
+msgid "p"
+msgstr ""
+
+msgid "Variation"
+msgstr ""
+
+msgid "No degrees of freedom for %s."
+msgstr ""
+
+msgid "Part-To-part"
+msgstr ""
+
+msgid "Study variation is calculated as std. dev. * %i"
+msgstr ""
+
+msgid "Study variation is calculated as std. dev. * %.2f"
+msgstr ""
+
+msgid "Measurements by part x operator"
+msgstr ""
+
+msgid "Operator %s"
+msgstr ""
+
+msgid "At least one complete pair of measurements is required."
+msgstr ""
+
+msgid "Test-retest requires exactly two measurement columns."
+msgstr ""
+
+msgid "Each part must occupy one row with two measurements."
+msgstr ""
+
+msgid "Test-retest requires exactly two observed measurement sets or operators."
+msgstr ""
+
+msgid "Each part must have only one reading in each measurement set."
+msgstr ""
+
+msgid "Each part must have a reading in both measurement sets."
+msgstr ""
+
+msgid "Scatterplot operators vs parts"
+msgstr ""
+
+msgid "Range method range chart"
+msgstr ""
+
+msgid "Range chart by part"
+msgstr ""
+
+msgid "A range chart for the measurements, using the parts as subgroups."
+msgstr ""
+
+msgid "Enter a process std. dev. or a tolerance greater than zero to draw the traffic light chart."
+msgstr ""
+
+msgid "GRR as a percentage of each selected reference: one panel for the process standard deviation and one for the tolerance, for each that is greater than zero."
+msgstr ""
+
+msgid "Run chart of parts"
+msgstr ""
+
+msgid "All measurement values per part."
+msgstr ""
+
+msgid "Short gauge study"
+msgstr ""
+
+msgid "The sample size, R-bar, historical standard deviation, tolerance, GRR, and GRR as a percentage of the standard deviation and of the tolerance. Each selected reference must be greater than zero to calculate its percentage; enter a positive value and refresh if a saved study contains a missing or zero reference. The table still reports the gauge estimate and any percentage with a valid reference."
+msgstr ""
+
+msgid "Sample size (n)"
+msgstr ""
+
+msgid "R-bar"
+msgstr ""
+
+msgid "d2"
+msgstr ""
+
+msgid "GRR"
+msgstr ""
+
+msgid "Process std. dev."
+msgstr ""
+
+msgid "%%GRR of process std. dev."
+msgstr ""
+
+msgid "Enter a process standard deviation greater than zero to calculate its percentage."
+msgstr ""
+
+msgid "Tolerance"
+msgstr ""
+
+msgid "%%GRR of tolerance"
+msgstr ""
+
+msgid "Enter a tolerance greater than zero to calculate its percentage."
+msgstr ""
+
+msgid "Scatterplot of 1st measurement vs 2nd measurement"
+msgstr ""
+
+msgid "A scatter plot of the first versus the second measurement."
+msgstr ""
+
+msgid "Run chart"
+msgstr ""
+
+msgid "Bias table"
+msgstr ""
+
+msgid "t-test bias"
+msgstr ""
+
+msgid "Histogram bias"
+msgstr ""
+
+msgid "Bias and instrument capability table"
+msgstr ""
+
+msgid "Basic statistics"
+msgstr ""
+
+msgid "The reference value, mean, bias, standard deviation, study variation (measurement standard deviation times the study variance multiplier), tolerance, and the bias as a percentage of the tolerance."
+msgstr ""
+
+msgid "Mean"
+msgstr ""
+
+msgid "Bias"
+msgstr ""
+
+msgid "Std. dev. (<i>s</i>)"
+msgstr ""
+
+msgid "Instrument variation"
+msgstr ""
+
+msgid "Tolerance bounds"
+msgstr ""
+
+msgid "%% Bias"
+msgstr ""
+
+msgid "The instrument variation is calculated as %i * <i>s</i>."
+msgstr ""
+
+msgid "Capability"
+msgstr ""
+
+msgid "Cg, CgK, and the percentage of variation due to repeatability and due to repeatability plus bias."
+msgstr ""
+
+msgid "Cg"
+msgstr ""
+
+msgid "Cgk"
+msgstr ""
+
+msgid "%% Var(repeatability)"
+msgstr ""
+
+msgid "%% Var(repeatability and bias)"
+msgstr ""
+
+msgid "t-test of observed bias against 0"
+msgstr ""
+
+msgid "The degrees of freedom, bias, confidence interval limits, t-statistic, and p-value for the test of the observed bias against zero."
+msgstr ""
+
+msgid "%s CI for bias"
+msgstr ""
+
+msgid "<i>t</i>"
+msgstr ""
+
+msgid "Bias histogram"
+msgstr ""
+
+msgid "A histogram of the measurements."
+msgstr ""
+
+msgid "Histogram requires more than 1 measurement. %1$i valid measurement(s) detected in %2$s."
+msgstr ""
+
+msgid "Count"
+msgstr ""
+
+msgid "Mean - %is"
+msgstr ""
+
+msgid "Mean + %is"
+msgstr ""
+
+msgid "Ref. - %.2f * tol."
+msgstr ""
+
+msgid "Ref. + %.2f * tol."
+msgstr ""
+
+msgid "Run chart of %s"
+msgstr ""
+
+msgid "Plots the measurement values across the observations."
+msgstr ""
+
+msgid "No valid measurements in %s."
+msgstr ""
+
+msgid "Ref."
+msgstr ""
+
+msgid "Observation"
+msgstr ""
+
+msgid "The stage variable must have at least two levels to define training and test phases."
+msgstr ""
+
+msgid "Enter at least two variables to start the analysis."
+msgstr ""
+
+msgid "The training phase must contain at least 3 observations."
+msgstr ""
+
+msgid "The covariance matrix of the training phase is computationally singular. This typically occurs when variables are linearly dependent or nearly perfectly correlated. Please remove redundant variables."
+msgstr ""
+
+msgid "The covariance matrix of the selected variables is computationally singular. This typically occurs when variables are linearly dependent or nearly perfectly correlated. Please remove redundant variables."
+msgstr ""
+
+msgid "Hotelling T² Control Chart"
+msgstr ""
+
+msgid "Displays the Hotelling T² statistic for each sample with upper and lower control limits. Points exceeding the UCL are flagged as out of control."
+msgstr ""
+
+msgid "Hotelling T²"
+msgstr ""
+
+msgid "Training (%s)"
+msgstr ""
+
+msgid "Test"
+msgstr ""
+
+msgid "Hotelling T² Control Chart Summary"
+msgstr ""
+
+msgid "Summary of the Hotelling T² control chart, including the number of variables, observations, confidence level, control limits, and the determinant of the covariance matrix."
+msgstr ""
+
+msgid "Phase"
+msgstr ""
+
+msgid "Number of Variables"
+msgstr ""
+
+msgid "Number of Observations"
+msgstr ""
+
+msgid "Confidence Level"
+msgstr ""
+
+msgid "LCL"
+msgstr ""
+
+msgid "UCL"
+msgstr ""
+
+msgid "|S|"
+msgstr ""
+
+msgid "Control limits for the training phase use the Beta distribution; test phase limits use the F distribution (prediction limits)."
+msgstr ""
+
+msgid "Variable Centers"
+msgstr ""
+
+msgid "Displays the sample mean of each variable used in the multivariate control chart."
+msgstr ""
+
+msgid "Center"
+msgstr ""
+
+msgid "Centers estimated from training phase (%s) only."
+msgstr ""
+
+msgid "Covariance Matrix"
+msgstr ""
+
+msgid "Displays the sample covariance matrix of the selected variables, used to compute the Hotelling T² statistic."
+msgstr ""
+
+msgid "Covariance matrix estimated from training phase (%s) only."
+msgstr ""
+
+msgid "Hotelling T² Values"
+msgstr ""
+
+msgid "Lists the Hotelling T² statistic for each sample and indicates whether the sample is in or out of control."
+msgstr ""
+
+msgid "T²"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Training UCL = %1$s, Test UCL = %2$s"
+msgstr ""
+
+msgid "Out of control"
+msgstr ""
+
+msgid "In control"
+msgstr ""
+
+msgid "UCL = %1$s, LCL = %2$s"
+msgstr ""
+
+msgid "Parameter Estimates"
+msgstr ""
+
+msgid "Parameter"
+msgstr ""
+
+msgid "Estimate"
+msgstr ""
+
+msgid "Fitting the model failed with the following error message:\n%s"
+msgstr ""
+
+msgid "Intercept"
+msgstr ""
+
+msgid "The IWLS algorithm did not converge. Interpret the results with caution."
+msgstr ""
+
+msgid "There is only observed category (%s). The results are likely meaningless."
+msgstr ""
+
+msgid "Fit Table"
+msgstr ""
+
+msgid "AIC"
+msgstr ""
+
+msgid "Detection Plot"
+msgstr ""
+
+msgid "The detection plot failed with the following error message:\n%s"
+msgstr ""
+
+msgid "Asymptotes"
+msgstr ""
+
+msgid "covariate"
+msgstr ""
+
+msgid "Horizontal asymptotes"
+msgstr ""
+
+msgid "Vertical asymptotes"
+msgstr ""
+
+msgid "X-coordinates are on the natural-log scale, including entered values for vertical asymptotes."
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "<b><em>Warning.</em></b>"
+msgstr ""
+
+msgid "Probability of detecting %s"
+msgstr ""
+
+msgid "log(%s)"
+msgstr ""
+
+msgid "Subgroup size is >5, results may be biased. An s-chart is recommended."
+msgstr ""
+
+msgid "Process Capability Report"
+msgstr ""
+
+msgid "Set at least one specification limit (upper or lower) to start the analysis."
+msgstr ""
+
+msgid "Line: %s"
+msgstr ""
+
+msgid "Machine: %s"
+msgstr ""
+
+msgid "Variable: %s"
+msgstr ""
+
+msgid "Process: %s"
+msgstr ""
+
+msgid "Reported by: %s"
+msgstr ""
+
+msgid "Conclusion: %s"
+msgstr ""
+
+msgid "Capability of the process"
+msgstr ""
+
+msgid "Probability plot"
+msgstr ""
+
+msgid "Process capability tables"
+msgstr ""
+
+msgid "Some process capability estimates are unavailable"
+msgstr ""
+
+msgid "X-bar & %s control chart"
+msgstr ""
+
+msgid "Charts the process average (X-bar) and process range (R = maximum - minimum) over time."
+msgstr ""
+
+msgid "Charts the process average (X-bar) and standard deviation (s) over time."
+msgstr ""
+
+msgid "Charts the process average (X-bar) and the moving range (mR) of two consecutive subgroup means over time."
+msgstr ""
+
+msgid "Subgroup size is >50, R chart calculation is not possible. Use S-chart instead."
+msgstr ""
+
+msgid "Subgroup size is 1, calculation of selected control chart not possible. Use x-mR chart."
+msgstr ""
+
+msgid "X-mR control chart"
+msgstr ""
+
+msgid "Charts the individual measurement and the moving range (mR) of consecutive measurements over time. Moving range length sets the number of measurements per moving range (2 by default); the limits of both charts use the standard deviation estimated from these moving ranges. Display specification limits adds the specification limits to the individuals chart."
+msgstr ""
+
+msgid "Stage %1$s: %2$s"
+msgstr ""
+
+msgid "%1$s chart not shown. %2$s"
+msgstr ""
+
+msgid "Capability study"
+msgstr ""
+
+msgid "Process capability study"
+msgstr ""
+
+msgid "Lower specification limit must be smaller than upper specification limit."
+msgstr ""
+
+msgid "Target outside of specification limits."
+msgstr ""
+
+msgid "Dataset contains negative numbers. Not compatible with the selected distribution."
+msgstr ""
+
+msgid "Process capability"
+msgstr ""
+
+msgid "Process capability (non-normal capability analysis)"
+msgstr ""
+
+msgid "Data transformation"
+msgstr ""
+
+msgid "Data could not be transformed: %1$s"
+msgstr ""
+
+msgid "The data after transformations appears to be invalid. This could be caused by unsuitable data transformation (transformation type or extreme parameter used to transform the data)."
+msgstr ""
+
+msgid "Specification limits could not be transformed: %1$s"
+msgstr ""
+
+msgid "Process summary"
+msgstr ""
+
+msgid "Stage"
+msgstr ""
+
+msgid "LB"
+msgstr ""
+
+msgid "LSL"
+msgstr ""
+
+msgid "UB"
+msgstr ""
+
+msgid "USL"
+msgstr ""
+
+msgid "Sample size"
+msgstr ""
+
+msgid "Std. dev. (total)"
+msgstr ""
+
+msgid "Std. dev. (within)"
+msgstr ""
+
+msgid "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+msgstr ""
+
+msgid "The within std. dev. could not be calculated."
+msgstr ""
+
+msgid "Change (%s vs. BL)"
+msgstr ""
+
+msgid "%s (BL)"
+msgstr ""
+
+msgid "The within std. dev. is based on a historical value."
+msgstr ""
+
+msgid "The mean is based on a historical value."
+msgstr ""
+
+msgid "Plots the frequency distribution with the fitted distribution based on the overall (total) process variation and the inherent (within) process variation. It compares the process spread to the customer requirements (the upper and lower specification limits displayed as red vertical lines). The two curved lines indicate how well the selected distribution fits the data. The two distributions are based on the within (red curve) and overall (blue curve) process variation. With the Yeo-Johnson (auto) or Johnson transformation only the overall (blue) curve is shown."
+msgstr ""
+
+msgid "No valid measurements detected."
+msgstr ""
+
+msgid "Need at least 2 measurements to fit distribution. %1$i measurement(s) detected."
+msgstr ""
+
+msgid "At least one of the stages contains no valid measurements."
+msgstr ""
+
+msgid "Density"
+msgstr ""
+
+msgid "Measurement"
+msgstr ""
+
+msgid "Normal dist.\n(std. dev. total)"
+msgstr ""
+
+msgid "Normal dist.\n(std. dev. within)"
+msgstr ""
+
+msgid "Weibull dist."
+msgstr ""
+
+msgid "3-parameter\nlognormal dist."
+msgstr ""
+
+msgid "3-parameter Weibull dist."
+msgstr ""
+
+msgid "Gamma dist."
+msgstr ""
+
+msgid "Exponential dist."
+msgstr ""
+
+msgid "Logistic dist."
+msgstr ""
+
+msgid "Log-logistic dist."
+msgstr ""
+
+msgid "Target = %s"
+msgstr ""
+
+msgid "LB = %s"
+msgstr ""
+
+msgid "UB = %s"
+msgstr ""
+
+msgid "Lognormal dist."
+msgstr ""
+
+msgid "Process capability (within)"
+msgstr ""
+
+msgid "Cp"
+msgstr ""
+
+msgid "%s CI for Cp"
+msgstr ""
+
+msgid "CpL"
+msgstr ""
+
+msgid "CpU"
+msgstr ""
+
+msgid "Cpk"
+msgstr ""
+
+msgid "%s CI for Cpk"
+msgstr ""
+
+msgid "Z (ST)"
+msgstr ""
+
+msgid "Z.bench (ST)"
+msgstr ""
+
+msgid "Statistics displayed as * were not calculated because the relevant specification limit is not set or set as boundary."
+msgstr ""
+
+msgid "Confidence intervals for Cp and Cpk are not computed when a historical standard deviation is used."
+msgstr ""
+
+msgid "Process performance (total)"
+msgstr ""
+
+msgid "Non-conformance statistics"
+msgstr ""
+
+msgid "Pp"
+msgstr ""
+
+msgid "%s CI for Pp"
+msgstr ""
+
+msgid "PpL"
+msgstr ""
+
+msgid "PpU"
+msgstr ""
+
+msgid "Ppk"
+msgstr ""
+
+msgid "%s CI for Ppk"
+msgstr ""
+
+msgid "Z (LT)"
+msgstr ""
+
+msgid "Z.bench (LT)"
+msgstr ""
+
+msgid "Cpm"
+msgstr ""
+
+msgid "%s CI for Cpm"
+msgstr ""
+
+msgid "Rows titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+msgstr ""
+
+msgid "%s vs. BL"
+msgstr ""
+
+msgid "Scale (%1$s)"
+msgstr ""
+
+msgid "Log mean (%1$s)"
+msgstr ""
+
+msgid "Log std.dev (%1$s)"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "Shape (%1$s)"
+msgstr ""
+
+msgid "Threshold"
+msgstr ""
+
+msgid "Distribution fit unavailable for stage %1$s: %2$s"
+msgstr ""
+
+msgid "Calculations based on %s distribution."
+msgstr ""
+
+msgid "Location parameter is log-transformed."
+msgstr ""
+
+msgid "The shape (%1$s) is based on a historical value."
+msgstr ""
+
+msgid "The scale (%1$s) is based on a historical value."
+msgstr ""
+
+msgid "The location parameter is based on a historical value."
+msgstr ""
+
+msgid "The log mean (%1$s) is based on a historical value."
+msgstr ""
+
+msgid "The log std. dev. (%1$s) is based on a historical value."
+msgstr ""
+
+msgid "The threshold is based on a historical value."
+msgstr ""
+
+msgid "Probability plot and table for %s distribution are not implemented in Quality Control module. Please use the Distributions module."
+msgstr ""
+
+msgid "Probability table and plot"
+msgstr ""
+
+msgid "Need at least 2 measurements to calculate probability table/plot. %1$i measurement(s) detected."
+msgstr ""
+
+msgid "Summary of test against the %1$s distribution"
+msgstr ""
+
+msgid "The number of observations, the process's mean, the process's standard deviation, the Anderson-Darling statistic, and the p-value associated with the former."
+msgstr ""
+
+msgid "N"
+msgstr ""
+
+msgid "Mean (%1$s)"
+msgstr ""
+
+msgid "Std. dev. (%1$s)"
+msgstr ""
+
+msgid "AD"
+msgstr ""
+
+msgid "The Anderson-Darling statistic (AD) is calculated against the %1$s distribution."
+msgstr ""
+
+msgid "Red dotted lines in the probability plot below represent a 95%% confidence interval."
+msgstr ""
+
+msgid "Probability plot against %1$s distribution"
+msgstr ""
+
+msgid "Plots the data against a theoretical distribution in such a way that the plotted points should form approximately a straight line."
+msgstr ""
+
+msgid "Could not compute variance-covariance matrix: parameter vector has unexpected length."
+msgstr ""
+
+msgid "Could not compute variance-covariance matrix: Hessian contains invalid values."
+msgstr ""
+
+msgid "Fitting lognormal distribution failed, most likely because the observed distribution of the data are very far away from the selected distribution, please try one that describes your data more closely."
+msgstr ""
+
+msgid "Fitting Weibull distribution failed, most likely because the observed distribution of the data are very far away from the selected distribution, please try one that describes your data more closely."
+msgstr ""
+
+msgid "Histogram"
+msgstr ""
+
+msgid "Plots the frequency of the values in classes. A histogram is a graphical representation of data points organized into user-specified ranges. Similar in appearance to a bar graph, the histogram condenses a data series into an easily interpreted visual by taking many data points and grouping them into logical classes or bins."
+msgstr ""
+
+msgid "Dataset contains negative numbers. Could not overlay the selected distribution."
+msgstr ""
+
+msgid "Counts"
+msgstr ""
+
+msgid "Normal dist."
+msgstr ""
+
+msgid "Log-normal dist."
+msgstr ""
+
+msgid "3-parameter\nlog-normal dist."
+msgstr ""
+
+msgid "Some specification limits or target value are outside of the support of the Box-Cox transform. The lower bound of the Box-Cox transform is -shift (%1$f)."
+msgstr ""
+
+msgid "Some specification limits or target value are outside of the support of the Johnson (SB) transform. The bounds of the transform were identified to between %1$f and %2$f."
+msgstr ""
+
+msgid "Some specification limits or target value are outside of the support of the Johnson (SL) transform. The lower bound of the transform was identified as %1$f."
+msgstr ""
+
+msgid "The measurements, specification limits and target value were transformed using the %s transformation, with the following formula,"
+msgstr ""
+
+msgid "Parameters of the transform"
+msgstr ""
+
+msgid "Estimated from data"
+msgstr ""
+
+msgid "All values estimated from data"
+msgstr ""
+
+msgid "Only displayed if one or both specification limits are filled in. Produces a table of statistics consisting of the lower specification limit, target, upper specification limit, sample size, overall average, overall (total) standard deviation, and the within (subgroup) standard deviation. The within standard deviation is estimated according to the selected method (R-bar, S-bar, or Pooled). The pooled standard deviation is a common default for capability analysis and is the most efficient estimate of the within-subgroup variation, especially for larger or unequal subgroups."
+msgstr ""
+
+msgid "The Cp and its confidence interval, CpL, CpU, and Cpk and its confidence interval."
+msgstr ""
+
+msgid "Process capability is determined by the variation that comes from common causes. It generally represents the best (potential) performance of the process. This is demonstrated when the process is being operated in a state of statistical control regardless of the specifications [1]."
+msgstr ""
+
+msgid "The capability index Cp compares the process capability to the maximum allowable variation as indicated by the tolerance. Cp is not impacted by the process location. This index can be calculated only for bilateral (two-sided) tolerances; it has no meaning for the one-sided situation (unilateral tolerance, with only one specification limit)."
+msgstr ""
+
+msgid "The capability index Cpk takes the process location as well as the capability into account. Cpk will always be less than or equal to Cp. Z (ST) is equal to 3 * Cpk and corresponds to the distance of the process mean to the nearest bound in standard deviation units. Z.bench (ST) is the short-term sigma level computed from the total expected defect probability across both specification limits (based on the within standard deviation), i.e., the standard normal quantile of one minus that probability. It equals Z (ST) only for one-sided tolerances; for two-sided tolerances it is smaller because both tails contribute."
+msgstr ""
+
+msgid "Note: capability study reports contain meaningless numbers if processes are not in a state of statistical control."
+msgstr ""
+
+msgid "The Pp and its confidence interval, PpL, PpU, Ppk and its confidence interval, and Cpm and its confidence interval."
+msgstr ""
+
+msgid "Process performance is the overall output of the process and how it relates to the requirements (defined by specifications)."
+msgstr ""
+
+msgid "The performance index Pp compares the process performance to the maximum allowable variation as indicated by the tolerance [1]. Pp is not impacted by the process location. This index can be calculated only for bilateral (two-sided) tolerances; it has no meaning for the one-sided situation (unilateral tolerance, with only one specification limit)."
+msgstr ""
+
+msgid "The performance index Ppk takes the process location as well as the performance into account. Ppk will always be less than or equal to Pp. Z (LT) is equal to 3 * Ppk and corresponds to the distance of the process mean to the nearest bound in standard deviation units. Z.bench (LT) is the long-term sigma level computed from the total expected defect probability across both specification limits (based on the overall standard deviation), i.e., the standard normal quantile of one minus that probability. It equals Z (LT) only for one-sided tolerances; for two-sided tolerances it is smaller because both tails contribute."
+msgstr ""
+
+msgid "The Cpm index indicates how well the process can produce within specifications. Its calculation is similar to Cp, except that the standard deviation is calculated using the target value instead of the mean. The larger the Cpm, the more likely the process will produce output that meets specifications and is close to the target value."
+msgstr ""
+
+msgid "The observed ppm outside the specification limits, and the expected ppm outside the specification limits based on the overall standard deviation and on the within standard deviation."
+msgstr ""
+
+msgid "ppm < LSL for observed performance is the actual number of parts per million (ppm) that have measurements that are less than the lower specification limit (LSL)."
+msgstr ""
+
+msgid "ppm > USL for observed performance is the actual number of parts per million (ppm) that have measurements that are greater than the upper specification limit (USL)."
+msgstr ""
+
+msgid "ppm total for observed performance is the actual number of parts per million (ppm) that have measurements that are outside the specification limits. ppm total equals the sum of ppm < LSL and ppm > USL."
+msgstr ""
+
+msgid "ppm < LSL for expected overall performance is the expected number of parts per million (ppm) that have measurements that are less than the lower specification limit (LSL). Expected overall performance values are calculated using the overall standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the overall process distribution is less than LSL."
+msgstr ""
+
+msgid "ppm > USL for expected overall performance is the expected number of parts per million (ppm) that have measurements that are greater than the upper specification limit (USL). Expected overall performance values are calculated using the overall standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the overall process distribution is greater than USL."
+msgstr ""
+
+msgid "ppm total for expected overall performance is the expected number of parts per million (ppm) that are outside the specification limits. Expected overall performance values are calculated using the overall standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the overall process distribution is outside the specification limits."
+msgstr ""
+
+msgid "ppm < LSL for expected within performance is the expected number of parts per million (ppm) that have measurements that are less than the lower specification limit (LSL). Expected within performance values are calculated using the within-subgroup standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the within-subgroup process distribution is less than LSL."
+msgstr ""
+
+msgid "ppm > USL for expected within performance is the expected number of parts per million (ppm) that have measurements that are greater than the upper specification limit (USL). Expected within performance values are calculated using the within-subgroup standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the within-subgroup process distribution is greater than USL."
+msgstr ""
+
+msgid "ppm total for expected within performance is the expected number of parts per million (ppm) that are outside the specification limits. Expected within performance values are calculated using the within-subgroup standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the within-subgroup process distribution is outside the specification limits."
+msgstr ""
+
+msgid "Rare event charts"
+msgstr ""
+
+msgid "Date/time conversion returned no valid values. Did you select the correct date/time format?"
+msgstr ""
+
+msgid "Negative values for time/intervals detected, calculation is not possible."
+msgstr ""
+
+msgid "Rare event charts report"
+msgstr ""
+
+msgid "G chart"
+msgstr ""
+
+msgid "A graphical representation showing the number of time units or opportunities between rare events, highlighting any deviations from expected intervals that might indicate a process shift."
+msgstr ""
+
+msgid "T chart"
+msgstr ""
+
+msgid "A graphical representation showing the time intervals between rare events, allowing for easy identification of shifts in the process that could signify increased risk or process degradation."
+msgstr ""
+
+msgid "<i>Note.</i> Removed %i observation(s) that were not assigned to any Stage."
+msgstr ""
+
+msgid "Variables Charts for Individuals"
+msgstr ""
+
+msgid "Plots the process value and the moving range (MR) over time."
+msgstr ""
+
+msgid "Variables Chart for Individuals Report"
+msgstr ""
+
+msgid "Autocorrelation plot requires uninterrupted series of values. Missing values detected in %s."
+msgstr ""
+
+msgid "Autocorrelation plot"
+msgstr ""
+
+msgid "Plots the autocorrelation of the measurements across the lags."
+msgstr ""
+
+msgid "Autocorrelation"
+msgstr ""
+
+msgid "Lag"
+msgstr ""
+
+msgid "Control charts"
+msgstr ""
+
+msgid "All subgroups are of size 1. Variables charts for subgroups cannot be calculated. Use variables charts for individuals."
+msgstr ""
+
+msgid "X-bar & %1$s control chart"
+msgstr ""
+
+msgid "Plots the process mean (X-bar) and process range (R) over time."
+msgstr ""
+
+msgid "Plots the process mean (X-bar) and process standard deviation (s) over time."
+msgstr ""
+
+msgid "Variables Chart for Subgroups Report"
+msgstr ""
+
+msgid "Stage %s has no observations, so no control limits are shown for it."
+msgid_plural "Stages %s have no observations, so no control limits are shown for them."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%1$s cannot be analysed: after leaving out its runs with a missing value, the factor %2$s has fewer than 2 levels left."
+msgid_plural "%1$s cannot be analysed: after leaving out its runs with a missing value, the factors %2$s have fewer than 2 levels left."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%1$d run with a missing value of a predictor, block or covariate was left out of the analysis of all responses."
+msgid_plural "%1$d runs with a missing value of a predictor, block or covariate were left out of the analysis of all responses."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%1$d run with a missing value of %2$s was left out of the analysis of this response."
+msgid_plural "%1$d runs with a missing value of %2$s were left out of the analysis of this response."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The response optimizer cannot be used because the response %1$s could not be analysed, see its output."
+msgid_plural "The response optimizer cannot be used because the responses %1$s could not be analysed, see their output."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The following covariate was considered but not included: %1$s."
+msgid_plural "The following covariates were considered but not included: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The main effect %1$s was retained to respect marginality (its squared term is in the model)."
+msgid_plural "The main effects %1$s were retained to respect marginality (their squared terms are in the model)."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The Box-Cox transformation requires measurement + shift > 0, but %1$i measurement is smaller than or equal to -shift (%2$s). Increase the shift or use the Yeo-Johnson or Johnson transformation."
+msgid_plural "The Box-Cox transformation requires measurement + shift > 0, but %1$i measurements are smaller than or equal to -shift (%2$s). Increase the shift or use the Yeo-Johnson or Johnson transformation."
+msgstr[0] ""
+msgstr[1] ""
