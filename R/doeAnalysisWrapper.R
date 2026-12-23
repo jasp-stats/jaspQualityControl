@@ -56,6 +56,14 @@
 #'    Defaults to \code{TRUE}.
 #' @param histogramBinWidthType, Select the method used to calculate the bin widths of the residual histogram, or specify a manual number of bins.
 #' @param histogramManualNumberOfBins, Number of bins when the bin width type is set to manual.
+#' @param interactionPlot, Show, for each pair of design factors in the fitted model, the estimated marginal means of the response with one factor on the x-axis and a separate line for each level of the other. A continuous factor is put on the x-axis when the pair has one. When a continuous factor defines the lines, they are drawn at its low and high levels used for coding (set under Factor levels; by default its observed minimum and maximum). The other factors are treated as in the main effect plots.
+#'    Defaults to \code{FALSE}.
+#' @param interactionPlotCi, Add confidence intervals for the marginal means: error bars when the x-axis factor is discrete and bands when it is continuous. They cannot be calculated when the model has no degrees of freedom for error.
+#'    Defaults to \code{TRUE}.
+#' @param mainEffectsPlot, Show, for each design factor in the fitted model, the estimated marginal means of the response across the levels of that factor. The plots average over the levels of the other discrete factors and the blocks, and hold the other continuous factors and the covariates at their mean. A continuous factor is shown over its observed range.
+#'    Defaults to \code{FALSE}.
+#' @param mainEffectsPlotCi, Add confidence intervals for the marginal means: error bars for a discrete factor and a band for a continuous factor. They cannot be calculated when the model has no degrees of freedom for error.
+#'    Defaults to \code{TRUE}.
 #' @param modelTerms, Allows manually defining the main effects and interactions in the model.
 #' @param normalEffectsPlot, Show a normal probability plot of the standardized effects. The cutoff uses α = .05 independently of coefficient confidence intervals. For a saturated model (no error degrees of freedom) with orthogonal two-level effects of equal precision, the plot shows the effects with a reference line based on Lenth's (1989) approximate pseudo standard error, and effects larger than its margin of error are marked significant; other saturated models give an error.
 #'    Defaults to \code{FALSE}.
@@ -149,6 +157,12 @@ doeAnalysis <- function(
           highestOrder = TRUE,
           histogramBinWidthType = "sturges",
           histogramManualNumberOfBins = 30,
+          interactionPlot = FALSE,
+          interactionPlotCi = TRUE,
+          interactionPlotCiLevel = 0.95,
+          mainEffectsPlot = FALSE,
+          mainEffectsPlotCi = TRUE,
+          mainEffectsPlotCiLevel = 0.95,
           modelTerms = list(optionKey = "components", types = list(), value = list()),
           normalEffectsPlot = FALSE,
           optimizationIntervals = FALSE,
