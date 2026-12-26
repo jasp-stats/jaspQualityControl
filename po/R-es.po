@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.95.5\n"
-"POT-Creation-Date: 2026-12-12 03:43\n"
+"POT-Creation-Date: 2026-12-26 03:40\n"
 "PO-Revision-Date: 2026-12-24 09:51+0000\n"
-"Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: Jose Ramon Rueda "
+"<joserra@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/"
 "jaspprocesscontrol-r/es/>\n"
 "Language: es\n"
@@ -883,6 +883,54 @@ msgstr "Orden de ejecución"
 
 msgid "Matrix residual plot"
 msgstr "Gráfico matricial de errores"
+
+#, fuzzy
+msgid "Low (%s)"
+msgstr "log(%s)"
+
+#, fuzzy
+msgid "High (%s)"
+msgstr "Entrenamiento (%s)"
+
+#, fuzzy
+msgid "Factorial Plots"
+msgstr "Diseño factorial"
+
+#, fuzzy
+msgid "Main Effects"
+msgstr "Efecto"
+
+msgid ""
+"Main effects plot requires at least one design factor with two or more "
+"levels in the fitted model."
+msgstr ""
+
+msgid "Interaction Effects"
+msgstr ""
+
+msgid ""
+"Interaction plot requires at least two design factors with two or more "
+"levels in the fitted model."
+msgstr ""
+
+msgid ""
+"The marginal means could not be computed: the fitted model requires too many "
+"combinations of factor settings."
+msgstr ""
+
+#, fuzzy
+msgid "The marginal means could not be computed: %s"
+msgstr "Los límites de especificación no pueden transformarse: %1$s"
+
+#, fuzzy
+msgid "Main Effect: %s"
+msgstr "Máquina: %s"
+
+msgid "Interaction: %1$s x %2$s"
+msgstr ""
+
+msgid "No marginal means are estimable for this plot in the fitted design."
+msgstr ""
 
 msgid "Contour plot"
 msgstr "Gráfico de contorno"

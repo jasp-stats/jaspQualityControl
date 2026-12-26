@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.95.0\n"
-"POT-Creation-Date: 2026-12-12 03:43\n"
+"POT-Creation-Date: 2026-12-26 03:40\n"
 "PO-Revision-Date: 2026-11-28 18:19+0000\n"
 "Last-Translator: Koji Kosugi <kosugitti@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/jasp/"
@@ -919,6 +919,55 @@ msgstr "実行順序"
 
 msgid "Matrix residual plot"
 msgstr "残差の行列プロット"
+
+#, fuzzy
+msgid "Low (%s)"
+msgstr "低水準 (−1)"
+
+#, fuzzy
+msgid "High (%s)"
+msgstr "高水準 (+1)"
+
+#, fuzzy
+msgid "Factorial Plots"
+msgstr "要因計画"
+
+#, fuzzy
+msgid "Main Effects"
+msgstr "効果"
+
+msgid ""
+"Main effects plot requires at least one design factor with two or more "
+"levels in the fitted model."
+msgstr ""
+
+msgid "Interaction Effects"
+msgstr ""
+
+msgid ""
+"Interaction plot requires at least two design factors with two or more "
+"levels in the fitted model."
+msgstr ""
+
+msgid ""
+"The marginal means could not be computed: the fitted model requires too many "
+"combinations of factor settings."
+msgstr ""
+
+#, fuzzy
+msgid "The marginal means could not be computed: %s"
+msgstr "規格限界を変換できませんでした: %1$s"
+
+#, fuzzy
+msgid "Main Effect: %s"
+msgstr "機械: %s"
+
+#, fuzzy
+msgid "Interaction: %1$s x %2$s"
+msgstr "ステージ %1$s: %2$s"
+
+msgid "No marginal means are estimable for this plot in the fitted design."
+msgstr ""
 
 msgid "Contour plot"
 msgstr "等高線図"

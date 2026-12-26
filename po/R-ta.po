@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.19.2\n"
-"POT-Creation-Date: 2026-12-12 03:43\n"
+"POT-Creation-Date: 2026-12-26 03:40\n"
 "PO-Revision-Date: 2026-03-22 14:09+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/jasp/"
@@ -881,6 +881,54 @@ msgstr "ஆர்டரை இயக்கவும்"
 
 msgid "Matrix residual plot"
 msgstr "மேட்ரிக்ச் எஞ்சிய சூழ்ச்சி"
+
+#, fuzzy
+msgid "Low (%s)"
+msgstr "பதிவு (%s)"
+
+#, fuzzy
+msgid "High (%s)"
+msgstr "பதிவு (%s)"
+
+#, fuzzy
+msgid "Factorial Plots"
+msgstr "காரணி வடிவமைப்பு"
+
+#, fuzzy
+msgid "Main Effects"
+msgstr "விளைவு"
+
+msgid ""
+"Main effects plot requires at least one design factor with two or more "
+"levels in the fitted model."
+msgstr ""
+
+msgid "Interaction Effects"
+msgstr ""
+
+msgid ""
+"Interaction plot requires at least two design factors with two or more "
+"levels in the fitted model."
+msgstr ""
+
+msgid ""
+"The marginal means could not be computed: the fitted model requires too many "
+"combinations of factor settings."
+msgstr ""
+
+#, fuzzy
+msgid "The marginal means could not be computed: %s"
+msgstr "நிலையான விலகலைக் கணக்கிட முடியவில்லை."
+
+#, fuzzy
+msgid "Main Effect: %s"
+msgstr "இயந்திரம்: %s"
+
+msgid "Interaction: %1$s x %2$s"
+msgstr ""
+
+msgid "No marginal means are estimable for this plot in the fitted design."
+msgstr ""
 
 msgid "Contour plot"
 msgstr "விளிம்பு சூழ்ச்சி"

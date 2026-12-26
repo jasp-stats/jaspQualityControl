@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.97.1\n"
-"POT-Creation-Date: 2026-12-12 03:43\n"
+"POT-Creation-Date: 2026-12-26 03:40\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -832,6 +832,48 @@ msgid "Run order"
 msgstr ""
 
 msgid "Matrix residual plot"
+msgstr ""
+
+msgid "Low (%s)"
+msgstr ""
+
+msgid "High (%s)"
+msgstr ""
+
+msgid "Factorial Plots"
+msgstr ""
+
+msgid "Main Effects"
+msgstr ""
+
+msgid ""
+"Main effects plot requires at least one design factor with two or more "
+"levels in the fitted model."
+msgstr ""
+
+msgid "Interaction Effects"
+msgstr ""
+
+msgid ""
+"Interaction plot requires at least two design factors with two or more "
+"levels in the fitted model."
+msgstr ""
+
+msgid ""
+"The marginal means could not be computed: the fitted model requires too many "
+"combinations of factor settings."
+msgstr ""
+
+msgid "The marginal means could not be computed: %s"
+msgstr ""
+
+msgid "Main Effect: %s"
+msgstr ""
+
+msgid "Interaction: %1$s x %2$s"
+msgstr ""
+
+msgid "No marginal means are estimable for this plot in the fitted design."
 msgstr ""
 
 msgid "Contour plot"

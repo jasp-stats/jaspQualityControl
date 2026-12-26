@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.16\n"
-"POT-Creation-Date: 2026-12-12 03:43\n"
+"POT-Creation-Date: 2026-12-26 03:40\n"
 "PO-Revision-Date: 2026-11-01 08:51+0000\n"
 "Last-Translator: Shun Wang <shuonwang@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -872,6 +872,54 @@ msgstr "运行序"
 
 msgid "Matrix residual plot"
 msgstr "矩阵残差图"
+
+#, fuzzy
+msgid "Low (%s)"
+msgstr "log(%s)"
+
+#, fuzzy
+msgid "High (%s)"
+msgstr "训练（%s）"
+
+#, fuzzy
+msgid "Factorial Plots"
+msgstr "因子设计"
+
+#, fuzzy
+msgid "Main Effects"
+msgstr "效应"
+
+msgid ""
+"Main effects plot requires at least one design factor with two or more "
+"levels in the fitted model."
+msgstr ""
+
+msgid "Interaction Effects"
+msgstr ""
+
+msgid ""
+"Interaction plot requires at least two design factors with two or more "
+"levels in the fitted model."
+msgstr ""
+
+msgid ""
+"The marginal means could not be computed: the fitted model requires too many "
+"combinations of factor settings."
+msgstr ""
+
+#, fuzzy
+msgid "The marginal means could not be computed: %s"
+msgstr "无法变换规格限：%1$s"
+
+#, fuzzy
+msgid "Main Effect: %s"
+msgstr "机器：%s"
+
+msgid "Interaction: %1$s x %2$s"
+msgstr ""
+
+msgid "No marginal means are estimable for this plot in the fitted design."
+msgstr ""
 
 msgid "Contour plot"
 msgstr "等高线图"
