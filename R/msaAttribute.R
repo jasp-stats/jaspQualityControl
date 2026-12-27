@@ -664,7 +664,8 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
       AAA[["AllVsStandard"]] <- tableAllVsStandard
     }
 
-    if (!identical(options[["standard"]], "") && !identical(options[["positiveReference"]], "") && length(measurements) > 1)
+    if (ready && length(standards) == 1L && !identical(standards, "") &&
+        !identical(options[["positiveReference"]], "") && length(measurements) > 1)
       AAA[["StudyEffectiveness"]] <- tableDecisions
   }
   return(AAA)
