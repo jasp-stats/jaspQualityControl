@@ -3,8 +3,7 @@ msgstr ""
 "Project-Id-Version: jaspQualityControl 0.95.5\n"
 "POT-Creation-Date: 2026-12-26 03:40\n"
 "PO-Revision-Date: 2026-12-28 18:44+0000\n"
-"Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: ecadrian <ecadrian@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/"
 "jaspprocesscontrol-r/es/>\n"
 "Language: es\n"
@@ -409,10 +408,10 @@ msgid ""
 msgstr ""
 
 msgid "Response"
-msgstr ""
+msgstr "Respuesta"
 
 msgid "Goal"
-msgstr ""
+msgstr "Meta"
 
 msgid "Lower"
 msgstr "Inferior"
@@ -520,21 +519,23 @@ msgid "Fit"
 msgstr ""
 
 msgid "Standard error"
-msgstr "Error estandar"
+msgstr "Error típico"
 
 msgid "%s%% CI"
-msgstr ""
+msgstr "IC do %s%%"
 
 msgid "%s%% PI"
-msgstr ""
+msgstr "IP do %s%%"
 
 msgid "PI: prediction interval for a single new run."
-msgstr ""
+msgstr "IP: Intervalo de predición para unha única execución nova."
 
 msgid ""
 "Intervals cannot be calculated when the model has no degrees of freedom for "
 "error."
 msgstr ""
+"Os intervalos non se poden calcular cando o modelo non ten graos de "
+"liberdade para o erro."
 
 msgid ""
 "%1$s: predictions and optimization assume that the removed aliased terms "
@@ -603,7 +604,7 @@ msgid "Pure error"
 msgstr "Error puro"
 
 msgid "Model Summary"
-msgstr "Resumen del Modelo"
+msgstr "Resumen del modelo"
 
 msgid "Adjusted %s"
 msgstr "%s ajustado"
@@ -864,7 +865,7 @@ msgid "Histogram of Residuals"
 msgstr "Histograma de errores"
 
 msgid "Residuals"
-msgstr "Residuos"
+msgstr "Errores"
 
 msgid "Residuals versus Fitted Values"
 msgstr "Errores frente a Valores ajustados"
@@ -1646,8 +1647,7 @@ msgstr "Número de categorías diferentes = %i"
 
 msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %i"
 msgstr ""
-"La variación del estudio se calcula como desviación estándar <span>&#215;</"
-"span> %i"
+"La Variación de estudios se calcula como Desv. típ.<span>&#215;</span> %i"
 
 msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %.2f"
 msgstr ""
