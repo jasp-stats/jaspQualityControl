@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.95.5\n"
 "POT-Creation-Date: 2026-12-26 03:40\n"
-"PO-Revision-Date: 2026-12-27 19:21+0000\n"
+"PO-Revision-Date: 2026-12-28 18:44+0000\n"
 "Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/"
@@ -70,11 +70,12 @@ msgid ""
 "and C−) versus the sample number."
 msgstr ""
 
-#, fuzzy
 msgid ""
 "Plots the exponentially weighted moving average of the process mean over "
 "time."
-msgstr "Diagrama de media móvil ponderada exponencialmente"
+msgstr ""
+"Representa la media móvil ponderada exponencialmente de la media del proceso "
+"a lo largo del tiempo."
 
 msgid "Attributes Control Charts"
 msgstr "Diagramas de control de atributos"
@@ -396,9 +397,8 @@ msgstr ""
 msgid "ANOVA tests use coded units."
 msgstr ""
 
-#, fuzzy
 msgid "Aliases: %s."
-msgstr "Evaluador: %s"
+msgstr "Aliases (efectos confundidos o estructura de alias): %s."
 
 msgid "Response Optimizer Settings"
 msgstr "Configuración del Optimizador de respuestas"
@@ -435,9 +435,8 @@ msgid ""
 "minimize, are estimated from data."
 msgstr ""
 
-#, fuzzy
 msgid "The lower and upper bounds are estimated from data."
-msgstr "Los límites inferior y superior, y el objetivo son"
+msgstr "Los límites inferior y superior se estiman a partir de los datos."
 
 msgid "The targets of the goals maximize and minimize are estimated from data."
 msgstr ""
@@ -521,7 +520,7 @@ msgid "Fit"
 msgstr ""
 
 msgid "Standard error"
-msgstr "Error típico"
+msgstr "Error estandar"
 
 msgid "%s%% CI"
 msgstr ""
@@ -600,9 +599,8 @@ msgstr "Constante"
 msgid "Lack of fit"
 msgstr ""
 
-#, fuzzy
 msgid "Pure error"
-msgstr "Error típico"
+msgstr "Error puro"
 
 msgid "Model Summary"
 msgstr "Resumen del Modelo"
@@ -1416,7 +1414,7 @@ msgid "Predictor"
 msgstr "Predictor"
 
 msgid "Std. error"
-msgstr "Error típico"
+msgstr "Error estandar"
 
 msgid "<i>t</i>-value"
 msgstr "Valor <i>t</i>"
@@ -1648,7 +1646,8 @@ msgstr "Número de categorías diferentes = %i"
 
 msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %i"
 msgstr ""
-"La Variación de estudios se calcula como Desv. típ. <span>&#215;</span> %i"
+"La variación del estudio se calcula como desviación estándar <span>&#215;</"
+"span> %i"
 
 msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %.2f"
 msgstr ""
@@ -1678,7 +1677,8 @@ msgstr ""
 
 msgid "Study variation is calculated as std. dev. <span>&#215;</span> %i"
 msgstr ""
-"La Variación de estudios se calcula como Desv. típ. <span>&#215;</span> %i"
+"La variación del estudio se calcula como desviación estándar <span>&#215;</"
+"span> %i"
 
 msgid "Study variation is calculated as std. dev. <span>&#215;</span> %.2f"
 msgstr ""
@@ -1722,7 +1722,7 @@ msgid "Repeat"
 msgstr "Repetir"
 
 msgid "Reprod"
-msgstr "Reprod"
+msgstr "Reproducir"
 
 msgid "%% Study Variation"
 msgstr "Variación de estudios %%"
@@ -1841,9 +1841,8 @@ msgstr ""
 msgid "Run chart of parts"
 msgstr "Ejecutar gráfico de partes"
 
-#, fuzzy
 msgid "All measurement values per part."
-msgstr "Medidas por parte"
+msgstr "Todos los valores de medición por pieza."
 
 msgid "Short gauge study"
 msgstr "Estudio breve de calibre"
@@ -1892,9 +1891,8 @@ msgstr ""
 msgid "Scatterplot of 1st measurement vs 2nd measurement"
 msgstr "Gráfico de dispersión de Medida 1 vs Medida 2"
 
-#, fuzzy
 msgid "A scatter plot of the first versus the second measurement."
-msgstr "Gráfico de dispersión de Medida 1 vs Medida 2"
+msgstr "Un diagrama de dispersión de la primera medición frente a la segunda."
 
 msgid "Run chart"
 msgstr "Ejecutar gráfico"
@@ -2222,7 +2220,7 @@ msgid "Asymptotes"
 msgstr "Asíntotas"
 
 msgid "covariate"
-msgstr "Covariable"
+msgstr "covariable"
 
 msgid "Horizontal asymptotes"
 msgstr "Asíntotas horizontales"
