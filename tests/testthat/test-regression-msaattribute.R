@@ -263,3 +263,41 @@ test_that("A standard with one observed category reports the binary-category req
                "The miss rate and false alarm rate need exactly two categories in the results and the standard.")
   expect_null(aaa[["AAAtableGraphs_AllVsStandard"]][["error"]])
 })
+
+test_that("A positive reference without a Standard keeps the agreement output", {
+  data <- data.frame(
+    Operator = c("A", "A", "B", "B"),
+    Part = c("1", "2", "1", "2"),
+    T1 = c("low", "mid", "low", "mid"),
+    T2 = c("low", "mid", "mid", "mid"),
+    stringsAsFactors = FALSE
+  )
+  options <- jaspTools::analysisOptions("msaAttribute")
+  options$dataFormat <- "wideFormat"
+  options$operatorWideFormat <- "Operator"
+  options$operatorWideFormat.types <- "nominal"
+  options$partWideFormat <- "Part"
+  options$partWideFormat.types <- "nominal"
+  options$measurementsWideFormat <- c("T1", "T2")
+  options$measurementsWideFormat.types <- c("nominal", "nominal")
+  options$standardWideFormat <- ""
+  options$standardWideFormat.types <- NULL
+  options$positiveReference <- "low"
+  options$cohensKappa <- FALSE
+  options$fleissKappa <- TRUE
+  options$kendallsTau <- FALSE
+
+  result <- jaspTools::runAnalysis("msaAttribute", data, options, makeTests = FALSE)
+  collection <- result[["results"]][["AAAtableGraphs"]][["collection"]]
+  within <- collection[["AAAtableGraphs_Within"]][["data"]]
+  between <- collection[["AAAtableGraphs_Between"]][["data"]]
+  percentages <- c(
+    if (length(within) >= 1L) within[[1L]][["Percent"]] else NA_real_,
+    if (length(within) >= 2L) within[[2L]][["Percent"]] else NA_real_,
+    if (length(between) >= 1L) between[[1L]][["Percent"]] else NA_real_
+  )
+
+  expect_identical(result[["status"]], "complete")
+  expect_equal(percentages, c(100, 50, 50))
+  expect_null(collection[["AAAtableGraphs_StudyEffectiveness"]])
+})
