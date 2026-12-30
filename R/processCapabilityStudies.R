@@ -799,9 +799,16 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     formattedTableDf[["target"]] <- if (options[["target"]]) tableList[["target"]] else rep("*", tableNRows)
     formattedTableDf[["usl"]] <- if (options[["upperSpecificationLimit"]]) tableList[["usl"]] else rep("*", tableNRows)
     formattedTableDf[["n"]] <- tableList[["n"]]
-    formattedTableDf[["mean"]] <- round(tableList[["mean"]], nDecimals)
-    formattedTableDf[["sd"]] <- round(tableList[["sd"]], nDecimals)
-    if (.qcWithinProcessValid(options)) formattedTableDf[["sdw"]] <- round(tableList[["sdw"]], nDecimals)
+    estimateColumns <- c("mean", "sd", if (.qcWithinProcessValid(options)) "sdw")
+    # Keep fixed decimals for baseline comparisons. For estimates, use the same
+    # small-value precision as control chart labels while keeping numeric cells.
+    estimateRows <- c(TRUE, rep(c(TRUE, FALSE), nStages - 1L))
+    formattedTableDf[estimateColumns] <- lapply(tableList[estimateColumns], function(values) {
+      small <- estimateRows & !is.na(values) & values != 0 & abs(values) < 10^(1 - nDecimals)
+      rounded <- round(values, nDecimals)
+      rounded[small] <- signif(values[small], 3)
+      rounded
+    })
     colnames(formattedTableDf) <- sourceVector
     return(formattedTableDf)
   }

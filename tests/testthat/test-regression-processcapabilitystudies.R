@@ -49,12 +49,16 @@ local({
 reportSummaryTable <- function(data, options) {
   results <- runAnalysis("processCapabilityStudies", data, options, view = FALSE)
   plotName <- results[["results"]][["report"]][["data"]]
+  if (is.null(plotName))
+    return(NULL)
   report <- results[["state"]][["figures"]][[plotName]][["obj"]]
   tables <- unlist(lapply(report$subplots, function(plot) {
     lapply(plot$layers, function(layer) if ("tb" %in% names(layer$data)) layer$data$tb else NULL)
   }), recursive = FALSE)
   tables <- unlist(tables, recursive = FALSE)
-  Filter(function(table) is.data.frame(table) && "Target" %in% names(table), tables)[[1]]
+  summaries <- Filter(function(table) is.data.frame(table) && "Target" %in% names(table), tables)
+  if (length(summaries) > 0)
+    summaries[[1]]
 }
 
 test_that("The non-normal report distinguishes an unset target from zero", {
@@ -107,6 +111,39 @@ test_that("The normal report shows unset specification limits and target as aste
   summary <- reportSummaryTable(data, options)
   expect_equal(summary[[1]][[1]], 0)
   expect_equal(summary$Target[[1]], 0)
+})
+
+test_that("The normal capability report preserves small process summary estimates", {
+  oldDecimals <- get(".numDecimals", envir = globalenv(), inherits = FALSE)
+  withr::defer(assign(".numDecimals", oldDecimals, envir = globalenv()))
+  assign(".numDecimals", 3, envir = globalenv())
+
+  measurements <- c(0.00016058, 0.00020555, 0.00020832, 0.00016342, 0.00026613,
+                    0.00021752, 0.00014323, 0.00022483, 0.00018467, 0.00020527)
+  options <- analysisOptions("processCapabilityStudies")
+  options$measurementLongFormat <- "Measurement"
+  options$subgroupSizeType <- "manual"
+  options$manualSubgroupSizeValue <- 1
+  options$controlChartType <- "xmr"
+  options$controlChartSdEstimationMethodMeanMovingRangeLength <- 2
+  options$capabilityStudyType <- "normalCapabilityAnalysis"
+  options$lowerSpecificationLimit <- TRUE
+  options$lowerSpecificationLimitValue <- 0.0001
+  options$target <- TRUE
+  options$targetValue <- 0.0002
+  options$upperSpecificationLimit <- TRUE
+  options$upperSpecificationLimitValue <- 0.0004
+  options$report <- TRUE
+  options$reportProcessCapabilityTables <- TRUE
+  options$reportProcessStability <- FALSE
+  options$reportProcessCapabilityPlot <- FALSE
+  options$reportProbabilityPlot <- FALSE
+  options$reportMetaData <- FALSE
+
+  summary <- reportSummaryTable(data.frame(Measurement = measurements), options)
+  expect_equal(summary[["Mean"]] - mean(measurements), 0, tolerance = 5e-8)
+  expect_equal(summary[["SD (total)"]] - sd(measurements), 0, tolerance = 5e-8)
+  expect_equal(summary[["SD (within)"]] - mean(abs(diff(measurements))) / 1.128, 0, tolerance = 5e-8)
 })
 })
 
