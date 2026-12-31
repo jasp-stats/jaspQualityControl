@@ -2,14 +2,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.98.6.1\n"
 "POT-Creation-Date: 2026-12-26 03:40\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-31 02:50+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
+"jaspprocesscontrol-r/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "One or more subgroups are assigned to more than one stage, only first stage is considered.<br>"
 msgstr ""
@@ -156,7 +159,7 @@ msgid "CL = %g"
 msgstr ""
 
 msgid "Proportion"
-msgstr ""
+msgstr "Andel"
 
 msgid "UCL = %g"
 msgstr ""
@@ -300,7 +303,7 @@ msgid "Design of Experiments - Analysis"
 msgstr ""
 
 msgid "Error"
-msgstr ""
+msgstr "Fel"
 
 msgid "Stepwise method failed. Please consider a different method or starting model."
 msgstr ""
@@ -339,16 +342,16 @@ msgid "Goal"
 msgstr ""
 
 msgid "Lower"
-msgstr ""
+msgstr "Nedre"
 
 msgid "Target"
 msgstr ""
 
 msgid "Upper"
-msgstr ""
+msgstr "Övre"
 
 msgid "Weight"
-msgstr ""
+msgstr "Vikt"
 
 msgid "Importance"
 msgstr ""
@@ -420,10 +423,10 @@ msgid "Fit"
 msgstr ""
 
 msgid "Standard error"
-msgstr ""
+msgstr "Standardfel"
 
 msgid "%s%% CI"
-msgstr ""
+msgstr "%s %% intervall"
 
 msgid "%s%% PI"
 msgstr ""
@@ -483,7 +486,7 @@ msgid "Pure error"
 msgstr ""
 
 msgid "Model Summary"
-msgstr ""
+msgstr "Modellsammanfattning"
 
 msgid "Adjusted %s"
 msgstr ""
@@ -516,7 +519,7 @@ msgid "Sum of squares"
 msgstr ""
 
 msgid "df"
-msgstr ""
+msgstr "fg"
 
 msgid "Mean square"
 msgstr ""
@@ -546,7 +549,7 @@ msgid "Factor Coding"
 msgstr ""
 
 msgid "Factor"
-msgstr ""
+msgstr "Faktor"
 
 msgid "Low (−1)"
 msgstr ""
@@ -570,13 +573,13 @@ msgid "Term"
 msgstr ""
 
 msgid "Effect"
-msgstr ""
+msgstr "Effekt"
 
 msgid "%s%% CI for effect"
 msgstr ""
 
 msgid "Coefficient"
-msgstr ""
+msgstr "Koefficient"
 
 msgid "%s%% CI for coefficient"
 msgstr ""
@@ -612,7 +615,7 @@ msgid "Name"
 msgstr ""
 
 msgid "Level"
-msgstr ""
+msgstr "Nivå"
 
 msgid "Regression equation in %s Units"
 msgstr ""
@@ -672,10 +675,10 @@ msgid "Normal Plot of Effects (Lenth screening, α = .05)"
 msgstr ""
 
 msgid "Percent"
-msgstr ""
+msgstr "Procent"
 
 msgid "Significant"
-msgstr ""
+msgstr "Signifikant"
 
 msgid "Not Significant"
 msgstr ""
@@ -684,16 +687,16 @@ msgid "Normal Probability Plot of Residuals"
 msgstr ""
 
 msgid "Theoretical quantiles"
-msgstr ""
+msgstr "Teoretiska kvantiler"
 
 msgid "Observed quantiles"
-msgstr ""
+msgstr "Observerade kvantiler"
 
 msgid "Histogram of Residuals"
 msgstr ""
 
 msgid "Residuals"
-msgstr ""
+msgstr "Residualer"
 
 msgid "Residuals versus Fitted Values"
 msgstr ""
@@ -783,7 +786,7 @@ msgid "Design Summary"
 msgstr ""
 
 msgid "Variable"
-msgstr ""
+msgstr "Variabel"
 
 msgid "Factors"
 msgstr ""
@@ -810,7 +813,7 @@ msgid "Total blocks"
 msgstr ""
 
 msgid "Value"
-msgstr ""
+msgstr "Värde"
 
 msgid "Please select a row in the design table."
 msgstr ""
@@ -930,7 +933,7 @@ msgid "Attributes agreement analysis"
 msgstr ""
 
 msgid "Cohen's kappa"
-msgstr ""
+msgstr "Cohens kappa"
 
 msgid "Kendall's tau"
 msgstr ""
@@ -939,7 +942,7 @@ msgid "Cohen's kappa for appraiser vs standard"
 msgstr ""
 
 msgid "Appraiser"
-msgstr ""
+msgstr "Mätoperatör"
 
 msgid "Correlations between appraisers' ratings"
 msgstr ""
@@ -948,7 +951,7 @@ msgid "Please inseret a vaild positive reference as used in the results variable
 msgstr ""
 
 msgid "Fleiss' kappa"
-msgstr ""
+msgstr "Fleiss kappa"
 
 msgid "Within appraisers"
 msgstr ""
@@ -1119,7 +1122,7 @@ msgid "Predictor"
 msgstr ""
 
 msgid "Std. error"
-msgstr ""
+msgstr "Medelfel"
 
 msgid "<i>t</i>-value"
 msgstr ""
@@ -1179,7 +1182,7 @@ msgid "Reference"
 msgstr ""
 
 msgid "Total"
-msgstr ""
+msgstr "Totalt"
 
 msgid "Gauge r&R"
 msgstr ""
@@ -1260,7 +1263,7 @@ msgid "Mean squares"
 msgstr ""
 
 msgid "F"
-msgstr ""
+msgstr "F"
 
 msgid "Variance components"
 msgstr ""
@@ -1269,7 +1272,7 @@ msgid "The variance and percentage contribution of the input variables, repeatab
 msgstr ""
 
 msgid "Variance"
-msgstr ""
+msgstr "Varians"
 
 msgid "%% Contribution"
 msgstr ""
@@ -1296,7 +1299,7 @@ msgid "Total gauge r&R"
 msgstr ""
 
 msgid "Repeatability"
-msgstr ""
+msgstr "Repeterbarhet"
 
 msgid "Part-to-part"
 msgstr ""
@@ -1305,7 +1308,7 @@ msgid "Total variation"
 msgstr ""
 
 msgid "Reproducibility"
-msgstr ""
+msgstr "Reproducerbarhet"
 
 msgid "*"
 msgstr ""
@@ -1416,7 +1419,7 @@ msgid "The nested analysis of variance table for the input variables, repeatabil
 msgstr ""
 
 msgid "p"
-msgstr ""
+msgstr "p"
 
 msgid "Variation"
 msgstr ""
@@ -1509,7 +1512,7 @@ msgid "Enter a process standard deviation greater than zero to calculate its per
 msgstr ""
 
 msgid "Tolerance"
-msgstr ""
+msgstr "Tolerans"
 
 msgid "%%GRR of tolerance"
 msgstr ""
@@ -1545,7 +1548,7 @@ msgid "The reference value, mean, bias, standard deviation, study variation (mea
 msgstr ""
 
 msgid "Mean"
-msgstr ""
+msgstr "Medelvärde"
 
 msgid "Bias"
 msgstr ""
@@ -1605,7 +1608,7 @@ msgid "Histogram requires more than 1 measurement. %1$i valid measurement(s) det
 msgstr ""
 
 msgid "Count"
-msgstr ""
+msgstr "Antal"
 
 msgid "Mean - %is"
 msgstr ""
@@ -1632,7 +1635,7 @@ msgid "Ref."
 msgstr ""
 
 msgid "Observation"
-msgstr ""
+msgstr "Observation"
 
 msgid "The stage variable must have at least two levels to define training and test phases."
 msgstr ""
@@ -1662,7 +1665,7 @@ msgid "Training (%s)"
 msgstr ""
 
 msgid "Test"
-msgstr ""
+msgstr "Test"
 
 msgid "Hotelling T² Control Chart Summary"
 msgstr ""
@@ -1743,16 +1746,16 @@ msgid "Parameter Estimates"
 msgstr ""
 
 msgid "Parameter"
-msgstr ""
+msgstr "Parameter"
 
 msgid "Estimate"
-msgstr ""
+msgstr "Skattning"
 
 msgid "Fitting the model failed with the following error message:\n%s"
 msgstr ""
 
 msgid "Intercept"
-msgstr ""
+msgstr "Intercept"
 
 msgid "The IWLS algorithm did not converge. Interpret the results with caution."
 msgstr ""
@@ -1764,7 +1767,7 @@ msgid "Fit Table"
 msgstr ""
 
 msgid "AIC"
-msgstr ""
+msgstr "AIC"
 
 msgid "Detection Plot"
 msgstr ""
@@ -1788,10 +1791,10 @@ msgid "X-coordinates are on the natural-log scale, including entered values for 
 msgstr ""
 
 msgid "Label"
-msgstr ""
+msgstr "Etikett"
 
 msgid "<b><em>Warning.</em></b>"
-msgstr ""
+msgstr "<b><em>Varning.</em></b>"
 
 msgid "Probability of detecting %s"
 msgstr ""
@@ -1920,7 +1923,7 @@ msgid "USL"
 msgstr ""
 
 msgid "Sample size"
-msgstr ""
+msgstr "Stickprovsstorlek"
 
 msgid "Std. dev. (total)"
 msgstr ""
@@ -1959,7 +1962,7 @@ msgid "At least one of the stages contains no valid measurements."
 msgstr ""
 
 msgid "Density"
-msgstr ""
+msgstr "Täthet"
 
 msgid "Measurement"
 msgstr ""
@@ -2139,7 +2142,7 @@ msgid "The number of observations, the process's mean, the process's standard de
 msgstr ""
 
 msgid "N"
-msgstr ""
+msgstr "N"
 
 msgid "Mean (%1$s)"
 msgstr ""
@@ -2175,7 +2178,7 @@ msgid "Fitting Weibull distribution failed, most likely because the observed dis
 msgstr ""
 
 msgid "Histogram"
-msgstr ""
+msgstr "Histogram"
 
 msgid "Plots the frequency of the values in classes. A histogram is a graphical representation of data points organized into user-specified ranges. Similar in appearance to a bar graph, the histogram condenses a data series into an easily interpreted visual by taking many data points and grouping them into logical classes or bins."
 msgstr ""
@@ -2184,7 +2187,7 @@ msgid "Dataset contains negative numbers. Could not overlay the selected distrib
 msgstr ""
 
 msgid "Counts"
-msgstr ""
+msgstr "Antal"
 
 msgid "Normal dist."
 msgstr ""
@@ -2325,10 +2328,10 @@ msgid "Plots the autocorrelation of the measurements across the lags."
 msgstr ""
 
 msgid "Autocorrelation"
-msgstr ""
+msgstr "Autokorrelation"
 
 msgid "Lag"
-msgstr ""
+msgstr "Fördröjning"
 
 msgid "Control charts"
 msgstr ""
