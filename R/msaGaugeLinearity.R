@@ -230,7 +230,7 @@ msaGaugeLinearityInternal <- function(jaspResults, dataset, options, ...) {
 
   if (linearityEstimable) {
     tableRegression$setData(list(
-      "predictor" = c("Intercept", "Slope"),
+      "predictor" = c(gettext("Intercept"), gettext("Slope")),
       "coefficient" = coefficients,
       "Tvalues" = regressionFitTvalues,
       "SEcoefficient" = coefficientsSE,

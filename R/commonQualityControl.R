@@ -1393,8 +1393,11 @@ KnownControlStats.RS <- function(N, sigma = 3) {
   }
 
   if (plotType == "g" || plotType == "t") {
-    unitString <- paste0(toupper(substr(gAndtUnit, 1, 1)), substr(gAndtUnit, 2, nchar(gAndtUnit)))
-    yTitle <- gettextf("%1$s between events", unitString)
+    yTitle <- switch(gAndtUnit,
+                     days          = gettext("Days between events"),
+                     hours         = gettext("Hours between events"),
+                     minutes       = gettext("Minutes between events"),
+                     opportunities = gettext("Opportunities between events"))
   } else {
     yTitle <- switch (plotType,
                       "xBar"  = gettext("Sample average"),

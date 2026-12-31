@@ -174,7 +174,7 @@ msaTestRetestInternal <- function(jaspResults, dataset, options, ...) {
     p <- ggplot2::ggplot() +
       jaspGraphs::geom_point(data = dataset, ggplot2::aes(x = .data[[parts]], y = .data[[measurements[1]]], group = 1), fill = "red",  size = 4) +
       jaspGraphs::geom_point(data = dataset, ggplot2::aes(x = .data[[parts]], y = .data[[measurements[2]]], group = 2),fill = "green", shape = 22, size = 4) +
-      ggplot2::scale_y_continuous(name = "Measurements", limits = yLimits, breaks = yBreaks) +
+      ggplot2::scale_y_continuous(name = gettext("Measurements"), limits = yLimits, breaks = yBreaks) +
       jaspGraphs::geom_rangeframe() +
       jaspGraphs::themeJaspRaw() +
       ggplot2::theme(legend.position = "right")

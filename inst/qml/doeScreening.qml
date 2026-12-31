@@ -347,7 +347,7 @@ Form
         {
             visible:                            screeningType.currentIndex == 0 & screeningCornerReplicates.value > 1
             name:                               "screeningRepeats"
-            label:                              "Repeats only"
+            label:                              qsTr("Repeats only")
             info:								qsTr("Treat the replicates as repeats rather than full replications.")
         }
     }
@@ -355,7 +355,7 @@ Form
     CheckBox
     {
         name:                                   "displayScreeningDesign"
-        label:                                  "Display selected design"
+        label:                                  qsTr("Display selected design")
         info:									qsTr("Display the generated design in the output.")
     }
 

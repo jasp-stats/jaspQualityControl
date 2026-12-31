@@ -27,9 +27,9 @@ Form
 
 	infoBottom: 							"## " + qsTr("Data transformation") + "\n"
 		+ "- **" + qsTr("None") + "**: " + qsTr("the data is analysed as is.") + "\n"
-		+ "- **" + qsTr("Box-Cox") + "**: " + qsTr("the data is transformed using the equation $y = (x+\\text{shift})^\\lambda$ if $\\lambda > 0$, $y = -(x+\\text{shift})^\\lambda$ if $\\lambda < 0$ (the sign keeps the order of the data and specification limits), otherwise $y = \\ln(x + \\text{shift})$. All measurements must satisfy $x + \\text{shift} > 0$; otherwise the analysis stops (increase the shift or use the Yeo-Johnson or Johnson transformation).") + "\n"
+		+ "- **" + qsTr("Box-Cox") + "**: " + qsTr("the data is transformed using the equation $y = (x+%1text{shift})^%1lambda$ if $%1lambda > 0$, $y = -(x+%1text{shift})^%1lambda$ if $%1lambda < 0$ (the sign keeps the order of the data and specification limits), otherwise $y = %1ln(x + %1text{shift})$. All measurements must satisfy $x + %1text{shift} > 0$; otherwise the analysis stops (increase the shift or use the Yeo-Johnson or Johnson transformation).").arg("\\") + "\n"
 		+ "- **" + qsTr("Box-Cox (auto)") + "**: " + qsTr("the data is transformed using the Box-Cox transformation, but with the $\\lambda$ parameter automatically estimated using the specified method (see 'Method').") + "\n"
-		+ "- **" + qsTr("Continuity adjustment") + "**: " + qsTr("if enabled, the Box-Cox transform includes the adjustment term $y = \\frac{(x+\\text{shift})^\\lambda-1}{\\lambda}$.") + "\n"
+		+ "- **" + qsTr("Continuity adjustment") + "**: " + qsTr("if enabled, the Box-Cox transform includes the adjustment term $y = %1frac{(x+%1text{shift})^%1lambda-1}{%1lambda}$.").arg("\\") + "\n"
 		+ "- **" + qsTr("Yeo-Johnson") + "**: " + qsTr("the data is transformed using the Yeo-Johnson transform as described in Yeo & Johnson (2000) [2]. It can be used for unbounded data.") + "\n"
 		+ "- **" + qsTr("Yeo-Johnson (auto)") + "**: " + qsTr("the data is transformed using the Yeo-Johnson transform, but with the $\\lambda$ parameter automatically estimated using the profile likelihood of a normal distribution. This procedure allows only process performance results (no process capability).") + "\n"
 		+ "- **" + qsTr("Johnson") + "**: " + qsTr("the data is transformed using the Johnson transform. It can be used for unbounded data (but some forms of the transform impose restrictions on the specification limits). The transform is fully automatic, as described in Chou, Polansky, & Mason (1998) [3]. This procedure allows only process performance results (no process capability).") + "\n"
@@ -185,7 +185,7 @@ Form
 				{
 					name: 					"groupingVariableMethod"
 					id: 					groupingVariable
-					label: 					"Grouping method"
+					label: 					qsTr("Grouping method")
 					info:					qsTr("How to group when identical subgroup values are not adjacent in the dataset (top to bottom). \"Subgroup value change\" groups only series of identical and adjacent values; \"Same subgroup value\" groups all identical values regardless of adjacency. For instance, for the subgroup values [A, A, B, B, A], \"Subgroup value change\" yields three groups, [A, A], [B, B] and [A], whereas \"Same subgroup value\" yields two groups, [A, A, A] and [B, B].")
 					values:
 					[

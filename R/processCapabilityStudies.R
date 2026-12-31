@@ -71,8 +71,16 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
         } else {
           dataset <- dataset[!is.na(dataset[[stages]]),]
         }
-        removalType <- if (wideFormat) "subgroup(s)" else "observation(s)"
-        plotNotes <- paste0(plotNotes, gettextf("Removed %1$i %2$s that were not assigned to any stage.<br>", nDroppedStageRows, removalType))
+        removalNote <- if (wideFormat) {
+          ngettext(nDroppedStageRows,
+                   "Removed %i subgroup that was not assigned to any stage.<br>",
+                   "Removed %i subgroups that were not assigned to any stage.<br>")
+        } else {
+          ngettext(nDroppedStageRows,
+                   "Removed %i observation that was not assigned to any stage.<br>",
+                   "Removed %i observations that were not assigned to any stage.<br>")
+        }
+        plotNotes <- paste0(plotNotes, sprintf(removalNote, nDroppedStageRows))
       }
     }
     if (!wideFormat && options[["subgroupSizeType"]] == "groupingVariable" && (anyNA(dataset[[subgroupVariable]]) ||
@@ -2267,10 +2275,10 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     observedColName <- paste0("observed", i) # by stage number: stages can share a label
     expOverallColName <- paste0("expOverall", i)
     expWithinColName <- paste0("expWithin", i)
-    table2$addColumnInfo(name = observedColName, type = "integer", title = "Observed", overtitle = colOvertitle)
-    table2$addColumnInfo(name = expOverallColName, type = "integer", title = "Expected total", overtitle = colOvertitle)
+    table2$addColumnInfo(name = observedColName, type = "integer", title = gettext("Observed"), overtitle = colOvertitle)
+    table2$addColumnInfo(name = expOverallColName, type = "integer", title = gettext("Expected total"), overtitle = colOvertitle)
     if (.qcWithinProcessValid(options))
-      table2$addColumnInfo(name = expWithinColName, type = "integer", title = "Expected within", overtitle = colOvertitle)
+      table2$addColumnInfo(name = expWithinColName, type = "integer", title = gettext("Expected within"), overtitle = colOvertitle)
 
     # Table columns for comparison
     if (i > 1) {
@@ -2278,9 +2286,9 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
       observedComparisonColName <- paste0("observedComparison", i)
       expOverallComparisonColName <- paste0("expOverallComparison", i)
       expWithinComparisonColName <- paste0("expWithinComparison", i)
-      table2$addColumnInfo(name = observedComparisonColName, type = "integer", title = "Observed", overtitle = colOvertitle2)
-      table2$addColumnInfo(name = expOverallComparisonColName, type = "integer", title = "Expected total", overtitle = colOvertitle2)
-      table2$addColumnInfo(name = expWithinComparisonColName, type = "integer", title = "Expected within", overtitle = colOvertitle2)
+      table2$addColumnInfo(name = observedComparisonColName, type = "integer", title = gettext("Observed"), overtitle = colOvertitle2)
+      table2$addColumnInfo(name = expOverallComparisonColName, type = "integer", title = gettext("Expected total"), overtitle = colOvertitle2)
+      table2$addColumnInfo(name = expWithinComparisonColName, type = "integer", title = gettext("Expected within"), overtitle = colOvertitle2)
     }
 
     # Calculate performance
@@ -2983,16 +2991,16 @@ processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
     colOvertitle <- if (nStages == 1) "" else stageTitle
     observedColName <- paste0("observed", i) # by stage number: stages can share a label
     expOverallColName <- paste0("expOverall", i)
-    table3$addColumnInfo(name = observedColName, type = "integer", title = "Observed", overtitle = colOvertitle)
-    table3$addColumnInfo(name = expOverallColName, type = "integer", title = "Expected total", overtitle = colOvertitle)
+    table3$addColumnInfo(name = observedColName, type = "integer", title = gettext("Observed"), overtitle = colOvertitle)
+    table3$addColumnInfo(name = expOverallColName, type = "integer", title = gettext("Expected total"), overtitle = colOvertitle)
 
     # Table columns for comparison
     if (i > 1) {
       colOvertitle <- gettextf("Change (%s vs. BL)", stage)
       observedComparisonColName <- paste0("observedComparison", i)
       expOverallComparisonColName <- paste0("expOverallComparison", i)
-      table3$addColumnInfo(name = observedComparisonColName, type = "integer", title = "Observed", overtitle = colOvertitle)
-      table3$addColumnInfo(name = expOverallComparisonColName, type = "integer", title = "Expected total", overtitle = colOvertitle)
+      table3$addColumnInfo(name = observedComparisonColName, type = "integer", title = gettext("Observed"), overtitle = colOvertitle)
+      table3$addColumnInfo(name = expOverallComparisonColName, type = "integer", title = gettext("Expected total"), overtitle = colOvertitle)
     }
 
     #Calculate performance

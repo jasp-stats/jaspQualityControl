@@ -188,7 +188,7 @@ msaGaugeRRnonrepInternal <- function(jaspResults, dataset, options, ...) {
       nCategoriesDf <- data.frame("x1" = gettext("Number of distinct categories"), "x2" = nCategories)
       names(nCategoriesDf) <- NULL
       tables[[1]] <- list(gaugeEvalDf, nCategoriesDf)
-      tableTitles[[1]] <- list("Gauge evaluation", "")
+      tableTitles[[1]] <- list(gettext("Gauge evaluation"), "")
     }
 
     reportPlotObject <- .qcReport(text = text, plots = plots, tables = tables, textMaxRows = 8,
@@ -395,7 +395,11 @@ msaGaugeRRnonrepInternal <- function(jaspResults, dataset, options, ...) {
     if (gaugeEvaluationDfOnly) {
       gaugeEvalDf <- as.data.frame(gaugeRRNonRepTable3DataList)
       gaugeEvalDf[,-1] <- round(gaugeEvalDf[,-1], .numDecimals) # Round everything while including the source column
-      names(gaugeEvalDf) <- if (ncol(gaugeEvalDf) == 5) c("Source", "Std. dev.", "Study variation", "%Study variation", "%Tolerance") else c("Source", "Std. dev.", "Study variation", "%Study variation")
+      reportHeaders <- c(gettext("Source"), gettext("Std. dev."), gettext("Study variation"),
+                         gettextf("%% Study variation"))
+      if (ncol(gaugeEvalDf) == 5)
+        reportHeaders <- c(reportHeaders, gettextf("%% Tolerance"))
+      names(gaugeEvalDf) <- reportHeaders
       return(list("gaugeEvalDf" = gaugeEvalDf, "nCategories" = nCategories))
     }
 
@@ -529,7 +533,7 @@ msaGaugeRRnonrepInternal <- function(jaspResults, dataset, options, ...) {
   ms <- c(anovaOutputDf$`Mean Sq`)
   f <- c(ms[1]/ms[2], anovaOutputDf$`F value`[2])
   p <- .pGaugeNested(f, df)
-  sources <- c(operators, paste(parts, "(", operators, ")", sep = ""), "Repeatability", "Total")
+  sources <- c(operators, paste(parts, "(", operators, ")", sep = ""), gettext("Repeatability"), gettext("Total"))
 
   anovaTable <- data.frame(Source = sources,
                            DF = df,
