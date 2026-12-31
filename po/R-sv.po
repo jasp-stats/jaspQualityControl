@@ -494,10 +494,10 @@ msgid "Fit"
 msgstr "Anpassat värde"
 
 msgid "Standard error"
-msgstr "Standardfel"
+msgstr "Medelfel"
 
 msgid "%s%% CI"
-msgstr "%s %% intervall"
+msgstr "%s %% konfidensintervall"
 
 msgid "%s%% PI"
 msgstr "%s %% prediktionsintervall"
@@ -1101,7 +1101,7 @@ msgid "Cohen's kappa for appraiser vs standard"
 msgstr "Cohens kappa för bedömare mot referens"
 
 msgid "Appraiser"
-msgstr "Mätoperatör"
+msgstr "Bedömare"
 
 msgid "Correlations between appraisers' ratings"
 msgstr "Korrelationer mellan bedömarnas bedömningar"
@@ -2831,7 +2831,7 @@ msgid "Autocorrelation"
 msgstr "Autokorrelation"
 
 msgid "Lag"
-msgstr "Fördröjning"
+msgstr "Lagg"
 
 msgid "Control charts"
 msgstr "Styrdiagram"
