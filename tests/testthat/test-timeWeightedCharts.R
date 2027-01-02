@@ -736,9 +736,9 @@ results <- runAnalysis("timeWeightedCharts", data, .twStageOptions("individual")
 
 test_that("MR10 Removed observations are noted below the charts", {
   expect_match(results[["results"]][["CusumChart"]][["collection"]][["CusumChart_plotNote"]][["text"]],
-               "Removed 1 observation(s) that were not assigned to any stage.", fixed = TRUE)
+               "Removed 1 observation that was not assigned to any stage.", fixed = TRUE)
   expect_match(results[["results"]][["EWMAPlot"]][["collection"]][["EWMAPlot_plotNote"]][["text"]],
-               "Removed 1 observation(s) that were not assigned to any stage.", fixed = TRUE)
+               "Removed 1 observation that was not assigned to any stage.", fixed = TRUE)
 })
 
 ## Missing first observation: no limit at the first sample, as in the EWMA chart (jasp-issues#4674) ####

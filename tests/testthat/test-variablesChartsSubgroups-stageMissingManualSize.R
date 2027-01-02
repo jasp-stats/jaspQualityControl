@@ -33,7 +33,7 @@ test_that("Variables charts for subgroups: manual size with missing stages keeps
 
   note <- charts[["controlCharts_plotNote"]][["text"]]
   expect_false(grepl("more than one stage", note))
-  expect_true(grepl("Removed 15 observation(s) that were not assigned to any stage", note, fixed = TRUE))
+  expect_true(grepl("Removed 15 observations that were not assigned to any stage", note, fixed = TRUE))
 })
 
 test_that("Process capability: manual size with missing stages keeps 20 subgroups", {
