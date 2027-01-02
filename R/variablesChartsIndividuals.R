@@ -102,7 +102,7 @@ variablesChartsIndividualsInternal <- function(jaspResults, dataset, options) {
 
   # Autocorrelation Plot
   if(options[["autocorrelationPlot"]] && ready){
-    jaspResults[["autocorrelationPlot"]] <- createJaspContainer(position = 2, title = "Autocorrelation function")
+    jaspResults[["autocorrelationPlot"]] <- createJaspContainer(position = 2, title = gettext("Autocorrelation function"))
     jaspResults[["autocorrelationPlot"]]$dependOn(c("autocorrelationPlot", "measurement", "autocorrelationPlotLagsNumber"))
     Corplot <- jaspResults[["autocorrelationPlot"]]
     Corplot[[variables]] <- .autocorrelationPlot(dataset = dataset, options = options, variable = variables,

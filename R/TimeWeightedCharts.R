@@ -68,8 +68,16 @@ timeWeightedChartsInternal <- function(jaspResults, dataset, options) {
         } else {
           dataset <- dataset[!is.na(dataset[[stages]]),]
         }
-        removalType <- if (wideFormat) "subgroup(s)" else "observation(s)"
-        plotNotes <- paste0(plotNotes, gettextf("Removed %1$i %2$s that were not assigned to any stage.<br>", nDroppedStageRows, removalType))
+        removalNote <- if (wideFormat) {
+          ngettext(nDroppedStageRows,
+                   "Removed %i subgroup that was not assigned to any stage.<br>",
+                   "Removed %i subgroups that were not assigned to any stage.<br>")
+        } else {
+          ngettext(nDroppedStageRows,
+                   "Removed %i observation that was not assigned to any stage.<br>",
+                   "Removed %i observations that were not assigned to any stage.<br>")
+        }
+        plotNotes <- paste0(plotNotes, sprintf(removalNote, nDroppedStageRows))
       }
     }
 

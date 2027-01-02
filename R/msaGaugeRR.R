@@ -239,7 +239,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
         nCategoriesDf <- data.frame("x1" = gettext("Number of distinct categories"), "x2" = nCategories)
         names(nCategoriesDf) <- NULL
         tables[[1]] <- list(gaugeEvalDf, nCategoriesDf)
-        tableTitles[[1]] <- list("Gauge evaluation", "")
+        tableTitles[[1]] <- list(gettext("Gauge evaluation"), "")
       }
     }
 
@@ -452,14 +452,14 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
     }
 
     if(singleOperator){
-      sources <- c(parts, 'Repeatability', 'Total')
+      sources <- c(parts, gettext("Repeatability"), gettext("Total"))
       dfVector <- c(dfPart, dfRepWithInteraction, dfTotal)
       ssVector <- c(ssPart, ssRepWithInteraction, ssTotal)
       msVector <- c(msPart, msRepWithInteraction)
       fVector <- fPart
       pVector <- pPart
     }else{
-      sources <- c(parts, operators, paste(parts," * ", operators), "Repeatability", "Total")
+      sources <- c(parts, operators, paste(parts," * ", operators), gettext("Repeatability"), gettext("Total"))
       dfVector <- c(dfPart, dfOperators, dfInteraction, dfRepWithInteraction, dfTotal)
       ssVector <- c(ssPart, ssOperator, ssInteraction, ssRepWithInteraction, ssTotal)
       msVector <- c(msPart, msOperator, msInteraction, msRepWithInteraction)
@@ -597,7 +597,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
       pOperatorWithoutInteraction  <- pf(fOperatorWithoutInteraction, dfOperators, dfRepWithoutInteraction, lower.tail = F)
 
 
-      anovaTable2$setData(list( "source"              = c(parts, operators, "Repeatability", "Total"),
+      anovaTable2$setData(list( "source"              = c(parts, operators, gettext("Repeatability"), gettext("Total")),
                                 "Df"                 = c(dfPart, dfOperators, dfRepWithoutInteraction, dfTotal),
                                 "Sum Sq"             = c(ssPart, ssOperator, ssRepWithoutInteraction, ssTotal),
                                 "Mean Sq"            = c(msPart, msOperator, msRepWithoutInteraction),
@@ -686,7 +686,11 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
       # the report draws this table inside a plot, where JASP does not decode column names
       gaugeEvalDf[["source"]] <- jaspBase::decodeColNames(gaugeEvalDf[["source"]])
       gaugeEvalDf[,-1] <- round(gaugeEvalDf[,-1], .numDecimals) # Round everything while including the source column
-      names(gaugeEvalDf) <- if (ncol(gaugeEvalDf) == 5) c("Source", "Std. dev.", "Study variation", "%Study variation", "%Tolerance") else c("Source", "Std. dev.", "Study variation", "%Study variation")
+      reportHeaders <- c(gettext("Source"), gettext("Std. dev."), gettext("Study variation"),
+                         gettextf("%% Study variation"))
+      if (ncol(gaugeEvalDf) == 5)
+        reportHeaders <- c(reportHeaders, gettextf("%% Tolerance"))
+      names(gaugeEvalDf) <- reportHeaders
       return(list("gaugeEvalDf" = gaugeEvalDf, "nCategories" = nCategories))
     }
 
@@ -823,7 +827,7 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
   p <- ggplot2::ggplot(df, ggplot2::aes(x = Part, y = Means)) +
     ggplot2::geom_line(ggplot2::aes(group = Operator, col = Operator), linewidth = 1) +
     ggplot2::geom_point(ggplot2::aes(fill = Operator), shape = 21, size = 4) +
-    ggplot2::scale_y_continuous(name = "Average", breaks = yBreaks, limits = yLimits) +
+    ggplot2::scale_y_continuous(name = gettext("Average"), breaks = yBreaks, limits = yLimits) +
     jaspGraphs::geom_rangeframe() +
     jaspGraphs::themeJaspRaw()
 
@@ -896,8 +900,8 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
 .singleScatterPlot <- function(operator1, operator2, data, options, measurements, axisLabels = T) {
   df <- data.frame(Operator1 = rowMeans(data[[operator1]][measurements]), Operator2 = rowMeans(data[[operator2]][measurements]))
   if (axisLabels) {
-    xlab <- paste("Operator", operator2)
-    ylab <- paste("Operator", operator1)
+    xlab <- gettextf("Operator %s", operator2)
+    ylab <- gettextf("Operator %s", operator1)
   }else{
     xlab <- ylab <- NULL
   }
@@ -1115,11 +1119,11 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
                    axis.text.y = ggplot2::element_blank(),
                    axis.ticks.y = ggplot2::element_blank(),
                    axis.title.y = ggplot2::element_blank()) +
-    ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = c("0%","10%","30%","100%"), name = "Percent measurement system variation of the process variation") +
-    ggplot2::annotate("text", x = studyVarPos + 5, y = 1.52, size = 5, label = paste0(gettextf("%.2f", StudyVar), "%"))
+    ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = gettextf("%g%%", c(0, 10, 30, 100)), name = gettext("Percent measurement system variation of the process variation")) +
+    ggplot2::annotate("text", x = studyVarPos + 5, y = 1.52, size = 5, label = gettextf("%.2f%%", StudyVar))
 
   if (Xlab.StudySD != "")
-    p1 <- p1 + ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = c("0%","10%","30%","100%"), name = gettext(Xlab.StudySD))
+    p1 <- p1 + ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = gettextf("%g%%", c(0, 10, 30, 100)), name = gettext(Xlab.StudySD))
 
 
   if (ToleranceUsed){
@@ -1133,11 +1137,11 @@ msaGaugeRRInternal <- function(jaspResults, dataset, options, ...) {
                      axis.text.y = ggplot2::element_blank(),
                      axis.ticks.y = ggplot2::element_blank(),
                      axis.title.y = ggplot2::element_blank()) +
-      ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = c("0%","10%","30%","100%"), name = "Percent measurement system variation of the tolerance") +
-      ggplot2::annotate("text", x = toleranceVarPos + 5, y = 1.52, size = 5, label = paste0(gettextf("%.2f", ToleranceVar), "%"))
+      ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = gettextf("%g%%", c(0, 10, 30, 100)), name = gettext("Percent measurement system variation of the tolerance")) +
+      ggplot2::annotate("text", x = toleranceVarPos + 5, y = 1.52, size = 5, label = gettextf("%.2f%%", ToleranceVar))
 
     if (Xlab.Tol != "")
-      p2 <- p2 + ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = c("0%","10%","30%","100%"), name = gettext(Xlab.Tol))
+      p2 <- p2 + ggplot2::scale_x_continuous(breaks = c(0,10,30,100), labels = gettextf("%g%%", c(0, 10, 30, 100)), name = gettext(Xlab.Tol))
 
     p3 <- jaspGraphs::ggMatrixPlot(plotList = list(p2, p1), layout = matrix(2:1, 2))
     Plot$plotObject <- p3

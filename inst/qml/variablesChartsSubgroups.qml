@@ -155,7 +155,7 @@ Form
 				{
 					name: 					"groupingVariableMethod"
 					id: 					groupingVariable
-					label: 					"Grouping method"
+					label: 					qsTr("Grouping method")
 					info:					qsTr("How to group when identical subgroup values are not adjacent in the dataset (top to bottom). \"Subgroup value change\" groups only series of identical and adjacent values; \"Same subgroup value\" groups all identical values regardless of adjacency. For instance, for the subgroup values [A, A, B, B, A], \"Subgroup value change\" yields three groups, [A, A], [B, B] and [A], whereas \"Same subgroup value\" yields two groups, [A, A, A] and [B, B].")
 					values:
 					[

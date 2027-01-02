@@ -505,7 +505,7 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
     if (ready) {
 
       if (length(measurements) > 1) {
-        plotWithin <- createJaspPlot(title = "Within Appraisers", width = 500, height = 500)
+        plotWithin <- createJaspPlot(title = gettext("Within Appraisers"), width = 500, height = 500)
         plotWithin$info <- gettext("The agreement percentages within appraisers and their confidence intervals.")
 
         withinDataframe <- data.frame(x = appraiserVector, y = percentWithin)
@@ -517,14 +517,14 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
                                               ymax = c(CIWithin$upper))) +
           jaspGraphs::geom_rangeframe() +
           jaspGraphs::themeJaspRaw() +
-          ggplot2::ylab("Percent") +
-          ggplot2::xlab("Appraiser")
+          ggplot2::ylab(gettext("Percent")) +
+          ggplot2::xlab(gettext("Appraiser"))
         plotWithin$plotObject <- pw
 
         AAA[["PlotWithin"]] <- plotWithin
       }
 
-      plotVs <- createJaspPlot(title = "Each Appraiser vs Standard", width = 500, height = 500)
+      plotVs <- createJaspPlot(title = gettext("Each Appraiser vs Standard"), width = 500, height = 500)
       plotVs$info <- gettext("The agreement percentages of each appraiser versus the standard and their confidence intervals.")
 
       vsDataframe <- data.frame(x = appraiserVector, y = percentEachVsStandard)
@@ -536,8 +536,8 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
                                             ymax = c(CIEachVsStandard$upper))) +
         jaspGraphs::geom_rangeframe() +
         jaspGraphs::themeJaspRaw() +
-        ggplot2::ylab("Percent") +
-        ggplot2::xlab("Appraiser")
+        ggplot2::ylab(gettext("Percent")) +
+        ggplot2::xlab(gettext("Appraiser"))
 
       plotVs$plotObject <- pvs
 
@@ -624,15 +624,15 @@ msaAttributeInternal <- function(jaspResults, dataset, options, ...) {
     if (ready) {
 
       if (length(measurements) > 1) {
-        plotWithin <- createJaspPlot(title = "Within Appraisers", width = 500, height = 500)
+        plotWithin <- createJaspPlot(title = gettext("Within Appraisers"), width = 500, height = 500)
         plotWithin$info <- gettext("The agreement percentages within appraisers and their confidence intervals.")
 
         withinDataframe <- data.frame(x = appraiserVector, y = percentWithin)
 
         pw <- ggplot2::ggplot(withinDataframe, ggplot2::aes(x = x, y = y)) +
           jaspGraphs::geom_point() +
-          ggplot2::ylab("Percent") +
-          ggplot2::xlab("Appraiser") +
+          ggplot2::ylab(gettext("Percent")) +
+          ggplot2::xlab(gettext("Appraiser")) +
           ggplot2::scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 10)) +
           ggplot2::geom_errorbar(ggplot2::aes(ymin = c(CIWithin$lower),
                                               ymax = c(CIWithin$upper))) +
