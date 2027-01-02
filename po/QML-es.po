@@ -3,15 +3,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Language: es\n"
 "X-Qt-Contexts: true\n"
-"PO-Revision-Date: 2026-12-30 07:51+0000\n"
-"Last-Translator: ecadrian <ecadrian@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/"
-"jaspprocesscontrol-qml/es/>\n"
-"Language: es\n"
-"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
 msgid "Quality Control"
@@ -3993,8 +3987,8 @@ msgid ""
 msgstr ""
 "Valor de la respuesta para el cual la deseabilidad individual es 1. Siempre "
 "editable cuando se trata de un objetivo específico. En los casos de "
-"maximización y minimización, solo es editable si se selecciona la opción «"
-"Establecer todos los objetivos manualmente»; de lo contrario, se utiliza el "
+"maximización y minimización, solo es editable si se selecciona la opción "
+"«Establecer todos los objetivos manualmente»; de lo contrario, se utiliza el "
 "valor máximo o mínimo de la respuesta observada."
 
 msgctxt "doeAnalysis|"
@@ -4350,8 +4344,8 @@ msgstr ""
 "Los $2k$ vértices $(\\pm\\alpha, 0, \\dots, 0), (0, \\pm\\alpha, 0, \\dots, "
 "0), \\dots, (0, \\dots, 0, \\pm\\alpha)$ de una «estrella» $k$-dimensional. "
 "Se trata de pares de puntos experimentales situados sobre los ejes "
-"coordenados, todos ellos a una distancia $\\alpha$ del origen. El valor de "
-"$\\alpha$ suele situarse entre 1,4 y 2, aunque depende del número de "
+"coordenados, todos ellos a una distancia $\\alpha$ del origen. El valor de $"
+"\\alpha$ suele situarse entre 1,4 y 2, aunque depende del número de "
 "variables y de las propiedades del diseño bajo estudio. A esta parte se la "
 "denomina, a menudo, «estrella» o «componente axial»."
 
@@ -4560,7 +4554,8 @@ msgstr ""
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Use the default alpha value displayed in the design table."
-msgstr "Utilice el valor alfa predeterminado que aparece en la tabla de diseño."
+msgstr ""
+"Utilice el valor alfa predeterminado que aparece en la tabla de diseño."
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid ""
@@ -4783,8 +4778,8 @@ msgstr ""
 "confianza de los coeficientes. Para un modelo saturado (sin grados de "
 "libertad para el error) con efectos ortogonales de dos niveles y de igual "
 "precisión, el gráfico presenta los efectos en valor absoluto junto con un "
-"margen de error basado en el pseudoerror estándar aproximado de Lenth (1989)"
-"; en el caso de otros modelos saturados, se genera un error."
+"margen de error basado en el pseudoerror estándar aproximado de Lenth "
+"(1989); en el caso de otros modelos saturados, se genera un error."
 
 msgctxt "doeAnalysis|"
 msgid ""
@@ -4941,8 +4936,8 @@ msgid ""
 "written in the results (for example, \"Yes\", \"Go\", \"Good\")."
 msgstr ""
 "La categoría de calificación considerada como positiva en los estudios "
-"kappa, tal como se indica en los resultados (por ejemplo, «Sí», «Avanzar», «"
-"Bueno»)."
+"kappa, tal como se indica en los resultados (por ejemplo, «Sí», «Avanzar», "
+"«Bueno»)."
 
 msgctxt "msaAttribute|"
 msgid "Positive reference is the"
@@ -5459,13 +5454,15 @@ msgid ""
 "1 is applied. Autocorrelation is an indication of that."
 msgstr ""
 
+#, fuzzy
 msgctxt "attributesCharts|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "attributesCharts|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "attributesCharts|"
 msgid ""
@@ -5668,13 +5665,15 @@ msgctxt "definitiveScreeningAnalysis|"
 msgid "Show a Pareto plot of the standardised effects."
 msgstr ""
 
+#, fuzzy
 msgctxt "definitiveScreeningAnalysis|"
 msgid "Show a normal probability plot of the residuals."
-msgstr ""
+msgstr "Muestra un gráfico de probabilidad normal de los residuos."
 
+#, fuzzy
 msgctxt "definitiveScreeningAnalysis|"
 msgid "Show a histogram of the residuals."
-msgstr ""
+msgstr "Muestra un histograma de los residuos."
 
 msgctxt "definitiveScreeningAnalysis|"
 msgid "Show a plot of the residuals against the fitted values."
@@ -5699,9 +5698,10 @@ msgctxt "doeFull|"
 msgid "Whether the runs are sorted in standard order or randomised."
 msgstr ""
 
+#, fuzzy
 msgctxt "doeFull|"
 msgid "Set a seed to reproduce a certain random order."
-msgstr ""
+msgstr "Establece una semilla para reproducir un determinado orden aleatorio."
 
 msgctxt "doeFull|"
 msgid "Total number of factors in the design."
@@ -5855,13 +5855,15 @@ msgid ""
 "the accuracy of the investigated operators."
 msgstr ""
 
+#, fuzzy
 msgctxt "msaAttribute|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "msaAttribute|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "msaAttribute|"
 msgid ""
@@ -5931,13 +5933,15 @@ msgid ""
 "system."
 msgstr ""
 
+#, fuzzy
 msgctxt "msaGaugeLinearity|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "msaGaugeLinearity|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "msaGaugeLinearity|"
 msgid "The parts of the measurement system."
@@ -5983,13 +5987,15 @@ msgid ""
 "variation). Both variable and attribute measurement data can be used."
 msgstr ""
 
+#, fuzzy
 msgctxt "msaGaugeRR|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "msaGaugeRR|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "msaGaugeRR|"
 msgid ""
@@ -6189,13 +6195,15 @@ msgid ""
 "improved."
 msgstr ""
 
+#, fuzzy
 msgctxt "msaGaugeRRnonrep|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "msaGaugeRRnonrep|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid ""
@@ -6310,13 +6318,15 @@ msgid ""
 "its repeatability and reproducibility components."
 msgstr ""
 
+#, fuzzy
 msgctxt "msaTestRetest|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "msaTestRetest|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "msaTestRetest|"
 msgid ""
@@ -6393,13 +6403,15 @@ msgid ""
 "measured repeatedly by one operator."
 msgstr ""
 
+#, fuzzy
 msgctxt "msaType1Gauge|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "msaType1Gauge|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "msaType1Gauge|"
 msgid ""
@@ -6637,13 +6649,15 @@ msgid ""
 "performance results (no process capability)."
 msgstr ""
 
+#, fuzzy
 msgctxt "processCapabilityStudies|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "processCapabilityStudies|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "processCapabilityStudies|"
 msgid ""
@@ -7062,13 +7076,15 @@ msgctxt "rareEventCharts|"
 msgid "Test 9: Benneyan test - N points in a row equal to 0 (Benneyan test)."
 msgstr ""
 
+#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "rareEventCharts|"
 msgid ""
@@ -7315,13 +7331,15 @@ msgid ""
 "approximate normal distribution."
 msgstr ""
 
+#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "timeWeightedCharts|"
 msgid ""
@@ -7601,13 +7619,15 @@ msgctxt "variablesChartsIndividuals|"
 msgid "Only tests 1, 2, 3 and 4 are applied to the moving range chart."
 msgstr ""
 
+#, fuzzy
 msgctxt "variablesChartsIndividuals|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "variablesChartsIndividuals|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "The observations collected from the process."
@@ -7702,13 +7722,15 @@ msgctxt "variablesChartsSubgroups|"
 msgid "Test 3: Trend - a run up or down of seven consecutive points (trend)."
 msgstr ""
 
+#, fuzzy
 msgctxt "variablesChartsSubgroups|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
+#, fuzzy
 msgctxt "variablesChartsSubgroups|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
 msgctxt "variablesChartsSubgroups|"
 msgid ""
