@@ -1,0 +1,2920 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspQualityControl 0.98.6.1\n"
+"POT-Creation-Date: 2026-12-26 03:40\n"
+"PO-Revision-Date: 2026-12-31 04:05+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
+"jaspprocesscontrol-r/sv/>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid "One or more subgroups are assigned to more than one stage, only first stage is considered.<br>"
+msgstr ""
+"En eller flera delgrupper har tilldelats fler än en fas. Endast den första "
+"fasen beaktas.<br>"
+
+msgid "Removed %1$i %2$s that were not assigned to any stage.<br>"
+msgstr "%1$i %2$s som inte tilldelats någon fas har tagits bort.<br>"
+
+msgid "Removed %i observation(s) that were not assigned to any subgroups.<br>"
+msgstr ""
+"Antal borttagna observationer som inte tilldelats någon delgrupp: %i.<br>"
+
+msgid "Sample"
+msgstr "Stickprov"
+
+msgid "Time weighted charts report"
+msgstr "Rapport om tidsviktade styrdiagram"
+
+msgid "Chart name: %s"
+msgstr "Diagrammets namn: %s"
+
+msgid "Sub-title: %s"
+msgstr "Underrubrik: %s"
+
+msgid "Measurement name: %s"
+msgstr "Mätningens namn: %s"
+
+msgid "Footnote: %s"
+msgstr "Fotnot: %s"
+
+msgid "Location: %s"
+msgstr "Plats: %s"
+
+msgid "Date: %s"
+msgstr "Datum: %s"
+
+msgid "Performed by: %s"
+msgstr "Utförd av: %s"
+
+msgid "Print date: %s"
+msgstr "Utskriftsdatum: %s"
+
+msgid "Cumulative sum chart"
+msgstr "Diagram för kumulativ summa"
+
+msgid "Exponentially weighted moving average chart"
+msgstr "Diagram för exponentiellt viktat glidande medelvärde"
+
+msgid "CUSUM statistics are cumulative deviations from the target, or nominal. The graphical display of the tabular CUSUM (sometimes called a CUSUM status chart) is constructed by plotting the upper and lower CUSUM statistics (C+ and C−) versus the sample number."
+msgstr ""
+"CUSUM-statistik är kumulativa avvikelser från målvärdet, dvs. det nominella "
+"värdet. Den grafiska framställningen av tabellbaserad CUSUM (ibland kallad "
+"ett CUSUM-statusdiagram) visar den övre och nedre CUSUM-statistikan (C+ och C"
+"−) mot stickprovsnumret."
+
+msgid "Plots the exponentially weighted moving average of the process mean over time."
+msgstr ""
+"Visar det exponentiellt viktade glidande medelvärdet för processens "
+"medelvärde över tid."
+
+msgid "Attributes Control Charts"
+msgstr "Styrdiagram för attributdata"
+
+msgid "Removed %i observation(s) with missing values."
+msgstr "Antal borttagna observationer med saknade värden: %i."
+
+msgid "Note."
+msgstr "Anmärkning."
+
+msgid "No observations remain after removing rows with missing values."
+msgstr ""
+"Inga observationer återstår efter att rader med saknade värden har tagits "
+"bort."
+
+msgid "At least two consecutive samples with complete data are required to estimate moving ranges."
+msgstr ""
+"Minst två stickprov i följd med fullständiga data krävs för att skatta "
+"glidande variationsvidder."
+
+msgid "Defective item and defect counts must be nonnegative integers."
+msgstr "Antal felaktiga enheter och antal fel måste vara icke-negativa heltal."
+
+msgid "Sample sizes or exposures must be positive."
+msgstr "Stickprovsstorlekar eller exponeringar måste vara positiva."
+
+msgid "Sample sizes for defective items must be positive integers."
+msgstr "Stickprovsstorlekar för felaktiga enheter måste vara positiva heltal."
+
+msgid "The number of defective items cannot exceed the sample size."
+msgstr "Antalet felaktiga enheter får inte överstiga stickprovsstorleken."
+
+msgid "p Chart"
+msgstr "p-diagram"
+
+msgid "Charts the proportion of non-conforming (defective) products, rejects or unacceptable outcomes, or conforming/accepted items in each subgroup."
+msgstr ""
+"Visar andelen felaktiga produkter, kasserade enheter eller oacceptabla "
+"utfall, eller andelen felfria/godkända enheter i varje delgrupp."
+
+msgid "np Chart"
+msgstr "np-diagram"
+
+msgid "Charts the number of non-conforming (defective) products or only the conforming items in each subgroup. The subgroup size is constant."
+msgstr ""
+"Visar antalet felaktiga produkter eller enbart felfria enheter i varje "
+"delgrupp. Delgruppsstorleken är konstant."
+
+msgid "Laney p' Chart"
+msgstr "Laneys p′-diagram"
+
+msgid "Charts the proportion of non-conforming (defective) products in each subgroup with control limits adjusted for overdispersion."
+msgstr ""
+"Visar andelen felaktiga produkter i varje delgrupp med styrgränser som "
+"justerats för överspridning."
+
+msgid "c Chart"
+msgstr "c-diagram"
+
+msgid "Charts the number of defects or non-conformities in each subgroup. The subgroup size is constant."
+msgstr ""
+"Visar antalet fel eller specifikationsavvikelser i varje delgrupp. "
+"Delgruppsstorleken är konstant."
+
+msgid "u Chart"
+msgstr "u-diagram"
+
+msgid "Charts the proportion of defects or non-conformities in each subgroup. The subgroup size is variable."
+msgstr ""
+"Visar antalet fel eller specifikationsavvikelser per enhet i varje delgrupp. "
+"Delgruppsstorleken varierar."
+
+msgid "Laney u' Chart"
+msgstr "Laneys u′-diagram"
+
+msgid "Charts the proportion of defects or non-conformities in each subgroup with control limits adjusted for overdispersion."
+msgstr ""
+"Visar antalet fel eller specifikationsavvikelser per enhet i varje delgrupp "
+"med styrgränser som justerats för överspridning."
+
+msgid "Individuals and Moving Range Chart"
+msgstr "Diagram för enskilda värden och glidande variationsvidd"
+
+msgid "Charts the process values (individuals) and the moving range (mR) over time, using empirical control limits."
+msgstr ""
+"Visar processens enskilda värden och glidande variationsvidd (mR) över tid "
+"med empiriska styrgränser."
+
+msgid "Report for Attribute Control Charts"
+msgstr "Rapport om styrdiagram för attributdata"
+
+msgid "ID: %s"
+msgstr "ID: %s"
+
+msgid "Appraiser: %s"
+msgstr "Bedömare: %s"
+
+msgid "Measurement system: %s"
+msgstr "Mätsystem: %s"
+
+msgid "Subgroup size: %s"
+msgstr "Delgruppsstorlek: %s"
+
+msgid "Time: %s"
+msgstr "Tid: %s"
+
+msgid "Frequency: %s"
+msgstr "Frekvens: %s"
+
+msgid "CL = %g"
+msgstr "CL = %g"
+
+msgid "Proportion"
+msgstr "Andel"
+
+msgid "UCL = %g"
+msgstr "UCL = %g"
+
+msgid "LCL = %g"
+msgstr "LCL = %g"
+
+msgid "Number of defectives"
+msgstr "Antal felaktiga enheter"
+
+msgid "D"
+msgstr "D"
+
+msgid "Defects per unit"
+msgstr "Fel per enhet"
+
+msgid "Moving Range"
+msgstr "Glidande variationsvidd"
+
+msgid "Test results for %s chart"
+msgstr "Testresultat för %s-diagram"
+
+msgid "Test 1: Beyond limit"
+msgstr "Test 1: utanför gränsen"
+
+msgid "Test 2: Shift"
+msgstr "Test 2: nivåskifte"
+
+msgid "Test 3: Trend"
+msgstr "Test 3: trend"
+
+msgid "Test 5: Beyond 2 sigma, same side"
+msgstr "Test 5: utanför 2 sigma, samma sida"
+
+msgid "Test 7: Reducing variation"
+msgstr "Test 7: minskad variation"
+
+msgid "Test 8: Bimodal distribution"
+msgstr "Test 8: bimodal fördelning"
+
+msgid "Points where a test failed."
+msgstr "Punkter där ett test gav utslag."
+
+msgid "Cannot estimate the standard deviation from moving ranges of length %1$s: the data have fewer than %1$s consecutive non-missing observations."
+msgstr ""
+"Kan inte skatta standardavvikelsen från glidande variationsvidder av längd "
+"%1$s: data innehåller färre än %1$s observationer i följd utan saknade "
+"värden."
+
+msgid "Cannot estimate the standard deviation from moving ranges of length %1$s: stage '%2$s' has fewer than %1$s consecutive non-missing observations."
+msgstr ""
+"Kan inte skatta standardavvikelsen från glidande variationsvidder av längd "
+"%1$s: fasen ”%2$s” innehåller färre än %1$s observationer i följd utan "
+"saknade värden."
+
+msgid "%1$s (occurrence %2$d)"
+msgstr "%1$s (förekomst %2$d)"
+
+msgid "CL = %s"
+msgstr "CL = %s"
+
+msgid "LCL = %s"
+msgstr "LCL = %s"
+
+msgid "UCL = %s"
+msgstr "UCL = %s"
+
+msgid "Test results for %1$s chart"
+msgstr "Testresultat för %1$s-diagram"
+
+msgid "Point"
+msgstr "Punkt"
+
+msgid "- upper"
+msgstr "- övre"
+
+msgid "- lower"
+msgstr "- nedre"
+
+msgid "Test 4: Oscillation"
+msgstr "Test 4: oscillation"
+
+msgid "Test 6: Beyond 1 sigma, same side"
+msgstr "Test 6: utanför 1 sigma, samma sida"
+
+msgid "Test 9: Benneyan test"
+msgstr "Test 9: Benneyans test"
+
+msgid "Tests"
+msgstr "Tester"
+
+msgid "No test violations occurred."
+msgstr "Inget test gav utslag."
+
+msgid "%1$s between events"
+msgstr "%1$s mellan händelser"
+
+msgid "Sample average"
+msgstr "Stickprovsmedelvärde"
+
+msgid "Sample range"
+msgstr "Stickprovets variationsvidd"
+
+msgid "Individual value"
+msgstr "Enskilt värde"
+
+msgid "Moving range"
+msgstr "Glidande variationsvidd"
+
+msgid "Moving range of subgroup mean"
+msgstr "Glidande variationsvidd för delgruppsmedelvärdet"
+
+msgid "Sample std. dev."
+msgstr "Stickprovets standardavvikelse"
+
+msgid "Cumulative sum"
+msgstr "Kumulativ summa"
+
+msgid "Exponentially weighted moving average"
+msgstr "Exponentiellt viktat glidande medelvärde"
+
+msgid "LSL = %s"
+msgstr "LSL = %s"
+
+msgid "Tar. = %s"
+msgstr "Mål = %s"
+
+msgid "USL = %s"
+msgstr "USL = %s"
+
+msgid "The parameters could not be estimated. The %s distribution requires all measurements to be greater than zero. Consider a transformation that yields positive measurements."
+msgstr ""
+"Parametrarna kunde inte skattas. Fördelningen %s kräver att alla mätvärden "
+"är större än noll. Överväg en transformation som ger positiva mätvärden."
+
+msgid "For capability estimates, consider the 3-parameter Weibull if a lower threshold is appropriate for the process."
+msgstr ""
+"För duglighetsskattningar kan du överväga en Weibullfördelning med 3 "
+"parametrar om en nedre tröskel är lämplig för processen."
+
+msgid "The parameters could not be estimated for the selected distribution, most likely because the observed distribution of the data are very far away from the selected distribution, please try one that describes your data more closely."
+msgstr ""
+"Parametrarna kunde inte skattas för den valda fördelningen, troligen "
+"eftersom den observerade datafördelningen skiljer sig mycket från den valda "
+"fördelningen. Prova en fördelning som beskriver dina data bättre."
+
+msgid "The parameters could not be estimated: the historical threshold (%1$s) must be smaller than the smallest observation (%2$s)."
+msgstr ""
+"Parametrarna kunde inte skattas: det historiska tröskelvärdet (%1$s) måste "
+"vara mindre än den minsta observationen (%2$s)."
+
+msgid "It can only equal the smallest observation with a historical shape of 1 (shifted exponential distribution)."
+msgstr ""
+"Det kan endast vara lika med den minsta observationen om den historiska "
+"formparametern är 1 (förskjuten exponentialfördelning)."
+
+msgid "Design of Experiments - Analysis"
+msgstr "Försöksplanering – analys"
+
+msgid "Error"
+msgstr "Fel"
+
+msgid "Stepwise method failed. Please consider a different method or starting model."
+msgstr ""
+"Den stegvisa metoden misslyckades. Överväg en annan metod eller startmodell."
+
+msgid "The specified low/high levels for %1$s are not distinct."
+msgstr "De angivna låga och höga nivåerna för %1$s är inte olika."
+
+msgid "The specified low/high level(s) %1$s for %2$s do not match the levels in the dataset."
+msgstr ""
+"De angivna låga eller höga nivåerna %1$s för %2$s stämmer inte med nivåerna "
+"i datamängden."
+
+msgid "Model omits lower-order terms: %s. Add these terms to continue."
+msgstr ""
+"Modellen saknar termer av lägre ordning: %s. Lägg till dessa termer för att "
+"fortsätta."
+
+msgid "Removing aliased terms leaves missing lower-order terms: %s. Remove the higher-order terms that require them or revise the design."
+msgstr ""
+"När linjärt beroende termer tas bort saknas följande termer av lägre "
+"ordning: %s. Ta bort de termer av högre ordning som kräver dem eller ändra "
+"designen."
+
+msgid "This model is not supported in both display units. Check lower-order terms, aliasing and predictor scales."
+msgstr ""
+"Denna modell stöds inte med båda sätten att visa faktorvärden. Kontrollera "
+"termer av lägre ordning, linjära beroenden och prediktorernas skalor."
+
+msgid "ANOVA tests use coded units."
+msgstr "Variansanalystester använder kodade värden."
+
+msgid "Aliases: %s."
+msgstr "Aliasnamn: %s."
+
+msgid "Response Optimizer Settings"
+msgstr "Inställningar för responsoptimeraren"
+
+msgid "Bounds and targets that are not set manually are the observed minimum or maximum of the response."
+msgstr ""
+"Gränser och målvärden som inte anges manuellt är responsens observerade "
+"minimi- eller maximivärden."
+
+msgid "Response"
+msgstr "Respons"
+
+msgid "Goal"
+msgstr "Mål"
+
+msgid "Lower"
+msgstr "Nedre"
+
+msgid "Target"
+msgstr "Målvärde"
+
+msgid "Upper"
+msgstr "Övre"
+
+msgid "Weight"
+msgstr "Vikt"
+
+msgid "Importance"
+msgstr "Betydelse"
+
+msgid "The lower and upper bounds, and the targets of the goals maximize and minimize, are estimated from data."
+msgstr ""
+"De nedre och övre gränserna samt målvärdena för målen Maximera och Minimera "
+"skattas från data."
+
+msgid "The lower and upper bounds are estimated from data."
+msgstr "De nedre och övre gränserna skattas från data."
+
+msgid "The targets of the goals maximize and minimize are estimated from data."
+msgstr "Målvärdena för målen Maximera och Minimera skattas från data."
+
+msgid "Response Optimizer: Best Solution Found"
+msgstr "Responsoptimerare: bästa hittade lösning"
+
+msgid "Composite desirability"
+msgstr "Sammansatt önskvärdhet"
+
+msgid "%s fit"
+msgstr "%s: anpassat värde"
+
+msgid "Search bounds use each factor's observed range; combinations may lie outside the sampled design region."
+msgstr ""
+"Sökgränserna använder varje faktors observerade intervall. Kombinationer kan "
+"ligga utanför det försöksområde som faktiskt har undersökts."
+
+msgid "Some optimization runs failed; the best solution found is shown."
+msgstr ""
+"Vissa optimeringskörningar misslyckades. Den bästa hittade lösningen visas."
+
+msgid "No acceptable setting was found. Very narrow feasible regions may be missed by the numerical search."
+msgstr ""
+"Ingen godtagbar inställning hittades. Den numeriska sökningen kan missa "
+"mycket smala tillåtna områden."
+
+msgid "Optimization Plot"
+msgstr "Optimeringsdiagram"
+
+msgid "Enter values for all predictors to create an optimization Plot with manual input parameters."
+msgstr ""
+"Ange värden för alla prediktorer för att skapa ett optimeringsdiagram med "
+"manuella indataparametrar."
+
+msgid "Summary Plot"
+msgstr "Sammanfattningsdiagram"
+
+msgid "Enter plausible values for all discrete predictors. Value %1$s is not a level of the discrete predictor %2$s. Allowed values: %3$s."
+msgstr ""
+"Ange rimliga värden för alla diskreta prediktorer. Värdet %1$s är inte en "
+"nivå för den diskreta prediktorn %2$s. Tillåtna värden: %3$s."
+
+msgid "Enter plausible values for all continuous predictors. Only numeric values are allowed."
+msgstr ""
+"Ange rimliga värden för alla kontinuerliga prediktorer. Endast numeriska "
+"värden är tillåtna."
+
+msgid "Comp. desirability"
+msgstr "Sammansatt önskvärdhet"
+
+msgid "Ind. desirability ("
+msgstr "Individuell önskvärdhet ("
+
+msgid "Optimization Plot Summary (Manual Predictor Values)"
+msgstr "Sammanfattning av optimeringsdiagram (manuella prediktorvärden)"
+
+msgid "Optimization Plot Summary"
+msgstr "Sammanfattning av optimeringsdiagram"
+
+msgid "One or more settings are outside the observed factor ranges. Predictions involve extrapolation."
+msgstr ""
+"En eller flera inställningar ligger utanför faktorernas observerade "
+"intervall. Prediktionerna innebär extrapolering."
+
+msgid "Predicted Responses (Manual Predictor Values)"
+msgstr "Predikterade responser (manuella prediktorvärden)"
+
+msgid "Predicted Responses (Best Solution Found)"
+msgstr "Predikterade responser (bästa hittade lösning)"
+
+msgid "Fit"
+msgstr "Anpassat värde"
+
+msgid "Standard error"
+msgstr "Medelfel"
+
+msgid "%s%% CI"
+msgstr "%s %% intervall"
+
+msgid "%s%% PI"
+msgstr "%s %% prediktionsintervall"
+
+msgid "PI: prediction interval for a single new run."
+msgstr "PI: prediktionsintervall för ett enskilt nytt försök."
+
+msgid "Intervals cannot be calculated when the model has no degrees of freedom for error."
+msgstr ""
+"Intervall kan inte beräknas när modellen saknar frihetsgrader för feltermen."
+
+msgid "%1$s: predictions and optimization assume that the removed aliased terms (%2$s) have zero effects."
+msgstr ""
+"%1$s: prediktioner och optimering förutsätter att de borttagna linjärt "
+"beroende termerna (%2$s) har effekten noll."
+
+msgid "Predictions are averaged over the blocks; the prediction interval excludes variation between blocks."
+msgstr ""
+"Prediktionerna medelvärdesbildas över blocken. Prediktionsintervallet "
+"utesluter variation mellan block."
+
+msgid "Predictions are averaged over the blocks."
+msgstr "Prediktionerna medelvärdesbildas över blocken."
+
+msgid "Covariates are held at their mean."
+msgstr "Kovariater hålls vid sina medelvärden."
+
+msgid "Some contrasts of the model are aliased, so the data cannot estimate the response at some settings (e.g., combinations of factor levels without runs). These settings are left out."
+msgstr ""
+"Vissa av modellens kontraster är linjärt beroende, så data kan inte användas "
+"för att skatta responsen vid vissa inställningar (t.ex. kombinationer av "
+"faktornivåer utan försök). Dessa inställningar utelämnas."
+
+msgid "Optimization did not converge. Check the response goals and bounds."
+msgstr "Optimeringen konvergerade inte. Kontrollera responsmålen och gränserna."
+
+msgid "The response optimizer cannot be used with this model: some contrasts are aliased, and it found no setting at which the data can estimate the response (e.g., when a factor is held constant within blocks, as the predictions are averaged over the blocks)."
+msgstr ""
+"Responsoptimeraren kan inte användas med denna modell: vissa kontraster är "
+"linjärt beroende och den hittade ingen inställning där data kan användas för "
+"att skatta responsen (t.ex. när en faktor hålls konstant inom blocken, "
+"eftersom prediktionerna medelvärdesbildas över blocken)."
+
+msgid "Not shown: the data cannot estimate the response at these settings, because some contrasts of the model are aliased (e.g., a combination of factor levels without runs)."
+msgstr ""
+"Visas inte: data kan inte användas för att skatta responsen vid dessa "
+"inställningar eftersom vissa av modellens kontraster är linjärt beroende "
+"(t.ex. en kombination av faktornivåer utan försök)."
+
+msgid "%1$s: the lower bound (%2$s) is above the target (%3$s)."
+msgstr "%1$s: den nedre gränsen (%2$s) ligger över målvärdet (%3$s)."
+
+msgid "%1$s: the target (%2$s) is above the upper bound (%3$s)."
+msgstr "%1$s: målvärdet (%2$s) ligger över den övre gränsen (%3$s)."
+
+msgid "%1$s: the lower bound (%2$s) is above the upper bound (%3$s)."
+msgstr "%1$s: den nedre gränsen (%2$s) ligger över den övre gränsen (%3$s)."
+
+msgid "%1$s: the target (%2$s) is outside the bounds (%3$s to %4$s)."
+msgstr "%1$s: målvärdet (%2$s) ligger utanför gränserna (%3$s till %4$s)."
+
+msgid "The target of %1$s is outside its observed range (%2$s to %3$s), so predictions beyond that range have desirability 0. Set the bounds manually to allow them."
+msgstr ""
+"Målvärdet för %1$s ligger utanför dess observerade intervall (%2$s till %3$s)"
+", så prediktioner utanför detta intervall får önskvärdheten 0. Ange "
+"gränserna manuellt för att tillåta dem."
+
+msgid "the intercept"
+msgstr "interceptet"
+
+msgid "Lack of fit"
+msgstr "Bristande anpassning"
+
+msgid "Pure error"
+msgstr "Rent fel"
+
+msgid "Model Summary"
+msgstr "Modellsammanfattning"
+
+msgid "Adjusted %s"
+msgstr "Justerat %s"
+
+msgid "Predictive %s"
+msgstr "Prediktivt %s"
+
+msgid "%1$s (aliased with %2$s)"
+msgstr "%1$s (linjärt beroende av %2$s)"
+
+msgid "The following aliased terms were removed; their effects are assumed to be zero: %s."
+msgstr ""
+"Följande linjärt beroende termer har tagits bort och deras effekter antas "
+"vara noll: %s."
+
+msgid "The following terms are aliased and were not estimated: %s."
+msgstr "Följande termer är linjärt beroende och har inte skattats: %s."
+
+msgid "Some contrasts of the following terms are aliased and were not estimated: %s."
+msgstr ""
+"Vissa kontraster för följande termer är linjärt beroende och har inte "
+"skattats: %s."
+
+msgid "Each of these factors has a level that only occurs in the same runs as a level of another of these factors (e.g., center points entered as a factor level): %s. To estimate one effect per factor, enter these factors as continuous predictors."
+msgstr ""
+"Var och en av dessa faktorer har en nivå som bara förekommer i samma försök "
+"som en nivå hos någon annan av faktorerna (t.ex. centrumpunkter som angetts "
+"som en faktornivå): %s. Ange dessa faktorer som kontinuerliga prediktorer "
+"för att skatta en effekt per faktor."
+
+msgid "Analysis of Variance"
+msgstr "Variansanalys"
+
+msgid "Source"
+msgstr "Variationskälla"
+
+msgid "Sum of squares"
+msgstr "Kvadratsumma"
+
+msgid "df"
+msgstr "fg"
+
+msgid "Mean square"
+msgstr "Medelkvadrat"
+
+msgid "Type I (sequential) sums of squares, whatever type is selected: the model has no degrees of freedom for error, so there are no F-tests."
+msgstr ""
+"Kvadratsummor av typ I (sekventiella), oavsett vald typ: modellen saknar "
+"frihetsgrader för feltermen, så det finns inga F-tester."
+
+msgid "Type II sums of squares instead of the selected Type III: Type III sums of squares are not available when some coefficients are aliased."
+msgstr ""
+"Kvadratsummor av typ II i stället för vald typ III: kvadratsummor av typ III "
+"är inte tillgängliga när vissa koefficienter är linjärt beroende."
+
+msgid "Type I sums of squares."
+msgstr "Kvadratsummor av typ I."
+
+msgid "Type II sums of squares."
+msgstr "Kvadratsummor av typ II."
+
+msgid "Type III sums of squares."
+msgstr "Kvadratsummor av typ III."
+
+msgid "Center-point curvature is not modeled automatically."
+msgstr "Krökning vid centrumpunkter modelleras inte automatiskt."
+
+msgid "Pure error assumes that omitted predictors (%s) have no effect."
+msgstr "Rent fel förutsätter att utelämnade prediktorer (%s) saknar effekt."
+
+msgid "Factor Coding"
+msgstr "Faktorkodning"
+
+msgid "Factor"
+msgstr "Faktor"
+
+msgid "Low (−1)"
+msgstr "Låg (−1)"
+
+msgid "High (+1)"
+msgstr "Hög (+1)"
+
+msgid "Coded"
+msgstr "Kodade"
+
+msgid "Uncoded"
+msgstr "Okodade"
+
+msgid "%s Coefficients"
+msgstr "%s: koefficienter"
+
+msgid "Alias"
+msgstr "Alias"
+
+msgid "Term"
+msgstr "Term"
+
+msgid "Effect"
+msgstr "Effekt"
+
+msgid "%s%% CI for effect"
+msgstr "%s %% konfidensintervall för effekt"
+
+msgid "Coefficient"
+msgstr "Koefficient"
+
+msgid "%s%% CI for coefficient"
+msgstr "%s %% konfidensintervall för koefficient"
+
+msgid "Effect = 2 × coefficient: the change in the response when a term goes from its −1 to its +1 setting."
+msgstr ""
+"Effekt = 2 × koefficient: förändringen i responsen när en term går från "
+"inställningen −1 till +1."
+
+msgid "Effect = 2 × coefficient with continuous predictors in coded (−1/+1) units. For discrete predictors the sign follows the level shown in the Discrete Predictor Levels table, which has contrast +1; the other level has contrast −1."
+msgstr ""
+"Effekt = 2 × koefficient med kontinuerliga prediktorer i kodade värden (−1/"
+"+1). För diskreta prediktorer följer tecknet den nivå som visas i tabellen "
+"Nivåer för diskreta prediktorer och som har kontrasten +1. Den andra nivån "
+"har kontrasten −1."
+
+msgid "Not shown for squared terms, discrete predictors with more than two levels, blocks, and covariates."
+msgstr ""
+"Visas inte för kvadrattermer, diskreta prediktorer med fler än två nivåer, "
+"block och kovariater."
+
+msgid "SE, t and p refer to the uncoded coefficients."
+msgstr "Medelfel, t och p avser de okodade koefficienterna."
+
+msgid "Levels without runs are left out of the model: %s."
+msgstr "Nivåer utan försök utelämnas från modellen: %s."
+
+msgid "Confidence intervals cannot be calculated: the model has no degrees of freedom for error."
+msgstr ""
+"Konfidensintervall kan inte beräknas: modellen saknar frihetsgrader för "
+"feltermen."
+
+msgid "Effects are not shown: coding the continuous predictors changes this model (e.g., an interaction or squared term without its main effects)."
+msgstr ""
+"Effekter visas inte: kodning av de kontinuerliga prediktorerna ändrar denna "
+"modell (t.ex. ett samspel eller en kvadratterm utan tillhörande "
+"huvudeffekter)."
+
+msgid "VIF is calculated without the aliased coefficients."
+msgstr "VIF beräknas utan de linjärt beroende koefficienterna."
+
+msgid "Discrete Predictor Levels"
+msgstr "Nivåer för diskreta prediktorer"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Level"
+msgstr "Nivå"
+
+msgid "Regression equation in %s Units"
+msgstr "Regressionsekvation (%s värden)"
+
+msgid "Not shown: some contrasts of the model are aliased, so the coefficients of the equation are not unique (see the coefficients table)."
+msgstr ""
+"Visas inte: vissa av modellens kontraster är linjärt beroende, så "
+"ekvationens koefficienter är inte entydiga (se koefficienttabellen)."
+
+msgid "Some contrasts of the model are aliased. Values left empty depend on which aliased contrasts are left out (e.g., on the order of the factor levels), so they are not shown."
+msgstr ""
+"Vissa av modellens kontraster är linjärt beroende. De värden som lämnats "
+"tomma beror på vilka av dessa kontraster som utelämnas (t.ex. "
+"faktornivåernas ordning) och visas därför inte."
+
+msgid "No effects to plot: some contrasts of the model are aliased, so no effect has a unique estimate."
+msgstr ""
+"Inga effekter att visa: vissa av modellens kontraster är linjärt beroende, "
+"så ingen effekt har en entydig skattning."
+
+msgid "There are no effects to plot."
+msgstr "Det finns inga effekter att visa."
+
+msgid "Stepwise results"
+msgstr "Resultat av stegvis urval"
+
+msgid "Step"
+msgstr "Steg"
+
+msgid "Formula"
+msgstr "Formel"
+
+msgid "AIC selection in coded units. Tests and intervals do not account for model selection."
+msgstr ""
+"AIC-urval med kodade värden. Tester och intervall tar inte hänsyn till "
+"modellurvalet."
+
+msgid "The model is saturated (no error degrees of freedom) and its effects are not available in uncoded units, because coding changes the model."
+msgstr ""
+"Modellen är mättad (saknar frihetsgrader för feltermen) och dess effekter är "
+"inte tillgängliga med okodade värden eftersom kodningen ändrar modellen."
+
+msgid "The model is saturated (no error degrees of freedom). Lenth's method for assessing its effects applies to two-level factorial terms only, but the model has squared terms or terms of discrete factors with more than two levels."
+msgstr ""
+"Modellen är mättad (saknar frihetsgrader för feltermen). Lenths metod för "
+"att bedöma effekterna gäller endast faktoriella termer med två nivåer, men "
+"modellen har kvadrattermer eller termer för diskreta faktorer med fler än "
+"två nivåer."
+
+msgid "Lenth's method requires orthogonal two-level effects with equal precision."
+msgstr "Lenths metod kräver ortogonala tvånivåeffekter med samma precision."
+
+msgid "The model is saturated (no error degrees of freedom) and Lenth's pseudo standard error of its effects is zero, so the effects cannot be assessed."
+msgstr ""
+"Modellen är mättad (saknar frihetsgrader för feltermen) och Lenths "
+"pseudomedelfel för effekterna är noll, så effekterna kan inte bedömas."
+
+msgid "Pareto Chart of Standardized Effects (α = .05)"
+msgstr "Paretodiagram över standardiserade effekter (α = 0,05)"
+
+msgid "Pareto Chart of Effects (Lenth screening, α = .05)"
+msgstr "Paretodiagram över effekter (Lenths metod, α = 0,05)"
+
+msgid "ME = %s"
+msgstr "ME = %s"
+
+msgid "Standardized Effect"
+msgstr "Standardiserad effekt"
+
+msgid "Normal Plot of Standardized Effects (α = .05)"
+msgstr "Normalt sannolikhetsdiagram över standardiserade effekter (α = 0,05)"
+
+msgid "Normal Plot of Effects (Lenth screening, α = .05)"
+msgstr "Normalt sannolikhetsdiagram över effekter (Lenths metod, α = 0,05)"
+
+msgid "Percent"
+msgstr "Procent"
+
+msgid "Significant"
+msgstr "Signifikant"
+
+msgid "Not Significant"
+msgstr "Inte signifikant"
+
+msgid "Normal Probability Plot of Residuals"
+msgstr "Normalt sannolikhetsdiagram över residualer"
+
+msgid "Theoretical quantiles"
+msgstr "Teoretiska kvantiler"
+
+msgid "Observed quantiles"
+msgstr "Observerade kvantiler"
+
+msgid "Histogram of Residuals"
+msgstr "Histogram över residualer"
+
+msgid "Residuals"
+msgstr "Residualer"
+
+msgid "Residuals versus Fitted Values"
+msgstr "Residualer mot anpassade värden"
+
+msgid "Fitted values"
+msgstr "Anpassade värden"
+
+msgid "Residuals versus Run Order"
+msgstr "Residualer mot försöksordning"
+
+msgid "Run order"
+msgstr "Försöksordning"
+
+msgid "Matrix residual plot"
+msgstr "Matris av residualdiagram"
+
+msgid "Low (%s)"
+msgstr "Låg (%s)"
+
+msgid "High (%s)"
+msgstr "Hög (%s)"
+
+msgid "Factorial Plots"
+msgstr "Faktoriella diagram"
+
+msgid "Main Effects"
+msgstr "Huvudeffekter"
+
+msgid "Main effects plot requires at least one design factor with two or more levels in the fitted model."
+msgstr ""
+"Diagram över huvudeffekter kräver minst en designfaktor med två eller fler "
+"nivåer i den anpassade modellen."
+
+msgid "Interaction Effects"
+msgstr "Samspelseffekter"
+
+msgid "Interaction plot requires at least two design factors with two or more levels in the fitted model."
+msgstr ""
+"Samspelsdiagram kräver minst två designfaktorer med två eller fler nivåer i "
+"den anpassade modellen."
+
+msgid "The marginal means could not be computed: the fitted model requires too many combinations of factor settings."
+msgstr ""
+"Marginalmedelvärdena kunde inte beräknas: den anpassade modellen kräver för "
+"många kombinationer av faktorinställningar."
+
+msgid "The marginal means could not be computed: %s"
+msgstr "Marginalmedelvärdena kunde inte beräknas: %s"
+
+msgid "Main Effect: %s"
+msgstr "Huvudeffekt: %s"
+
+msgid "Interaction: %1$s x %2$s"
+msgstr "Samspel: %1$s × %2$s"
+
+msgid "No marginal means are estimable for this plot in the fitted design."
+msgstr ""
+"Inga marginalmedelvärden kan skattas för detta diagram i den anpassade "
+"designen."
+
+msgid "Contour plot"
+msgstr "Konturdiagram"
+
+msgid "Surface plot"
+msgstr "Ytdiagram"
+
+msgid "Contour plots"
+msgstr "Konturdiagram"
+
+msgid "Surface plots"
+msgstr "Ytdiagram"
+
+msgid "and"
+msgstr "och"
+
+msgid "%1$s of %2$s vs %3$s"
+msgstr "%1$s för %2$s mot %3$s"
+
+msgid "Could not plot because the following selected variable(s) were not included in the final model: %1$s. They might have been removed during model selection."
+msgstr ""
+"Kunde inte visa diagrammet eftersom följande valda variabler inte ingick i "
+"den slutliga modellen: %1$s. De kan ha tagits bort vid modellurvalet."
+
+msgid "Could not plot: some contrasts of the model are aliased, so the data cannot estimate the predicted response over this plot (averaged over the levels of the discrete predictors)."
+msgstr ""
+"Kunde inte visa diagrammet: vissa av modellens kontraster är linjärt "
+"beroende, så data kan inte användas för att skatta den predikterade "
+"responsen över detta diagram (medelvärdesbildad över de diskreta "
+"prediktorernas nivåer)."
+
+msgid "Continuous predictors that are not on the axes of a plot are held at their mean (see \"Slice at\" in the plot)."
+msgstr ""
+"Kontinuerliga prediktorer som inte ligger på diagrammets axlar hålls vid "
+"sina medelvärden (se ”Slice at” i diagrammet)."
+
+msgid "The prediction is averaged over the levels of the discrete factors and blocks (%s)."
+msgstr ""
+"Prediktionen medelvärdesbildas över de diskreta faktorernas nivåer och "
+"blocken (%s)."
+
+msgid "The analysis failed with the following error message: %s"
+msgstr "Analysen misslyckades med följande felmeddelande: %s"
+
+msgid "Design Summary"
+msgstr "Designsammanfattning"
+
+msgid "Variable"
+msgstr "Variabel"
+
+msgid "Factors"
+msgstr "Faktorer"
+
+msgid "Base runs"
+msgstr "Försök i grunddesignen"
+
+msgid "Base blocks"
+msgstr "Block i grunddesignen"
+
+msgid "Centre points per block"
+msgstr "Centrumpunkter per block"
+
+msgid "Replications"
+msgstr "Replikat"
+
+msgid "Repetitions"
+msgstr "Upprepade försök"
+
+msgid "Total runs"
+msgstr "Totalt antal försök"
+
+msgid "Total blocks"
+msgstr "Totalt antal block"
+
+msgid "Value"
+msgstr "Värde"
+
+msgid "Please select a row in the design table."
+msgstr "Välj en rad i designtabellen."
+
+msgid "This design uses the legacy block assignment."
+msgstr "Denna design använder den äldre blockindelningen."
+
+msgid "Cannote create designs with more than 100000 total runs."
+msgstr "Kan inte skapa designer med fler än totalt 100 000 försök."
+
+msgid "Click 'Display design' to show the design."
+msgstr "Klicka på ”Visa design” för att visa designen."
+
+msgid "The design is not exported until 'Export design' is checked."
+msgstr "Designen exporteras först när ”Exportera design” är markerat."
+
+msgid "The design is exported as '%1$s'."
+msgstr "Designen exporteras som ”%1$s”."
+
+msgid "Blocks = %s"
+msgstr "Block = %s"
+
+msgid "The selected design is a full factorial; no generators can be specified."
+msgstr ""
+"Den valda designen är fullständigt faktoriell. Inga generatorer kan anges."
+
+msgid "All generators must either all include a factor name (e.g., D=ABC) or none should."
+msgstr ""
+"Antingen måste alla generatorer innehålla ett faktornamn (t.ex. D=ABC) eller "
+"ingen av dem."
+
+msgid "Only the final %1$s factor(s) can be defined by a generator: %2$s."
+msgstr "Endast de sista %1$s faktorerna kan definieras av en generator: %2$s."
+
+msgid "Expected %1$s generator(s) for added factor(s) %2$s, but got %3$s."
+msgstr ""
+"Förväntade %1$s generatorer för de tillagda faktorerna %2$s, men fick %3$s."
+
+msgid "Factor(s) defined more than once in generators: %s."
+msgstr "Faktorer som definierats mer än en gång i generatorerna: %s."
+
+msgid "Generator for %1$s references non-base or unknown factor(s): %2$s. Base factors are: %3$s."
+msgstr ""
+"Generatorn för %1$s hänvisar till andra faktorer än basfaktorer eller till "
+"okända faktorer: %2$s. Basfaktorerna är: %3$s."
+
+msgid "Generator %1$s references non-base or unknown factor(s): %2$s. Base factors are: %3$s."
+msgstr ""
+"Generatorn %1$s hänvisar till andra faktorer än basfaktorer eller till "
+"okända faktorer: %2$s. Basfaktorerna är: %3$s."
+
+msgid "Factor codes in worksheet order: %s."
+msgstr "Faktorkoder i försöksbladets ordning: %s."
+
+msgid "No aliasing among main effects and 2-factor interactions, except for the 2-factor interactions confounded with blocks."
+msgstr ""
+"Inga linjära beroenden mellan huvudeffekter och tvåfaktorssamspel, förutom "
+"de tvåfaktorssamspel som är sammanblandade med block."
+
+msgid "No aliasing among main effects and 2-factor interactions."
+msgstr "Inga linjära beroenden mellan huvudeffekter och tvåfaktorssamspel."
+
+msgid "Alias Structure"
+msgstr "Aliasstruktur"
+
+msgid "Factorial Design"
+msgstr "Faktoriell design"
+
+msgid "%s (design)"
+msgstr "%s (design)"
+
+msgid "Run Order"
+msgstr "Försöksordning"
+
+msgid "Standard Order"
+msgstr "Standardordning"
+
+msgid "Block"
+msgstr "Block"
+
+msgid "Replication"
+msgstr "Replikat"
+
+msgid "Hard-to-change factors: %1$s"
+msgstr "Svårändrade faktorer: %1$s"
+
+msgid "Run order randomized with seed %1$s."
+msgstr "Försöksordningen har slumpats med fröet %1$s."
+
+msgid "Continuous factors"
+msgstr "Kontinuerliga faktorer"
+
+msgid "Discrete factors"
+msgstr "Diskreta faktorer"
+
+msgid "Replicates"
+msgstr "Replikat"
+
+msgid "Centre points in cube"
+msgstr "Centrumpunkter i faktoriellt block"
+
+msgid "Centre points in axial"
+msgstr "Centrumpunkter i axialblock"
+
+msgid "Centre points"
+msgstr "Centrumpunkter"
+
+msgid "Box-BehnkenDesign are not supported for 8 variables."
+msgstr "Box–Behnken-designer stöds inte för 8 variabler."
+
+msgid "Response Surface Design - Central Composite Design"
+msgstr "Responsytedesign – central kompositdesign"
+
+msgid "Response Surface Design - Box-Behnken design"
+msgstr "Responsytedesign – Box–Behnken-design"
+
+msgid "Standard order"
+msgstr "Standardordning"
+
+msgid "Reference tables and plots"
+msgstr "Referenstabeller och referensdiagram"
+
+msgid "Please insert a reference value before specifying a positive reference."
+msgstr "Ange ett referensvärde innan du anger en positiv referenskategori."
+
+msgid "Attributes agreement analysis"
+msgstr "Överensstämmelseanalys för attributdata"
+
+msgid "Cohen's kappa"
+msgstr "Cohens kappa"
+
+msgid "Kendall's tau"
+msgstr "Kendalls tau"
+
+msgid "Cohen's kappa for appraiser vs standard"
+msgstr "Cohens kappa för bedömare mot referens"
+
+msgid "Appraiser"
+msgstr "Bedömare"
+
+msgid "Correlations between appraisers' ratings"
+msgstr "Korrelationer mellan bedömarnas bedömningar"
+
+msgid "Please inseret a vaild positive reference as used in the results variables."
+msgstr ""
+"Ange en giltig positiv referenskategori så som den används i "
+"resultatvariablerna."
+
+msgid "Fleiss' kappa"
+msgstr "Fleiss kappa"
+
+msgid "Within appraisers"
+msgstr "Inom bedömare"
+
+msgid "Appraiser vs standard"
+msgstr "Bedömare mot referens"
+
+msgid "Between appraisers"
+msgstr "Mellan bedömare"
+
+msgid "Averaged over trials; trial k is the k-th row of an appraiser and part in the data."
+msgstr ""
+"Medelvärdesbildat över upprepningar. Upprepning k är den k:te raden för en "
+"bedömare och detalj i data."
+
+msgid "The agreement between the inspected items and operators, with a 95%% confidence interval."
+msgstr ""
+"Överensstämmelsen mellan upprepade bedömningar av samma detalj inom varje "
+"bedömare, med ett 95 %% konfidensintervall."
+
+msgid "The agreement between the different operators, with a 95%% confidence interval."
+msgstr ""
+"Överensstämmelsen mellan olika operatörer, med ett 95 %% konfidensintervall."
+
+msgid "Each appraiser vs standard"
+msgstr "Varje bedömare mot referens"
+
+msgid "The agreement between the known standard and the inspected items per operator, with a 95%% confidence interval."
+msgstr ""
+"Överensstämmelsen mellan referensbedömningen och bedömningarna av de "
+"granskade detaljerna per operatör, med ett 95 %% konfidensintervall."
+
+msgid "All appraisers vs standard"
+msgstr "Alla bedömare mot referens"
+
+msgid "The agreement between all operators and the known standard, with a 95%% confidence interval."
+msgstr ""
+"Överensstämmelsen mellan alla operatörer och referensbedömningen, med ett 95 "
+"%% konfidensintervall."
+
+msgid "Inspected"
+msgstr "Granskade"
+
+msgid "Matched"
+msgstr "Överensstämmande"
+
+msgid "Confidence interval of 95%%"
+msgstr "95 %% konfidensintervall"
+
+msgid "Invalid values (NA) found in appraiser %s."
+msgstr "Ogiltiga värden (NA) hittades för bedömaren %s."
+
+msgid "More than 1 measurement per operator required."
+msgstr "Fler än 1 mätning per operatör krävs."
+
+msgid "Study effectiveness summary"
+msgstr "Sammanfattning av studiens effektivitet"
+
+msgid "The effectiveness, miss rate, and false alarm rate per operator, with an acceptance evaluation. Miss rate: percentage of ratings of bad parts (standard = reject category) rated as the accept category (bad part accepted). False alarm rate: percentage of ratings of good parts (standard = accept category) rated as the reject category (good part rejected). A footnote names the accept category used."
+msgstr ""
+"Effektivitet, andel missade fel och andel falsklarm per operatör, med en "
+"bedömning av godtagbarhet. Andel missade fel: procentandelen bedömningar av "
+"felaktiga detaljer (referens = underkännandekategorin) som placerats i "
+"godkännandekategorin (felaktig detalj godkänns). Andel falsklarm: "
+"procentandelen bedömningar av felfria detaljer (referens = "
+"godkännandekategorin) som placerats i underkännandekategorin (felfri detalj "
+"underkänns). En fotnot anger den godkännandekategori som används."
+
+msgid "Effectiveness"
+msgstr "Effektivitet"
+
+msgid "Miss rate"
+msgstr "Andel missade fel"
+
+msgid "False alarm rate"
+msgstr "Andel falsklarm"
+
+msgid "The miss rate and false alarm rate need exactly two categories in the results and the standard."
+msgstr ""
+"Andelen missade fel och andelen falsklarm kräver exakt två kategorier i "
+"resultaten och referensen."
+
+msgid "The results and the standard must have the same categories to calculate miss and false alarm rates."
+msgstr ""
+"Resultaten och referensen måste ha samma kategorier för att beräkna andelen "
+"missade fel och andelen falsklarm."
+
+msgid "Acceptable: x >= 90%% (effectiveness), x =< 2%% (miss rate), x =< 5%% (false alarm rate)"
+msgstr ""
+"Godtagbart: x ≥ 90 %% (effektivitet), x ≤ 2 %% (andel missade fel), x ≤ 5 %% "
+"(andel falsklarm)"
+
+msgid "Marginally acceptable: x >= 80%% (effectiveness), x =< 5%% (miss rate), x =< 10%% (false alarm rate)"
+msgstr ""
+"Marginellt godtagbart: x ≥ 80 %% (effektivitet), x ≤ 5 %% (andel missade fel)"
+", x ≤ 10 %% (andel falsklarm)"
+
+msgid "Unacceptable: x < 80%% (effectiveness), x > 5%% (miss rate), x > 10%% (false alarm rate)"
+msgstr ""
+"Oacceptabelt: x < 80 %% (effektivitet), x > 5 %% (andel missade fel), x > 10 "
+"%% (andel falsklarm)"
+
+msgid "Accept (good) category: %1$s. Miss rate: percentage of ratings of parts with standard %2$s that are %1$s. False alarm rate: percentage of ratings of parts with standard %1$s that are %2$s."
+msgstr ""
+"Godkännandekategori (felfri): %1$s. Andel missade fel: procentandelen "
+"bedömningar av detaljer med referensen %2$s som är %1$s. Andel falsklarm: "
+"procentandelen bedömningar av detaljer med referensen %1$s som är %2$s."
+
+msgid "The agreement percentages within appraisers and their confidence intervals."
+msgstr ""
+"Överensstämmelseprocenten inom bedömare och tillhörande konfidensintervall."
+
+msgid "The agreement percentages of each appraiser versus the standard and their confidence intervals."
+msgstr ""
+"Överensstämmelseprocenten mellan varje bedömare och referensen samt "
+"tillhörande konfidensintervall."
+
+msgid "More than one measurement per operator required."
+msgstr "Fler än en mätning per operatör krävs."
+
+msgid "Each appraiser must rate each part, and each part the same number of times."
+msgstr ""
+"Varje bedömare måste bedöma varje detalj, och varje detalj måste bedömas "
+"lika många gånger."
+
+msgid "Each appraiser must have exactly one row per part."
+msgstr "Varje bedömare måste ha exakt en rad per detalj."
+
+msgid "Each part must have a single reference value."
+msgstr "Varje detalj måste ha ett enda referensvärde."
+
+msgid "Kendall's tau-b between each pair of operators and, if a standard is given, between each operator and the standard. With more than one trial, operator vs standard is the tau-b of each trial with the standard, averaged over trials (in the \"Single column\" format, an operator's k-th rating of a part, in data order, is trial k); between two operators, tau-b is computed over all combinations of the two operators' ratings of the same part, so it does not depend on the order of the trials."
+msgstr ""
+"Kendalls tau-b mellan varje operatörspar och, om en referens anges, mellan "
+"varje operatör och referensen. Med fler än en upprepning beräknas tau-b "
+"mellan operatör och referens för varje upprepning och medelvärdesbildas "
+"sedan över upprepningarna. I formatet ”En kolumn” är en operatörs k:te "
+"bedömning av en detalj, i dataordning, upprepning k. Mellan två operatörer "
+"beräknas tau-b över alla kombinationer av operatörernas bedömningar av samma "
+"detalj och beror därför inte på upprepningarnas ordning."
+
+msgid "Kendall's tau is only available for numeric or ordinal measurements, with the same order of the levels in every column."
+msgstr ""
+"Kendalls tau är endast tillgängligt för numeriska eller ordinala mätningar "
+"med samma nivåordning i varje kolumn."
+
+msgid "Kendall's tau is only available for a numeric standard or an ordinal standard with the same order of the levels as the ratings."
+msgstr ""
+"Kendalls tau är endast tillgängligt för en numerisk referens eller en "
+"ordinal referens med samma nivåordning som bedömningarna."
+
+msgid "Kendall's tau is only available for non-binary measurements."
+msgstr "Kendalls tau är endast tillgängligt för icke-binära mätningar."
+
+msgid "Operator"
+msgstr "Operatör"
+
+msgid "Between appraisers: Kendall's tau-b over all combinations of the two appraisers' ratings of each part."
+msgstr ""
+"Mellan bedömare: Kendalls tau-b över alla kombinationer av de två bedömarnas "
+"bedömningar av varje detalj."
+
+msgid "Appraiser vs standard: Kendall's tau-b of each trial with the standard, averaged over trials."
+msgstr ""
+"Bedömare mot referens: Kendalls tau-b mellan varje upprepning och "
+"referensen, medelvärdesbildat över upprepningarna."
+
+msgid "Order of the ordinal levels: %s."
+msgstr "De ordinala nivåernas ordning: %s."
+
+msgid "Agreement counts and totals must have compatible lengths."
+msgstr ""
+"Antalet överensstämmande bedömningar och totalantalen måste ha kompatibla "
+"längder."
+
+msgid "%g (unacceptable)"
+msgstr "%g (oacceptabelt)"
+
+msgid "%g (marginally acceptable)"
+msgstr "%g (marginellt godtagbart)"
+
+msgid "%g (acceptable)"
+msgstr "%g (godtagbart)"
+
+msgid "Linearity and bias"
+msgstr "Linjäritet och systematiskt fel"
+
+msgid "Gauge bias"
+msgstr "Mätinstrumentets systematiska fel"
+
+msgid "Per part: the reference values, the mean per reference value, the bias per reference value, and a t-test of the bias against zero, using the standard deviation of that part's measurements. The Total row tests the average bias against zero using the pooled within-part standard deviation (repeatability), with degrees of freedom equal to the number of measurements minus the number of parts."
+msgstr ""
+"För varje detalj: referensvärden, medelvärde per referensvärde, systematiskt "
+"fel per referensvärde och ett t-test av det systematiska felet mot noll med "
+"standardavvikelsen för detaljens mätningar. Raden Totalt testar det "
+"genomsnittliga systematiska felet mot noll med den sammanvägda "
+"standardavvikelsen inom detaljer (repeterbarhet). Antalet frihetsgrader är "
+"antalet mätningar minus antalet detaljer."
+
+msgid "Part"
+msgstr "Detalj"
+
+msgid "Reference value"
+msgstr "Referensvärde"
+
+msgid "Observed mean"
+msgstr "Observerat medelvärde"
+
+msgid "Mean bias"
+msgstr "Genomsnittligt systematiskt fel"
+
+msgid "<i>p</i>-value"
+msgstr "<i>p</i>-värde"
+
+msgid "Percent bias"
+msgstr "Systematiskt fel i procent"
+
+msgid "Regression model"
+msgstr "Regressionsmodell"
+
+msgid "The regression coefficients (intercept and slope), with their t-statistics, standard errors, and p-values."
+msgstr ""
+"Regressionskoefficienterna (intercept och lutning) med t-statistika, "
+"medelfel och p-värden."
+
+msgid "Predictor"
+msgstr "Prediktor"
+
+msgid "Std. error"
+msgstr "Medelfel"
+
+msgid "<i>t</i>-value"
+msgstr "<i>t</i>-värde"
+
+msgid "Regression equation"
+msgstr "Regressionsekvation"
+
+msgid "Gauge linearity"
+msgstr "Mätinstrumentets linjäritet"
+
+msgid "The regression sigma (S), the absolute coefficient values multiplied by the process variation (linearity), R-squared, and the linearity as a percentage of the process variation."
+msgstr ""
+"Regressionens sigma (S), lutningskoefficientens absolutvärde multiplicerat "
+"med processvariationen (linjäritet), R-kvadrat och linjäriteten som procent "
+"av processvariationen."
+
+msgid "R%1$s"
+msgstr "R%1$s"
+
+msgid "Linearity"
+msgstr "Linjäritet"
+
+msgid "%% Linearity"
+msgstr "%% linjäritet"
+
+msgid "Bias and linearity"
+msgstr "Systematiskt fel och linjäritet"
+
+msgid "The linear relationship between the bias and the reference values, the reference values' means (red dots), and the values (black axes) given the linear equation."
+msgstr ""
+"Sambandet mellan det systematiska felet och referensvärdena. Röda punkter "
+"visar det genomsnittliga systematiska felet för varje referensvärde, svarta "
+"kryss visar enskilda mätavvikelser och den röda regressionslinjen visar det "
+"linjära sambandet."
+
+msgid "Percentage process variation graph"
+msgstr "Diagram över procent av processvariation"
+
+msgid "The percentage of linearity and bias relative to the process variation."
+msgstr "Linjäritet och systematiskt fel som procent av processvariationen."
+
+msgid "t-test requires more than 1 measurement. %1$i valid measurement(s) detected in %2$s."
+msgstr ""
+"t-test kräver fler än 1 mätning. Antal giltiga mätningar som hittades i "
+"%2$s: %1$i."
+
+msgid "Every unique part must have one corresponding reference value. %1$i reference values were found for %2$s unique parts."
+msgstr ""
+"Varje unik detalj måste ha ett motsvarande referensvärde. %1$i "
+"referensvärden hittades för %2$s unika detaljer."
+
+msgid "t-test requires more than 1 measurement per part. Less than 2 valid measurement(s) detected in Part(s) %s."
+msgstr ""
+"t-test kräver fler än 1 mätning per detalj. Färre än 2 giltiga mätningar "
+"hittades för följande detaljer: %s."
+
+msgid "t-test not possible. No variance detected in Part(s) %s."
+msgstr ""
+"t-test är inte möjligt. Ingen varians hittades för följande detaljer: %s."
+
+msgid "Linearity requires at least 2 different reference values."
+msgstr "Linjäritet kräver minst 2 olika referensvärden."
+
+msgid "The linearity slope could not be estimated from the reference values."
+msgstr "Linjäritetslinjens lutning kunde inte skattas från referensvärdena."
+
+msgid "Bias = %1$.2f %2$s %3$.2f * Reference value"
+msgstr "Systematiskt fel = %1$.2f %2$s %3$.2f * Referensvärde"
+
+msgid "Reference"
+msgstr "Referens"
+
+msgid "Total"
+msgstr "Totalt"
+
+msgid "Gauge r&R"
+msgstr "Mätinstrumentets r&R"
+
+msgid "Design is not balanced: not every operator measured every part the same number of times."
+msgstr ""
+"Designen är inte balanserad: varje operatör har inte mätt varje detalj lika "
+"många gånger."
+
+msgid "Design is not balanced: not every part was measured the same number of times."
+msgstr ""
+"Designen är inte balanserad: alla detaljer har inte mätts lika många gånger."
+
+msgid "The measurements selected seem to be in a 'Single Column' format as every operator's part is measured %d times."
+msgstr ""
+"De valda mätningarna verkar ha formatet ”En kolumn”, eftersom varje "
+"operatörs detalj har mätts %d gånger."
+
+msgid "Gauge r&R report"
+msgstr "Rapport om mätinstrumentets r&R"
+
+msgid "No report components selected."
+msgstr "Inga rapportdelar har valts."
+
+msgid "Part name: %s"
+msgstr "Detaljens namn: %s"
+
+msgid "Gauge name: %s"
+msgstr "Mätinstrumentets namn: %s"
+
+msgid "Characteristic: %s"
+msgstr "Egenskap: %s"
+
+msgid "Gauge number: %s"
+msgstr "Mätinstrumentets nummer: %s"
+
+msgid "Tolerance: %s"
+msgstr "Tolerans: %s"
+
+msgid "Number of distinct categories"
+msgstr "Antal särskiljbara kategorier"
+
+msgid "Gauge r&R Analysis of Variance table"
+msgstr "Variansanalystabell för mätinstrumentets r&R"
+
+msgid "Range chart by operator"
+msgstr "R-diagram per operatör"
+
+msgid "Xbar chart by operator"
+msgstr "X̄-diagram per operatör"
+
+msgid "Average chart by operator"
+msgstr "Medelvärdesdiagram per operatör"
+
+msgid "Scatterplot operators"
+msgstr "Spridningsdiagram för operatörer"
+
+msgid "Measurement by part graph"
+msgstr "Diagram över mätningar per detalj"
+
+msgid "Measurements by operator graph"
+msgstr "Diagram över mätningar per operatör"
+
+msgid "Part by operator interaction graph"
+msgstr "Diagram över samspel mellan detalj och operatör"
+
+msgid "Traffic light chart"
+msgstr "Trafikljusdiagram"
+
+msgid "Gauge r&R study - crossed Analysis of Variance"
+msgstr "r&R-studie av mätinstrument – korsad variansanalys"
+
+msgid "One-way Analysis of Variance table"
+msgstr "Tabell för envägs variansanalys"
+
+msgid "Two-way Analysis of Variance table with interaction"
+msgstr "Tabell för tvåvägs variansanalys med samspel"
+
+msgid "The analysis of variance table for the input variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+"Variansanalystabellen för indatavariablerna, repeterbarhet, reproducerbarhet "
+"och mätinstrumentets totala r&R."
+
+msgid "Mean squares"
+msgstr "Medelkvadrater"
+
+msgid "F"
+msgstr "F"
+
+msgid "Variance components"
+msgstr "Varianskomponenter"
+
+msgid "The variance and percentage contribution of the input variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+"Variansen och det procentuella bidraget för indatavariablerna, "
+"repeterbarhet, reproducerbarhet och mätinstrumentets totala r&R."
+
+msgid "Variance"
+msgstr "Varians"
+
+msgid "%% Contribution"
+msgstr "%% bidrag"
+
+msgid "Gauge evaluation"
+msgstr "Utvärdering av mätinstrumentet"
+
+msgid "The standard deviations, study variations, and percentage of study variation and tolerance for the input variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+"Standardavvikelser, studievariationer samt procentandelar av studievariation "
+"och tolerans för indatavariablerna, repeterbarhet, reproducerbarhet och "
+"mätinstrumentets totala r&R."
+
+msgid "Std. dev."
+msgstr "Standardavvikelse"
+
+msgid "Study variation"
+msgstr "Studievariation"
+
+msgid "%% Study variation"
+msgstr "%% studievariation"
+
+msgid "%% Tolerance"
+msgstr "%% tolerans"
+
+msgid "Total gauge r&R"
+msgstr "Mätinstrumentets totala r&R"
+
+msgid "Repeatability"
+msgstr "Repeterbarhet"
+
+msgid "Part-to-part"
+msgstr "Mellan detaljer"
+
+msgid "Total variation"
+msgstr "Total variation"
+
+msgid "Reproducibility"
+msgstr "Reproducerbarhet"
+
+msgid "*"
+msgstr "*"
+
+msgid "Number of distinct categories = %i"
+msgstr "Antal särskiljbara kategorier = %i"
+
+msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %i"
+msgstr "Studievariation beräknas som standardavvikelse <span>&#215;</span> %i"
+
+msgid "Study Variation is calculated as std. dev. <span>&#215;</span> %.2f"
+msgstr "Studievariation beräknas som standardavvikelse <span>&#215;</span> %.2f"
+
+msgid "Historical standard deviation is used to calculate some values for std. dev., study variation, and %%study variation."
+msgstr ""
+"Historisk standardavvikelse används för att beräkna vissa värden för "
+"standardavvikelse, studievariation och %% studievariation."
+
+msgid "Values for %%process variation are not displayed because they are identical to values for %%study variation."
+msgstr ""
+"Värden för %% processvariation visas inte eftersom de är identiska med "
+"värdena för %% studievariation."
+
+msgid "Two-way Analysis of Variance table without interaction"
+msgstr "Tabell för tvåvägs variansanalys utan samspel"
+
+msgid "The analysis of variance table, without the interaction, for the input variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+"Variansanalystabellen utan samspel för indatavariablerna, repeterbarhet, "
+"reproducerbarhet och mätinstrumentets totala r&R."
+
+msgid "Study variation is calculated as std. dev. <span>&#215;</span> %i"
+msgstr "Studievariation beräknas som standardavvikelse <span>&#215;</span> %i"
+
+msgid "Study variation is calculated as std. dev. <span>&#215;</span> %.2f"
+msgstr "Studievariation beräknas som standardavvikelse <span>&#215;</span> %.2f"
+
+msgid "Components of variation"
+msgstr "Variationskomponenter"
+
+msgid "Number of observations is < 2 in %1$s after grouping on %2$s."
+msgstr "Antalet observationer är < 2 i %1$s efter gruppering på %2$s."
+
+msgid "Number of observations is < 2 in %1$s after grouping on %2$s"
+msgstr "Antalet observationer är < 2 i %1$s efter gruppering på %2$s"
+
+msgid "Measurements by part"
+msgstr "Mätningar per detalj"
+
+msgid "Measurements by operator"
+msgstr "Mätningar per operatör"
+
+msgid "Part by operator interaction"
+msgstr "Samspel mellan detalj och operatör"
+
+msgid "Operators measured different number of parts."
+msgstr "Operatörerna mätte olika många detaljer."
+
+msgid "Scatterplot of operator vs operator"
+msgstr "Spridningsdiagram för operatör mot operatör"
+
+msgid "Cannot plot scatterplot for less than 2 operators."
+msgstr "Kan inte visa ett spridningsdiagram med färre än 2 operatörer."
+
+msgid "Scatterplot of operator  %1$s vs operator %2$s"
+msgstr "Spridningsdiagram för operatör %1$s mot operatör %2$s"
+
+msgid "Matrix plot for operators"
+msgstr "Matris av diagram för operatörer"
+
+msgid "Repeat"
+msgstr "Repeterbarhet"
+
+msgid "Reprod"
+msgstr "Reproducerbarhet"
+
+msgid "%% Study Variation"
+msgstr "%% studievariation"
+
+msgid "Error: Gauge study failed. Could not create traffic light chart."
+msgstr ""
+"Fel: mätinstrumentstudien misslyckades. Kunde inte skapa "
+"trafikljusdiagrammet."
+
+msgid "%.2f"
+msgstr "%.2f"
+
+msgid "At least 2 operators are required. The operator variable has only one level."
+msgstr "Minst 2 operatörer krävs. Operatörsvariabeln har bara en nivå."
+
+msgid "Unbalanced design. Some parts have more repeated measurements than others."
+msgstr ""
+"Obalanserad design. Vissa detaljer har fler upprepade mätningar än andra."
+
+msgid "Unbalanced design. Some operators measured more parts than others."
+msgstr "Obalanserad design. Vissa operatörer mätte fler detaljer än andra."
+
+msgid "Gauge r&R - nested"
+msgstr "Mätinstrumentets r&R – nästlad modell"
+
+msgid "Gauge r&R (non-replicable) report"
+msgstr "Rapport om mätinstrumentets r&R för mätningar som inte kan upprepas"
+
+msgid "Gauge r&R tables"
+msgstr "Mätinstrumentets r&R-tabeller"
+
+msgid "Measurement by part x operator plot"
+msgstr "Diagram över mätningar per detalj och operatör"
+
+msgid "Gauge r&R study - nested Analysis of Variance"
+msgstr "r&R-studie av mätinstrument – nästlad variansanalys"
+
+msgid "Gauge r&R (nested)"
+msgstr "Mätinstrumentets r&R (nästlad modell)"
+
+msgid "The nested analysis of variance table for the input variables, repeatability, reproducibility, and total Gauge r&R."
+msgstr ""
+"Den nästlade variansanalystabellen för indatavariablerna, repeterbarhet, "
+"reproducerbarhet och mätinstrumentets totala r&R."
+
+msgid "p"
+msgstr "p"
+
+msgid "Variation"
+msgstr "Varians"
+
+msgid "No degrees of freedom for %s."
+msgstr "Inga frihetsgrader för %s."
+
+msgid "Part-To-part"
+msgstr "Mellan detaljer"
+
+msgid "Study variation is calculated as std. dev. * %i"
+msgstr "Studievariation beräknas som standardavvikelse * %i"
+
+msgid "Study variation is calculated as std. dev. * %.2f"
+msgstr "Studievariation beräknas som standardavvikelse * %.2f"
+
+msgid "Measurements by part x operator"
+msgstr "Mätningar per detalj och operatör"
+
+msgid "Operator %s"
+msgstr "Operatör %s"
+
+msgid "At least one complete pair of measurements is required."
+msgstr "Minst ett fullständigt par av mätningar krävs."
+
+msgid "Test-retest requires exactly two measurement columns."
+msgstr "Test–retest kräver exakt två mätkolumner."
+
+msgid "Each part must occupy one row with two measurements."
+msgstr "Varje detalj måste ha en rad med två mätningar."
+
+msgid "Test-retest requires exactly two observed measurement sets or operators."
+msgstr "Test–retest kräver exakt två observerade mätserier eller operatörer."
+
+msgid "Each part must have only one reading in each measurement set."
+msgstr "Varje detalj får endast ha ett mätvärde i varje mätserie."
+
+msgid "Each part must have a reading in both measurement sets."
+msgstr "Varje detalj måste ha ett mätvärde i båda mätserierna."
+
+msgid "Scatterplot operators vs parts"
+msgstr "Spridningsdiagram för operatörer mot detaljer"
+
+msgid "Range method range chart"
+msgstr "R-diagram för variationsviddsmetoden"
+
+msgid "Range chart by part"
+msgstr "R-diagram per detalj"
+
+msgid "A range chart for the measurements, using the parts as subgroups."
+msgstr ""
+"Ett variationsviddsdiagram för mätningarna med detaljerna som delgrupper."
+
+msgid "Enter a process std. dev. or a tolerance greater than zero to draw the traffic light chart."
+msgstr ""
+"Ange en standardavvikelse för processen eller en tolerans som är större än "
+"noll för att visa trafikljusdiagrammet."
+
+msgid "GRR as a percentage of each selected reference: one panel for the process standard deviation and one for the tolerance, for each that is greater than zero."
+msgstr ""
+"GRR som procent av varje vald referens: en panel för processens "
+"standardavvikelse och en för toleransen, för de referenser som är större än "
+"noll."
+
+msgid "Run chart of parts"
+msgstr "Sekvensdiagram för detaljer"
+
+msgid "All measurement values per part."
+msgstr "Alla mätvärden per detalj."
+
+msgid "Short gauge study"
+msgstr "Kort mätinstrumentstudie"
+
+msgid "The sample size, R-bar, historical standard deviation, tolerance, GRR, and GRR as a percentage of the standard deviation and of the tolerance. Each selected reference must be greater than zero to calculate its percentage; enter a positive value and refresh if a saved study contains a missing or zero reference. The table still reports the gauge estimate and any percentage with a valid reference."
+msgstr ""
+"Stickprovsstorlek, R̄, historisk standardavvikelse, tolerans, GRR och GRR som "
+"procent av standardavvikelsen och toleransen. Varje vald referens måste vara "
+"större än noll för att dess procentandel ska kunna beräknas. Ange ett "
+"positivt värde och uppdatera om en sparad studie innehåller en referens som "
+"saknas eller är noll. Tabellen visar fortfarande skattningen för "
+"mätinstrumentet och de procentandelar som har en giltig referens."
+
+msgid "Sample size (n)"
+msgstr "Stickprovsstorlek (n)"
+
+msgid "R-bar"
+msgstr "R̄"
+
+msgid "d2"
+msgstr "d2"
+
+msgid "GRR"
+msgstr "GRR"
+
+msgid "Process std. dev."
+msgstr "Processens standardavvikelse"
+
+msgid "%%GRR of process std. dev."
+msgstr "GRR i %% av processens standardavvikelse"
+
+msgid "Enter a process standard deviation greater than zero to calculate its percentage."
+msgstr ""
+"Ange en standardavvikelse för processen som är större än noll för att "
+"beräkna dess procentandel."
+
+msgid "Tolerance"
+msgstr "Tolerans"
+
+msgid "%%GRR of tolerance"
+msgstr "GRR i %% av toleransen"
+
+msgid "Enter a tolerance greater than zero to calculate its percentage."
+msgstr "Ange en tolerans större än noll för att beräkna dess procentandel."
+
+msgid "Scatterplot of 1st measurement vs 2nd measurement"
+msgstr "Spridningsdiagram för första mätningen mot andra mätningen"
+
+msgid "A scatter plot of the first versus the second measurement."
+msgstr "Ett spridningsdiagram över den första mätningen mot den andra."
+
+msgid "Run chart"
+msgstr "Sekvensdiagram"
+
+msgid "Bias table"
+msgstr "Tabell över systematiskt fel"
+
+msgid "t-test bias"
+msgstr "t-test av systematiskt fel"
+
+msgid "Histogram bias"
+msgstr "Histogram över systematiskt fel"
+
+msgid "Bias and instrument capability table"
+msgstr "Tabell över systematiskt fel och instrumentduglighet"
+
+msgid "Basic statistics"
+msgstr "Grundläggande statistik"
+
+msgid "The reference value, mean, bias, standard deviation, study variation (measurement standard deviation times the study variance multiplier), tolerance, and the bias as a percentage of the tolerance."
+msgstr ""
+"Referensvärde, medelvärde, systematiskt fel, standardavvikelse, "
+"studievariation (mätningarnas standardavvikelse gånger multiplikatorn för "
+"studievariation), tolerans och systematiskt fel som procent av toleransen."
+
+msgid "Mean"
+msgstr "Medelvärde"
+
+msgid "Bias"
+msgstr "Systematiskt fel"
+
+msgid "Std. dev. (<i>s</i>)"
+msgstr "Standardavvikelse (<i>s</i>)"
+
+msgid "Instrument variation"
+msgstr "Instrumentvariation"
+
+msgid "Tolerance bounds"
+msgstr "Toleransgränser"
+
+msgid "%% Bias"
+msgstr "%% systematiskt fel"
+
+msgid "The instrument variation is calculated as %i * <i>s</i>."
+msgstr "Instrumentvariationen beräknas som %i * <i>s</i>."
+
+msgid "Capability"
+msgstr "Duglighet"
+
+msgid "Cg, CgK, and the percentage of variation due to repeatability and due to repeatability plus bias."
+msgstr ""
+"Cg, Cgk och procentandelen variation som beror på repeterbarhet respektive "
+"repeterbarhet och systematiskt fel tillsammans."
+
+msgid "Cg"
+msgstr "Cg"
+
+msgid "Cgk"
+msgstr "Cgk"
+
+msgid "%% Var(repeatability)"
+msgstr "%% variation (repeterbarhet)"
+
+msgid "%% Var(repeatability and bias)"
+msgstr "%% variation (repeterbarhet och systematiskt fel)"
+
+msgid "t-test of observed bias against 0"
+msgstr "t-test av observerat systematiskt fel mot 0"
+
+msgid "The degrees of freedom, bias, confidence interval limits, t-statistic, and p-value for the test of the observed bias against zero."
+msgstr ""
+"Frihetsgrader, systematiskt fel, konfidensintervallets gränser, t-statistika "
+"och p-värde för testet av det observerade systematiska felet mot noll."
+
+msgid "%s CI for bias"
+msgstr "%s konfidensintervall för systematiskt fel"
+
+msgid "<i>t</i>"
+msgstr "<i>t</i>"
+
+msgid "Bias histogram"
+msgstr "Histogram över systematiskt fel"
+
+msgid "A histogram of the measurements."
+msgstr "Ett histogram över mätningarna."
+
+msgid "Histogram requires more than 1 measurement. %1$i valid measurement(s) detected in %2$s."
+msgstr ""
+"Histogram kräver fler än 1 mätning. Antal giltiga mätningar som hittades i "
+"%2$s: %1$i."
+
+msgid "Count"
+msgstr "Antal"
+
+msgid "Mean - %is"
+msgstr "Medelvärde - %is"
+
+msgid "Mean + %is"
+msgstr "Medelvärde + %is"
+
+msgid "Ref. - %.2f * tol."
+msgstr "Ref. - %.2f * tolerans"
+
+msgid "Ref. + %.2f * tol."
+msgstr "Ref. + %.2f * tolerans"
+
+msgid "Run chart of %s"
+msgstr "Sekvensdiagram för %s"
+
+msgid "Plots the measurement values across the observations."
+msgstr "Visar mätvärdena i observationsordning."
+
+msgid "No valid measurements in %s."
+msgstr "Inga giltiga mätningar i %s."
+
+msgid "Ref."
+msgstr "Ref."
+
+msgid "Observation"
+msgstr "Observation"
+
+msgid "The stage variable must have at least two levels to define training and test phases."
+msgstr ""
+"Fasvariabeln måste ha minst två nivåer för att definiera tränings- och "
+"testfaser."
+
+msgid "Enter at least two variables to start the analysis."
+msgstr "Ange minst två variabler för att starta analysen."
+
+msgid "The training phase must contain at least 3 observations."
+msgstr "Träningsfasen måste innehålla minst 3 observationer."
+
+msgid "The covariance matrix of the training phase is computationally singular. This typically occurs when variables are linearly dependent or nearly perfectly correlated. Please remove redundant variables."
+msgstr ""
+"Träningsfasens kovariansmatris är numeriskt singulär. Detta inträffar "
+"vanligen när variabler är linjärt beroende eller nästan perfekt korrelerade. "
+"Ta bort överflödiga variabler."
+
+msgid "The covariance matrix of the selected variables is computationally singular. This typically occurs when variables are linearly dependent or nearly perfectly correlated. Please remove redundant variables."
+msgstr ""
+"De valda variablernas kovariansmatris är numeriskt singulär. Detta inträffar "
+"vanligen när variabler är linjärt beroende eller nästan perfekt korrelerade. "
+"Ta bort överflödiga variabler."
+
+msgid "Hotelling T² Control Chart"
+msgstr "Hotelling-T²-styrdiagram"
+
+msgid "Displays the Hotelling T² statistic for each sample with upper and lower control limits. Points exceeding the UCL are flagged as out of control."
+msgstr ""
+"Visar Hotelling-T²-statistikan för varje stickprov med övre och nedre "
+"styrgräns. Punkter över den övre styrgränsen (UCL) markeras som utanför "
+"statistisk styrning."
+
+msgid "Hotelling T²"
+msgstr "Hotelling T²"
+
+msgid "Training (%s)"
+msgstr "Träning (%s)"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "Hotelling T² Control Chart Summary"
+msgstr "Sammanfattning av Hotelling-T²-styrdiagram"
+
+msgid "Summary of the Hotelling T² control chart, including the number of variables, observations, confidence level, control limits, and the determinant of the covariance matrix."
+msgstr ""
+"Sammanfattning av Hotelling-T²-styrdiagrammet med antal variabler och "
+"observationer, konfidensnivå, styrgränser och kovariansmatrisens determinant."
+
+msgid "Phase"
+msgstr "Fas"
+
+msgid "Number of Variables"
+msgstr "Antal variabler"
+
+msgid "Number of Observations"
+msgstr "Antal observationer"
+
+msgid "Confidence Level"
+msgstr "Konfidensnivå"
+
+msgid "LCL"
+msgstr "LCL"
+
+msgid "UCL"
+msgstr "UCL"
+
+msgid "|S|"
+msgstr "|S|"
+
+msgid "Control limits for the training phase use the Beta distribution; test phase limits use the F distribution (prediction limits)."
+msgstr ""
+"Träningsfasens styrgränser använder betafördelningen. Testfasens gränser "
+"använder F-fördelningen (prediktionsgränser)."
+
+msgid "Variable Centers"
+msgstr "Variablernas medelvärden"
+
+msgid "Displays the sample mean of each variable used in the multivariate control chart."
+msgstr ""
+"Visar stickprovsmedelvärdet för varje variabel som används i det "
+"multivariata styrdiagrammet."
+
+msgid "Center"
+msgstr "Medelvärde"
+
+msgid "Centers estimated from training phase (%s) only."
+msgstr "Medelvärden skattade enbart från träningsfasen (%s)."
+
+msgid "Covariance Matrix"
+msgstr "Kovariansmatris"
+
+msgid "Displays the sample covariance matrix of the selected variables, used to compute the Hotelling T² statistic."
+msgstr ""
+"Visar stickprovets kovariansmatris för de valda variablerna, som används för "
+"att beräkna Hotelling-T²-statistikan."
+
+msgid "Covariance matrix estimated from training phase (%s) only."
+msgstr "Kovariansmatrisen skattad enbart från träningsfasen (%s)."
+
+msgid "Hotelling T² Values"
+msgstr "Hotelling-T²-värden"
+
+msgid "Lists the Hotelling T² statistic for each sample and indicates whether the sample is in or out of control."
+msgstr ""
+"Visar Hotelling-T²-statistikan för varje stickprov och anger om stickprovet "
+"är under eller utanför statistisk styrning."
+
+msgid "T²"
+msgstr "T²"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Training UCL = %1$s, Test UCL = %2$s"
+msgstr "Träning: UCL = %1$s, test: UCL = %2$s"
+
+msgid "Out of control"
+msgstr "Utanför statistisk styrning"
+
+msgid "In control"
+msgstr "Under statistisk styrning"
+
+msgid "UCL = %1$s, LCL = %2$s"
+msgstr "UCL = %1$s, LCL = %2$s"
+
+msgid "Parameter Estimates"
+msgstr "Parameterskattningar"
+
+msgid "Parameter"
+msgstr "Parameter"
+
+msgid "Estimate"
+msgstr "Skattning"
+
+msgid "Fitting the model failed with the following error message:\n%s"
+msgstr ""
+"Modellanpassningen misslyckades med följande felmeddelande:\n"
+"%s"
+
+msgid "Intercept"
+msgstr "Intercept"
+
+msgid "The IWLS algorithm did not converge. Interpret the results with caution."
+msgstr "IWLS-algoritmen konvergerade inte. Tolka resultaten med försiktighet."
+
+msgid "There is only observed category (%s). The results are likely meaningless."
+msgstr ""
+"Endast en kategori (%s) har observerats. Resultaten är sannolikt meningslösa."
+
+msgid "Fit Table"
+msgstr "Anpassningstabell"
+
+msgid "AIC"
+msgstr "AIC"
+
+msgid "Detection Plot"
+msgstr "Detektionsdiagram"
+
+msgid "The detection plot failed with the following error message:\n%s"
+msgstr ""
+"Detektionsdiagrammet misslyckades med följande felmeddelande:\n"
+"%s"
+
+msgid "Asymptotes"
+msgstr "Asymptoter"
+
+msgid "covariate"
+msgstr "kovariat"
+
+msgid "Horizontal asymptotes"
+msgstr "Horisontella asymptoter"
+
+msgid "Vertical asymptotes"
+msgstr "Vertikala asymptoter"
+
+msgid "X-coordinates are on the natural-log scale, including entered values for vertical asymptotes."
+msgstr ""
+"X-koordinaterna är på den naturliga logaritmens skala, inklusive angivna "
+"värden för vertikala asymptoter."
+
+msgid "Label"
+msgstr "Etikett"
+
+msgid "<b><em>Warning.</em></b>"
+msgstr "<b><em>Varning.</em></b>"
+
+msgid "Probability of detecting %s"
+msgstr "Sannolikhet att upptäcka %s"
+
+msgid "log(%s)"
+msgstr "log(%s)"
+
+msgid "Subgroup size is >5, results may be biased. An s-chart is recommended."
+msgstr ""
+"Delgruppsstorleken är >5 och resultaten kan vara snedvridna. Ett s-diagram "
+"rekommenderas."
+
+msgid "Process Capability Report"
+msgstr "Processduglighetsrapport"
+
+msgid "Set at least one specification limit (upper or lower) to start the analysis."
+msgstr ""
+"Ange minst en specifikationsgräns (övre eller nedre) för att starta analysen."
+
+msgid "Line: %s"
+msgstr "Produktionslinje: %s"
+
+msgid "Machine: %s"
+msgstr "Maskin: %s"
+
+msgid "Variable: %s"
+msgstr "Variabel: %s"
+
+msgid "Process: %s"
+msgstr "Process: %s"
+
+msgid "Reported by: %s"
+msgstr "Rapporterad av: %s"
+
+msgid "Conclusion: %s"
+msgstr "Slutsats: %s"
+
+msgid "Capability of the process"
+msgstr "Processens duglighet"
+
+msgid "Probability plot"
+msgstr "Sannolikhetsdiagram"
+
+msgid "Process capability tables"
+msgstr "Processduglighetstabeller"
+
+msgid "Some process capability estimates are unavailable"
+msgstr "Vissa skattningar av processduglighet är inte tillgängliga"
+
+msgid "X-bar & %s control chart"
+msgstr "Styrdiagram för X̄ och %s"
+
+msgid "Charts the process average (X-bar) and process range (R = maximum - minimum) over time."
+msgstr ""
+"Visar processens medelvärde (X̄) och variationsvidd (R = maximum - minimum) "
+"över tid."
+
+msgid "Charts the process average (X-bar) and standard deviation (s) over time."
+msgstr "Visar processens medelvärde (X̄) och standardavvikelse (s) över tid."
+
+msgid "Charts the process average (X-bar) and the moving range (mR) of two consecutive subgroup means over time."
+msgstr ""
+"Visar processens medelvärde (X̄) och den glidande variationsvidden (mR) för "
+"två delgruppsmedelvärden i följd över tid."
+
+msgid "Subgroup size is >50, R chart calculation is not possible. Use S-chart instead."
+msgstr ""
+"Delgruppsstorleken är >50 och R-diagrammet kan inte beräknas. Använd ett s-"
+"diagram i stället."
+
+msgid "Subgroup size is 1, calculation of selected control chart not possible. Use x-mR chart."
+msgstr ""
+"Delgruppsstorleken är 1 och det valda styrdiagrammet kan inte beräknas. "
+"Använd ett X–mR-diagram."
+
+msgid "X-mR control chart"
+msgstr "X–mR-styrdiagram"
+
+msgid "Charts the individual measurement and the moving range (mR) of consecutive measurements over time. Moving range length sets the number of measurements per moving range (2 by default); the limits of both charts use the standard deviation estimated from these moving ranges. Display specification limits adds the specification limits to the individuals chart."
+msgstr ""
+"Visar enskilda mätvärden och glidande variationsvidd (mR) för mätningar i "
+"följd över tid. Längden för glidande variationsvidd anger antalet mätningar "
+"per variationsvidd (som standard 2). Båda diagrammens gränser använder "
+"standardavvikelsen som skattas från dessa glidande variationsvidder. Visa "
+"specifikationsgränser lägger till specifikationsgränserna i diagrammet för "
+"enskilda värden."
+
+msgid "Stage %1$s: %2$s"
+msgstr "Fas %1$s: %2$s"
+
+msgid "%1$s chart not shown. %2$s"
+msgstr "%1$s-diagrammet visas inte. %2$s"
+
+msgid "Capability study"
+msgstr "Duglighetsstudie"
+
+msgid "Process capability study"
+msgstr "Processduglighetsstudie"
+
+msgid "Lower specification limit must be smaller than upper specification limit."
+msgstr "Den nedre specifikationsgränsen måste vara mindre än den övre."
+
+msgid "Target outside of specification limits."
+msgstr "Målvärdet ligger utanför specifikationsgränserna."
+
+msgid "Dataset contains negative numbers. Not compatible with the selected distribution."
+msgstr ""
+"Datamängden innehåller negativa tal. Det är inte förenligt med den valda "
+"fördelningen."
+
+msgid "Process capability"
+msgstr "Processduglighet"
+
+msgid "Process capability (non-normal capability analysis)"
+msgstr "Processduglighet (analys för annan fördelning än normalfördelning)"
+
+msgid "Data transformation"
+msgstr "Datatransformation"
+
+msgid "Data could not be transformed: %1$s"
+msgstr "Data kunde inte transformeras: %1$s"
+
+msgid "The data after transformations appears to be invalid. This could be caused by unsuitable data transformation (transformation type or extreme parameter used to transform the data)."
+msgstr ""
+"Data verkar vara ogiltiga efter transformationerna. Detta kan bero på en "
+"olämplig datatransformation (transformationstyp eller ett extremt "
+"parametervärde)."
+
+msgid "Specification limits could not be transformed: %1$s"
+msgstr "Specifikationsgränserna kunde inte transformeras: %1$s"
+
+msgid "Process summary"
+msgstr "Processammanfattning"
+
+msgid "Stage"
+msgstr "Fas"
+
+msgid "LB"
+msgstr "LB"
+
+msgid "LSL"
+msgstr "LSL"
+
+msgid "UB"
+msgstr "UB"
+
+msgid "USL"
+msgstr "USL"
+
+msgid "Sample size"
+msgstr "Stickprovsstorlek"
+
+msgid "Std. dev. (total)"
+msgstr "Standardavvikelse (totalt)"
+
+msgid "Std. dev. (within)"
+msgstr "Standardavvikelse (inom delgrupper)"
+
+msgid "Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+msgstr ""
+"Kolumner med rubriken ”Förändring” avser förändringar i respektive fas "
+"jämfört med referensfasen (BL)."
+
+msgid "The within std. dev. could not be calculated."
+msgstr "Standardavvikelsen inom delgrupper kunde inte beräknas."
+
+msgid "Change (%s vs. BL)"
+msgstr "Förändring (%s mot BL)"
+
+msgid "%s (BL)"
+msgstr "%s (BL)"
+
+msgid "The within std. dev. is based on a historical value."
+msgstr "Standardavvikelsen inom delgrupper baseras på ett historiskt värde."
+
+msgid "The mean is based on a historical value."
+msgstr "Medelvärdet baseras på ett historiskt värde."
+
+msgid "Plots the frequency distribution with the fitted distribution based on the overall (total) process variation and the inherent (within) process variation. It compares the process spread to the customer requirements (the upper and lower specification limits displayed as red vertical lines). The two curved lines indicate how well the selected distribution fits the data. The two distributions are based on the within (red curve) and overall (blue curve) process variation. With the Yeo-Johnson (auto) or Johnson transformation only the overall (blue) curve is shown."
+msgstr ""
+"Visar frekvensfördelningen med anpassade fördelningar baserade på den totala "
+"processvariationen och variationen inom delgrupper. Processens spridning "
+"jämförs med kundkraven (övre och nedre specifikationsgränser, visade som "
+"röda vertikala linjer). De två kurvorna visar hur väl den valda fördelningen "
+"passar data. Fördelningarna baseras på variationen inom delgrupper (röd "
+"kurva) respektive den totala variationen (blå kurva). Med Yeo–Johnson-"
+"transformation (automatiskt) eller Johnson-transformation visas endast den "
+"totala fördelningen (blå kurva)."
+
+msgid "No valid measurements detected."
+msgstr "Inga giltiga mätningar hittades."
+
+msgid "Need at least 2 measurements to fit distribution. %1$i measurement(s) detected."
+msgstr ""
+"Minst 2 mätningar krävs för att anpassa en fördelning. Antal hittade "
+"mätningar: %1$i."
+
+msgid "At least one of the stages contains no valid measurements."
+msgstr "Minst en av faserna innehåller inga giltiga mätningar."
+
+msgid "Density"
+msgstr "Täthet"
+
+msgid "Measurement"
+msgstr "Mätning"
+
+msgid "Normal dist.\n(std. dev. total)"
+msgstr ""
+"Normalfördelning\n"
+"(total standardavvikelse)"
+
+msgid "Normal dist.\n(std. dev. within)"
+msgstr ""
+"Normalfördelning\n"
+"(standardavvikelse inom delgrupper)"
+
+msgid "Weibull dist."
+msgstr "Weibullfördelning"
+
+msgid "3-parameter\nlognormal dist."
+msgstr ""
+"Lognormalfördelning\n"
+"med 3 parametrar"
+
+msgid "3-parameter Weibull dist."
+msgstr "Weibullfördelning med 3 parametrar"
+
+msgid "Gamma dist."
+msgstr "Gammafördelning"
+
+msgid "Exponential dist."
+msgstr "Exponentialfördelning"
+
+msgid "Logistic dist."
+msgstr "Logistisk fördelning"
+
+msgid "Log-logistic dist."
+msgstr "Loglogistisk fördelning"
+
+msgid "Target = %s"
+msgstr "Målvärde = %s"
+
+msgid "LB = %s"
+msgstr "LB = %s"
+
+msgid "UB = %s"
+msgstr "UB = %s"
+
+msgid "Lognormal dist."
+msgstr "Lognormalfördelning"
+
+msgid "Process capability (within)"
+msgstr "Processduglighet (inom delgrupper)"
+
+msgid "Cp"
+msgstr "Cp"
+
+msgid "%s CI for Cp"
+msgstr "%s konfidensintervall för Cp"
+
+msgid "CpL"
+msgstr "CpL"
+
+msgid "CpU"
+msgstr "CpU"
+
+msgid "Cpk"
+msgstr "Cpk"
+
+msgid "%s CI for Cpk"
+msgstr "%s konfidensintervall för Cpk"
+
+msgid "Z (ST)"
+msgstr "Z (ST)"
+
+msgid "Z.bench (ST)"
+msgstr "Z.bench (ST)"
+
+msgid "Statistics displayed as * were not calculated because the relevant specification limit is not set or set as boundary."
+msgstr ""
+"Mått som visas som * har inte beräknats eftersom den aktuella "
+"specifikationsgränsen inte har angetts eller har markerats som en fysisk "
+"gräns."
+
+msgid "Confidence intervals for Cp and Cpk are not computed when a historical standard deviation is used."
+msgstr ""
+"Konfidensintervall för Cp och Cpk beräknas inte när en historisk "
+"standardavvikelse används."
+
+msgid "Process performance (total)"
+msgstr "Processprestanda (totalt)"
+
+msgid "Non-conformance statistics"
+msgstr "Mått på specifikationsavvikelser"
+
+msgid "Pp"
+msgstr "Pp"
+
+msgid "%s CI for Pp"
+msgstr "%s konfidensintervall för Pp"
+
+msgid "PpL"
+msgstr "PpL"
+
+msgid "PpU"
+msgstr "PpU"
+
+msgid "Ppk"
+msgstr "Ppk"
+
+msgid "%s CI for Ppk"
+msgstr "%s konfidensintervall för Ppk"
+
+msgid "Z (LT)"
+msgstr "Z (LT)"
+
+msgid "Z.bench (LT)"
+msgstr "Z.bench (LT)"
+
+msgid "Cpm"
+msgstr "Cpm"
+
+msgid "%s CI for Cpm"
+msgstr "%s konfidensintervall för Cpm"
+
+msgid "Rows titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."
+msgstr ""
+"Rader med rubriken ”Förändring” avser förändringar i respektive fas jämfört "
+"med referensfasen (BL)."
+
+msgid "%s vs. BL"
+msgstr "%s mot BL"
+
+msgid "Scale (%1$s)"
+msgstr "Skala (%1$s)"
+
+msgid "Log mean (%1$s)"
+msgstr "Medelvärde på logaritmisk skala (%1$s)"
+
+msgid "Log std.dev (%1$s)"
+msgstr "Standardavvikelse på logaritmisk skala (%1$s)"
+
+msgid "Location"
+msgstr "Läge"
+
+msgid "Shape (%1$s)"
+msgstr "Form (%1$s)"
+
+msgid "Threshold"
+msgstr "Tröskelvärde"
+
+msgid "Distribution fit unavailable for stage %1$s: %2$s"
+msgstr "Fördelningsanpassning saknas för fas %1$s: %2$s"
+
+msgid "Calculations based on %s distribution."
+msgstr "Beräkningar baserade på fördelningen %s."
+
+msgid "Location parameter is log-transformed."
+msgstr "Lägesparametern är logaritmerad."
+
+msgid "The shape (%1$s) is based on a historical value."
+msgstr "Formparametern (%1$s) baseras på ett historiskt värde."
+
+msgid "The scale (%1$s) is based on a historical value."
+msgstr "Skalparametern (%1$s) baseras på ett historiskt värde."
+
+msgid "The location parameter is based on a historical value."
+msgstr "Lägesparametern baseras på ett historiskt värde."
+
+msgid "The log mean (%1$s) is based on a historical value."
+msgstr ""
+"Medelvärdet på logaritmisk skala (%1$s) baseras på ett historiskt värde."
+
+msgid "The log std. dev. (%1$s) is based on a historical value."
+msgstr ""
+"Standardavvikelsen på logaritmisk skala (%1$s) baseras på ett historiskt "
+"värde."
+
+msgid "The threshold is based on a historical value."
+msgstr "Tröskelvärdet baseras på ett historiskt värde."
+
+msgid "Probability plot and table for %s distribution are not implemented in Quality Control module. Please use the Distributions module."
+msgstr ""
+"Sannolikhetsdiagram och sannolikhetstabell för fördelningen %s är inte "
+"implementerade i modulen Kvalitetskontroll. Använd modulen Fördelningar."
+
+msgid "Probability table and plot"
+msgstr "Sannolikhetstabell och sannolikhetsdiagram"
+
+msgid "Need at least 2 measurements to calculate probability table/plot. %1$i measurement(s) detected."
+msgstr ""
+"Minst 2 mätningar krävs för att beräkna sannolikhetstabell och "
+"sannolikhetsdiagram. Antal hittade mätningar: %1$i."
+
+msgid "Summary of test against the %1$s distribution"
+msgstr "Sammanfattning av test mot fördelningen %1$s"
+
+msgid "The number of observations, the process's mean, the process's standard deviation, the Anderson-Darling statistic, and the p-value associated with the former."
+msgstr ""
+"Antal observationer, processens medelvärde, processens standardavvikelse, "
+"Anderson–Darling-statistikan och tillhörande p-värde."
+
+msgid "N"
+msgstr "N"
+
+msgid "Mean (%1$s)"
+msgstr "Medelvärde (%1$s)"
+
+msgid "Std. dev. (%1$s)"
+msgstr "Standardavvikelse (%1$s)"
+
+msgid "AD"
+msgstr "AD"
+
+msgid "The Anderson-Darling statistic (AD) is calculated against the %1$s distribution."
+msgstr "Anderson–Darling-statistikan (AD) beräknas mot fördelningen %1$s."
+
+msgid "Red dotted lines in the probability plot below represent a 95%% confidence interval."
+msgstr ""
+"Röda prickade linjer i sannolikhetsdiagrammet nedan visar ett 95 %% "
+"konfidensintervall."
+
+msgid "Probability plot against %1$s distribution"
+msgstr "Sannolikhetsdiagram mot fördelningen %1$s"
+
+msgid "Plots the data against a theoretical distribution in such a way that the plotted points should form approximately a straight line."
+msgstr ""
+"Visar data mot en teoretisk fördelning så att de ritade punkterna bör bilda "
+"en ungefär rät linje."
+
+msgid "Could not compute variance-covariance matrix: parameter vector has unexpected length."
+msgstr ""
+"Kunde inte beräkna varians-kovariansmatrisen: parametervektorn har oväntad "
+"längd."
+
+msgid "Could not compute variance-covariance matrix: Hessian contains invalid values."
+msgstr ""
+"Kunde inte beräkna varians-kovariansmatrisen: Hessianmatrisen innehåller "
+"ogiltiga värden."
+
+msgid "Fitting lognormal distribution failed, most likely because the observed distribution of the data are very far away from the selected distribution, please try one that describes your data more closely."
+msgstr ""
+"Anpassningen av lognormalfördelningen misslyckades, troligen eftersom den "
+"observerade datafördelningen skiljer sig mycket från den valda fördelningen. "
+"Prova en fördelning som beskriver dina data bättre."
+
+msgid "Fitting Weibull distribution failed, most likely because the observed distribution of the data are very far away from the selected distribution, please try one that describes your data more closely."
+msgstr ""
+"Anpassningen av Weibullfördelningen misslyckades, troligen eftersom den "
+"observerade datafördelningen skiljer sig mycket från den valda fördelningen. "
+"Prova en fördelning som beskriver dina data bättre."
+
+msgid "Histogram"
+msgstr "Histogram"
+
+msgid "Plots the frequency of the values in classes. A histogram is a graphical representation of data points organized into user-specified ranges. Similar in appearance to a bar graph, the histogram condenses a data series into an easily interpreted visual by taking many data points and grouping them into logical classes or bins."
+msgstr ""
+"Visar värdenas frekvens i klasser. Ett histogram är en grafisk framställning "
+"av datapunkter som grupperats i användarvalda intervall. Det liknar ett "
+"stapeldiagram och gör en dataserie lättare att tolka genom att gruppera "
+"många datapunkter i lämpliga klasser."
+
+msgid "Dataset contains negative numbers. Could not overlay the selected distribution."
+msgstr ""
+"Datamängden innehåller negativa tal. Kunde inte lägga till den valda "
+"fördelningen."
+
+msgid "Counts"
+msgstr "Antal"
+
+msgid "Normal dist."
+msgstr "Normalfördelning"
+
+msgid "Log-normal dist."
+msgstr "Lognormalfördelning"
+
+msgid "3-parameter\nlog-normal dist."
+msgstr ""
+"Lognormalfördelning\n"
+"med 3 parametrar"
+
+msgid "Some specification limits or target value are outside of the support of the Box-Cox transform. The lower bound of the Box-Cox transform is -shift (%1$f)."
+msgstr ""
+"Vissa specifikationsgränser eller målvärdet ligger utanför Box–Cox-"
+"transformationens definitionsområde. Transformationens nedre gräns är -"
+"förskjutning (%1$f)."
+
+msgid "Some specification limits or target value are outside of the support of the Johnson (SB) transform. The bounds of the transform were identified to between %1$f and %2$f."
+msgstr ""
+"Vissa specifikationsgränser eller målvärdet ligger utanför Johnson-"
+"transformationens (SB) definitionsområde. Transformationens gränser "
+"bestämdes till mellan %1$f och %2$f."
+
+msgid "Some specification limits or target value are outside of the support of the Johnson (SL) transform. The lower bound of the transform was identified as %1$f."
+msgstr ""
+"Vissa specifikationsgränser eller målvärdet ligger utanför Johnson-"
+"transformationens (SL) definitionsområde. Transformationens nedre gräns "
+"bestämdes till %1$f."
+
+msgid "The measurements, specification limits and target value were transformed using the %s transformation, with the following formula,"
+msgstr ""
+"Mätvärdena, specifikationsgränserna och målvärdet transformerades med "
+"transformationen %s enligt följande formel,"
+
+msgid "Parameters of the transform"
+msgstr "Transformationens parametrar"
+
+msgid "Estimated from data"
+msgstr "Skattade från data"
+
+msgid "All values estimated from data"
+msgstr "Alla värden skattade från data"
+
+msgid "Only displayed if one or both specification limits are filled in. Produces a table of statistics consisting of the lower specification limit, target, upper specification limit, sample size, overall average, overall (total) standard deviation, and the within (subgroup) standard deviation. The within standard deviation is estimated according to the selected method (R-bar, S-bar, or Pooled). The pooled standard deviation is a common default for capability analysis and is the most efficient estimate of the within-subgroup variation, especially for larger or unequal subgroups."
+msgstr ""
+"Visas endast om en eller båda specifikationsgränserna har angetts. Skapar en "
+"tabell med nedre specifikationsgräns, målvärde, övre specifikationsgräns, "
+"stickprovsstorlek, totalt medelvärde, total standardavvikelse och "
+"standardavvikelse inom delgrupper. Standardavvikelsen inom delgrupper "
+"skattas med den valda metoden (R̄, S̄ eller Sammanvägd). Den sammanvägda "
+"standardavvikelsen är ett vanligt standardval för duglighetsanalys och ger "
+"den mest effektiva skattningen av variationen inom delgrupper, särskilt för "
+"större eller olika stora delgrupper."
+
+msgid "The Cp and its confidence interval, CpL, CpU, and Cpk and its confidence interval."
+msgstr ""
+"Cp och dess konfidensintervall, CpL, CpU samt Cpk och dess "
+"konfidensintervall."
+
+msgid "Process capability is determined by the variation that comes from common causes. It generally represents the best (potential) performance of the process. This is demonstrated when the process is being operated in a state of statistical control regardless of the specifications [1]."
+msgstr ""
+"Processduglighet bestäms av den variation som beror på allmänna orsaker. Den "
+"motsvarar i allmänhet processens bästa potentiella prestanda. Detta visar "
+"sig när processen drivs under statistisk styrning, oberoende av "
+"specifikationerna [1]."
+
+msgid "The capability index Cp compares the process capability to the maximum allowable variation as indicated by the tolerance. Cp is not impacted by the process location. This index can be calculated only for bilateral (two-sided) tolerances; it has no meaning for the one-sided situation (unilateral tolerance, with only one specification limit)."
+msgstr ""
+"Duglighetsindexet Cp jämför processdugligheten med den största tillåtna "
+"variation som toleransen anger. Cp påverkas inte av processens läge. Indexet "
+"kan endast beräknas för tvåsidiga toleranser. Det saknar mening i det "
+"ensidiga fallet, där bara en specifikationsgräns finns."
+
+msgid "The capability index Cpk takes the process location as well as the capability into account. Cpk will always be less than or equal to Cp. Z (ST) is equal to 3 * Cpk and corresponds to the distance of the process mean to the nearest bound in standard deviation units. Z.bench (ST) is the short-term sigma level computed from the total expected defect probability across both specification limits (based on the within standard deviation), i.e., the standard normal quantile of one minus that probability. It equals Z (ST) only for one-sided tolerances; for two-sided tolerances it is smaller because both tails contribute."
+msgstr ""
+"Duglighetsindexet Cpk tar hänsyn till både processens läge och dess "
+"duglighet. Cpk är alltid mindre än eller lika med Cp. Z (ST) är lika med 3 * "
+"Cpk och motsvarar avståndet från processens medelvärde till den närmaste "
+"gränsen, uttryckt i standardavvikelser. Z.bench (ST) är sigmanivån för kort "
+"sikt, beräknad från den totala förväntade felsannolikheten utanför båda "
+"specifikationsgränserna (baserat på standardavvikelsen inom delgrupper). Det "
+"är standardnormalfördelningens kvantil för ett minus denna sannolikhet. Det "
+"är lika med Z (ST) endast vid ensidiga toleranser. Vid tvåsidiga toleranser "
+"är det mindre eftersom båda svansarna bidrar."
+
+msgid "Note: capability study reports contain meaningless numbers if processes are not in a state of statistical control."
+msgstr ""
+"Anmärkning: duglighetsrapporter innehåller meningslösa tal om processerna "
+"inte är under statistisk styrning."
+
+msgid "The Pp and its confidence interval, PpL, PpU, Ppk and its confidence interval, and Cpm and its confidence interval."
+msgstr ""
+"Pp och dess konfidensintervall, PpL, PpU, Ppk och dess konfidensintervall "
+"samt Cpm och dess konfidensintervall."
+
+msgid "Process performance is the overall output of the process and how it relates to the requirements (defined by specifications)."
+msgstr ""
+"Processprestanda avser processens totala utfall och hur det förhåller sig "
+"till kraven (definierade av specifikationerna)."
+
+msgid "The performance index Pp compares the process performance to the maximum allowable variation as indicated by the tolerance [1]. Pp is not impacted by the process location. This index can be calculated only for bilateral (two-sided) tolerances; it has no meaning for the one-sided situation (unilateral tolerance, with only one specification limit)."
+msgstr ""
+"Prestandaindexet Pp jämför processprestandan med den största tillåtna "
+"variation som toleransen anger [1]. Pp påverkas inte av processens läge. "
+"Indexet kan endast beräknas för tvåsidiga toleranser. Det saknar mening i "
+"det ensidiga fallet, där bara en specifikationsgräns finns."
+
+msgid "The performance index Ppk takes the process location as well as the performance into account. Ppk will always be less than or equal to Pp. Z (LT) is equal to 3 * Ppk and corresponds to the distance of the process mean to the nearest bound in standard deviation units. Z.bench (LT) is the long-term sigma level computed from the total expected defect probability across both specification limits (based on the overall standard deviation), i.e., the standard normal quantile of one minus that probability. It equals Z (LT) only for one-sided tolerances; for two-sided tolerances it is smaller because both tails contribute."
+msgstr ""
+"Prestandaindexet Ppk tar hänsyn till både processens läge och dess "
+"prestanda. Ppk är alltid mindre än eller lika med Pp. Z (LT) är lika med 3 * "
+"Ppk och motsvarar avståndet från processens medelvärde till den närmaste "
+"gränsen, uttryckt i standardavvikelser. Z.bench (LT) är sigmanivån för lång "
+"sikt, beräknad från den totala förväntade felsannolikheten utanför båda "
+"specifikationsgränserna (baserat på den totala standardavvikelsen). Det är "
+"standardnormalfördelningens kvantil för ett minus denna sannolikhet. Det är "
+"lika med Z (LT) endast vid ensidiga toleranser. Vid tvåsidiga toleranser är "
+"det mindre eftersom båda svansarna bidrar."
+
+msgid "The Cpm index indicates how well the process can produce within specifications. Its calculation is similar to Cp, except that the standard deviation is calculated using the target value instead of the mean. The larger the Cpm, the more likely the process will produce output that meets specifications and is close to the target value."
+msgstr ""
+"Indexet Cpm anger hur väl processen kan producera inom specifikationerna. "
+"Beräkningen liknar den för Cp, men spridningen beräknas kring målvärdet i "
+"stället för medelvärdet. Ju större Cpm är, desto mer sannolikt är det att "
+"processen ger utfall som uppfyller specifikationerna och ligger nära "
+"målvärdet."
+
+msgid "The observed ppm outside the specification limits, and the expected ppm outside the specification limits based on the overall standard deviation and on the within standard deviation."
+msgstr ""
+"Observerade ppm utanför specifikationsgränserna och förväntade ppm utanför "
+"specifikationsgränserna baserade på den totala standardavvikelsen respektive "
+"standardavvikelsen inom delgrupper."
+
+msgid "ppm < LSL for observed performance is the actual number of parts per million (ppm) that have measurements that are less than the lower specification limit (LSL)."
+msgstr ""
+"ppm < LSL för observerad prestanda är det faktiska antalet detaljer per "
+"miljon (ppm) med mätvärden under den nedre specifikationsgränsen (LSL)."
+
+msgid "ppm > USL for observed performance is the actual number of parts per million (ppm) that have measurements that are greater than the upper specification limit (USL)."
+msgstr ""
+"ppm > USL för observerad prestanda är det faktiska antalet detaljer per "
+"miljon (ppm) med mätvärden över den övre specifikationsgränsen (USL)."
+
+msgid "ppm total for observed performance is the actual number of parts per million (ppm) that have measurements that are outside the specification limits. ppm total equals the sum of ppm < LSL and ppm > USL."
+msgstr ""
+"ppm totalt för observerad prestanda är det faktiska antalet detaljer per "
+"miljon (ppm) med mätvärden utanför specifikationsgränserna. ppm totalt är "
+"summan av ppm < LSL och ppm > USL."
+
+msgid "ppm < LSL for expected overall performance is the expected number of parts per million (ppm) that have measurements that are less than the lower specification limit (LSL). Expected overall performance values are calculated using the overall standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the overall process distribution is less than LSL."
+msgstr ""
+"ppm < LSL för förväntad total prestanda är det förväntade antalet detaljer "
+"per miljon (ppm) med mätvärden under den nedre specifikationsgränsen (LSL). "
+"Värdena beräknas med den totala standardavvikelsen. Måttet är 1 000 000 "
+"gånger sannolikheten för att en slumpmässigt vald detalj ur processens "
+"totalfördelning har ett mätvärde under LSL."
+
+msgid "ppm > USL for expected overall performance is the expected number of parts per million (ppm) that have measurements that are greater than the upper specification limit (USL). Expected overall performance values are calculated using the overall standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the overall process distribution is greater than USL."
+msgstr ""
+"ppm > USL för förväntad total prestanda är det förväntade antalet detaljer "
+"per miljon (ppm) med mätvärden över den övre specifikationsgränsen (USL). "
+"Värdena beräknas med den totala standardavvikelsen. Måttet är 1 000 000 "
+"gånger sannolikheten för att en slumpmässigt vald detalj ur processens "
+"totalfördelning har ett mätvärde över USL."
+
+msgid "ppm total for expected overall performance is the expected number of parts per million (ppm) that are outside the specification limits. Expected overall performance values are calculated using the overall standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the overall process distribution is outside the specification limits."
+msgstr ""
+"ppm totalt för förväntad total prestanda är det förväntade antalet detaljer "
+"per miljon (ppm) utanför specifikationsgränserna. Värdena beräknas med den "
+"totala standardavvikelsen. Måttet är 1 000 000 gånger sannolikheten för att "
+"en slumpmässigt vald detalj ur processens totalfördelning har ett mätvärde "
+"utanför specifikationsgränserna."
+
+msgid "ppm < LSL for expected within performance is the expected number of parts per million (ppm) that have measurements that are less than the lower specification limit (LSL). Expected within performance values are calculated using the within-subgroup standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the within-subgroup process distribution is less than LSL."
+msgstr ""
+"ppm < LSL för förväntad prestanda inom delgrupper är det förväntade antalet "
+"detaljer per miljon (ppm) med mätvärden under den nedre "
+"specifikationsgränsen (LSL). Värdena beräknas med standardavvikelsen inom "
+"delgrupper. Måttet är 1 000 000 gånger sannolikheten för att en slumpmässigt "
+"vald detalj ur processens inomgruppsfördelning har ett mätvärde under LSL."
+
+msgid "ppm > USL for expected within performance is the expected number of parts per million (ppm) that have measurements that are greater than the upper specification limit (USL). Expected within performance values are calculated using the within-subgroup standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the within-subgroup process distribution is greater than USL."
+msgstr ""
+"ppm > USL för förväntad prestanda inom delgrupper är det förväntade antalet "
+"detaljer per miljon (ppm) med mätvärden över den övre specifikationsgränsen "
+"(USL). Värdena beräknas med standardavvikelsen inom delgrupper. Måttet är 1 "
+"000 000 gånger sannolikheten för att en slumpmässigt vald detalj ur "
+"processens inomgruppsfördelning har ett mätvärde över USL."
+
+msgid "ppm total for expected within performance is the expected number of parts per million (ppm) that are outside the specification limits. Expected within performance values are calculated using the within-subgroup standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the within-subgroup process distribution is outside the specification limits."
+msgstr ""
+"ppm totalt för förväntad prestanda inom delgrupper är det förväntade antalet "
+"detaljer per miljon (ppm) utanför specifikationsgränserna. Värdena beräknas "
+"med standardavvikelsen inom delgrupper. Måttet är 1 000 000 gånger "
+"sannolikheten för att en slumpmässigt vald detalj ur processens "
+"inomgruppsfördelning har ett mätvärde utanför specifikationsgränserna."
+
+msgid "Rare event charts"
+msgstr "Diagram för sällsynta händelser"
+
+msgid "Date/time conversion returned no valid values. Did you select the correct date/time format?"
+msgstr ""
+"Datum-/tidskonverteringen gav inga giltiga värden. Har du valt rätt datum-/"
+"tidsformat?"
+
+msgid "Negative values for time/intervals detected, calculation is not possible."
+msgstr "Negativa värden för tid/intervall hittades. Beräkning är inte möjlig."
+
+msgid "Rare event charts report"
+msgstr "Rapport om diagram för sällsynta händelser"
+
+msgid "G chart"
+msgstr "g-diagram"
+
+msgid "A graphical representation showing the number of time units or opportunities between rare events, highlighting any deviations from expected intervals that might indicate a process shift."
+msgstr ""
+"En grafisk framställning av antalet tidsenheter eller tillfällen mellan "
+"sällsynta händelser. Den framhäver avvikelser från förväntade intervall som "
+"kan tyda på ett processkifte."
+
+msgid "T chart"
+msgstr "t-diagram"
+
+msgid "A graphical representation showing the time intervals between rare events, allowing for easy identification of shifts in the process that could signify increased risk or process degradation."
+msgstr ""
+"En grafisk framställning av tidsintervallen mellan sällsynta händelser som "
+"gör det lätt att identifiera processkiften som kan tyda på ökad risk eller "
+"försämring av processen."
+
+msgid "<i>Note.</i> Removed %i observation(s) that were not assigned to any Stage."
+msgstr ""
+"<i>Anmärkning.</i> Antal borttagna observationer som inte tilldelats någon "
+"fas: %i."
+
+msgid "Variables Charts for Individuals"
+msgstr "Styrdiagram för variabeldata med enskilda värden"
+
+msgid "Plots the process value and the moving range (MR) over time."
+msgstr "Visar processvärdet och glidande variationsvidd (MR) över tid."
+
+msgid "Variables Chart for Individuals Report"
+msgstr "Rapport om styrdiagram för enskilda värden"
+
+msgid "Autocorrelation plot requires uninterrupted series of values. Missing values detected in %s."
+msgstr ""
+"Autokorrelationsdiagram kräver en obruten värdeserie. Saknade värden "
+"hittades i %s."
+
+msgid "Autocorrelation plot"
+msgstr "Autokorrelationsdiagram"
+
+msgid "Plots the autocorrelation of the measurements across the lags."
+msgstr "Visar mätningarnas autokorrelation för olika laggar."
+
+msgid "Autocorrelation"
+msgstr "Autokorrelation"
+
+msgid "Lag"
+msgstr "Lagg"
+
+msgid "Control charts"
+msgstr "Styrdiagram"
+
+msgid "All subgroups are of size 1. Variables charts for subgroups cannot be calculated. Use variables charts for individuals."
+msgstr ""
+"Alla delgrupper har storlek 1. Styrdiagram för variabeldata i delgrupper kan "
+"inte beräknas. Använd styrdiagram för enskilda värden."
+
+msgid "X-bar & %1$s control chart"
+msgstr "Styrdiagram för X̄ och %1$s"
+
+msgid "Plots the process mean (X-bar) and process range (R) over time."
+msgstr "Visar processens medelvärde (X̄) och variationsvidd (R) över tid."
+
+msgid "Plots the process mean (X-bar) and process standard deviation (s) over time."
+msgstr "Visar processens medelvärde (X̄) och standardavvikelse (s) över tid."
+
+msgid "Variables Chart for Subgroups Report"
+msgstr "Rapport om styrdiagram för variabeldata i delgrupper"
+
+msgid "Stage %s has no observations, so no control limits are shown for it."
+msgid_plural "Stages %s have no observations, so no control limits are shown for them."
+msgstr[0] "Fasen %s saknar observationer, så inga styrgränser visas för den."
+msgstr[1] "Faserna %s saknar observationer, så inga styrgränser visas för dem."
+
+msgid "%1$s cannot be analysed: after leaving out its runs with a missing value, the factor %2$s has fewer than 2 levels left."
+msgid_plural "%1$s cannot be analysed: after leaving out its runs with a missing value, the factors %2$s have fewer than 2 levels left."
+msgstr[0] ""
+"%1$s kan inte analyseras: efter att försök med saknade värden uteslutits har "
+"faktorn %2$s färre än 2 nivåer kvar."
+msgstr[1] ""
+"%1$s kan inte analyseras: efter att försök med saknade värden uteslutits har "
+"faktorerna %2$s färre än 2 nivåer kvar."
+
+msgid "%1$d run with a missing value of a predictor, block or covariate was left out of the analysis of all responses."
+msgid_plural "%1$d runs with a missing value of a predictor, block or covariate were left out of the analysis of all responses."
+msgstr[0] ""
+"%1$d försök med saknat värde för en prediktor, ett block eller en kovariat "
+"uteslöts från analysen av alla responser."
+msgstr[1] ""
+"%1$d försök med saknade värden för en prediktor, ett block eller en kovariat "
+"uteslöts från analysen av alla responser."
+
+msgid "%1$d run with a missing value of %2$s was left out of the analysis of this response."
+msgid_plural "%1$d runs with a missing value of %2$s were left out of the analysis of this response."
+msgstr[0] ""
+"%1$d försök med saknat värde för %2$s uteslöts från analysen av denna "
+"respons."
+msgstr[1] ""
+"%1$d försök med saknade värden för %2$s uteslöts från analysen av denna "
+"respons."
+
+msgid "The response optimizer cannot be used because the response %1$s could not be analysed, see its output."
+msgid_plural "The response optimizer cannot be used because the responses %1$s could not be analysed, see their output."
+msgstr[0] ""
+"Responsoptimeraren kan inte användas eftersom responsen %1$s inte kunde "
+"analyseras. Se dess resultat."
+msgstr[1] ""
+"Responsoptimeraren kan inte användas eftersom responserna %1$s inte kunde "
+"analyseras. Se deras resultat."
+
+msgid "The following covariate was considered but not included: %1$s."
+msgid_plural "The following covariates were considered but not included: %1$s."
+msgstr[0] "Följande kovariat övervägdes men inkluderades inte: %1$s."
+msgstr[1] "Följande kovariater övervägdes men inkluderades inte: %1$s."
+
+msgid "The main effect %1$s was retained to respect marginality (its squared term is in the model)."
+msgid_plural "The main effects %1$s were retained to respect marginality (their squared terms are in the model)."
+msgstr[0] ""
+"Huvudeffekten %1$s behölls för att bevara modellhierarkin (dess kvadratterm "
+"ingår i modellen)."
+msgstr[1] ""
+"Huvudeffekterna %1$s behölls för att bevara modellhierarkin (deras "
+"kvadrattermer ingår i modellen)."
+
+msgid "The Box-Cox transformation requires measurement + shift > 0, but %1$i measurement is smaller than or equal to -shift (%2$s). Increase the shift or use the Yeo-Johnson or Johnson transformation."
+msgid_plural "The Box-Cox transformation requires measurement + shift > 0, but %1$i measurements are smaller than or equal to -shift (%2$s). Increase the shift or use the Yeo-Johnson or Johnson transformation."
+msgstr[0] ""
+"Box–Cox-transformationen kräver mätvärde + förskjutning > 0, men %1$i "
+"mätvärde är mindre än eller lika med -förskjutning (%2$s). Öka "
+"förskjutningen eller använd Yeo–Johnson- eller Johnson-transformationen."
+msgstr[1] ""
+"Box–Cox-transformationen kräver mätvärde + förskjutning > 0, men %1$i "
+"mätvärden är mindre än eller lika med -förskjutning (%2$s). Öka "
+"förskjutningen eller använd Yeo–Johnson- eller Johnson-transformationen."
