@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspQualityControl 0.98.6.1\n"
 "POT-Creation-Date: 2026-12-26 03:40\n"
-"PO-Revision-Date: 2026-12-31 04:05+0000\n"
+"PO-Revision-Date: 2027-01-02 11:37+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
@@ -81,7 +81,7 @@ msgid "Removed %i observation(s) with missing values."
 msgstr "Antal borttagna observationer med saknade värden: %i."
 
 msgid "Note."
-msgstr "Anmärkning."
+msgstr "Anm."
 
 msgid "No observations remain after removing rows with missing values."
 msgstr ""
@@ -258,7 +258,7 @@ msgid "Test results for %1$s chart"
 msgstr "Testresultat för %1$s-diagram"
 
 msgid "Point"
-msgstr "Punkt"
+msgstr "Punktmassa"
 
 msgid "- upper"
 msgstr "- övre"
@@ -401,7 +401,7 @@ msgid "Lower"
 msgstr "Nedre"
 
 msgid "Target"
-msgstr "Målvärde"
+msgstr "Mål"
 
 msgid "Upper"
 msgstr "Övre"
@@ -430,7 +430,7 @@ msgid "Composite desirability"
 msgstr "Sammansatt önskvärdhet"
 
 msgid "%s fit"
-msgstr "%s: anpassat värde"
+msgstr "%s-anpassning"
 
 msgid "Search bounds use each factor's observed range; combinations may lie outside the sampled design region."
 msgstr ""
@@ -494,7 +494,7 @@ msgid "Fit"
 msgstr "Anpassat värde"
 
 msgid "Standard error"
-msgstr "Medelfel"
+msgstr "Standardfel"
 
 msgid "%s%% CI"
 msgstr "%s %% intervall"
@@ -1313,7 +1313,7 @@ msgstr ""
 "antalet mätningar minus antalet detaljer."
 
 msgid "Part"
-msgstr "Detalj"
+msgstr "Del"
 
 msgid "Reference value"
 msgstr "Referensvärde"
@@ -1825,7 +1825,7 @@ msgid "Mean"
 msgstr "Medelvärde"
 
 msgid "Bias"
-msgstr "Systematiskt fel"
+msgstr "Bias"
 
 msgid "Std. dev. (<i>s</i>)"
 msgstr "Standardavvikelse (<i>s</i>)"
@@ -2831,7 +2831,7 @@ msgid "Autocorrelation"
 msgstr "Autokorrelation"
 
 msgid "Lag"
-msgstr "Lagg"
+msgstr "Tidsförskjutning"
 
 msgid "Control charts"
 msgstr "Styrdiagram"
